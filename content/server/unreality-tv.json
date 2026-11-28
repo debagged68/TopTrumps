@@ -423,6 +423,18 @@
           "url": "https://www.bravotv.com/index.php/the-daily-dish/tamra-judge-jeana-keough-tammy-knickerbocker-reunion"
         }
       ]
+    },
+    {
+      "id": "unreality-tv-28",
+      "n": 28,
+      "label": "Un-Reality TV #28",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I don't know what a peninsula is. Is it a vegetable?",
+      "speaker": "Jess Gale",
+      "setting": "Love Island UK, series 6",
+      "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
+      "sources": []
     }
   ]
 }
