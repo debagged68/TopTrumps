@@ -152,6 +152,22 @@
           "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/The_life_of_Oscar_Wilde_%28IA_lifeofoscarwilde00sheriala%29.pdf"
         }
       ]
+    },
+    {
+      "id": "westminster-10",
+      "n": 10,
+      "label": "Westminster #10",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "I didn't know it was possible to buy one so cheaply.",
+      "speaker": "Alan Clark",
+      "setting": null,
+      "description": "Clark was told that American Mafia boss John Gotti wore $2,000 suits.",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/politics/1999/sep/07/uk.politicalnews2"
+        }
+      ]
     }
   ]
 }
