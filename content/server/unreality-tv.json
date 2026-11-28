@@ -366,6 +366,18 @@
       "setting": "The Only Way Is Essex",
       "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
       "sources": []
+    },
+    {
+      "id": "unreality-tv-24",
+      "n": 24,
+      "label": "Un-Reality TV #24",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Is Rome in Italy or is Italy in Rome?",
+      "speaker": "Snooki",
+      "setting": "Jersey Shore, season 4",
+      "description": "Reportedly asked while in Italy. User-supplied quote and context. Exact wording, attribution and episode are unverified.",
+      "sources": []
     }
   ]
 }
