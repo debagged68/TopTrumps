@@ -435,6 +435,18 @@
       "setting": "Love Island UK, series 6",
       "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
       "sources": []
+    },
+    {
+      "id": "unreality-tv-29",
+      "n": 29,
+      "label": "Un-Reality TV #29",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I've never read a book in my life. Why would I read a book when I can watch the DVD?",
+      "speaker": "Joey Essex",
+      "setting": "The Only Way Is Essex",
+      "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
+      "sources": []
     }
   ]
 }
