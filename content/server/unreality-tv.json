@@ -342,6 +342,18 @@
           "url": "https://www.bravotv.com/the-daily-dish/rhony-season-9-taglines-revealed"
         }
       ]
+    },
+    {
+      "id": "unreality-tv-22",
+      "n": 22,
+      "label": "Un-Reality TV #22",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I thought salmon was a vegetable.",
+      "speaker": "Joey Essex",
+      "setting": "The Only Way Is Essex",
+      "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
+      "sources": []
     }
   ]
 }
