@@ -168,6 +168,22 @@
           "url": "https://www.theguardian.com/politics/1999/sep/07/uk.politicalnews2"
         }
       ]
+    },
+    {
+      "id": "westminster-11",
+      "n": 11,
+      "label": "Westminster #11",
+      "packId": "westminster",
+      "status": "hold",
+      "front": "Quite frankly, if you bed people that I call ‘below-stairs class’, they go to the papers, don’t they?",
+      "speaker": "Jane Clark",
+      "setting": "Comment reported in June 2004",
+      "description": "Alan Clark’s widow was reacting to the settlement of a libel case arising from press coverage of his affairs. Included as an extra outside the MP card pool.",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/politics/2004/jun/12/uk.books"
+        }
+      ]
     }
   ]
 }
