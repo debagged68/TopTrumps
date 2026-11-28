@@ -395,6 +395,18 @@
           "role": "Confirms the Savannah scene only"
         }
       ]
+    },
+    {
+      "id": "unreality-tv-26",
+      "n": 26,
+      "label": "Un-Reality TV #26",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "If I was a bird, I'd be a penguin because they're really loyal... and they fly.",
+      "speaker": null,
+      "setting": "Love Island UK",
+      "description": "User-supplied quote. Speaker, exact wording and episode are unverified.",
+      "sources": []
     }
   ]
 }
