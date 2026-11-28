@@ -354,6 +354,18 @@
       "setting": "The Only Way Is Essex",
       "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
       "sources": []
+    },
+    {
+      "id": "unreality-tv-23",
+      "n": 23,
+      "label": "Un-Reality TV #23",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Is London a country?",
+      "speaker": "Gemma Collins",
+      "setting": "The Only Way Is Essex",
+      "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
+      "sources": []
     }
   ]
 }
