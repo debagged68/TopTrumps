@@ -37,7 +37,7 @@ export const PACKS = [
     short: "Un-Reality TV",
     blurb:
       "Reality television at its most shameless, scored across the same six sins.",
-    cards: 23,
+    cards: 24,
     available: false,
   },
 ];
