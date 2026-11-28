@@ -5,9 +5,11 @@ export const DEFAULT_PACKS = ["donald", "donald"];
 export default function PackPicker({
   value,
   onChange,
+  disabled = false,
 }: {
   value: string[];
   onChange: (packs: string[]) => void;
+  disabled?: boolean;
 }) {
   return (
     <section
@@ -46,6 +48,8 @@ export default function PackPicker({
                       <button
                         type="button"
                         key={slot}
+                        disabled={disabled}
+                        aria-label={`${p.name} for card ${slot + 1}`}
                         aria-pressed={value[slot] === p.id}
                         onClick={() =>
                           onChange(

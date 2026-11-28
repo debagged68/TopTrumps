@@ -7,7 +7,7 @@ import CardKey from "./components/CardKey";
 import RoundResult from "./components/RoundResult";
 import RoundCelebration from "./components/RoundCelebration";
 import CardHand, { OpponentCard, ReadingDialog } from "./components/CardHand";
-import PackPicker, { DEFAULT_PACKS } from "./components/PackPicker";
+import PackPicker from "./components/PackPicker";
 const TALLY_KEY = "toptrumps-tally-v1";
 export default function HomeGame({
   challenges = false,
@@ -18,8 +18,8 @@ export default function HomeGame({
     [ready, setReady] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
-  const [packs, setPacks] = useState(DEFAULT_PACKS),
-    [mode, setMode] = useState("first"),
+  const [packs, setPacks] = useState(["", ""]),
+    [mode, setMode] = useState<"first" | "second" | null>(null),
     [selected, setSelected] = useState<any>(null),
     [picked, setPicked] = useState(""),
     [help, setHelp] = useState(false);
@@ -67,6 +67,16 @@ export default function HomeGame({
             : "loss",
       );
   }, [game?.done, game?.roundId]);
+  function choosePacks(nextMode: "first" | "second") {
+    setError("");
+    setPacks(["", ""]);
+    setMode(nextMode);
+  }
+  function closePackPicker() {
+    if (pending.current) return;
+    setMode(null);
+    setError("");
+  }
   async function act(input: any) {
     if (pending.current) return;
     pending.current = true;
@@ -83,6 +93,7 @@ export default function HomeGame({
       setGame(d);
       setSelected(d?.cards?.[0] ?? null);
       setPicked("");
+      if (input.action === "deal") setMode(null);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -158,32 +169,22 @@ export default function HomeGame({
               </Link>
             )}
           </div>
-          <PackPicker value={packs} onChange={setPacks} />
           <section className="home-deal">
             <div className="deal-toggle">
               <button
-                className={mode === "first" ? "" : "secondary"}
-                aria-pressed={mode === "first"}
-                onClick={() => setMode("first")}
+                disabled={busy || !ready}
+                onClick={() => choosePacks("first")}
               >
                 Take the deal<small>You choose the sin</small>
               </button>
               <button
-                className={mode === "second" ? "" : "secondary"}
-                aria-pressed={mode === "second"}
-                onClick={() => setMode("second")}
+                className="secondary"
+                disabled={busy || !ready}
+                onClick={() => choosePacks("second")}
               >
                 Let computer deal<small>Guess its hidden sin</small>
               </button>
             </div>
-            <button
-              className="deal-hand"
-              disabled={busy || !ready}
-              onClick={() => act({ action: "deal", mode, packs })}
-            >
-              Deal my two cards
-              <ArrowRight size={18} />
-            </button>
             {challenges && (
               <Link className="text-link" href="/challenges">
                 My challenges
@@ -272,7 +273,7 @@ export default function HomeGame({
             {game.done ? (
               <>
                 <button
-                  onClick={() => act({ action: "deal", mode: "first", packs })}
+                  onClick={() => choosePacks("first")}
                   disabled={busy}
                 >
                   <RotateCcw size={18} />
@@ -280,7 +281,7 @@ export default function HomeGame({
                 </button>
                 <button
                   className="secondary"
-                  onClick={() => act({ action: "deal", mode: "second", packs })}
+                  onClick={() => choosePacks("second")}
                   disabled={busy}
                 >
                   Computer deals
@@ -317,7 +318,26 @@ export default function HomeGame({
           </div>
         </>
       )}
-      {(busy || error) && (
+      {mode && (
+        <ReadingDialog
+          title={mode === "first" ? "You take the deal" : "Computer takes the deal"}
+          onClose={closePackPicker}
+        >
+          <PackPicker value={packs} onChange={setPacks} disabled={busy} />
+          <div className="home-deal">
+            <button
+              className="deal-hand"
+              disabled={busy || !packs.every(Boolean)}
+              onClick={() => act({ action: "deal", mode, packs })}
+            >
+              {busy ? "Dealing…" : "Deal my two cards"}
+              <ArrowRight size={18} />
+            </button>
+            {error && <div className="notice error" role="alert">{error}</div>}
+          </div>
+        </ReadingDialog>
+      )}
+      {!mode && (busy || error) && (
         <div
           className={"notice " + (error ? "error" : "")}
           role={error ? "alert" : "status"}
