@@ -407,6 +407,22 @@
       "setting": "Love Island UK",
       "description": "User-supplied quote. Speaker, exact wording and episode are unverified.",
       "sources": []
+    },
+    {
+      "id": "unreality-tv-27",
+      "n": 27,
+      "label": "Un-Reality TV #27",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "It’s a cyst and deceased.",
+      "speaker": "Tamra Judge",
+      "setting": "The Real Housewives of Orange County",
+      "description": "During a confrontation with Jeana Keough, Tamra mistakenly called a cease-and-desist letter a cyst and deceased.",
+      "sources": [
+        {
+          "url": "https://www.bravotv.com/index.php/the-daily-dish/tamra-judge-jeana-keough-tammy-knickerbocker-reunion"
+        }
+      ]
     }
   ]
 }
