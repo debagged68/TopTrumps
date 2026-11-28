@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "deck": {
+    "slug": "unreality-tv",
+    "name": "Un-Reality TV",
+    "document_version": "0.1"
+  },
+  "publication_status": "draft",
+  "cards": [
+    {
+      "id": "unreality-tv-01",
+      "n": 1,
+      "label": "Un-Reality TV #01",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Is this chicken, what I have, or is this fish?",
+      "speaker": "Jessica Simpson",
+      "setting": "Newlyweds: Nick & Jessica",
+      "description": "Trying to work out what she was eating from a tin labelled Chicken of the Sea.",
+      "sources": [
+        {
+          "url": "https://time.com/6305866/newlyweds-jessica-simpson-20th-anniversary/"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-02",
+      "n": 2,
+      "label": "Un-Reality TV #02",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "What is Walmart? Is it like they sell wall stuff?",
+      "speaker": "Paris Hilton",
+      "setting": "The Simple Life",
+      "description": "Guessing what Walmart sells.",
+      "sources": [
+        {
+          "url": "https://elearning.shisu.edu.cn/pluginfile.php/71578/mod_folder/content/0/Pop-Porn%20Pornography%20in%20American%20Culture%20%282007%29.pdf?forcedownload=1"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-03",
+      "n": 3,
+      "label": "Un-Reality TV #03",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Is East Angular abroad?",
+      "speaker": "Jade Goody",
+      "setting": "Big Brother UK",
+      "description": "Asking about East Anglia.",
+      "sources": [
+        {
+          "url": "https://www.whattowatch.com/big-brother/watch-jade-goodys-best-bits-video-244637"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-04",
+      "n": 4,
+      "label": "Un-Reality TV #04",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Do chickens eat cheese?",
+      "speaker": "Jade Goody",
+      "setting": "Big Brother UK",
+      "description": "Asked in the Big Brother house.",
+      "sources": [
+        {
+          "url": "https://www.whattowatch.com/big-brother/watch-jade-goodys-best-bits-video-244637"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-05",
+      "n": 5,
+      "label": "Un-Reality TV #05",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "So does that mean we won’t have any trees?",
+      "speaker": "Hayley Hughes",
+      "setting": "Love Island UK",
+      "description": "Reacting to an explanation of Brexit.",
+      "sources": [
+        {
+          "url": "https://www.reaction.life/p/brilliant-love-island-perfect-antidote-boring-brexit"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-06",
+      "n": 6,
+      "label": "Un-Reality TV #06",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "No, that’s got nothing to do with it, babe, that’s weather.",
+      "speaker": "Georgia Steel",
+      "setting": "Love Island UK",
+      "description": "Responding to Hayley’s question about whether Brexit would affect trees.",
+      "sources": [
+        {
+          "url": "https://www.reaction.life/p/brilliant-love-island-perfect-antidote-boring-brexit"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-07",
+      "n": 7,
+      "label": "Un-Reality TV #07",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Garlicio, garlicio?",
+      "speaker": "Chris Hughes",
+      "setting": "Love Island UK",
+      "description": "Guessing the Spanish word for garlic.",
+      "sources": [
+        {
+          "url": "https://www.glamourmagazine.co.uk/article/chris-love-island-best-quotes"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-08",
+      "n": 8,
+      "label": "Un-Reality TV #08",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "David’s dead.",
+      "speaker": "Tiffany Pollard",
+      "setting": "Celebrity Big Brother UK",
+      "description": "Angie Bowie told Tiffany that David Bowie had died. Tiffany mistakenly thought she meant their fellow housemate David Gest.",
+      "sources": [
+        {
+          "url": "https://www.dailymotion.com/video/x8onc8k"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-09",
+      "n": 9,
+      "label": "Un-Reality TV #09",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I’m Stuart Baggs ‘The Brand’ – I’ve got a certain type of charisma.",
+      "speaker": "Stuart Baggs",
+      "setting": "The Apprentice UK",
+      "description": "Introducing himself as a brand.",
+      "sources": [
+        {
+          "url": "https://www.independent.co.uk/news/people/stuart-baggs-dead-apprentice-star-s-most-memorable-quotes-10427892.html"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-10",
+      "n": 10,
+      "label": "Un-Reality TV #10",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Everything I touch turns to sold.",
+      "speaker": "Stuart Baggs",
+      "setting": "The Apprentice UK",
+      "description": "Describing his sales ability.",
+      "sources": [
+        {
+          "url": "https://news.sky.com/story/apprentices-stuart-the-brand-baggs-found-dead-10350868"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-11",
+      "n": 11,
+      "label": "Un-Reality TV #11",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I don’t sit anywhere but the top.",
+      "speaker": "Stuart Baggs",
+      "setting": "The Apprentice UK",
+      "description": "Declaring his ambitions.",
+      "sources": [
+        {
+          "url": "https://news.sky.com/story/apprentices-stuart-the-brand-baggs-found-dead-10350868"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-12",
+      "n": 12,
+      "label": "Un-Reality TV #12",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Who’s the prime minister of Essex?",
+      "speaker": "Joey Essex",
+      "setting": null,
+      "description": "Asking about local politics.",
+      "sources": [
+        {
+          "url": "https://www.standard.co.uk/showbiz/celebrity-news/the-world-according-to-joey-essex-best-quotes-from-the-i-m-a-celebrity-star-8951844.html"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-13",
+      "n": 13,
+      "label": "Un-Reality TV #13",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Six.",
+      "speaker": "Joey Essex",
+      "setting": null,
+      "description": "His answer when asked how many sides a square has.",
+      "sources": [
+        {
+          "url": "https://www.standard.co.uk/showbiz/celebrity-news/the-world-according-to-joey-essex-best-quotes-from-the-i-m-a-celebrity-star-8951844.html"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-14",
+      "n": 14,
+      "label": "Un-Reality TV #14",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I’ve tried goat before… goat cheese.",
+      "speaker": "Joey Essex",
+      "setting": null,
+      "description": "Recalling his experience of eating goat.",
+      "sources": [
+        {
+          "url": "https://www.standard.co.uk/showbiz/celebrity-news/the-world-according-to-joey-essex-best-quotes-from-the-i-m-a-celebrity-star-8951844.html"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-15",
+      "n": 15,
+      "label": "Un-Reality TV #15",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I just can’t understand clocks that go round.",
+      "speaker": "Joey Essex",
+      "setting": "I’m a Celebrity… Get Me Out of Here!",
+      "description": "Explaining his difficulty reading an analogue clock.",
+      "sources": [
+        {
+          "url": "https://www.itv.com/imacelebrity/articles/amy-willerton-teaches-joey-essex-to-tell-the-time"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-16",
+      "n": 16,
+      "label": "Un-Reality TV #16",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "What are their beaks made out of? It’s like wood, isn’t it?",
+      "speaker": "Joey Essex",
+      "setting": "Educating Joey Essex",
+      "description": "Looking at penguins.",
+      "sources": [
+        {
+          "url": "https://www.irishtimes.com/culture/itv-s-spin-off-reality-show-captures-the-essence-of-joey-essex-1.2034203"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-17",
+      "n": 17,
+      "label": "Un-Reality TV #17",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "What is that, is that the alarm clock?",
+      "speaker": "Joey Essex",
+      "setting": "Educating Joey Essex",
+      "description": "Hearing Big Ben chime on the general election special.",
+      "sources": [
+        {
+          "url": "https://www.standard.co.uk/culture/tvfilm/joey-essex-10-hilarious-quotes-from-his-general-election-special-10228056.html"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-18",
+      "n": 18,
+      "label": "Un-Reality TV #18",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "The Government is a person who rules the world.",
+      "speaker": "Joey Essex",
+      "setting": "Educating Joey Essex",
+      "description": "Offering his definition of government on the general election special.",
+      "sources": [
+        {
+          "url": "https://www.standard.co.uk/culture/tvfilm/joey-essex-10-hilarious-quotes-from-his-general-election-special-10228056.html"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-19",
+      "n": 19,
+      "label": "Un-Reality TV #19",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Liberal Democats.",
+      "speaker": "Joey Essex",
+      "setting": "Educating Joey Essex",
+      "description": "What he thought Nick Clegg’s party was called.",
+      "sources": [
+        {
+          "url": "https://www.itv.com/news/update/2015-03-31/joey-essex-thought-it-was-the-liberal-democats/"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-20",
+      "n": 20,
+      "label": "Un-Reality TV #20",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I’ve learnt that Parliament is not a person, it’s a thing. It’s a house.",
+      "speaker": "Joey Essex",
+      "setting": "Educating Joey Essex",
+      "description": "Summing up what he learned on the general election special.",
+      "sources": [
+        {
+          "url": "https://www.independent.co.uk/news/uk/politics/general-election-2015-reality-star-joey-essex-makes-big-realisations-during-his-political-tv-show-10228711.html"
+        }
+      ]
+    }
+  ]
+}
