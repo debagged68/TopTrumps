@@ -459,6 +459,18 @@
       "setting": "The Only Way Is Essex",
       "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
       "sources": []
+    },
+    {
+      "id": "unreality-tv-31",
+      "n": 31,
+      "label": "Un-Reality TV #31",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I don't need to be humbled. I'm already perfect.",
+      "speaker": "Ekin-Su Cülcüloğlu",
+      "setting": "Love Island UK, series 8",
+      "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
+      "sources": []
     }
   ]
 }
