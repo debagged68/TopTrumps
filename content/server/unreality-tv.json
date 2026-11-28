@@ -471,6 +471,71 @@
       "setting": "Love Island UK, series 8",
       "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
       "sources": []
+    },
+    {
+      "id": "unreality-tv-32",
+      "n": 32,
+      "label": "Un-Reality TV #32",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Rio de Janeiro - that's a person",
+      "speaker": "Jade Goody",
+      "setting": "Big Brother UK",
+      "description": "Mistook the Brazilian city for a person. The source does not specify a footballer.",
+      "sources": [
+        {
+          "url": "https://thejadegoodymemorialpage.weebly.com/quotes.html"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-33",
+      "n": 33,
+      "label": "Un-Reality TV #33",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Sherlock Holmes invented toilets",
+      "speaker": "Jade Goody",
+      "setting": "Big Brother UK",
+      "description": "Credited the fictional detective with inventing toilets.",
+      "sources": [
+        {
+          "url": "https://thejadegoodymemorialpage.weebly.com/quotes.html"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-34",
+      "n": 34,
+      "label": "Un-Reality TV #34",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Saddam Hussein - that's a boxer",
+      "speaker": "Jade Goody",
+      "setting": "Big Brother UK",
+      "description": "Mistook the former Iraqi ruler for a boxer.",
+      "sources": [
+        {
+          "url": "https://thejadegoodymemorialpage.weebly.com/quotes.html"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-35",
+      "n": 35,
+      "label": "Un-Reality TV #35",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Pistachio painted the Mona Lisa",
+      "speaker": "Jade Goody",
+      "setting": "Big Brother UK",
+      "description": "Paraphrase of the reported mix-up about Leonardo da Vinci. Jade’s exact wording is unverified.",
+      "evidence": "paraphrase",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/media/2009/mar/22/jade-goody-obituary"
+        }
+      ]
     }
   ]
 }
