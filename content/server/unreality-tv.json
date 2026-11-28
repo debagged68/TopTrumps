@@ -378,6 +378,23 @@
       "setting": "Jersey Shore, season 4",
       "description": "Reportedly asked while in Italy. User-supplied quote and context. Exact wording, attribution and episode are unverified.",
       "sources": []
+    },
+    {
+      "id": "unreality-tv-25",
+      "n": 25,
+      "label": "Un-Reality TV #25",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Wait—Abraham Lincoln freed the slaves? I thought that was Martin Luther King.",
+      "speaker": "Porsha Williams",
+      "setting": "The Real Housewives of Atlanta",
+      "description": "User-supplied quote. Exact wording, attribution and whether it aired in the same episode are unverified. During a 2013 cast trip to Savannah, Williams mistook the Underground Railroad for an actual train.",
+      "sources": [
+        {
+          "url": "https://www.goodhousekeeping.com/entertainment/a71039058/porsha-williams-is-backand-bringing-the-drama-the-laughs-and-a-few-regrets-exclusive/",
+          "role": "Confirms the Savannah scene only"
+        }
+      ]
     }
   ]
 }
