@@ -4,5 +4,6 @@ node_modules/
 !.env.example
 *.tsbuildinfo
 data/donald.json
+data/game.json
 public/trump-art.png
 public/packs/

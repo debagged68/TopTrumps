@@ -1,6 +1,7 @@
 "use client";
 import { Check, Crown, RotateCcw } from "lucide-react";
 import type { CardOwner } from "./CardKey";
+import { cardArtwork } from "../../lib/packs";
 import SinBadge from "./SinBadge";
 
 export type CardData = {
@@ -8,6 +9,7 @@ export type CardData = {
   label: string;
   front: string;
   speaker?: string;
+  context?: string;
   scores?: Record<string, number>;
   links?: string[][];
 };
@@ -49,6 +51,7 @@ export default function PlayingCard({
   onActivate,
   owner = "you",
 }: Props) {
+  const artwork = cardArtwork(card.id);
   const hasScores = !!card.scores;
   const tappable = hasScores || !!revealLabel;
   const showBack = hasScores && flipped;
@@ -114,8 +117,8 @@ export default function PlayingCard({
             </div>
             <div className="portrait">
               <img
-                src="/trump-art.png"
-                alt="Satirical portrait of Donald Trump with a floating crown"
+                src={artwork.src}
+                alt={artwork.alt}
                 draggable={false}
               />
             </div>
@@ -126,6 +129,7 @@ export default function PlayingCard({
             >
               <p>“{card.front}”</p>
               <cite>{card.speaker || "Donald Trump"}</cite>
+              {card.context && <small>{card.context}</small>}
             </blockquote>
             {corner(false)}
           </article>

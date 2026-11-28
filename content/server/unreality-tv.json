@@ -3,9 +3,9 @@
   "deck": {
     "slug": "unreality-tv",
     "name": "Un-Reality TV",
-    "document_version": "0.1"
+    "document_version": "0.2"
   },
-  "publication_status": "draft",
+  "publication_status": "playable",
   "cards": [
     {
       "id": "unreality-tv-01",
@@ -21,7 +21,15 @@
         {
           "url": "https://time.com/6305866/newlyweds-jessica-simpson-20th-anniversary/"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 20,
+        "Greed": 7,
+        "Lust": 8,
+        "Envy": 6,
+        "Wrath": 8,
+        "Stupidity": 89
+      }
     },
     {
       "id": "unreality-tv-02",
@@ -37,7 +45,15 @@
         {
           "url": "https://elearning.shisu.edu.cn/pluginfile.php/71578/mod_folder/content/0/Pop-Porn%20Pornography%20in%20American%20Culture%20%282007%29.pdf?forcedownload=1"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 52,
+        "Greed": 23,
+        "Lust": 8,
+        "Envy": 7,
+        "Wrath": 9,
+        "Stupidity": 86
+      }
     },
     {
       "id": "unreality-tv-03",
@@ -53,7 +69,15 @@
         {
           "url": "https://www.whattowatch.com/big-brother/watch-jade-goodys-best-bits-video-244637"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 13,
+        "Greed": 5,
+        "Lust": 6,
+        "Envy": 5,
+        "Wrath": 6,
+        "Stupidity": 90
+      }
     },
     {
       "id": "unreality-tv-04",
@@ -69,7 +93,15 @@
         {
           "url": "https://www.whattowatch.com/big-brother/watch-jade-goodys-best-bits-video-244637"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 14,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 44
+      }
     },
     {
       "id": "unreality-tv-05",
@@ -85,7 +117,15 @@
         {
           "url": "https://www.reaction.life/p/brilliant-love-island-perfect-antidote-boring-brexit"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 14,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 7,
+        "Stupidity": 93
+      }
     },
     {
       "id": "unreality-tv-06",
@@ -101,7 +141,15 @@
         {
           "url": "https://www.reaction.life/p/brilliant-love-island-perfect-antidote-boring-brexit"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 39,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 8,
+        "Stupidity": 87
+      }
     },
     {
       "id": "unreality-tv-07",
@@ -117,7 +165,15 @@
         {
           "url": "https://www.glamourmagazine.co.uk/article/chris-love-island-best-quotes"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 17,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 58
+      }
     },
     {
       "id": "unreality-tv-08",
@@ -133,7 +189,15 @@
         {
           "url": "https://www.dailymotion.com/video/x8onc8k"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 11,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 14,
+        "Stupidity": 64
+      }
     },
     {
       "id": "unreality-tv-09",
@@ -149,7 +213,15 @@
         {
           "url": "https://www.independent.co.uk/news/people/stuart-baggs-dead-apprentice-star-s-most-memorable-quotes-10427892.html"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 81,
+        "Greed": 28,
+        "Lust": 40,
+        "Envy": 8,
+        "Wrath": 10,
+        "Stupidity": 27
+      }
     },
     {
       "id": "unreality-tv-10",
@@ -165,7 +237,15 @@
         {
           "url": "https://news.sky.com/story/apprentices-stuart-the-brand-baggs-found-dead-10350868"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 93,
+        "Greed": 61,
+        "Lust": 43,
+        "Envy": 12,
+        "Wrath": 12,
+        "Stupidity": 23
+      }
     },
     {
       "id": "unreality-tv-11",
@@ -181,7 +261,15 @@
         {
           "url": "https://news.sky.com/story/apprentices-stuart-the-brand-baggs-found-dead-10350868"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 95,
+        "Greed": 35,
+        "Lust": 61,
+        "Envy": 16,
+        "Wrath": 13,
+        "Stupidity": 25
+      }
     },
     {
       "id": "unreality-tv-12",
@@ -197,7 +285,15 @@
         {
           "url": "https://www.standard.co.uk/showbiz/celebrity-news/the-world-according-to-joey-essex-best-quotes-from-the-i-m-a-celebrity-star-8951844.html"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 15,
+        "Greed": 5,
+        "Lust": 8,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 91
+      }
     },
     {
       "id": "unreality-tv-13",
@@ -213,7 +309,15 @@
         {
           "url": "https://www.standard.co.uk/showbiz/celebrity-news/the-world-according-to-joey-essex-best-quotes-from-the-i-m-a-celebrity-star-8951844.html"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 15,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 96
+      }
     },
     {
       "id": "unreality-tv-14",
@@ -229,7 +333,15 @@
         {
           "url": "https://www.standard.co.uk/showbiz/celebrity-news/the-world-according-to-joey-essex-best-quotes-from-the-i-m-a-celebrity-star-8951844.html"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 12,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 78
+      }
     },
     {
       "id": "unreality-tv-15",
@@ -245,7 +357,15 @@
         {
           "url": "https://www.itv.com/imacelebrity/articles/amy-willerton-teaches-joey-essex-to-tell-the-time"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 10,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 9,
+        "Stupidity": 56
+      }
     },
     {
       "id": "unreality-tv-16",
@@ -261,7 +381,15 @@
         {
           "url": "https://www.irishtimes.com/culture/itv-s-spin-off-reality-show-captures-the-essence-of-joey-essex-1.2034203"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 19,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 79
+      }
     },
     {
       "id": "unreality-tv-17",
@@ -277,7 +405,15 @@
         {
           "url": "https://www.standard.co.uk/culture/tvfilm/joey-essex-10-hilarious-quotes-from-his-general-election-special-10228056.html"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 12,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 8,
+        "Stupidity": 83
+      }
     },
     {
       "id": "unreality-tv-18",
@@ -293,7 +429,15 @@
         {
           "url": "https://www.standard.co.uk/culture/tvfilm/joey-essex-10-hilarious-quotes-from-his-general-election-special-10228056.html"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 28,
+        "Greed": 9,
+        "Lust": 16,
+        "Envy": 5,
+        "Wrath": 7,
+        "Stupidity": 94
+      }
     },
     {
       "id": "unreality-tv-19",
@@ -309,7 +453,15 @@
         {
           "url": "https://www.itv.com/news/update/2015-03-31/joey-essex-thought-it-was-the-liberal-democats/"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 15,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 77
+      }
     },
     {
       "id": "unreality-tv-20",
@@ -325,7 +477,15 @@
         {
           "url": "https://www.independent.co.uk/news/uk/politics/general-election-2015-reality-star-joey-essex-makes-big-realisations-during-his-political-tv-show-10228711.html"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 19,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 74
+      }
     },
     {
       "id": "unreality-tv-21",
@@ -341,14 +501,22 @@
         {
           "url": "https://www.bravotv.com/the-daily-dish/rhony-season-9-taglines-revealed"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 91,
+        "Greed": 12,
+        "Lust": 25,
+        "Envy": 17,
+        "Wrath": 65,
+        "Stupidity": 13
+      }
     },
     {
       "id": "unreality-tv-22",
       "n": 22,
       "label": "Un-Reality TV #22",
       "packId": "unreality-tv",
-      "status": "candidate",
+      "status": "hold",
       "front": "I thought salmon was a vegetable.",
       "speaker": "Joey Essex",
       "setting": "The Only Way Is Essex",
@@ -360,7 +528,7 @@
       "n": 23,
       "label": "Un-Reality TV #23",
       "packId": "unreality-tv",
-      "status": "candidate",
+      "status": "hold",
       "front": "Is London a country?",
       "speaker": "Gemma Collins",
       "setting": "The Only Way Is Essex",
@@ -372,7 +540,7 @@
       "n": 24,
       "label": "Un-Reality TV #24",
       "packId": "unreality-tv",
-      "status": "candidate",
+      "status": "hold",
       "front": "Is Rome in Italy or is Italy in Rome?",
       "speaker": "Snooki",
       "setting": "Jersey Shore, season 4",
@@ -384,7 +552,7 @@
       "n": 25,
       "label": "Un-Reality TV #25",
       "packId": "unreality-tv",
-      "status": "candidate",
+      "status": "hold",
       "front": "Wait—Abraham Lincoln freed the slaves? I thought that was Martin Luther King.",
       "speaker": "Porsha Williams",
       "setting": "The Real Housewives of Atlanta",
@@ -401,7 +569,7 @@
       "n": 26,
       "label": "Un-Reality TV #26",
       "packId": "unreality-tv",
-      "status": "candidate",
+      "status": "hold",
       "front": "If I was a bird, I'd be a penguin because they're really loyal... and they fly.",
       "speaker": null,
       "setting": "Love Island UK",
@@ -422,14 +590,22 @@
         {
           "url": "https://www.bravotv.com/index.php/the-daily-dish/tamra-judge-jeana-keough-tammy-knickerbocker-reunion"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 49,
+        "Greed": 17,
+        "Lust": 53,
+        "Envy": 15,
+        "Wrath": 88,
+        "Stupidity": 75
+      }
     },
     {
       "id": "unreality-tv-28",
       "n": 28,
       "label": "Un-Reality TV #28",
       "packId": "unreality-tv",
-      "status": "candidate",
+      "status": "hold",
       "front": "I don't know what a peninsula is. Is it a vegetable?",
       "speaker": "Jess Gale",
       "setting": "Love Island UK, series 6",
@@ -441,7 +617,7 @@
       "n": 29,
       "label": "Un-Reality TV #29",
       "packId": "unreality-tv",
-      "status": "candidate",
+      "status": "hold",
       "front": "I've never read a book in my life. Why would I read a book when I can watch the DVD?",
       "speaker": "Joey Essex",
       "setting": "The Only Way Is Essex",
@@ -453,7 +629,7 @@
       "n": 30,
       "label": "Un-Reality TV #30",
       "packId": "unreality-tv",
-      "status": "candidate",
+      "status": "hold",
       "front": "Do you think dinosaurs are still alive in certain parts of the world, like Birmingham?",
       "speaker": "Joey Essex",
       "setting": "The Only Way Is Essex",
@@ -465,7 +641,7 @@
       "n": 31,
       "label": "Un-Reality TV #31",
       "packId": "unreality-tv",
-      "status": "candidate",
+      "status": "hold",
       "front": "I don't need to be humbled. I'm already perfect.",
       "speaker": "Ekin-Su Cülcüloğlu",
       "setting": "Love Island UK, series 8",
@@ -486,7 +662,15 @@
         {
           "url": "https://thejadegoodymemorialpage.weebly.com/quotes.html"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 27,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 86
+      }
     },
     {
       "id": "unreality-tv-33",
@@ -502,7 +686,15 @@
         {
           "url": "https://thejadegoodymemorialpage.weebly.com/quotes.html"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 29,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 95
+      }
     },
     {
       "id": "unreality-tv-34",
@@ -518,14 +710,22 @@
         {
           "url": "https://thejadegoodymemorialpage.weebly.com/quotes.html"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 30,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 92
+      }
     },
     {
       "id": "unreality-tv-35",
       "n": 35,
       "label": "Un-Reality TV #35",
       "packId": "unreality-tv",
-      "status": "candidate",
+      "status": "hold",
       "front": "Pistachio painted the Mona Lisa",
       "speaker": "Jade Goody",
       "setting": "Big Brother UK",

@@ -2,7 +2,7 @@
 // guest cookie, rate limits, no-store/no-referrer headers and safe error mapping.
 import { randomBytes } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import dataset from '../data/donald.json';
+import dataset from '../data/game.json';
 import { GameError } from './game.mjs';
 import { challengeConfig } from './challenge-config.mjs';
 import { memoryStore, dynamoStore } from './challenge-store.mjs';

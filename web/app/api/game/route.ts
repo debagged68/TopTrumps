@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import dataset from "../../../data/donald.json";
+import dataset from "../../../data/game.json";
 import * as store from "../../../lib/store.mjs";
 import { transact, hasActiveRound } from "../../../lib/service.mjs";
 import { view, GameError } from "../../../lib/game.mjs";

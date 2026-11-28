@@ -73,3 +73,22 @@ test('recent history is bounded and unique, and survives cancel, restore and ret
  assert(before.recentCards.every(card=>saved.recentCards.includes(card)));
  assert(!('recentCards' in view(saved.round)));
 });
+
+test('Un-Reality TV can fill either or both pack slots and complete a computer round', () => {
+  const game = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
+  for (const packs of [['donald', 'unreality-tv'], ['unreality-tv', 'unreality-tv']]) {
+    for (const mode of ['first', 'second']) {
+      const round = deal(game, mode, () => 0, packs);
+      assert.deepEqual(round.cards.map(card => card.id.startsWith('unreality-tv-')),
+        packs.map(pack => pack === 'unreality-tv'));
+      assert.equal(new Set([...round.cards.map(card => card.id), round.opponent.id]).size, 3);
+      const tv = round.cards[1];
+      assert(tv.context);
+      assert.equal(Object.keys(tv.scores).length, 6);
+      const played = reveal(commit(round, tv.id, 'Stupidity'));
+      assert(Number.isInteger(played.result.yours));
+      assert(Number.isInteger(played.result.theirs));
+    }
+  }
+  assert(!game.cards.some(card => card.id === 'unreality-tv-22'));
+});

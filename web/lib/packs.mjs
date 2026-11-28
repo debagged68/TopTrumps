@@ -37,7 +37,14 @@ export const PACKS = [
     short: "Un-Reality TV",
     blurb:
       "Reality television at its most shameless, scored across the same six sins.",
-    cards: 35,
-    available: false,
+    cards: 25,
+    owned: true,
+    available: true,
   },
 ];
+
+export function cardArtwork(id) {
+  return id?.startsWith("unreality-tv-")
+    ? { src: "/packs/unreality-tv.webp", alt: "Un-Reality TV pack artwork", type: "image/webp" }
+    : { src: "/trump-art.png", alt: "Satirical portrait of Donald Trump", type: "image/png" };
+}
