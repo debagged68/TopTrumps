@@ -326,6 +326,22 @@
           "url": "https://www.independent.co.uk/news/uk/politics/general-election-2015-reality-star-joey-essex-makes-big-realisations-during-his-political-tv-show-10228711.html"
         }
       ]
+    },
+    {
+      "id": "unreality-tv-21",
+      "n": 21,
+      "label": "Un-Reality TV #21",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I’m an acquired taste. You don’t like me? Acquire some taste.",
+      "speaker": "Ramona Singer",
+      "setting": "The Real Housewives of New York City",
+      "description": "Ramona’s opening tagline for season 9.",
+      "sources": [
+        {
+          "url": "https://www.bravotv.com/the-daily-dish/rhony-season-9-taglines-revealed"
+        }
+      ]
     }
   ]
 }
