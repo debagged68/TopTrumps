@@ -10,12 +10,18 @@ export class GameError extends Error {
     this.code = code;
   }
 }
-export function snapshot(card) {
+export function quoteFront(card) {
   return {
     id: card.id,
     label: card.label,
     front: card.front,
     speaker: card.speaker,
+    ...(card.context ? { context: card.context } : {}),
+  };
+}
+export function snapshot(card) {
+  return {
+    ...quoteFront(card),
     scores: { ...card.scores },
     rationale: { ...card.rationale },
     links: card.links.map((x) => [...x]),
@@ -160,10 +166,7 @@ export function reveal(round) {
 }
 export function playerView(c) {
   return {
-    id: c.id,
-    label: c.label,
-    front: c.front,
-    speaker: c.speaker,
+    ...quoteFront(c),
     scores: c.scores,
   };
 }
@@ -180,19 +183,9 @@ export function view(round) {
     rulesVersion: round.rulesVersion,
   };
   if (round.mode === "second")
-    response.opponentFront = {
-      id: round.opponent.id,
-      label: round.opponent.label,
-      front: round.opponent.front,
-      speaker: round.opponent.speaker,
-    };
+    response.opponentFront = quoteFront(round.opponent);
   if (committed) {
-    response.opponentFront = {
-      id: round.opponent.id,
-      label: round.opponent.label,
-      front: round.opponent.front,
-      speaker: round.opponent.speaker,
-    };
+    response.opponentFront = quoteFront(round.opponent);
     response.playedCardId = round.result.card;
     response.played = playerView(
       round.cards.find((c) => c.id === round.result.card),

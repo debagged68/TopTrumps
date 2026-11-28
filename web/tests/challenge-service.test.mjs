@@ -332,3 +332,27 @@ test('friend label edits reject invalid values and non-participants',async()=>{
  for(const friendName of ['x'.repeat(25),'<script>',null])assert.notEqual(await reason(()=>svc.nameFriend(w.ctx,d.sender,d.id,{friendName})),null);
  assert.notEqual(await reason(()=>svc.nameFriend(w.ctx,d.sender,d.id,{})),null);
 });
+
+test('either friend can select and play Un-Reality TV cards', async () => {
+  const w = world();
+  w.ctx.dataset = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
+  const { view, issuedCredential } = await svc.createDraft(w.ctx, null, {
+    nickname: 'Ann', idempotencyKey: 'tv', packs: ['unreality-tv', 'donald'],
+  });
+  const tv = view.cards[0];
+  assert.match(tv.id, /^unreality-tv-/);
+  await svc.lock(w.ctx, issuedCredential, view.id, { card: tv.id, category: 'Stupidity' });
+  const path = (await svc.invitation(w.ctx, issuedCredential, view.id)).path;
+  const preview = await svc.publicCard(w.ctx, view.id);
+  assert.equal(preview.id, tv.id);
+  assert(!('scores' in preview));
+  const friend = await svc.accept(w.ctx, null, view.id, { invite: tokenOf(path), nickname: 'Bob' });
+  const hand = await svc.dealHand(w.ctx, friend.issuedCredential, view.id, {
+    packs: ['unreality-tv', 'unreality-tv'],
+  });
+  assert(hand.cards.every(card => /^unreality-tv-/.test(card.id) && card.id !== tv.id));
+  await svc.respond(w.ctx, friend.issuedCredential, view.id, { card: hand.cards[0].id });
+  const result = await svc.reveal(w.ctx, friend.issuedCredential, view.id);
+  assert.equal(result.status, 'completed');
+  assert.equal(result.result.category, 'Stupidity');
+});

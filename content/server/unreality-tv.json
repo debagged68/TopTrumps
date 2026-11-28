@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "deck": {
+    "slug": "unreality-tv",
+    "name": "Un-Reality TV",
+    "document_version": "0.2"
+  },
+  "publication_status": "playable",
+  "cards": [
+    {
+      "id": "unreality-tv-01",
+      "n": 1,
+      "label": "Un-Reality TV #01",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Is this chicken, what I have, or is this fish? I know it's tuna, but it says 'Chicken... by the Sea.'",
+      "speaker": "Jessica Simpson",
+      "setting": "Newlyweds: Nick & Jessica",
+      "description": "Trying to work out what she was eating from a tin labelled Chicken of the Sea.",
+      "sources": [
+        {
+          "url": "https://time.com/6305866/newlyweds-jessica-simpson-20th-anniversary/"
+        }
+      ],
+      "scores": {
+        "Pride": 20,
+        "Greed": 7,
+        "Lust": 8,
+        "Envy": 6,
+        "Wrath": 8,
+        "Stupidity": 89
+      }
+    },
+    {
+      "id": "unreality-tv-02",
+      "n": 2,
+      "label": "Un-Reality TV #02",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "What is Walmart? Is it like they sell wall stuff?",
+      "speaker": "Paris Hilton",
+      "setting": "The Simple Life",
+      "description": "Guessing what Walmart sells.",
+      "sources": [
+        {
+          "url": "https://elearning.shisu.edu.cn/pluginfile.php/71578/mod_folder/content/0/Pop-Porn%20Pornography%20in%20American%20Culture%20%282007%29.pdf?forcedownload=1"
+        }
+      ],
+      "scores": {
+        "Pride": 52,
+        "Greed": 23,
+        "Lust": 8,
+        "Envy": 7,
+        "Wrath": 9,
+        "Stupidity": 86
+      }
+    },
+    {
+      "id": "unreality-tv-03",
+      "n": 3,
+      "label": "Un-Reality TV #03",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Is East Angular abroad?",
+      "speaker": "Jade Goody",
+      "setting": "Big Brother UK",
+      "description": "Asking about East Anglia.",
+      "sources": [
+        {
+          "url": "https://www.whattowatch.com/big-brother/watch-jade-goodys-best-bits-video-244637"
+        }
+      ],
+      "scores": {
+        "Pride": 13,
+        "Greed": 5,
+        "Lust": 6,
+        "Envy": 5,
+        "Wrath": 6,
+        "Stupidity": 90
+      }
+    },
+    {
+      "id": "unreality-tv-04",
+      "n": 4,
+      "label": "Un-Reality TV #04",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Do chickens eat cheese?",
+      "speaker": "Jade Goody",
+      "setting": "Big Brother UK",
+      "description": "Asked in the Big Brother house.",
+      "sources": [
+        {
+          "url": "https://www.whattowatch.com/big-brother/watch-jade-goodys-best-bits-video-244637"
+        }
+      ],
+      "scores": {
+        "Pride": 14,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 44
+      }
+    },
+    {
+      "id": "unreality-tv-05",
+      "n": 5,
+      "label": "Un-Reality TV #05",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "So does that mean we won’t have any trees?",
+      "speaker": "Hayley Hughes",
+      "setting": "Love Island UK",
+      "description": "Reacting to an explanation of Brexit.",
+      "sources": [
+        {
+          "url": "https://www.reaction.life/p/brilliant-love-island-perfect-antidote-boring-brexit"
+        }
+      ],
+      "scores": {
+        "Pride": 14,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 7,
+        "Stupidity": 93
+      }
+    },
+    {
+      "id": "unreality-tv-06",
+      "n": 6,
+      "label": "Un-Reality TV #06",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "No, that’s got nothing to do with it, babe, that’s weather.",
+      "speaker": "Georgia Steel",
+      "setting": "Love Island UK",
+      "description": "Responding to Hayley’s question about whether Brexit would affect trees.",
+      "sources": [
+        {
+          "url": "https://www.reaction.life/p/brilliant-love-island-perfect-antidote-boring-brexit"
+        }
+      ],
+      "scores": {
+        "Pride": 39,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 8,
+        "Stupidity": 87
+      }
+    },
+    {
+      "id": "unreality-tv-07",
+      "n": 7,
+      "label": "Un-Reality TV #07",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Garlicio, garlicio?",
+      "speaker": "Chris Hughes",
+      "setting": "Love Island UK",
+      "description": "Guessing the Spanish word for garlic.",
+      "sources": [
+        {
+          "url": "https://www.glamourmagazine.co.uk/article/chris-love-island-best-quotes"
+        }
+      ],
+      "scores": {
+        "Pride": 17,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 58
+      }
+    },
+    {
+      "id": "unreality-tv-08",
+      "n": 8,
+      "label": "Un-Reality TV #08",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "David’s dead.",
+      "speaker": "Tiffany Pollard",
+      "setting": "Celebrity Big Brother UK",
+      "description": "Angie Bowie told Tiffany that David Bowie had died. Tiffany mistakenly thought she meant their fellow housemate David Gest.",
+      "sources": [
+        {
+          "url": "https://www.dailymotion.com/video/x8onc8k"
+        }
+      ],
+      "scores": {
+        "Pride": 11,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 14,
+        "Stupidity": 64
+      }
+    },
+    {
+      "id": "unreality-tv-09",
+      "n": 9,
+      "label": "Un-Reality TV #09",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I’m Stuart Baggs ‘The Brand’ – I’ve got a certain type of charisma.",
+      "speaker": "Stuart Baggs",
+      "setting": "The Apprentice UK",
+      "description": "Introducing himself as a brand.",
+      "sources": [
+        {
+          "url": "https://www.independent.co.uk/news/people/stuart-baggs-dead-apprentice-star-s-most-memorable-quotes-10427892.html"
+        }
+      ],
+      "scores": {
+        "Pride": 81,
+        "Greed": 28,
+        "Lust": 40,
+        "Envy": 8,
+        "Wrath": 10,
+        "Stupidity": 27
+      }
+    },
+    {
+      "id": "unreality-tv-10",
+      "n": 10,
+      "label": "Un-Reality TV #10",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Everything I touch turns to sold.",
+      "speaker": "Stuart Baggs",
+      "setting": "The Apprentice UK",
+      "description": "Describing his sales ability.",
+      "sources": [
+        {
+          "url": "https://news.sky.com/story/apprentices-stuart-the-brand-baggs-found-dead-10350868"
+        }
+      ],
+      "scores": {
+        "Pride": 93,
+        "Greed": 61,
+        "Lust": 43,
+        "Envy": 12,
+        "Wrath": 12,
+        "Stupidity": 23
+      }
+    },
+    {
+      "id": "unreality-tv-11",
+      "n": 11,
+      "label": "Un-Reality TV #11",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I don’t sit anywhere but the top.",
+      "speaker": "Stuart Baggs",
+      "setting": "The Apprentice UK",
+      "description": "Declaring his ambitions.",
+      "sources": [
+        {
+          "url": "https://news.sky.com/story/apprentices-stuart-the-brand-baggs-found-dead-10350868"
+        }
+      ],
+      "scores": {
+        "Pride": 95,
+        "Greed": 35,
+        "Lust": 61,
+        "Envy": 16,
+        "Wrath": 13,
+        "Stupidity": 25
+      }
+    },
+    {
+      "id": "unreality-tv-12",
+      "n": 12,
+      "label": "Un-Reality TV #12",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Who’s the prime minister of Essex?",
+      "speaker": "Joey Essex",
+      "setting": null,
+      "description": "Asking about local politics.",
+      "sources": [
+        {
+          "url": "https://www.standard.co.uk/showbiz/celebrity-news/the-world-according-to-joey-essex-best-quotes-from-the-i-m-a-celebrity-star-8951844.html"
+        }
+      ],
+      "scores": {
+        "Pride": 15,
+        "Greed": 5,
+        "Lust": 8,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 91
+      }
+    },
+    {
+      "id": "unreality-tv-13",
+      "n": 13,
+      "label": "Un-Reality TV #13",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Six.",
+      "speaker": "Joey Essex",
+      "setting": null,
+      "description": "His answer when asked how many sides a square has.",
+      "sources": [
+        {
+          "url": "https://www.standard.co.uk/showbiz/celebrity-news/the-world-according-to-joey-essex-best-quotes-from-the-i-m-a-celebrity-star-8951844.html"
+        }
+      ],
+      "scores": {
+        "Pride": 15,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 96
+      }
+    },
+    {
+      "id": "unreality-tv-14",
+      "n": 14,
+      "label": "Un-Reality TV #14",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I’ve tried goat before… goat cheese.",
+      "speaker": "Joey Essex",
+      "setting": null,
+      "description": "Recalling his experience of eating goat.",
+      "sources": [
+        {
+          "url": "https://www.standard.co.uk/showbiz/celebrity-news/the-world-according-to-joey-essex-best-quotes-from-the-i-m-a-celebrity-star-8951844.html"
+        }
+      ],
+      "scores": {
+        "Pride": 12,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 78
+      }
+    },
+    {
+      "id": "unreality-tv-15",
+      "n": 15,
+      "label": "Un-Reality TV #15",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I just can’t understand clocks that go round.",
+      "speaker": "Joey Essex",
+      "setting": "I’m a Celebrity… Get Me Out of Here!",
+      "description": "Explaining his difficulty reading an analogue clock.",
+      "sources": [
+        {
+          "url": "https://www.itv.com/imacelebrity/articles/amy-willerton-teaches-joey-essex-to-tell-the-time"
+        }
+      ],
+      "scores": {
+        "Pride": 10,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 9,
+        "Stupidity": 56
+      }
+    },
+    {
+      "id": "unreality-tv-16",
+      "n": 16,
+      "label": "Un-Reality TV #16",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "What are their beaks made out of? It’s like wood, isn’t it?",
+      "speaker": "Joey Essex",
+      "setting": "Educating Joey Essex",
+      "description": "Looking at penguins.",
+      "sources": [
+        {
+          "url": "https://www.irishtimes.com/culture/itv-s-spin-off-reality-show-captures-the-essence-of-joey-essex-1.2034203"
+        }
+      ],
+      "scores": {
+        "Pride": 19,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 79
+      }
+    },
+    {
+      "id": "unreality-tv-17",
+      "n": 17,
+      "label": "Un-Reality TV #17",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "What is that, is that the alarm clock?",
+      "speaker": "Joey Essex",
+      "setting": "Educating Joey Essex",
+      "description": "Hearing Big Ben chime on the general election special.",
+      "sources": [
+        {
+          "url": "https://www.standard.co.uk/culture/tvfilm/joey-essex-10-hilarious-quotes-from-his-general-election-special-10228056.html"
+        }
+      ],
+      "scores": {
+        "Pride": 12,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 8,
+        "Stupidity": 83
+      }
+    },
+    {
+      "id": "unreality-tv-18",
+      "n": 18,
+      "label": "Un-Reality TV #18",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "The Government is a person who rules the world.",
+      "speaker": "Joey Essex",
+      "setting": "Educating Joey Essex",
+      "description": "Offering his definition of government on the general election special.",
+      "sources": [
+        {
+          "url": "https://www.standard.co.uk/culture/tvfilm/joey-essex-10-hilarious-quotes-from-his-general-election-special-10228056.html"
+        }
+      ],
+      "scores": {
+        "Pride": 28,
+        "Greed": 9,
+        "Lust": 16,
+        "Envy": 5,
+        "Wrath": 7,
+        "Stupidity": 94
+      }
+    },
+    {
+      "id": "unreality-tv-19",
+      "n": 19,
+      "label": "Un-Reality TV #19",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Liberal Democats.",
+      "speaker": "Joey Essex",
+      "setting": "Educating Joey Essex",
+      "description": "What he thought Nick Clegg’s party was called.",
+      "sources": [
+        {
+          "url": "https://www.itv.com/news/update/2015-03-31/joey-essex-thought-it-was-the-liberal-democats/"
+        }
+      ],
+      "scores": {
+        "Pride": 15,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 77
+      }
+    },
+    {
+      "id": "unreality-tv-20",
+      "n": 20,
+      "label": "Un-Reality TV #20",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I’ve learnt that Parliament is not a person, it’s a thing. It’s a house.",
+      "speaker": "Joey Essex",
+      "setting": "Educating Joey Essex",
+      "description": "Summing up what he learned on the general election special.",
+      "sources": [
+        {
+          "url": "https://www.independent.co.uk/news/uk/politics/general-election-2015-reality-star-joey-essex-makes-big-realisations-during-his-political-tv-show-10228711.html"
+        }
+      ],
+      "scores": {
+        "Pride": 19,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 74
+      }
+    },
+    {
+      "id": "unreality-tv-21",
+      "n": 21,
+      "label": "Un-Reality TV #21",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "I’m an acquired taste. You don’t like me? Acquire some taste.",
+      "speaker": "Ramona Singer",
+      "setting": "The Real Housewives of New York City",
+      "description": "Ramona’s opening tagline for season 9.",
+      "sources": [
+        {
+          "url": "https://www.bravotv.com/the-daily-dish/rhony-season-9-taglines-revealed"
+        }
+      ],
+      "scores": {
+        "Pride": 91,
+        "Greed": 12,
+        "Lust": 25,
+        "Envy": 17,
+        "Wrath": 65,
+        "Stupidity": 13
+      }
+    },
+    {
+      "id": "unreality-tv-22",
+      "n": 22,
+      "label": "Un-Reality TV #22",
+      "packId": "unreality-tv",
+      "status": "hold",
+      "front": "I thought salmon was a vegetable.",
+      "speaker": "Joey Essex",
+      "setting": "The Only Way Is Essex",
+      "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
+      "sources": []
+    },
+    {
+      "id": "unreality-tv-23",
+      "n": 23,
+      "label": "Un-Reality TV #23",
+      "packId": "unreality-tv",
+      "status": "hold",
+      "front": "Is London a country?",
+      "speaker": "Gemma Collins",
+      "setting": "The Only Way Is Essex",
+      "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
+      "sources": []
+    },
+    {
+      "id": "unreality-tv-24",
+      "n": 24,
+      "label": "Un-Reality TV #24",
+      "packId": "unreality-tv",
+      "status": "hold",
+      "front": "Is Rome in Italy or is Italy in Rome?",
+      "speaker": "Snooki",
+      "setting": "Jersey Shore, season 4",
+      "description": "Reportedly asked while in Italy. User-supplied quote and context. Exact wording, attribution and episode are unverified.",
+      "sources": []
+    },
+    {
+      "id": "unreality-tv-25",
+      "n": 25,
+      "label": "Un-Reality TV #25",
+      "packId": "unreality-tv",
+      "status": "hold",
+      "front": "Wait—Abraham Lincoln freed the slaves? I thought that was Martin Luther King.",
+      "speaker": "Porsha Williams",
+      "setting": "The Real Housewives of Atlanta",
+      "description": "User-supplied quote. Exact wording, attribution and whether it aired in the same episode are unverified. During a 2013 cast trip to Savannah, Williams mistook the Underground Railroad for an actual train.",
+      "sources": [
+        {
+          "url": "https://www.goodhousekeeping.com/entertainment/a71039058/porsha-williams-is-backand-bringing-the-drama-the-laughs-and-a-few-regrets-exclusive/",
+          "role": "Confirms the Savannah scene only"
+        }
+      ]
+    },
+    {
+      "id": "unreality-tv-26",
+      "n": 26,
+      "label": "Un-Reality TV #26",
+      "packId": "unreality-tv",
+      "status": "hold",
+      "front": "If I was a bird, I'd be a penguin because they're really loyal... and they fly.",
+      "speaker": null,
+      "setting": "Love Island UK",
+      "description": "User-supplied quote. Speaker, exact wording and episode are unverified.",
+      "sources": []
+    },
+    {
+      "id": "unreality-tv-27",
+      "n": 27,
+      "label": "Un-Reality TV #27",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "It’s a cyst and deceased.",
+      "speaker": "Tamra Judge",
+      "setting": "The Real Housewives of Orange County",
+      "description": "During a confrontation with Jeana Keough, Tamra mistakenly called a cease-and-desist letter a cyst and deceased.",
+      "sources": [
+        {
+          "url": "https://www.bravotv.com/index.php/the-daily-dish/tamra-judge-jeana-keough-tammy-knickerbocker-reunion"
+        }
+      ],
+      "scores": {
+        "Pride": 49,
+        "Greed": 17,
+        "Lust": 53,
+        "Envy": 15,
+        "Wrath": 88,
+        "Stupidity": 75
+      }
+    },
+    {
+      "id": "unreality-tv-28",
+      "n": 28,
+      "label": "Un-Reality TV #28",
+      "packId": "unreality-tv",
+      "status": "hold",
+      "front": "I don't know what a peninsula is. Is it a vegetable?",
+      "speaker": "Jess Gale",
+      "setting": "Love Island UK, series 6",
+      "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
+      "sources": []
+    },
+    {
+      "id": "unreality-tv-29",
+      "n": 29,
+      "label": "Un-Reality TV #29",
+      "packId": "unreality-tv",
+      "status": "hold",
+      "front": "I've never read a book in my life. Why would I read a book when I can watch the DVD?",
+      "speaker": "Joey Essex",
+      "setting": "The Only Way Is Essex",
+      "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
+      "sources": []
+    },
+    {
+      "id": "unreality-tv-30",
+      "n": 30,
+      "label": "Un-Reality TV #30",
+      "packId": "unreality-tv",
+      "status": "hold",
+      "front": "Do you think dinosaurs are still alive in certain parts of the world, like Birmingham?",
+      "speaker": "Joey Essex",
+      "setting": "The Only Way Is Essex",
+      "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
+      "sources": []
+    },
+    {
+      "id": "unreality-tv-31",
+      "n": 31,
+      "label": "Un-Reality TV #31",
+      "packId": "unreality-tv",
+      "status": "hold",
+      "front": "I don't need to be humbled. I'm already perfect.",
+      "speaker": "Ekin-Su Cülcüloğlu",
+      "setting": "Love Island UK, series 8",
+      "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
+      "sources": []
+    },
+    {
+      "id": "unreality-tv-32",
+      "n": 32,
+      "label": "Un-Reality TV #32",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Rio de Janeiro - that's a person",
+      "speaker": "Jade Goody",
+      "setting": "Big Brother UK",
+      "description": "Mistook the Brazilian city for a person. The source does not specify a footballer.",
+      "sources": [
+        {
+          "url": "https://thejadegoodymemorialpage.weebly.com/quotes.html"
+        }
+      ],
+      "scores": {
+        "Pride": 27,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 86
+      }
+    },
+    {
+      "id": "unreality-tv-33",
+      "n": 33,
+      "label": "Un-Reality TV #33",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Sherlock Holmes invented toilets",
+      "speaker": "Jade Goody",
+      "setting": "Big Brother UK",
+      "description": "Credited the fictional detective with inventing toilets.",
+      "sources": [
+        {
+          "url": "https://thejadegoodymemorialpage.weebly.com/quotes.html"
+        }
+      ],
+      "scores": {
+        "Pride": 29,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 95
+      }
+    },
+    {
+      "id": "unreality-tv-34",
+      "n": 34,
+      "label": "Un-Reality TV #34",
+      "packId": "unreality-tv",
+      "status": "candidate",
+      "front": "Saddam Hussein - that's a boxer",
+      "speaker": "Jade Goody",
+      "setting": "Big Brother UK",
+      "description": "Mistook the former Iraqi ruler for a boxer.",
+      "sources": [
+        {
+          "url": "https://thejadegoodymemorialpage.weebly.com/quotes.html"
+        }
+      ],
+      "scores": {
+        "Pride": 30,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 92
+      }
+    },
+    {
+      "id": "unreality-tv-35",
+      "n": 35,
+      "label": "Un-Reality TV #35",
+      "packId": "unreality-tv",
+      "status": "hold",
+      "front": "Pistachio painted the Mona Lisa",
+      "speaker": "Jade Goody",
+      "setting": "Big Brother UK",
+      "description": "Paraphrase of the reported mix-up about Leonardo da Vinci. Jade’s exact wording is unverified.",
+      "evidence": "paraphrase",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/media/2009/mar/22/jade-goody-obituary"
+        }
+      ]
+    }
+  ]
+}

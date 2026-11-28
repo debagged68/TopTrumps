@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
+import { cardArtwork } from "../../../../../lib/packs";
 import { join } from "node:path";
 import {
   publicCardPreview,
@@ -15,7 +16,10 @@ export async function GET(_req: Request, { params }: IdParams) {
       status: 404,
       headers: PRIVATE_HEADERS,
     });
-  const art = await readFile(join(process.cwd(), "public/trump-art.png"));
+  const artwork = cardArtwork(card.id);
+  const art = artwork.type === "image/png"
+    ? await readFile(join(process.cwd(), "public", artwork.src))
+    : null;
   return new ImageResponse(
     (
       <div
@@ -39,13 +43,31 @@ export async function GET(_req: Request, { params }: IdParams) {
             gap: 35,
           }}
         >
-          <img
-            src={`data:image/png;base64,${art.toString("base64")}`}
-            width="330"
-            height="500"
-            style={{ objectFit: "contain" }}
-            alt=""
-          />
+          {art ? (
+            <img
+              src={`data:image/png;base64,${art.toString("base64")}`}
+              width="330"
+              height="500"
+              style={{ objectFit: "contain" }}
+              alt=""
+            />
+          ) : (
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 330,
+                height: 500,
+                borderRadius: 12,
+                background: "#102b31",
+                color: "#fff5df",
+                fontSize: 38,
+              }}
+            >
+              Un-Reality TV
+            </div>
+          )}
           <div
             style={{
               display: "flex",

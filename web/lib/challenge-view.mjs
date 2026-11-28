@@ -1,17 +1,8 @@
 // Role-aware projections implementing the disclosure matrix in docs/ASYNC_CHALLENGES.md §5.
 // Every response is built from an explicit allowlist; never spread a stored record.
-import { playerView } from "./game.mjs";
+import { playerView, quoteFront } from "./game.mjs";
 import { effectiveState, roleOf } from "./challenge-state.mjs";
 import { outcomeFor } from "./challenge-rules.mjs";
-
-function quoteFront(card) {
-  return {
-    id: card.id,
-    label: card.label,
-    front: card.front,
-    speaker: card.speaker,
-  };
-}
 
 function fullCard(card) {
   return { ...playerView(card), links: card.links.map((link) => [...link]) };

@@ -12,4 +12,4 @@ export type Pack = {
   available: boolean;
 };
 
-export { PACKS } from './packs.mjs';
+export { PACKS, cardArtwork } from './packs.mjs';

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import PlayingCard, { CardData } from "./PlayingCard";
 import type { CardOwner } from "./CardKey";
+import { cardArtwork } from "../../lib/packs";
 import SinBadge from "./SinBadge";
 
 export function ReadingDialog({
@@ -64,7 +65,7 @@ export function OpponentCard({
         data-card-owner={owner}
         onClick={() => setOpen(true)}
       >
-        <img src="/trump-art.png" alt="" />
+        <img src={cardArtwork(card.id).src} alt="" />
         <span>
           <strong>{name}’s card</strong>
           <small>“{card.front}”</small>
@@ -77,9 +78,10 @@ export function OpponentCard({
           title={`${name}’s card`}
           onClose={() => setOpen(false)}
         >
-          <img className="reading-portrait" src="/trump-art.png" alt="" />
+          <img className="reading-portrait" src={cardArtwork(card.id).src} alt="" />
           <blockquote>“{card.front}”</blockquote>
           <p>{card.speaker || "Donald Trump"}</p>
+          {card.context && <p>{card.context}</p>}
           <p className="muted">The chosen sin is hidden until you play.</p>
         </ReadingDialog>
       )}
@@ -337,9 +339,10 @@ export default function CardHand({
           title={tags?.[index] || `Card ${index + 1}`}
           onClose={() => setEnlarged(false)}
         >
-          <img className="reading-portrait" src="/trump-art.png" alt="" />
+          <img className="reading-portrait" src={cardArtwork(current.id).src} alt="" />
           <blockquote>“{current.front}”</blockquote>
           <p>{current.speaker || "Donald Trump"}</p>
+          {current.context && <p>{current.context}</p>}
           {current.scores && (
             <div className="reading-scores">
               {categories.map((sin) => (

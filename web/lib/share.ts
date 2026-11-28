@@ -1,5 +1,7 @@
 // User-confirmed sharing only: the native share sheet where available, otherwise copy.
 // Nothing here sends a message on the user's behalf.
+import { cardArtwork } from "./packs";
+
 export type ShareOutcome = "shared" | "copied" | "cancelled" | "failed";
 
 // The quote is already on the shared image/preview; keep its caption short.
@@ -59,6 +61,7 @@ export function openWhatsApp(text: string): boolean {
 
 // Render only the public quote front; no scores, selected sin or private credentials.
 export async function prepareCardImage(card: {
+  id?: string;
   front: string;
   speaker?: string;
 }): Promise<File> {
@@ -90,7 +93,7 @@ export async function prepareCardImage(card: {
   ctx.font = "bold 28px Arial";
   ctx.fillText("TOP TRUMPS · YOUR MOVE", padding, 62);
   const portrait = new Image();
-  portrait.src = "/trump-art.png";
+  portrait.src = cardArtwork(card.id).src;
   await portrait.decode();
   ctx.fillStyle = "#132a34";
   ctx.fillRect(padding, 90, width - padding * 2, 400);
