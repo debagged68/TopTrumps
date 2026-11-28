@@ -27,7 +27,7 @@ export const PACKS = [
     short: "Westminster",
     blurb:
       "Quotes from the corridors of Westminster, scored across the same six sins.",
-    cards: 10,
+    cards: 11,
     available: false,
   },
   {
