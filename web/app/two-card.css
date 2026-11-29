@@ -1125,3 +1125,148 @@
     min-height: 208px;
   }
 }
+
+/* An illustrated panel with a speech bubble on the quote face. */
+.hand-page .quote-front {
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 42%);
+  gap: 7px;
+  padding-bottom: 19px;
+}
+
+.hand-page .portrait {
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}
+
+.hand-page .portrait img {
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.hand-page .quote-bubble {
+  position: relative;
+  min-height: 0;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fffdf6;
+  box-shadow: 2px 2px 0 var(--owner-line);
+}
+
+.hand-page .quote-bubble::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 22%;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  border-top: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.hand-page .quote-bubble .quote {
+  height: 100%;
+  padding: 7px 10px 4px;
+  text-align: left;
+}
+
+.hand-page .quote-bubble .quote p {
+  font-size: clamp(14px, 4vw, 20px);
+  line-height: 1.28;
+}
+
+.opponent-strip > img {
+  width: 68px;
+  height: 58px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  object-position: center 35%;
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .hand-page .quote-front {
+    grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 9px;
+  }
+  .hand-page .quote-bubble {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .hand-page .quote-bubble::before {
+    top: 24%;
+    left: -7px;
+    transform: rotate(-45deg);
+  }
+  .hand-page .quote-bubble .quote p {
+    font-size: 15px;
+  }
+}
+
+.quote-face-scores {
+  display: none;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .game-screen.two-card-game {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .hand-view {
+    flex: none;
+  }
+
+  .hand-rail:not(.overlap-rail) {
+    flex: none;
+    align-items: stretch;
+  }
+
+  .hand-rail:not(.overlap-rail) .hand-page {
+    height: auto;
+  }
+
+  .hand-rail:not(.overlap-rail) .quote-front {
+    position: relative;
+    grid-template-rows: auto clamp(180px, 58vw, 254px) auto 1fr;
+    gap: 12px;
+    min-height: 100%;
+    padding: 10px 10px 26px;
+  }
+
+  .hand-page .portrait img {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .hand-rail:not(.overlap-rail) .quote-bubble .quote {
+    height: auto;
+    overflow: visible;
+    padding: 10px 12px;
+  }
+
+  .hand-rail:not(.overlap-rail) .quote-face-scores {
+    display: block;
+  }
+
+  .quote-face-scores h2 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+
+  .quote-face-scores .sin-rows {
+    grid-template-rows: repeat(3, minmax(44px, auto));
+  }
+
+  .hand-rail.overlap-rail {
+    height: 340px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .hand-page .portrait img {
+    object-fit: contain;
+    object-position: center;
+  }
+}

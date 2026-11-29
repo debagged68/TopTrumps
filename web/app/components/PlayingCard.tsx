@@ -66,6 +66,65 @@ export default function PlayingCard({
         <RotateCcw size={15} />
       </button>
     );
+  const scoreRows = (
+    <div className="sin-rows">
+      {categories.map((sin) => {
+        const isDeciding = deciding?.sin === sin;
+        const won = isDeciding && deciding!.winner;
+        const body = (
+          <>
+            <span className="sin-description">
+              <SinBadge name={sin} />
+              {isDeciding && (
+                <small>
+                  {won && <Check size={12} />}
+                  {won
+                    ? "Winner"
+                    : deciding!.draw
+                      ? "Draw"
+                      : "Played sin"}
+                </small>
+              )}
+              {picked === sin && !isDeciding && (
+                <small>
+                  <Check size={12} />
+                  Chosen
+                </small>
+              )}
+            </span>
+            <strong>{card.scores?.[sin] ?? "—"}</strong>
+            {won && <Check size={18} />}
+          </>
+        );
+        return onPick ? (
+          <button
+            className={
+              "sin-score " +
+              (picked === sin ? "deciding winning" : "")
+            }
+            key={sin}
+            disabled={disabled}
+            aria-pressed={picked === sin}
+            onClick={() => onPick(sin)}
+            aria-label={`Choose ${sin}, score ${card.scores?.[sin]}`}
+          >
+            {body}
+          </button>
+        ) : (
+          <div
+            className={
+              "sin-score " +
+              (isDeciding ? "deciding " : "") +
+              (won ? "winning" : "")
+            }
+            key={sin}
+          >
+            {body}
+          </div>
+        );
+      })}
+    </div>
+  );
   return (
     <div
       data-card-owner={owner}
@@ -122,15 +181,23 @@ export default function PlayingCard({
                 draggable={false}
               />
             </div>
-            <blockquote
-              className="quote"
-              tabIndex={showBack ? -1 : 0}
-              aria-label="Complete quote"
-            >
-              <p>“{card.front}”</p>
-              <cite>{card.speaker || "Donald Trump"}</cite>
-              {card.context && <small>{card.context}</small>}
-            </blockquote>
+            <div className="quote-bubble">
+              <blockquote
+                className="quote"
+                tabIndex={showBack ? -1 : 0}
+                aria-label="Complete quote"
+              >
+                <p>“{card.front}”</p>
+                <cite>{card.speaker || "Donald Trump"}</cite>
+                {card.context && <small>{card.context}</small>}
+              </blockquote>
+            </div>
+            {hasScores && (
+              <div className="quote-face-scores">
+                <h2>{heading ?? "Sins & scores"}</h2>
+                {scoreRows}
+              </div>
+            )}
             {corner(false)}
           </article>
           {hasScores && (
@@ -148,63 +215,7 @@ export default function PlayingCard({
                 <h2>{heading ?? "Sins & scores"}</h2>
                 {subheading && <p>{subheading}</p>}
               </div>
-              <div className="sin-rows">
-                {categories.map((sin) => {
-                  const isDeciding = deciding?.sin === sin;
-                  const won = isDeciding && deciding!.winner;
-                  const body = (
-                    <>
-                      <span className="sin-description">
-                        <SinBadge name={sin} />
-                        {isDeciding && (
-                          <small>
-                            {won && <Check size={12} />}
-                            {won
-                              ? "Winner"
-                              : deciding!.draw
-                                ? "Draw"
-                                : "Played sin"}
-                          </small>
-                        )}
-                        {picked === sin && !isDeciding && (
-                          <small>
-                            <Check size={12} />
-                            Chosen
-                          </small>
-                        )}
-                      </span>
-                      <strong>{card.scores?.[sin] ?? "—"}</strong>
-                      {won && <Check size={18} />}
-                    </>
-                  );
-                  return onPick ? (
-                    <button
-                      className={
-                        "sin-score " +
-                        (picked === sin ? "deciding winning" : "")
-                      }
-                      key={sin}
-                      disabled={disabled}
-                      aria-pressed={picked === sin}
-                      onClick={() => onPick(sin)}
-                      aria-label={`Choose ${sin}, score ${card.scores?.[sin]}`}
-                    >
-                      {body}
-                    </button>
-                  ) : (
-                    <div
-                      className={
-                        "sin-score " +
-                        (isDeciding ? "deciding " : "") +
-                        (won ? "winning" : "")
-                      }
-                      key={sin}
-                    >
-                      {body}
-                    </div>
-                  );
-                })}
-              </div>
+              {scoreRows}
               {card.links?.[0] && (
                 <a
                   className="source-link"
