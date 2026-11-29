@@ -7,6 +7,7 @@ export type Pack = {
   name: string;
   short: string; // label for the front-page chips
   blurb: string;
+  subtitle?: string;
   cards: number | null; // null = to be announced
   owned?: boolean;
   available: boolean;

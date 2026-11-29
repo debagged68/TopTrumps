@@ -8,6 +8,8 @@ Use **Pride, Greed, Lust, Envy, Wrath and Stupidity**. Greed absorbs Gluttony (e
 
 All 25 spreadsheet rows are retained in original order, followed by the additional user-supplied quote as Donald #26 and a paired statement card as Donald #27, followed by the ego quote as Donald #28 and the campaign-profit quote as Donald #29 and the retaliation quote as Donald #30 and the marriage quote as Donald #31 and the Access Hollywood recording excerpt as Donald #32 and the Diana courtship quote as Donald #33 and the Japan bow quote as Donald #34 and the I.Q. quote as Donald #35 and the drones quote as Donald #36 and the wind turbine quote as Donald #37 and the Biden retaliation quote as Donald #38 and the Texas lawsuit quote as Donald #39 and the election quote as Donald #40 and the Strait quote as Donald #41 and the civilization quote as Donald #42 and the face mask quote as Donald #43 and the immigration meeting remark as Donald #44 and the Tillerson negotiation post as Donald #45 and the polls post as Donald #46 and the Mar-a-Lago post as Donald #47 and the Nobel Prize remark as Donald #48. The fingers quote supplied in the same batch was already present as Donald #10 and was not duplicated. Incorrect quiz alternatives are removed. Correct-answer bold formatting did not survive the pasted table, so completions are provisional where not independently established. Quotation marks do not imply every draft has been verified.
 
+Cards marked **[President Trump]** belong to the President Trump deck (The Donald Deck Extended). Their original card numbers and editorial statuses are retained.
+
 ## Source update — 2 November 2026
 
 Individual source records now accompany all 48 candidates. Sources range from original-outlet interviews and speech transcripts to secondary reproductions and unresolved attribution leads. A source link is not a blanket verification badge. Dates below distinguish speech/interview dates from publication dates where known. Search-index evidence and failed direct fetches are disclosed. Scores and card wording have been preserved for review; source notes identify necessary corrections.
@@ -1028,7 +1030,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** HOLD. The statement cannot be read without knowing which election it refers to and what the result was, and all of Stupidity, Lust and the factual framing depend on that. Establish the date, platform, full text and surrounding thread before any scoring is relied on. If it is a paraphrase, an edited excerpt or a misattribution, it must not be published as a quotation. Do not state on the card that any election was or was not corrupt.
 - **Release status:** HOLD. Exclude from live dealing and from balancing summaries until wording, date, context and source are verified. Scores are hypothetical draft values.
 
-### Donald #41 (HOLD)
+### Donald #41 (HOLD) [President Trump]
 
 **Draft front text:**
 
@@ -1055,7 +1057,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** HOLD. The masked word must be confirmed from the original post and not guessed. The threat must appear in full, unshortened, with the context that prompted it, and the card must present it as a quotation criticised on the reveal screen, not endorsed. Confirm which strait is named and the event it responded to.
 - **Release status:** HOLD. Exclude from live dealing and from balancing summaries until wording, date and source are verified. Scores are hypothetical draft values.
 
-### Donald #42 (HOLD)
+### Donald #42 (HOLD) [President Trump]
 
 **Draft front text:**
 
@@ -1219,7 +1221,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** Obtain the full original post or an archive capture and use the complete text, or mark this clearly as an excerpt with the full post accessible, as the first half changes the context and names the target (CARD-01, CARD-03). The post alleges private facts about a named person; the card must present them as the speaker’s claims, not as established facts, and must not endorse the claim about her appearance or any surgery. The post drew substantial public criticism and a denial or counter-account from the people it named. Neither has been inspected here, so cite them from sources before the reveal screen mentions them. Because the card is an insult to a named woman’s body, it should have editorial review before publication.
 - **Release status:** Editorial candidate, source verification pending, and target identification unconfirmed. Scores are provisional.
 
-### Donald #48
+### Donald #48 [President Trump]
 
 **Draft front text:**
 
