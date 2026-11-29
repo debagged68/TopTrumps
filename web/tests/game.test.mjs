@@ -104,7 +104,7 @@ test('Challenge The Donald deals one Donald opponent and returns both score sets
   ];
   assert.deepEqual(
     game.cards.filter(card => card.packId === 'westminster').map(card => card.n),
-    [1, 2, 3, 4, 5, 7, 10, 12],
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
   );
   for (const packs of packChoices) {
     const store = memory();
