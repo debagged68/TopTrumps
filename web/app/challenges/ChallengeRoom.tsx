@@ -270,6 +270,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
           theirs={view.opponent}
           opponent={opponent}
           opponentOwner="friend"
+          categories={view.categories}
           result={view.result}
         />
       ) : needsHand ? (
