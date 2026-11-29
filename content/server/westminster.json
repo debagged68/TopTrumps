@@ -3,7 +3,7 @@
   "deck": {
     "slug": "westminster",
     "name": "The Westminster Pack",
-    "document_version": "0.1"
+    "document_version": "0.2"
   },
   "publication_status": "draft",
   "cards": [
@@ -21,7 +21,15 @@
         {
           "url": "https://api.parliament.uk/historic-hansard/commons/1978/jun/14/economic-situation"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 63,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 8,
+        "Wrath": 75,
+        "Stupidity": 48
+      }
     },
     {
       "id": "westminster-02",
@@ -37,7 +45,15 @@
         {
           "url": "https://www.the-independent.com/arts-entertainment/television-review-1201190.html"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 72,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 12,
+        "Wrath": 82,
+        "Stupidity": 62
+      }
     },
     {
       "id": "westminster-03",
@@ -53,7 +69,15 @@
         {
           "url": "https://forum.freemdict.com/uploads/short-url/vwGvQdg1X5bV2YnrAaNzriBgVkt.pdf"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 68,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 10,
+        "Wrath": 71,
+        "Stupidity": 63
+      }
     },
     {
       "id": "westminster-04",
@@ -72,7 +96,15 @@
         {
           "url": "https://stephenliddell.co.uk/2020/06/10/british-political-insults/"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 81,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 10,
+        "Wrath": 73,
+        "Stupidity": 49
+      }
     },
     {
       "id": "westminster-05",
@@ -88,7 +120,15 @@
         {
           "url": "https://www.thetimes.co.uk/article/the-times-view-on-david-lammys-trump-outbursts-abuse-of-power-tzfk9kgxj"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 78,
+        "Greed": 5,
+        "Lust": 12,
+        "Envy": 14,
+        "Wrath": 94,
+        "Stupidity": 53
+      }
     },
     {
       "id": "westminster-06",
@@ -123,7 +163,15 @@
         {
           "url": "https://winstonchurchill.org/uncategorised/quotes-for-home-page-module/virtues/"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 88,
+        "Greed": 5,
+        "Lust": 18,
+        "Envy": 12,
+        "Wrath": 72,
+        "Stupidity": 28
+      }
     },
     {
       "id": "westminster-08",
@@ -167,7 +215,15 @@
         {
           "url": "https://www.theguardian.com/politics/1999/sep/07/uk.politicalnews2"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 92,
+        "Greed": 85,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 37,
+        "Stupidity": 30
+      }
     },
     {
       "id": "westminster-11",
@@ -202,7 +258,15 @@
         {
           "url": "https://todayinsci.com/C/Churchill_Winston/ChurchillWinston-Quotations.htm"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 78,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 9,
+        "Wrath": 76,
+        "Stupidity": 88
+      }
     }
   ]
 }

@@ -26,8 +26,9 @@ export const PACKS = [
     name: "The Westminster Pack",
     short: "Westminster",
     blurb: "When you need to win on Greed, Pride or Wrath.",
-    cards: 12,
-    available: false,
+    cards: 8,
+    owned: true,
+    available: true,
   },
   {
     id: "unreality-tv",
@@ -42,7 +43,10 @@ export const PACKS = [
 ];
 
 export function cardArtwork(id) {
-  return id?.startsWith("unreality-tv-")
-    ? { src: "/packs/unreality-tv.webp", alt: "Un-Reality TV pack artwork", type: "image/webp" }
+  const pack = PACKS.find(
+    (pack) => pack.id !== "donald" && id?.startsWith(`${pack.id}-`),
+  );
+  return pack
+    ? { src: pack.art, alt: `${pack.short} pack artwork`, type: "image/webp" }
     : { src: "/trump-art.png", alt: "Satirical portrait of Donald Trump", type: "image/png" };
 }
