@@ -261,6 +261,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
           card={view.opponentFront}
           name={opponent}
           owner="friend"
+          categories={view.categories}
         />
       )}
       {revealed ? (
@@ -269,6 +270,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
           theirs={view.opponent}
           opponent={opponent}
           opponentOwner="friend"
+          categories={view.categories}
           result={view.result}
         />
       ) : needsHand ? (

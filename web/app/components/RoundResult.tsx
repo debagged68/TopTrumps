@@ -7,12 +7,10 @@ type Props = {
   yours: CardData;
   theirs: CardData;
   opponent: string;
-  categories?: string[];
+  categories: string[];
   opponentOwner: Exclude<CardOwner, "you">;
   result: {
     category: string;
-    yours: number;
-    theirs: number;
     outcome: "win" | "loss" | "draw";
   };
 };
@@ -54,50 +52,7 @@ export default function RoundResult({
               : "Equal scores. Honours even."}
         </p>
       </div>
-      <div
-        className="result-scoreboard"
-        aria-label={`${result.category}: you ${result.yours}, ${opponent} ${result.theirs}`}
-      >
-        <div className="result-sin">
-          <SinBadge name={result.category} />
-          <span>THE DECIDING SIN</span>
-        </div>
-        <div
-          className={`result-score ${result.outcome === "win" ? "winner" : ""}`}
-        >
-          <span>You</span>
-          <strong>{result.yours}</strong>
-        </div>
-        <span className="result-versus" aria-hidden="true">
-          v
-        </span>
-        <div
-          className={`result-score ${result.outcome === "loss" ? "winner" : ""}`}
-        >
-          <span>{opponent}</span>
-          <strong>{result.theirs}</strong>
-        </div>
-      </div>
-      {categories && (
-        <table className="comparison result-comparison" aria-label="Compare all sin scores">
-          <thead>
-            <tr>
-              <th scope="col">Sin</th>
-              <th scope="col">You</th>
-              <th scope="col">{opponent}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {categories.map((sin) => (
-              <tr key={sin} className={sin === result.category ? "deciding" : undefined}>
-                <th scope="row"><SinBadge name={sin} /></th>
-                <td>{yours.scores?.[sin]}</td>
-                <td>{theirs.scores?.[sin]}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+      <p className="result-sin">Deciding sin <SinBadge name={result.category} /></p>
       <div className="result-quotes">
         {[
           {
@@ -117,7 +72,6 @@ export default function RoundResult({
             className={`result-quote ${winner ? "winner" : ""}`}
             data-card-owner={owner}
             key={name}
-            style={{ flexGrow: card.front.length + 100 }}
           >
             <div className="result-quote-label">
               <strong>{name}</strong>
@@ -131,6 +85,17 @@ export default function RoundResult({
             <blockquote tabIndex={0} aria-label={`${name}: complete quote`}>
               “{card.front}”<cite>{card.speaker || "Donald Trump"}</cite>
             </blockquote>
+            <dl className="result-card-scores" aria-label={`${name} sin scores`}>
+              {categories.map((sin) => (
+                <div key={sin} className={sin === result.category ? "deciding" : undefined}>
+                  <dt>
+                    <SinBadge name={sin} />
+                    {sin === result.category && <span className="sr-only"> (deciding sin)</span>}
+                  </dt>
+                  <dd>{card.scores?.[sin] ?? "—"}</dd>
+                </div>
+              ))}
+            </dl>
           </article>
         ))}
       </div>
