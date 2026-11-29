@@ -122,15 +122,17 @@ export default function PlayingCard({
                 draggable={false}
               />
             </div>
-            <blockquote
-              className="quote"
-              tabIndex={showBack ? -1 : 0}
-              aria-label="Complete quote"
-            >
-              <p>“{card.front}”</p>
-              <cite>{card.speaker || "Donald Trump"}</cite>
-              {card.context && <small>{card.context}</small>}
-            </blockquote>
+            <div className="quote-bubble">
+              <blockquote
+                className="quote"
+                tabIndex={showBack ? -1 : 0}
+                aria-label="Complete quote"
+              >
+                <p>“{card.front}”</p>
+                <cite>{card.speaker || "Donald Trump"}</cite>
+                {card.context && <small>{card.context}</small>}
+              </blockquote>
+            </div>
             {corner(false)}
           </article>
           {hasScores && (
