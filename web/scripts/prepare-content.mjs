@@ -20,13 +20,17 @@ for (const pack of PACKS.filter(({ id, available }) => id !== "donald" && availa
       playable.length < 4 || ids.size !== content.cards.length)
     throw Error(`${pack.name} card IDs or playable card count are invalid.`);
   for (const card of playable) {
+    const hasSource = Array.isArray(card.sources) &&
+      (card.sources.length > 0 ||
+        (card.attributionUnverified === true && card.description &&
+          card.speaker?.startsWith("Attributed to ")));
     if (card.packId !== pack.id || !card.id.startsWith(`${pack.id}-`) ||
-        !card.speaker || !card.front || !card.sources.length ||
+        !card.speaker || !card.front || !hasSource ||
         !dataset.categories.every(({ name }) =>
           Number.isInteger(card.scores?.[name]) &&
           card.scores[name] >= 1 && card.scores[name] <= 100
         ))
-      throw Error(`${card.id} needs a valid pack ID, quote, speaker, source and six scores.`);
+      throw Error(`${card.id} needs a valid pack ID, quote, speaker, source or attribution note, and six scores.`);
     cards.push({
       ...card,
       context: card.description,

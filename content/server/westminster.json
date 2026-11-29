@@ -3,7 +3,7 @@
   "deck": {
     "slug": "westminster",
     "name": "The Westminster Pack",
-    "document_version": "0.2"
+    "document_version": "0.3"
   },
   "publication_status": "draft",
   "cards": [
@@ -135,9 +135,9 @@
       "n": 6,
       "label": "Westminster #06",
       "packId": "westminster",
-      "status": "hold",
+      "status": "candidate",
       "front": "The Right Honourable Gentleman’s smile was like the silver plate on a coffin.",
-      "speaker": "Benjamin Disraeli",
+      "speaker": "Attributed to Benjamin Disraeli",
       "setting": null,
       "description": "Attributed to Disraeli about Robert Peel. A later Commons account gives brass plate instead, so the exact wording is uncertain.",
       "sources": [
@@ -147,7 +147,15 @@
         {
           "url": "https://api.parliament.uk/historic-hansard/commons/1983/mar/15/amendment-of-the-law"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 63,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 7,
+        "Wrath": 80,
+        "Stupidity": 38
+      }
     },
     {
       "id": "westminster-07",
@@ -178,19 +186,28 @@
       "n": 8,
       "label": "Westminster #08",
       "packId": "westminster",
-      "status": "hold",
+      "status": "candidate",
       "front": "My right hon. Friend is a man of wide experience. He enjoys the rare combination of being both ignorant and obstinate.",
-      "speaker": "Sir Edward Grey",
+      "speaker": "Attributed to Sir Edward Grey",
       "setting": null,
       "description": "User-supplied attribution. Wording, target and occasion could not be independently confirmed.",
-      "sources": []
+      "sources": [],
+      "scores": {
+        "Pride": 73,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 8,
+        "Wrath": 88,
+        "Stupidity": 85
+      },
+      "attributionUnverified": true
     },
     {
       "id": "westminster-09",
       "n": 9,
       "label": "Westminster #09",
       "packId": "westminster",
-      "status": "hold",
+      "status": "candidate",
       "front": "He has no enemies, but he is intensely disliked by his friends.",
       "speaker": "Oscar Wilde",
       "setting": "Literary anecdote",
@@ -199,7 +216,15 @@
         {
           "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/The_life_of_Oscar_Wilde_%28IA_lifeofoscarwilde00sheriala%29.pdf"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 66,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 12,
+        "Wrath": 76,
+        "Stupidity": 52
+      }
     },
     {
       "id": "westminster-10",
@@ -230,7 +255,7 @@
       "n": 11,
       "label": "Westminster #11",
       "packId": "westminster",
-      "status": "hold",
+      "status": "candidate",
       "front": "Quite frankly, if you bed people that I call ‘below-stairs class’, they go to the papers, don’t they?",
       "speaker": "Jane Clark",
       "setting": "Comment reported in June 2004",
@@ -239,7 +264,15 @@
         {
           "url": "https://www.theguardian.com/politics/2004/jun/12/uk.books"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 88,
+        "Greed": 60,
+        "Lust": 75,
+        "Envy": 12,
+        "Wrath": 83,
+        "Stupidity": 67
+      }
     },
     {
       "id": "westminster-12",
