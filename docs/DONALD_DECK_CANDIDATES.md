@@ -927,9 +927,9 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 **Draft front text:**
 
-> Obama’s wind turbines kill “13-39 million birds and bats every year!” http://t.co/33vZUrkKu2 Save our bald eagles, symbol of our nation!
+> Obama’s wind turbines kill “13-39 million birds and bats every year!” Save our bald eagles, symbol of our nation!
 
-*Donald Trump, post on Twitter/X (user-supplied attribution). The shortened link is part of the original post and is retained as supplied.*
+*Donald Trump, post on Twitter/X (user-supplied attribution).*
 
 **Hidden scores:** Pride 25 · Greed 8 · Lust 10 · Envy 5 · Wrath 35 · Stupidity 72
 
