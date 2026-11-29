@@ -1076,3 +1076,51 @@
 .challenge-friend-row > button.text-control {
   margin: 0 6px;
 }
+
+.donald-game .opponent-strip small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.hidden-sins {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 8px;
+}
+
+.hidden-sin-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.hidden-sin-icon > svg {
+  opacity: 0.5;
+}
+
+.hidden-sin-icon > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.game-screen.donald-game.round-result-mode {
+  height: auto;
+  min-height: 100dvh;
+}
+
+.donald-game .round-result {
+  display: flex;
+}
+
+.result-comparison td {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}

@@ -92,3 +92,34 @@ test('Un-Reality TV can fill either or both pack slots and complete a computer r
   }
   assert(!game.cards.some(card => card.id === 'unreality-tv-22'));
 });
+
+test('Challenge The Donald deals one Donald opponent and returns both score sets immediately', async () => {
+  const game = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
+  const packChoices = [
+    ['donald', 'donald'],
+    ['donald', 'unreality-tv'],
+    ['unreality-tv', 'unreality-tv'],
+  ];
+  for (const packs of packChoices) {
+    const store = memory();
+    const id = 'donald-solo';
+    const hand = await transact(store, game, id, { action: 'deal', mode: 'donald', packs });
+    const { round, recentCards } = await store.read(id);
+    assert.deepEqual(hand.cards.map(card => card.id.startsWith('unreality-tv-')),
+      packs.map(pack => pack === 'unreality-tv'));
+    assert(hand.opponentFront.id.startsWith('donald-'));
+    assert.equal(new Set([...hand.cards.map(card => card.id), hand.opponentFront.id]).size, 3);
+    assert.equal(recentCards.length, 3);
+    assert(!('scores' in hand.opponentFront));
+    assert(!('lockedCategory' in hand));
+    assert(!('result' in hand));
+    const play = { action: 'play', card: hand.cards[0].id };
+    const result = await transact(store, game, id, play);
+    assert(result.done);
+    assert.equal(result.result.category, round.lockedCategory);
+    assert.equal(result.opponent.id, hand.opponentFront.id);
+    assert.equal(Object.keys(result.played.scores).length, 6);
+    assert.equal(Object.keys(result.opponent.scores).length, 6);
+    assert.deepEqual(await transact(store, game, id, play), result);
+  }
+});

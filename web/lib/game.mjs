@@ -105,19 +105,23 @@ const COMPUTER_OUTCOME = {
   draw: "Draw",
 };
 export function deal(dataset, mode, random = randomInt, packs, recent = []) {
-  if (!["first", "second"].includes(mode))
+  if (!["first", "second", "donald"].includes(mode))
     throw new GameError("Choose who takes the deal.");
   const cards = drawHand(dataset, packs, random, [], recent);
-  const computerCards = drawHand(
-    dataset,
-    packs,
-    random,
-    cards.map((c) => c.id),
-    recent,
-  );
+  const excluded = cards.map((c) => c.id);
   const categories = dataset.categories.map((c) => c.name);
-  // A responding computer chooses without access to the player's eventual hidden sin.
-  const opponent = computerCards[random(computerCards.length)];
+  let opponent;
+  if (mode === "donald") {
+    const donaldCards = eligibleCards(dataset).filter(
+      (c) => (c.packId || "donald") === "donald" && !excluded.includes(c.id),
+    );
+    if (!donaldCards.length)
+      throw new GameError("Not enough cards in the Donald Deck.", 503);
+    opponent = snapshot(selectWeighted(donaldCards, recent, random));
+  } else {
+    const computerCards = drawHand(dataset, packs, random, excluded, recent);
+    opponent = computerCards[random(computerCards.length)];
+  }
   const ordered = categories
     .map((category, index) => ({
       category,
@@ -142,14 +146,14 @@ export function commit(round, cardId, category) {
   if (round.stage !== "dealt") return round;
   const card = round.cards.find((c) => c.id === cardId);
   if (!card) throw new GameError("Choose your dealt card.");
-  const sin = round.mode === "second" ? round.lockedCategory : category;
+  const sin = round.mode === "first" ? category : round.lockedCategory;
   if (!round.categories.includes(sin))
     throw new GameError("Choose a valid sin.");
   const yours = card.scores[sin],
     theirs = round.opponent.scores[sin];
   return {
     ...round,
-    stage: "committed",
+    stage: round.mode === "donald" ? "revealed" : "committed",
     result: {
       card: card.id,
       category: sin,
@@ -182,7 +186,7 @@ export function view(round) {
     contentVersion: round.contentVersion,
     rulesVersion: round.rulesVersion,
   };
-  if (round.mode === "second")
+  if (round.mode !== "first")
     response.opponentFront = quoteFront(round.opponent);
   if (committed) {
     response.opponentFront = quoteFront(round.opponent);

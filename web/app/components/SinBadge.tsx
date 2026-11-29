@@ -12,7 +12,17 @@ const SINS:Record<string,{Icon:LucideIcon;ink:string;fill:string}>={
 };
 export const SIN_NAMES=Object.keys(SINS);
 
-export default function SinBadge({name}:{name:string}){
+export default function SinBadge({name, hiddenScore = false}:{name:string; hiddenScore?:boolean}){
   const {Icon,ink,fill}=SINS[name]||{Icon:HelpCircle,ink:'#344851',fill:'#dae2e5'};
-  return <span className="sin-badge" style={{'--sin-ink':ink,'--sin-fill':fill} as CSSProperties}><Icon className="sin-icon" aria-hidden="true"/><span>{name}</span></span>;
+  return (
+    <span className="sin-badge" style={{'--sin-ink':ink,'--sin-fill':fill} as CSSProperties}>
+      {hiddenScore ? (
+        <span className="hidden-sin-icon" aria-hidden="true">
+          <Icon className="sin-icon" />
+          <span>?</span>
+        </span>
+      ) : <Icon className="sin-icon" aria-hidden="true" />}
+      <span>{name}</span>
+    </span>
+  );
 }
