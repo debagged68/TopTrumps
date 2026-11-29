@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "deck": {
+    "slug": "westminster",
+    "name": "The Westminster Pack",
+    "document_version": "0.2"
+  },
+  "publication_status": "draft",
+  "cards": [
+    {
+      "id": "westminster-01",
+      "n": 1,
+      "label": "Westminster #01",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "That part of his speech was rather like being savaged by a dead sheep.",
+      "speaker": "Denis Healey",
+      "setting": "House of Commons, 14 June 1978",
+      "description": "Responding to Geoffrey Howe in a debate on the economy.",
+      "sources": [
+        {
+          "url": "https://api.parliament.uk/historic-hansard/commons/1978/jun/14/economic-situation"
+        }
+      ],
+      "scores": {
+        "Pride": 63,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 8,
+        "Wrath": 75,
+        "Stupidity": 48
+      }
+    },
+    {
+      "id": "westminster-02",
+      "n": 2,
+      "label": "Westminster #02",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "A shiver looking for a spine to run up.",
+      "speaker": "Harold Wilson",
+      "setting": null,
+      "description": "Describing Conservative rival Edward Heath. The occasion is unconfirmed.",
+      "sources": [
+        {
+          "url": "https://www.the-independent.com/arts-entertainment/television-review-1201190.html"
+        }
+      ],
+      "scores": {
+        "Pride": 72,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 12,
+        "Wrath": 82,
+        "Stupidity": 62
+      }
+    },
+    {
+      "id": "westminster-03",
+      "n": 3,
+      "label": "Westminster #03",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "A sheep in sheep’s clothing.",
+      "speaker": "Winston Churchill",
+      "setting": null,
+      "description": "Attributed to Churchill about Clement Attlee in The New Yale Book of Quotations.",
+      "sources": [
+        {
+          "url": "https://forum.freemdict.com/uploads/short-url/vwGvQdg1X5bV2YnrAaNzriBgVkt.pdf"
+        }
+      ],
+      "scores": {
+        "Pride": 68,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 10,
+        "Wrath": 71,
+        "Stupidity": 63
+      }
+    },
+    {
+      "id": "westminster-04",
+      "n": 4,
+      "label": "Westminster #04",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "A modest man, who has much to be modest about.",
+      "speaker": "Winston Churchill",
+      "setting": null,
+      "description": "On Clement Attlee. Several versions circulated, and the quip predates its attribution to Churchill.",
+      "sources": [
+        {
+          "url": "https://quoteinvestigator.com/2017/08/23/modest/"
+        },
+        {
+          "url": "https://stephenliddell.co.uk/2020/06/10/british-political-insults/"
+        }
+      ],
+      "scores": {
+        "Pride": 81,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 10,
+        "Wrath": 73,
+        "Stupidity": 49
+      }
+    },
+    {
+      "id": "westminster-05",
+      "n": 5,
+      "label": "Westminster #05",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "Would make a drum out of the skin of his own mother in order to sound his own praises.",
+      "speaker": "David Lloyd George",
+      "setting": null,
+      "description": "Describing Winston Churchill’s appetite for self-praise. The opening subject is supplied by the context.",
+      "sources": [
+        {
+          "url": "https://www.thetimes.co.uk/article/the-times-view-on-david-lammys-trump-outbursts-abuse-of-power-tzfk9kgxj"
+        }
+      ],
+      "scores": {
+        "Pride": 78,
+        "Greed": 5,
+        "Lust": 12,
+        "Envy": 14,
+        "Wrath": 94,
+        "Stupidity": 53
+      }
+    },
+    {
+      "id": "westminster-06",
+      "n": 6,
+      "label": "Westminster #06",
+      "packId": "westminster",
+      "status": "hold",
+      "front": "The Right Honourable Gentleman’s smile was like the silver plate on a coffin.",
+      "speaker": "Benjamin Disraeli",
+      "setting": null,
+      "description": "Attributed to Disraeli about Robert Peel. A later Commons account gives brass plate instead, so the exact wording is uncertain.",
+      "sources": [
+        {
+          "url": "https://stephenliddell.co.uk/2020/06/10/british-political-insults/"
+        },
+        {
+          "url": "https://api.parliament.uk/historic-hansard/commons/1983/mar/15/amendment-of-the-law"
+        }
+      ]
+    },
+    {
+      "id": "westminster-07",
+      "n": 7,
+      "label": "Westminster #07",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "He has all of the virtues I dislike and none of the vices I admire.",
+      "speaker": "Winston Churchill",
+      "setting": null,
+      "description": "A put-down reproduced by the International Churchill Society. Its entry does not identify the target.",
+      "sources": [
+        {
+          "url": "https://winstonchurchill.org/uncategorised/quotes-for-home-page-module/virtues/"
+        }
+      ],
+      "scores": {
+        "Pride": 88,
+        "Greed": 5,
+        "Lust": 18,
+        "Envy": 12,
+        "Wrath": 72,
+        "Stupidity": 28
+      }
+    },
+    {
+      "id": "westminster-08",
+      "n": 8,
+      "label": "Westminster #08",
+      "packId": "westminster",
+      "status": "hold",
+      "front": "My right hon. Friend is a man of wide experience. He enjoys the rare combination of being both ignorant and obstinate.",
+      "speaker": "Sir Edward Grey",
+      "setting": null,
+      "description": "User-supplied attribution. Wording, target and occasion could not be independently confirmed.",
+      "sources": []
+    },
+    {
+      "id": "westminster-09",
+      "n": 9,
+      "label": "Westminster #09",
+      "packId": "westminster",
+      "status": "hold",
+      "front": "He has no enemies, but he is intensely disliked by his friends.",
+      "speaker": "Oscar Wilde",
+      "setting": "Literary anecdote",
+      "description": "Robert Sherard’s biography reports Wilde saying this of an unnamed Irish writer. Wilde was a writer, and the remark is included as a literary extra outside the MP card pool.",
+      "sources": [
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/The_life_of_Oscar_Wilde_%28IA_lifeofoscarwilde00sheriala%29.pdf"
+        }
+      ]
+    },
+    {
+      "id": "westminster-10",
+      "n": 10,
+      "label": "Westminster #10",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "I didn't know it was possible to buy one so cheaply.",
+      "speaker": "Alan Clark",
+      "setting": null,
+      "description": "Clark was told that American Mafia boss John Gotti wore $2,000 suits.",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/politics/1999/sep/07/uk.politicalnews2"
+        }
+      ],
+      "scores": {
+        "Pride": 92,
+        "Greed": 85,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 37,
+        "Stupidity": 30
+      }
+    },
+    {
+      "id": "westminster-11",
+      "n": 11,
+      "label": "Westminster #11",
+      "packId": "westminster",
+      "status": "hold",
+      "front": "Quite frankly, if you bed people that I call ‘below-stairs class’, they go to the papers, don’t they?",
+      "speaker": "Jane Clark",
+      "setting": "Comment reported in June 2004",
+      "description": "Alan Clark’s widow was reacting to the settlement of a libel case arising from press coverage of his affairs. Included as an extra outside the MP card pool.",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/politics/2004/jun/12/uk.books"
+        }
+      ]
+    },
+    {
+      "id": "westminster-12",
+      "n": 12,
+      "label": "Westminster #12",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "Occasionally he stumbled over the truth, but hastily picked himself up and hurried on as if nothing had happened.",
+      "speaker": "Winston Churchill",
+      "setting": "Reportedly around 1936. Exact occasion unconfirmed.",
+      "description": "Attributed to Churchill about Stanley Baldwin in a later eyewitness account published by Kay Halle. Other versions of the quip circulated.",
+      "sources": [
+        {
+          "url": "https://quoteinvestigator.com/2012/05/26/stumble-over-truth/"
+        },
+        {
+          "url": "https://todayinsci.com/C/Churchill_Winston/ChurchillWinston-Quotations.htm"
+        }
+      ],
+      "scores": {
+        "Pride": 78,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 9,
+        "Wrath": 76,
+        "Stupidity": 88
+      }
+    }
+  ]
+}

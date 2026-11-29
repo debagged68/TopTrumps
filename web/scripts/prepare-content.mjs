@@ -8,36 +8,37 @@ const dataset = JSON.parse(await readFile(source, "utf8"));
 if (!dataset.cards?.length)
   throw Error("Generate canonical content/server/donald.json first.");
 await copyFile(source, new URL("data/donald.json", root));
-const tv = JSON.parse(
-  await readFile(new URL("../content/server/unreality-tv.json", root), "utf8"),
-);
-const playableTV = tv.cards.filter((card) => card.status === "candidate");
-const tvPack = PACKS.find((pack) => pack.id === tv.deck.slug);
-if (playableTV.length !== tvPack?.cards || playableTV.length < 4 ||
-    new Set(tv.cards.map((card) => card.id)).size !== tv.cards.length)
-  throw Error("Un-Reality TV card IDs or playable card count are invalid.");
-for (const card of playableTV) {
-  if (!card.speaker || !card.front || !card.sources.length ||
-      !dataset.categories.every(({ name }) =>
-        Number.isInteger(card.scores?.[name]) &&
-        card.scores[name] >= 1 && card.scores[name] <= 100
-      ))
-    throw Error(`Un-Reality TV card ${card.id} needs a quote, speaker, source and six valid scores.`);
-}
-await writeFile(new URL("data/game.json", root), JSON.stringify({
-  ...dataset,
-  deck: {
-    ...dataset.deck,
-    document_version: `donald:${dataset.deck.document_version}+unreality-tv:${tv.deck.document_version}`,
-  },
-  cards: [
-    ...dataset.cards,
-    ...playableTV.map((card) => ({
+const versions = [`donald:${dataset.deck.document_version}`];
+const cards = [...dataset.cards];
+for (const pack of PACKS.filter(({ id, available }) => id !== "donald" && available)) {
+  const content = JSON.parse(
+    await readFile(new URL(`../content/server/${pack.id}.json`, root), "utf8"),
+  );
+  const playable = content.cards.filter((card) => card.status === "candidate");
+  const ids = new Set(content.cards.map(({ id }) => id));
+  if (content.deck.slug !== pack.id || playable.length !== pack.cards ||
+      playable.length < 4 || ids.size !== content.cards.length)
+    throw Error(`${pack.name} card IDs or playable card count are invalid.`);
+  for (const card of playable) {
+    if (card.packId !== pack.id || !card.id.startsWith(`${pack.id}-`) ||
+        !card.speaker || !card.front || !card.sources.length ||
+        !dataset.categories.every(({ name }) =>
+          Number.isInteger(card.scores?.[name]) &&
+          card.scores[name] >= 1 && card.scores[name] <= 100
+        ))
+      throw Error(`${card.id} needs a valid pack ID, quote, speaker, source and six scores.`);
+    cards.push({
       ...card,
       context: card.description,
       links: card.sources.map(({ url }) => ["Quote source", url]),
-    })),
-  ],
+    });
+  }
+  versions.push(`${pack.id}:${content.deck.document_version}`);
+}
+await writeFile(new URL("data/game.json", root), JSON.stringify({
+  ...dataset,
+  deck: { ...dataset.deck, document_version: versions.join("+") },
+  cards,
 }));
 
 await copyFile(

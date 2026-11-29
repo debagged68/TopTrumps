@@ -99,14 +99,19 @@ test('Challenge The Donald deals one Donald opponent and returns both score sets
     ['donald', 'donald'],
     ['donald', 'unreality-tv'],
     ['unreality-tv', 'unreality-tv'],
+    ['westminster', 'unreality-tv'],
+    ['westminster', 'westminster'],
   ];
+  assert.deepEqual(
+    game.cards.filter(card => card.packId === 'westminster').map(card => card.n),
+    [1, 2, 3, 4, 5, 7, 10, 12],
+  );
   for (const packs of packChoices) {
     const store = memory();
     const id = 'donald-solo';
     const hand = await transact(store, game, id, { action: 'deal', mode: 'donald', packs });
     const { round, recentCards } = await store.read(id);
-    assert.deepEqual(hand.cards.map(card => card.id.startsWith('unreality-tv-')),
-      packs.map(pack => pack === 'unreality-tv'));
+    assert(hand.cards.every((card, index) => card.id.startsWith(packs[index] + '-')));
     assert(hand.opponentFront.id.startsWith('donald-'));
     assert.equal(new Set([...hand.cards.map(card => card.id), hand.opponentFront.id]).size, 3);
     assert.equal(recentCards.length, 3);
