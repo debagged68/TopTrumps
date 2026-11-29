@@ -301,10 +301,12 @@
 }
 .opponent-strip {
   flex-shrink: 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
   width: 100%;
   max-width: 520px;
-  margin: 2px auto 5px;
+  margin: 2px auto 0;
   padding: 6px 10px !important;
   min-height: 54px !important;
   gap: 10px;
@@ -318,7 +320,6 @@
 }
 .opponent-strip > span:first-of-type {
   min-width: 0;
-  flex: 1;
 }
 .opponent-strip strong {
   display: block;
@@ -333,7 +334,7 @@
   max-width: 65vw;
   margin-top: 4px;
 }
-.opponent-strip > span:last-child {
+.opponent-view-label {
   font-size: 12px;
 }
 .primary-actions {
@@ -1092,15 +1093,20 @@
   overflow-wrap: anywhere;
 }
 
-.hidden-sins {
+.opponent-strip .hidden-sins {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
+  gap: 4px 6px;
+}
+
+.opponent-divider {
+  width: min(100%, 520px);
   flex-shrink: 0;
-  list-style: none;
-  padding: 0;
-  margin: 0 auto 8px;
+  border: 0;
+  border-top: 1px solid #78929e;
+  margin: 10px auto;
 }
 
 .hidden-sin-icon {
@@ -1133,4 +1139,60 @@
 .result-comparison td {
   font-size: 16px;
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px), (orientation: landscape) and (max-height: 600px) {
+  .opponent-strip {
+    row-gap: 5px;
+  }
+  .opponent-strip small {
+    max-width: none;
+  }
+  .donald-game .opponent-strip small {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .opponent-strip .hidden-sins {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: start;
+    width: 100%;
+    margin: 0;
+  }
+  .hidden-sins .sin-badge,
+  .hand-page .sin-score .sin-badge {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .hidden-sins .sin-icon,
+  .hand-page .sin-score .sin-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .hand-page .sin-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(36px, 1fr));
+    overflow: visible;
+  }
+  .hand-page .sin-score {
+    min-height: 36px;
+    gap: 4px;
+    padding: 4px 5px;
+  }
+  .hand-page .sin-score strong {
+    font-size: 16px;
+  }
+  .hand-page .sin-description > small {
+    display: none;
+  }
+  .hand-page .back-heading {
+    padding: 2px 0 6px;
+  }
+  .hand-page .back-heading h2 {
+    font-size: 17px;
+  }
+  .hand-rail {
+    min-height: 208px;
+  }
 }

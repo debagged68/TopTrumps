@@ -7,7 +7,6 @@ import CardKey from "./components/CardKey";
 import RoundResult from "./components/RoundResult";
 import RoundCelebration from "./components/RoundCelebration";
 import CardHand, { OpponentCard, ReadingDialog } from "./components/CardHand";
-import SinBadge from "./components/SinBadge";
 import PackPicker from "./components/PackPicker";
 const TALLY_KEY = "toptrumps-tally-v1";
 export default function HomeGame({
@@ -184,18 +183,12 @@ export default function HomeGame({
           {!game.done && !game.committed && (
             <>
               {game.opponentFront && (
-                <>
-                  <OpponentCard
-                    card={game.opponentFront}
-                    name="The Donald"
-                    owner="computer"
-                  />
-                  <ul className="hidden-sins" aria-label="The Donald’s hidden sin scores">
-                    {game.categories.map((sin: string) => (
-                      <li key={sin}><SinBadge name={sin} hiddenScore /></li>
-                    ))}
-                  </ul>
-                </>
+                <OpponentCard
+                  card={game.opponentFront}
+                  name="The Donald"
+                  owner="computer"
+                  categories={game.categories}
+                />
               )}
               <div className="turn-banner">
                 <strong>{game.mode === "first" ? "Choose a card and a sin" : "Choose your card"}</strong>

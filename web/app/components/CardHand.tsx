@@ -55,10 +55,12 @@ export function OpponentCard({
   card,
   name,
   owner,
+  categories,
 }: {
   card: CardData;
   name: string;
   owner: "computer" | "friend";
+  categories: string[];
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -73,8 +75,14 @@ export function OpponentCard({
           <strong>{name}’s card</strong>
           <small>“{card.front}”</small>
         </span>
-        <span>View</span>
+        <span className="opponent-view-label">View</span>
+        <span className="hidden-sins">
+          {categories.map((sin) => (
+            <SinBadge key={sin} name={sin} hiddenScore />
+          ))}
+        </span>
       </button>
+      <hr className="opponent-divider" />
       {open && (
         <ReadingDialog
           owner={owner}
