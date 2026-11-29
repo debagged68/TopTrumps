@@ -64,6 +64,12 @@
   font-size: 15px;
   line-height: 1.3;
 }
+.pack-description {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
 .pack-tile small {
   font-size: 12px;
   display: flex;

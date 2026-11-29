@@ -5,7 +5,7 @@ export const PACKS = [
     art: "/packs/donald.webp",
     name: "The Donald Deck",
     short: "Donald",
-    blurb: "The original 48 quote cards, scored across the six sins.",
+    blurb: "An all-round favourite demonstrating strength of character across all the sins.",
     cards: 48,
     owned: true,
     available: true,
@@ -15,8 +15,7 @@ export const PACKS = [
     art: "/packs/donald-extended.webp",
     name: "The Donald Deck: Extended",
     short: "Donald Extended",
-    blurb:
-      "More quotes and more sins to fight over. Mixes straight into your existing deck.",
+    blurb: "Even more, all post Presidency.",
     cards: null,
     available: false,
   },
@@ -25,8 +24,7 @@ export const PACKS = [
     art: "/packs/westminster.webp",
     name: "The Westminster Pack",
     short: "Westminster",
-    blurb:
-      "Quotes from the corridors of Westminster, scored across the same six sins.",
+    blurb: "When you need to win on Greed, Pride or Wrath.",
     cards: null,
     available: false,
   },
@@ -35,8 +33,7 @@ export const PACKS = [
     art: "/packs/unreality-tv.webp",
     name: "Un-Reality TV",
     short: "Un-Reality TV",
-    blurb:
-      "Reality television at its most shameless, scored across the same six sins.",
+    blurb: "Surely more Stupid than the Donald?",
     cards: 25,
     owned: true,
     available: true,
