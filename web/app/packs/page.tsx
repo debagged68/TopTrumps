@@ -39,6 +39,7 @@ export default function Page() {
             loading="lazy"
           />
           <h2>{p.name}</h2>
+          {p.subtitle && <p className="pack-subtitle">{p.subtitle}</p>}
           <p>{p.blurb}</p>
           <p className="muted">
             {p.cards ? `${p.cards} cards` : "Card count to be announced"}

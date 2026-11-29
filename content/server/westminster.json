@@ -184,6 +184,25 @@
           "url": "https://www.theguardian.com/politics/2004/jun/12/uk.books"
         }
       ]
+    },
+    {
+      "id": "westminster-12",
+      "n": 12,
+      "label": "Westminster #12",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "Occasionally he stumbled over the truth, but hastily picked himself up and hurried on as if nothing had happened.",
+      "speaker": "Winston Churchill",
+      "setting": "Reportedly around 1936. Exact occasion unconfirmed.",
+      "description": "Attributed to Churchill about Stanley Baldwin in a later eyewitness account published by Kay Halle. Other versions of the quip circulated.",
+      "sources": [
+        {
+          "url": "https://quoteinvestigator.com/2012/05/26/stumble-over-truth/"
+        },
+        {
+          "url": "https://todayinsci.com/C/Churchill_Winston/ChurchillWinston-Quotations.htm"
+        }
+      ]
     }
   ]
 }

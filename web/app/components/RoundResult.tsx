@@ -7,6 +7,7 @@ type Props = {
   yours: CardData;
   theirs: CardData;
   opponent: string;
+  categories?: string[];
   opponentOwner: Exclude<CardOwner, "you">;
   result: {
     category: string;
@@ -22,6 +23,7 @@ export default function RoundResult({
   theirs,
   opponent,
   opponentOwner,
+  categories,
   result,
 }: Props) {
   const Icon =
@@ -76,6 +78,26 @@ export default function RoundResult({
           <strong>{result.theirs}</strong>
         </div>
       </div>
+      {categories && (
+        <table className="comparison result-comparison" aria-label="Compare all sin scores">
+          <thead>
+            <tr>
+              <th scope="col">Sin</th>
+              <th scope="col">You</th>
+              <th scope="col">{opponent}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {categories.map((sin) => (
+              <tr key={sin} className={sin === result.category ? "deciding" : undefined}>
+                <th scope="row"><SinBadge name={sin} /></th>
+                <td>{yours.scores?.[sin]}</td>
+                <td>{theirs.scores?.[sin]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
       <div className="result-quotes">
         {[
           {

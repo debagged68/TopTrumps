@@ -17,7 +17,7 @@ Edit `docs/DONALD_DECK_CANDIDATES.md`, then run:
 
     python3 scripts/build_content.py
 
-Commit the Markdown and generated `content/server/donald.json` together.
+Commit the Markdown and both generated Donald deck JSON files under `content/server/` together.
 The JSON includes card text, attribution, context, source links, editorial notes,
 six scores and available rationales. Stable IDs use the deck slug and card number;
 do not renumber existing cards. Both JSON and optional SQL exports use

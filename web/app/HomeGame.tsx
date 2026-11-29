@@ -7,7 +7,8 @@ import CardKey from "./components/CardKey";
 import RoundResult from "./components/RoundResult";
 import RoundCelebration from "./components/RoundCelebration";
 import CardHand, { OpponentCard, ReadingDialog } from "./components/CardHand";
-import PackPicker, { DEFAULT_PACKS } from "./components/PackPicker";
+import SinBadge from "./components/SinBadge";
+import PackPicker from "./components/PackPicker";
 const TALLY_KEY = "toptrumps-tally-v1";
 export default function HomeGame({
   challenges = false,
@@ -18,8 +19,8 @@ export default function HomeGame({
     [ready, setReady] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
-  const [packs, setPacks] = useState(DEFAULT_PACKS),
-    [mode, setMode] = useState("first"),
+  const [packs, setPacks] = useState(["", ""]),
+    [choosingPacks, setChoosingPacks] = useState(false),
     [selected, setSelected] = useState<any>(null),
     [picked, setPicked] = useState(""),
     [help, setHelp] = useState(false);
@@ -38,6 +39,7 @@ export default function HomeGame({
         if (!r.ok) throw Error(d.error);
         setGame(d);
         setSelected(d?.cards?.[0] ?? null);
+        if (d?.committed && !d.done) await act({ action: "reveal" });
       })
       .catch((e) => setError(e.message))
       .finally(() => setReady(true));
@@ -67,6 +69,16 @@ export default function HomeGame({
             : "loss",
       );
   }, [game?.done, game?.roundId]);
+  function choosePacks() {
+    setError("");
+    setPacks(["", ""]);
+    setChoosingPacks(true);
+  }
+  function closePackPicker() {
+    if (pending.current) return;
+    setChoosingPacks(false);
+    setError("");
+  }
   async function act(input: any) {
     if (pending.current) return;
     pending.current = true;
@@ -83,6 +95,7 @@ export default function HomeGame({
       setGame(d);
       setSelected(d?.cards?.[0] ?? null);
       setPicked("");
+      if (input.action === "deal") setChoosingPacks(false);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -106,7 +119,7 @@ export default function HomeGame({
     <main
       className={
         game
-          ? `game-screen two-card-game ${game.done ? "round-result-mode" : ""}`
+          ? `game-screen two-card-game donald-game ${game.done ? "round-result-mode" : ""}`
           : "home-screen new-home"
       }
     >
@@ -123,7 +136,7 @@ export default function HomeGame({
             </span>
             <span>
               <strong>{tally.losses}</strong>
-              <small>Computer</small>
+              <small>The Donald</small>
             </span>
             <span>
               <strong>{tally.draws}</strong>
@@ -148,8 +161,8 @@ export default function HomeGame({
             <p>Draw two cards. Choose your strongest challenge.</p>
           </div>
           <div className="opponent-options" aria-label="Choose opponent">
-            <button aria-pressed={true} type="button">
-              Play computer
+            <button type="button" disabled={busy || !ready} onClick={choosePacks}>
+              Challenge The Donald
             </button>
             {challenges && (
               <Link className="button-link secondary" href="/challenges/new">
@@ -158,32 +171,7 @@ export default function HomeGame({
               </Link>
             )}
           </div>
-          <PackPicker value={packs} onChange={setPacks} />
           <section className="home-deal">
-            <div className="deal-toggle">
-              <button
-                className={mode === "first" ? "" : "secondary"}
-                aria-pressed={mode === "first"}
-                onClick={() => setMode("first")}
-              >
-                Take the deal<small>You choose the sin</small>
-              </button>
-              <button
-                className={mode === "second" ? "" : "secondary"}
-                aria-pressed={mode === "second"}
-                onClick={() => setMode("second")}
-              >
-                Let computer deal<small>Guess its hidden sin</small>
-              </button>
-            </div>
-            <button
-              className="deal-hand"
-              disabled={busy || !ready}
-              onClick={() => act({ action: "deal", mode, packs })}
-            >
-              Deal my two cards
-              <ArrowRight size={18} />
-            </button>
             {challenges && (
               <Link className="text-link" href="/challenges">
                 My challenges
@@ -193,109 +181,69 @@ export default function HomeGame({
         </>
       ) : (
         <>
-          {!game.done && (
-            <div className="turn-banner" aria-live="polite">
-              {game.done ? (
+          {!game.done && !game.committed && (
+            <>
+              {game.opponentFront && (
                 <>
-                  <strong>{game.result.outcome}</strong>
-                  <span>
-                    {game.result.category}: {game.result.yours}–
-                    {game.result.theirs}
-                  </span>
-                </>
-              ) : game.committed ? (
-                <>
-                  <strong>The cards are locked.</strong>
-                  <span>Reveal the sin and see who wins.</span>
-                </>
-              ) : (
-                <>
-                  <strong>
-                    {game.mode === "first"
-                      ? "You have the deal"
-                      : "Computer has the deal"}
-                  </strong>
-                  <span>
-                    {game.mode === "first"
-                      ? "Choose one card and a sin."
-                      : "Read its quote. Which sin has it chosen?"}
-                  </span>
+                  <OpponentCard
+                    card={game.opponentFront}
+                    name="The Donald"
+                    owner="computer"
+                  />
+                  <ul className="hidden-sins" aria-label="The Donald’s hidden sin scores">
+                    {game.categories.map((sin: string) => (
+                      <li key={sin}><SinBadge name={sin} hiddenScore /></li>
+                    ))}
+                  </ul>
                 </>
               )}
-            </div>
-          )}
-          {game.mode === "second" && !game.committed && game.opponentFront && (
-            <OpponentCard
-              card={game.opponentFront}
-              name="Computer"
-              owner="computer"
-            />
+              <div className="turn-banner">
+                <strong>{game.mode === "first" ? "Choose a card and a sin" : "Choose your card"}</strong>
+                {game.mode !== "first" && <span>The Donald’s chosen sin decides the winner.</span>}
+              </div>
+            </>
           )}
           {game.done ? (
             <RoundResult
               yours={game.played}
               theirs={game.opponent}
-              opponent="Computer"
+              opponent="The Donald"
+              categories={game.categories}
               opponentOwner="computer"
               result={result!}
             />
-          ) : (
+          ) : !game.committed && (
             <CardHand
-              overlap={game.committed}
-              owners={game.committed ? ["you", "computer"] : undefined}
-              key={game.roundId + ":" + game.committed + ":" + game.done}
-              cards={
-                game.committed
-                  ? [game.played, game.opponent || game.opponentFront]
-                  : game.cards
-              }
+              key={game.roundId}
+              cards={game.cards}
               categories={game.categories}
               disabled={busy}
-              onActive={(c) => {
-                setSelected(c);
+              onActive={(card) => {
+                setSelected(card);
                 setPicked("");
               }}
-              onPick={
-                !game.committed && game.mode === "first" ? setPicked : undefined
-              }
+              onPick={game.mode === "first" ? setPicked : undefined}
               picked={picked}
-              heading={
-                !game.committed && game.mode === "first"
-                  ? "Choose your sin"
-                  : "Sins & scores"
-              }
-              result={result}
-              tags={game.committed ? ["Your card", "Computer"] : undefined}
+              heading={game.mode === "first" ? "Choose your sin" : "Sins & scores"}
             />
           )}
           <div className="bottom-actions primary-actions">
             {game.done ? (
-              <>
-                <button
-                  onClick={() => act({ action: "deal", mode: "first", packs })}
-                  disabled={busy}
-                >
-                  <RotateCcw size={18} />
-                  Take the deal
-                </button>
-                <button
-                  className="secondary"
-                  onClick={() => act({ action: "deal", mode: "second", packs })}
-                  disabled={busy}
-                >
-                  Computer deals
-                </button>
-              </>
-            ) : game.committed ? (
-              <button onClick={() => act({ action: "reveal" })} disabled={busy}>
-                Reveal result
-                <ArrowRight size={18} />
+              <button onClick={choosePacks} disabled={busy}>
+                <RotateCcw size={18} />
+                Play again
               </button>
+            ) : game.committed ? (
+              error && (
+                <button onClick={() => act({ action: "reveal" })} disabled={busy}>
+                  Retry loading result
+                </button>
+              )
             ) : (
               <button
                 disabled={busy || (game.mode === "first" && !picked)}
                 onClick={() =>
-                  act({ action: "play", card: current.id, category: picked })
+                  act({ action: "play", card: current.id, category: picked, showResult: true })
                 }
               >
                 {game.mode === "first"
@@ -317,12 +265,32 @@ export default function HomeGame({
           </div>
         </>
       )}
-      {(busy || error) && (
+      {choosingPacks && (
+        <ReadingDialog
+          title="Can you beat the Donald?"
+          onClose={closePackPicker}
+        >
+          <p>Pick 2 cards from any 2 packs - play Donald against Donald or bring in help from other great quotes</p>
+          <PackPicker value={packs} onChange={setPacks} disabled={busy} />
+          <div className="home-deal">
+            <button
+              className="deal-hand"
+              disabled={busy || !packs.every(Boolean)}
+              onClick={() => act({ action: "deal", mode: "donald", packs })}
+            >
+              {busy ? "Dealing…" : "Deal my two cards"}
+              <ArrowRight size={18} />
+            </button>
+            {error && <div className="notice error" role="alert">{error}</div>}
+          </div>
+        </ReadingDialog>
+      )}
+      {!choosingPacks && (busy || error) && (
         <div
           className={"notice " + (error ? "error" : "")}
           role={error ? "alert" : "status"}
         >
-          {error || "Dealing…"}
+          {error || "Loading…" }
         </div>
       )}
       {celebration && <RoundCelebration outcome={celebration} />}
@@ -337,9 +305,9 @@ export default function HomeGame({
             for reading or Compare to see scores together.
           </p>
           <p>
-            The dealer chooses one card and a hidden sin. The responder sees the
-            dealer’s quote, draws two cards and chooses one. Higher score on the
-            dealer’s sin wins; equal scores draw.
+            The Donald plays one card and chooses a hidden sin. Read his quote
+            and choose one of your two cards. The higher score on his chosen sin
+            wins. Equal scores draw.
           </p>
           <p>
             Against friends, the first player to take the next deal chooses the
