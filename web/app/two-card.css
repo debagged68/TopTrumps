@@ -1203,3 +1203,70 @@
     font-size: 15px;
   }
 }
+
+.quote-face-scores {
+  display: none;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .game-screen.two-card-game {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .hand-view {
+    flex: none;
+  }
+
+  .hand-rail:not(.overlap-rail) {
+    flex: none;
+    align-items: stretch;
+  }
+
+  .hand-rail:not(.overlap-rail) .hand-page {
+    height: auto;
+  }
+
+  .hand-rail:not(.overlap-rail) .quote-front {
+    position: relative;
+    grid-template-rows: auto clamp(180px, 58vw, 254px) auto 1fr;
+    gap: 12px;
+    min-height: 100%;
+    padding: 10px 10px 26px;
+  }
+
+  .hand-page .portrait img {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .hand-rail:not(.overlap-rail) .quote-bubble .quote {
+    height: auto;
+    overflow: visible;
+    padding: 10px 12px;
+  }
+
+  .hand-rail:not(.overlap-rail) .quote-face-scores {
+    display: block;
+  }
+
+  .quote-face-scores h2 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+
+  .quote-face-scores .sin-rows {
+    grid-template-rows: repeat(3, minmax(44px, auto));
+  }
+
+  .hand-rail.overlap-rail {
+    height: 340px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .hand-page .portrait img {
+    object-fit: contain;
+    object-position: center;
+  }
+}
