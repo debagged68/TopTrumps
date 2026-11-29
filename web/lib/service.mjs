@@ -55,9 +55,11 @@ export async function transact(
         input.packs,
         current?.recentCards ?? [],
       );
-    } else if (input.action === "play")
+    } else if (input.action === "play") {
       round = commit(active.round, input.card, input.category);
-    else round = reveal(active.round);
+      if (input.showResult === true && round.stage === "committed")
+        round = reveal(round);
+    } else round = reveal(active.round);
     if (active && round === active.round) return view(round);
     // A new deal gets a fresh 24h window; play and reveal keep the round's original expiry.
     const recentCards =

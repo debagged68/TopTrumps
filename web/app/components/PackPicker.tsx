@@ -36,6 +36,8 @@ export default function PackPicker({
                 {!p.owned && <Lock className="pack-lock" size={20} />}
               </div>
               <strong>{p.name}</strong>
+              {p.subtitle && <p className="pack-subtitle">{p.subtitle}</p>}
+              <p className="pack-description">{p.blurb}</p>
               {p.owned ? (
                 <>
                   <small>
