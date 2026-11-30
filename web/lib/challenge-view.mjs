@@ -1,6 +1,6 @@
 // Role-aware projections implementing the disclosure matrix in docs/ASYNC_CHALLENGES.md §5.
 // Every response is built from an explicit allowlist; never spread a stored record.
-import { playerView, quoteFront } from "./game.mjs";
+import { playerView, hiddenFront } from "./game.mjs";
 import { effectiveState, roleOf } from "./challenge-state.mjs";
 import { outcomeFor } from "./challenge-rules.mjs";
 
@@ -58,9 +58,9 @@ export function projectChallenge(record, role, now) {
   // The sender knows the sin they chose; the recipient sees the quote front but no sin or score hints.
   if (role === "sender" && record.chosen) view.chosen = record.chosen;
   if (role === "recipient" && record.chosen)
-    view.opponentFront = quoteFront(record.senderCard);
+    view.opponentFront = hiddenFront(record.senderCard);
   if (state === "responded") {
-    view.opponentFront = quoteFront(other);
+    view.opponentFront = hiddenFront(other);
     if (revealedAt(record, role)) {
       const yours =
         role === "sender"

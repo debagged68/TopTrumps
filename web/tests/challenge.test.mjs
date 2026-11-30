@@ -217,3 +217,12 @@ test('legacy one-card challenges can still respond and reveal without a redraw',
  const v=projectChallenge(S.reveal(r,'B',T0+5),'recipient',T0+5);
  assert.equal(v.card.id,original);assert.equal(v.cards.length,1);assert(v.result);
 });
+
+test('a challenge opponent front never carries context before the reveal', () => {
+  const r = responded();
+  const withContext = { ...r, senderCard: { ...r.senderCard, context: 'Wrath: explains the score.' }, recipientCard: { ...r.recipientCard, context: 'Pride: explains the score.' } };
+  for (const role of ['sender', 'recipient']) {
+    const v = projectChallenge(withContext, role, T0 + 4);
+    assert(!('context' in v.opponentFront), `${role} must not see the other card's context early`);
+  }
+});

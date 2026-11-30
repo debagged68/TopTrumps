@@ -20,6 +20,16 @@ export function quoteFront(card) {
     ...(card.context ? { context: card.context } : {}),
   };
 }
+// The other player's card before the reveal: quote, speaker and label only. Context can explain
+// the sin scores, so it stays hidden until the result is revealed (full card in `opponent`).
+export function hiddenFront(card) {
+  return {
+    id: card.id,
+    label: card.label,
+    front: card.front,
+    speaker: card.speaker,
+  };
+}
 export function snapshot(card) {
   return {
     ...quoteFront(card),
@@ -219,9 +229,9 @@ export function view(round) {
     rulesVersion: round.rulesVersion,
   };
   if (round.mode !== "first")
-    response.opponentFront = quoteFront(round.opponent);
+    response.opponentFront = hiddenFront(round.opponent);
   if (committed) {
-    response.opponentFront = quoteFront(round.opponent);
+    response.opponentFront = hiddenFront(round.opponent);
     response.playedCardId = round.result.card;
     response.played = playerView(
       round.cards.find((c) => c.id === round.result.card),

@@ -140,7 +140,10 @@ test('account flags: Pack is always YES, Person is YES only after buying', async
   assert.equal(anon.account, null);
   const signed = await acct.signUp(w.ctx, null, { username: 'Ann.B', password: 'a' });
   let me = await acct.me(w.ctx, signed.issuedCredential);
-  assert.deepEqual(me, { account: { username: 'Ann.B' }, access: { packs: true, person: false }, payments: false });
+  // `payments` mirrors TOPTRUMPS_PAYMENTS, which the deploy build sets, so it is not asserted here.
+  assert.deepEqual(me.account, { username: 'Ann.B' });
+  assert.deepEqual(me.access, { packs: true, person: false });
+  assert.equal(typeof me.payments, 'boolean');
   const guestId = (await authenticate(w.ctx, signed.issuedCredential)).guestId;
   const body = event({}, { metadata: { product: 'person', guestId } });
   await pay.handleWebhook(w.ctx, body, sign(body, T0), WHSEC);

@@ -175,3 +175,19 @@ test('Challenge The Donald deals one Donald opponent and returns both score sets
     assert.deepEqual(await transact(store, game, id, play), result);
   }
 });
+
+test('the opponent front never carries context before the reveal, but the revealed card does', () => {
+  const game = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
+  // Give every card context, so whichever card the computer draws must have it stripped.
+  const all = { ...game, cards: game.cards.map(c => ({ ...c, context: c.context ?? 'Explains the scores.' })) };
+  for (const mode of ['donald', 'second', 'first']) {
+    const round = deal(all, mode, undefined, ['donald', 'westminster']);
+    const before = view(round);
+    if (before.opponentFront) assert.deepEqual(Object.keys(before.opponentFront).sort(), ['front', 'id', 'label', 'speaker']);
+    const played = commit(round, round.cards[0].id, mode === 'first' ? 'Pride' : undefined);
+    assert(!('context' in view(played).opponentFront), `${mode}: no context after play, before reveal`);
+    const after = view(reveal(played));
+    assert.equal(after.opponent.context, round.opponent.context, `${mode}: context returns on reveal`);
+    assert(after.cards.every(c => 'context' in c), 'your own cards keep their context');
+  }
+});
