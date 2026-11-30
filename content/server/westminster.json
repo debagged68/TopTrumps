@@ -3,7 +3,7 @@
   "deck": {
     "slug": "westminster",
     "name": "The Westminster Pack",
-    "document_version": "0.5"
+    "document_version": "0.6"
   },
   "publication_status": "draft",
   "cards": [
@@ -479,6 +479,31 @@
         "Envy": 5,
         "Wrath": 5,
         "Stupidity": 29
+      }
+    },
+    {
+      "id": "westminster-20",
+      "n": 20,
+      "label": "Westminster #20",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "Madam, if I were your husband, I'd drink it.",
+      "speaker": "Attributed to Winston Churchill",
+      "attributionUnverified": true,
+      "setting": "Reported exchange with Lady Astor. Date and venue unconfirmed.",
+      "description": "In the popular account, Nancy Astor says she would poison his tea if she were his wife. The retort turns her insult back on her. Similar versions circulated before the exchange was attributed to Churchill.",
+      "sources": [
+        {
+          "url": "https://quoteinvestigator.com/2014/08/27/drink-it/"
+        }
+      ],
+      "scores": {
+        "Pride": 77,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 94,
+        "Stupidity": 10
       }
     }
   ]
