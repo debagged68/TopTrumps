@@ -1389,3 +1389,19 @@
 .recovery-code p { margin: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .recovery-code code { font: 700 20px ui-monospace, Menlo, monospace; letter-spacing: 1px; color: var(--gold); overflow-wrap: anywhere; user-select: all; }
 .recovery-code .account-actions button { min-height: 40px; padding: 8px 14px; font-size: 15px; }
+.header-actions { display: flex; align-items: center; gap: 4px; }
+.account-logout { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; background: transparent; color: #fff8e9; border: 1px solid #617b83; border-radius: 999px; font: 600 13px Arial, sans-serif; }
+.account-logout:hover { background: #244858; }
+.account-link { font-size: 14px; }
+/* Phone header: keep Home, My challenges and Log out on one line. */
+@media (max-width: 520px) {
+  .challenge-page header { gap: 6px; flex-wrap: nowrap; }
+  .challenge-page .brand { font-size: 13px; letter-spacing: 0.3px; min-width: 0; gap: 5px; }
+  .challenge-page .brand span { white-space: nowrap; }
+  .challenge-page .header-links { min-width: 0; }
+  .challenge-page .brand svg { width: 20px; height: 20px; min-width: 20px; flex-shrink: 0; }
+  .challenge-page .header-links { gap: 8px; flex-shrink: 0; }
+  .challenge-page .header-link { font-size: 13px; white-space: nowrap; }
+  .challenge-page .account-logout { padding: 5px 9px; font-size: 12px; min-height: 32px; }
+  .challenge-page .account-logout span { display: none; }
+}

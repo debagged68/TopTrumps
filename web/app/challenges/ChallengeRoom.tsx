@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import CardHand, { OpponentCard } from "../components/CardHand";
 import PackPicker from "../components/PackPicker";
+import AccountMenu from "../components/AccountMenu";
 import CardKey from "../components/CardKey";
 import RoundResult from "../components/RoundResult";
 import RoundCelebration from "../components/RoundCelebration";
@@ -471,6 +472,7 @@ export function Header() {
         <Link className="header-link" href="/challenges">
           My challenges
         </Link>
+        <AccountMenu />
       </nav>
     </header>
   );

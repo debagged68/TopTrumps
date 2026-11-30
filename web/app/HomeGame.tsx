@@ -9,6 +9,7 @@ import RoundCelebration from "./components/RoundCelebration";
 import CardHand, { ReadingDialog } from "./components/CardHand";
 import PlayingCard from "./components/PlayingCard";
 import PackPicker from "./components/PackPicker";
+import AccountMenu from "./components/AccountMenu";
 const TALLY_KEY = "toptrumps-tally-v1";
 export default function HomeGame({
   challenges = false,
@@ -134,13 +135,16 @@ export default function HomeGame({
           <Crown />
           <span>Trump that Quote</span>
         </Link>
-        <button
-          className="help-button"
-          onClick={() => setHelp(true)}
-          aria-label="How to play"
-        >
-          ?
-        </button>
+        <div className="header-actions">
+          <AccountMenu />
+          <button
+            className="help-button"
+            onClick={() => setHelp(true)}
+            aria-label="How to play"
+          >
+            ?
+          </button>
+        </div>
       </header>
       {game && !choosingResponse && <CardKey />}
       {!game ? (
