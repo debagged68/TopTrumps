@@ -3,7 +3,7 @@
   "deck": {
     "slug": "unreality-tv",
     "name": "Un-Reality TV",
-    "document_version": "0.5"
+    "document_version": "0.6"
   },
   "publication_status": "playable",
   "cards": [
@@ -578,17 +578,24 @@
       "n": 25,
       "label": "Un-Reality TV #25",
       "packId": "unreality-tv",
-      "status": "hold",
-      "front": "Wait—Abraham Lincoln freed the slaves? I thought that was Martin Luther King.",
+      "status": "candidate",
+      "front": "There has to be an opening for the railroad at some point because somebody's driving the train. It's not electric like what we have now.",
       "speaker": "Porsha Williams",
-      "setting": "The Real Housewives of Atlanta",
-      "description": "User-supplied quote. Exact wording, attribution and whether it aired in the same episode are unverified. During a 2013 cast trip to Savannah, Williams mistook the Underground Railroad for an actual train.",
+      "setting": "The Real Housewives of Atlanta, Savannah cast trip (2013)",
+      "description": "During a tour in Savannah, Williams took the name Underground Railroad literally. She thought an actual train ran underground and wondered where it entered the tunnel. The Underground Railroad was a network of routes and safe houses that helped enslaved people escape.",
       "sources": [
         {
-          "url": "https://www.goodhousekeeping.com/entertainment/a71039058/porsha-williams-is-backand-bringing-the-drama-the-laughs-and-a-few-regrets-exclusive/",
-          "role": "Confirms the Savannah scene only"
+          "url": "https://www.eonline.com/news/493443/real-housewives-of-atlanta-s-porsha-stewart-thought-the-underground-railroad-was-a-real-train-watch-now"
         }
-      ]
+      ],
+      "scores": {
+        "Pride": 15,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 96
+      }
     },
     {
       "id": "unreality-tv-26",

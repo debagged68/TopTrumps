@@ -96,6 +96,9 @@ test('Un-Reality TV can fill either or both pack slots and complete a computer r
   const essexCard = game.cards.find(card => card.id === 'unreality-tv-23');
   assert.equal(essexCard?.front, 'Is Essex a continent?');
   assert.equal(essexCard.status, 'candidate');
+  const railroadCard = game.cards.find(card => card.id === 'unreality-tv-25');
+  assert.equal(railroadCard?.status, 'candidate');
+  assert.match(railroadCard.context, /actual train ran underground/);
   assert(!game.cards.some(card => card.id === 'unreality-tv-24'));
 });
 
