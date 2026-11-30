@@ -1386,6 +1386,18 @@
   font-size: 27px;
 }
 
+.team-deck {
+  border-top: 1px solid #617b83;
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+.team-deck h3 {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 20px;
+}
+
 .team-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1417,11 +1429,6 @@
 
 .team-grid strong {
   font-size: 14px;
-}
-
-.team-grid span {
-  color: var(--muted);
-  font-size: 12px;
 }
 
 @media (min-width: 650px) {
