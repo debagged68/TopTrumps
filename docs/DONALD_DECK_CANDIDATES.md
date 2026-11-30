@@ -1,6 +1,6 @@
 # The Donald Deck — Six-Category Candidate Cards
 
-Version 0.20 · 2 November 2026 · Editorial working draft, not publication-ready.
+Version 0.21 · 2 November 2026 · Editorial working draft, not publication-ready.
 
 ## Current category decision
 
@@ -26,58 +26,60 @@ Individual source records now accompany all 48 candidates. Sources range from or
 - Card 19 is disputed/reported and remains HOLD. Its scores are hypothetical and excluded from balancing summaries. Other cards remain editorial candidates until original wording, attribution, context and rights checks are complete.
 - Neutral fronts: Donald #01, etc. Explanations and category emphasis are reveal-only, to avoid hinting at the answer.
 
+See the [score balance review](SCORE_BALANCE.md) for the current distributions, matchup audit and reasons for each revised score.
+
 ## Score matrix
 
 | Card | Pride | Greed | Lust | Envy | Wrath | Stupidity |
 |---|---:|---:|---:|---:|---:|---:|
 | Donald #01 | 65 | 8 | 30 | 25 | 82 | 90 |
-| Donald #02 | 55 | 5 | 25 | 20 | 97 | 65 |
+| Donald #02 | 55 | 5 | 25 | 20 | 93 | 65 |
 | Donald #03 | 80 | 35 | 97 | 8 | 15 | 58 |
-| Donald #04 | 92 | 60 | 72 | 8 | 35 | 45 |
-| Donald #05 | 50 | 5 | 15 | 10 | 95 | 85 |
-| Donald #06 | 98 | 10 | 88 | 15 | 5 | 75 |
-| Donald #07 | 94 | 78 | 20 | 10 | 5 | 35 |
-| Donald #08 | 35 | 8 | 5 | 5 | 25 | 94 |
+| Donald #04 | 88 | 60 | 72 | 8 | 35 | 45 |
+| Donald #05 | 50 | 5 | 15 | 10 | 94 | 85 |
+| Donald #06 | 94 | 10 | 88 | 15 | 5 | 75 |
+| Donald #07 | 90 | 78 | 20 | 10 | 5 | 35 |
+| Donald #08 | 35 | 8 | 5 | 5 | 25 | 90 |
 | Donald #09 | 45 | 5 | 95 | 5 | 5 | 70 |
-| Donald #10 | 97 | 5 | 82 | 15 | 15 | 50 |
+| Donald #10 | 93 | 5 | 82 | 15 | 15 | 50 |
 | Donald #11 | 65 | 99 | 35 | 15 | 5 | 60 |
 | Donald #12 | 35 | 5 | 5 | 5 | 15 | 25 |
 | Donald #13 | 40 | 5 | 5 | 5 | 5 | 48 |
-| Donald #14 | 55 | 45 | 15 | 10 | 5 | 30 |
+| Donald #14 | 64 | 45 | 15 | 10 | 5 | 30 |
 | Donald #15 | 78 | 90 | 15 | 5 | 5 | 55 |
 | Donald #16 | 60 | 30 | 15 | 25 | 75 | 97 |
 | Donald #17 | 50 | 10 | 5 | 15 | 25 | 20 |
 | Donald #18 | 50 | 5 | 35 | 5 | 62 | 48 |
 | Donald #19 (HOLD) | 45 | 20 | 65 | 5 | 80 | 90 |
-| Donald #20 | 85 | 5 | 96 | 5 | 5 | 62 |
-| Donald #21 | 78 | 5 | 25 | 20 | 91 | 55 |
+| Donald #20 | 85 | 5 | 89 | 5 | 5 | 62 |
+| Donald #21 | 78 | 5 | 25 | 20 | 88 | 55 |
 | Donald #22 | 30 | 5 | 65 | 5 | 84 | 45 |
 | Donald #23 | 55 | 5 | 25 | 15 | 94 | 95 |
 | Donald #24 | 20 | 5 | 12 | 5 | 5 | 83 |
-| Donald #25 | 40 | 5 | 5 | 5 | 50 | 74 |
-| Donald #26 | 96 | 65 | 94 | 10 | 5 | 35 |
+| Donald #25 | 40 | 5 | 5 | 5 | 50 | 81 |
+| Donald #26 | 93 | 65 | 94 | 10 | 5 | 35 |
 | Donald #27 (HOLD; paired) | 85 | 10 | 60 | 5 | 88 | 55 |
-| Donald #28 | 98 | 10 | 20 | 5 | 55 | 65 |
+| Donald #28 | 93 | 10 | 20 | 5 | 55 | 65 |
 | Donald #29 | 82 | 94 | 45 | 5 | 5 | 15 |
 | Donald #30 | 75 | 15 | 65 | 5 | 99 | 55 |
-| Donald #31 | 94 | 20 | 25 | 5 | 40 | 50 |
+| Donald #31 | 92 | 20 | 25 | 5 | 40 | 50 |
 | Donald #32 | 95 | 25 | 99 | 5 | 55 | 70 |
 | Donald #33 | 70 | 15 | 85 | 20 | 5 | 15 |
-| Donald #34 | 55 | 5 | 20 | 5 | 65 | 40 |
-| Donald #35 | 99 | 5 | 12 | 8 | 66 | 48 |
+| Donald #34 | 69 | 5 | 20 | 5 | 65 | 40 |
+| Donald #35 | 98 | 5 | 12 | 8 | 66 | 48 |
 | Donald #36 (HOLD) | 90 | 5 | 18 | 5 | 5 | 62 |
 | Donald #37 | 25 | 8 | 10 | 5 | 35 | 72 |
-| Donald #38 | 85 | 5 | 35 | 10 | 96 | 40 |
+| Donald #38 | 85 | 5 | 35 | 10 | 95 | 40 |
 | Donald #39 | 60 | 5 | 20 | 8 | 95 | 32 |
 | Donald #40 (HOLD) | 78 | 5 | 72 | 10 | 35 | 85 |
 | Donald #41 (HOLD) | 60 | 5 | 30 | 5 | 98 | 40 |
 | Donald #42 (HOLD) | 40 | 5 | 30 | 5 | 99 | 50 |
-| Donald #43 | 99 | 5 | 20 | 5 | 20 | 45 |
+| Donald #43 | 95 | 5 | 20 | 5 | 20 | 45 |
 | Donald #44 (HOLD) | 30 | 5 | 25 | 5 | 88 | 40 |
-| Donald #45 | 70 | 5 | 55 | 10 | 68 | 35 |
+| Donald #45 | 76 | 5 | 55 | 10 | 68 | 35 |
 | Donald #46 | 60 | 5 | 35 | 5 | 45 | 72 |
 | Donald #47 | 62 | 5 | 38 | 8 | 90 | 30 |
-| Donald #48 | 72 | 5 | 20 | 74 | 58 | 45 |
+| Donald #48 | 72 | 5 | 20 | 80 | 58 | 45 |
 
 ## Card fronts and reveal notes
 
@@ -108,7 +110,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 
 > Ariana Huffington is unattractive, both inside and out. I fully understand why her former husband left her for a man—he made a good decision.
 
-**Hidden scores:** Pride 55 · Greed 5 · Lust 25 · Envy 20 · Wrath 97 · Stupidity 65
+**Hidden scores:** Pride 55 · Greed 5 · Lust 25 · Envy 20 · Wrath 93 · Stupidity 65
 
 **Reveal overlaps:**
 
@@ -150,7 +152,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 
 > I will build a great, great wall on our southern border, and I will have Mexico pay for that wall. Mark my words.
 
-**Hidden scores:** Pride 92 · Greed 60 · Lust 72 · Envy 8 · Wrath 35 · Stupidity 45
+**Hidden scores:** Pride 88 · Greed 60 · Lust 72 · Envy 8 · Wrath 35 · Stupidity 45
 
 **Reveal overlaps:**
 
@@ -171,7 +173,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 
 > They’re bringing drugs. They’re bringing crime. They’re rapists. And some, I assume, are good people.
 
-**Hidden scores:** Pride 50 · Greed 5 · Lust 15 · Envy 10 · Wrath 95 · Stupidity 85
+**Hidden scores:** Pride 50 · Greed 5 · Lust 15 · Envy 10 · Wrath 94 · Stupidity 85
 
 **Reveal overlaps:**
 
@@ -192,7 +194,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 
 > All of the women on The Apprentice flirted with me—consciously or unconsciously. That’s to be expected.
 
-**Hidden scores:** Pride 98 · Greed 10 · Lust 88 · Envy 15 · Wrath 5 · Stupidity 75
+**Hidden scores:** Pride 94 · Greed 10 · Lust 88 · Envy 15 · Wrath 5 · Stupidity 75
 
 **Reveal overlaps:**
 
@@ -213,7 +215,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 
 > The beauty of me is that I’m very rich.
 
-**Hidden scores:** Pride 94 · Greed 78 · Lust 20 · Envy 10 · Wrath 5 · Stupidity 35
+**Hidden scores:** Pride 90 · Greed 78 · Lust 20 · Envy 10 · Wrath 5 · Stupidity 35
 
 **Reveal overlaps:**
 
@@ -234,7 +236,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 
 > It’s freezing and snowing in New York—we need global warming!
 
-**Hidden scores:** Pride 35 · Greed 8 · Lust 5 · Envy 5 · Wrath 25 · Stupidity 94
+**Hidden scores:** Pride 35 · Greed 8 · Lust 5 · Envy 5 · Wrath 25 · Stupidity 90
 
 **Reveal overlaps:**
 
@@ -276,7 +278,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 
 > My fingers are long and beautiful, as, it has been well documented, are various other parts of my body.
 
-**Hidden scores:** Pride 97 · Greed 5 · Lust 82 · Envy 15 · Wrath 15 · Stupidity 50
+**Hidden scores:** Pride 93 · Greed 5 · Lust 82 · Envy 15 · Wrath 15 · Stupidity 50
 
 **Reveal overlaps:**
 
@@ -360,7 +362,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 
 > Let people work hard and aspire to some day be able to play golf.
 
-**Hidden scores:** Pride 55 · Greed 45 · Lust 15 · Envy 10 · Wrath 5 · Stupidity 30
+**Hidden scores:** Pride 64 · Greed 45 · Lust 15 · Envy 10 · Wrath 5 · Stupidity 30
 
 **Reveal overlaps:**
 
@@ -486,7 +488,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 
 > With the proper woman, you don’t need Viagra.
 
-**Hidden scores:** Pride 85 · Greed 5 · Lust 96 · Envy 5 · Wrath 5 · Stupidity 62
+**Hidden scores:** Pride 85 · Greed 5 · Lust 89 · Envy 5 · Wrath 5 · Stupidity 62
 
 **Reveal overlaps:**
 
@@ -507,7 +509,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 
 > How stupid are the people of Iowa?
 
-**Hidden scores:** Pride 78 · Greed 5 · Lust 25 · Envy 20 · Wrath 91 · Stupidity 55
+**Hidden scores:** Pride 78 · Greed 5 · Lust 25 · Envy 20 · Wrath 88 · Stupidity 55
 
 **Reveal overlaps:**
 
@@ -591,7 +593,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 
 > I have never seen a thin person drinking Diet Coke.
 
-**Hidden scores:** Pride 40 · Greed 5 · Lust 5 · Envy 5 · Wrath 50 · Stupidity 74
+**Hidden scores:** Pride 40 · Greed 5 · Lust 5 · Envy 5 · Wrath 50 · Stupidity 81
 
 **Reveal overlaps:**
 
@@ -612,7 +614,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 
 > Oftentimes when I was sleeping with one of the top women in the world I would say to myself, thinking about me as a boy from Queens, ‘Can you believe what I am getting?’
 
-**Hidden scores:** Pride 96 · Greed 65 · Lust 94 · Envy 10 · Wrath 5 · Stupidity 35
+**Hidden scores:** Pride 93 · Greed 65 · Lust 94 · Envy 10 · Wrath 5 · Stupidity 35
 
 **Reveal overlaps:**
 
@@ -677,7 +679,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 
 > Show me someone without an ego, and I’ll show you a loser.
 
-**Hidden scores:** Pride 98 · Greed 10 · Lust 20 · Envy 5 · Wrath 55 · Stupidity 65
+**Hidden scores:** Pride 93 · Greed 10 · Lust 20 · Envy 5 · Wrath 55 · Stupidity 65
 
 **Reveal overlaps:**
 
@@ -769,7 +771,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 *Donald Trump, Trump: Surviving at the Top (1990).*
 
-**Hidden scores:** Pride 94 · Greed 20 · Lust 25 · Envy 5 · Wrath 40 · Stupidity 50
+**Hidden scores:** Pride 92 · Greed 20 · Lust 25 · Envy 5 · Wrath 40 · Stupidity 50
 
 **Reveal overlaps:**
 
@@ -853,12 +855,12 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 *Donald Trump, interview reported by David Segal, Washington Post, republished in The Spokesman-Review, 23 September 2004.*
 
-**Hidden scores:** Pride 55 · Greed 5 · Lust 20 · Envy 5 · Wrath 65 · Stupidity 40
+**Hidden scores:** Pride 69 · Greed 5 · Lust 20 · Envy 5 · Wrath 65 · Stupidity 40
 
 **Reveal overlaps:**
 
-- Wrath: the final sentence dismisses an entire country apart from one custom; contempt is the strongest satirical reading, though no revenge or threat is expressed.
-- Pride: enjoying a bow can suggest pleasure in deference, but the actual interview explains bowing as a no-contact substitute for a handshake. That context limits this score.
+- Wrath: the final sentence dismisses an entire country apart from one custom; contempt is a strong secondary reading, though no revenge or threat is expressed.
+- Pride: the opening request foregrounds status and deference. The interview also explains bowing as a no-contact substitute for a handshake, which limits the score.
 - Stupidity: the sweeping only-one-good-thing judgment supplies a weak overgeneralisation reading, tempered by possible humorous exaggeration. Preferring bowing for hygiene is not itself foolish.
 - Lust stays low: a bow does not establish a desire to dominate; Greed and Envy have no meaningful support in this excerpt.
 
@@ -879,7 +881,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 *Donald Trump, post on Twitter/X (user-supplied attribution; dated and sourced below as a lead).*
 
-**Hidden scores:** Pride 99 · Greed 5 · Lust 12 · Envy 8 · Wrath 66 · Stupidity 48
+**Hidden scores:** Pride 98 · Greed 5 · Lust 12 · Envy 8 · Wrath 66 · Stupidity 48
 
 **Reveal overlaps:**
 
@@ -957,7 +959,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 *Donald Trump, post on Twitter/X (user-supplied attribution).*
 
-**Hidden scores:** Pride 85 · Greed 5 · Lust 35 · Envy 10 · Wrath 96 · Stupidity 40
+**Hidden scores:** Pride 85 · Greed 5 · Lust 35 · Envy 10 · Wrath 95 · Stupidity 40
 
 **Reveal overlaps:**
 
@@ -1092,7 +1094,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 *Donald Trump, post on Twitter/X (user-supplied attribution).*
 
-**Hidden scores:** Pride 99 · Greed 5 · Lust 20 · Envy 5 · Wrath 20 · Stupidity 45
+**Hidden scores:** Pride 95 · Greed 5 · Lust 20 · Envy 5 · Wrath 20 · Stupidity 45
 
 **Reveal overlaps:**
 
@@ -1146,7 +1148,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 *Donald Trump, post on Twitter/X (user-supplied attribution). The supplied text ended with the note “regarding NK Leader”; that is treated as the submitter’s context note identifying the nickname’s target, not as part of the quotation. The ellipsis indicates the post continues.*
 
-**Hidden scores:** Pride 70 · Greed 5 · Lust 55 · Envy 10 · Wrath 68 · Stupidity 35
+**Hidden scores:** Pride 76 · Greed 5 · Lust 55 · Envy 10 · Wrath 68 · Stupidity 35
 
 **Reveal overlaps:**
 
@@ -1229,7 +1231,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 *Attributed to Donald Trump (user-supplied). The supplied text was “‘I didn’t get the Nobel Prize,’ he said, per the New York Times. ‘So I don’t want anybody from Norway. I don’t want anything to do with Norway.’” The words “he said, per the New York Times” are treated as the submitter’s attribution note, not part of the quotation, and the speaker is assumed to be Trump because the card sits in this deck. The two quoted sentences are joined here and the sentence break after “Prize” is normalised; confirm against the report.*
 
-**Hidden scores:** Pride 72 · Greed 5 · Lust 20 · Envy 74 · Wrath 58 · Stupidity 45
+**Hidden scores:** Pride 72 · Greed 5 · Lust 20 · Envy 80 · Wrath 58 · Stupidity 45
 
 **Reveal overlaps:**
 

@@ -3,7 +3,7 @@
   "deck": {
     "slug": "westminster",
     "name": "The Westminster Pack",
-    "document_version": "0.3"
+    "document_version": "0.4"
   },
   "publication_status": "draft",
   "cards": [
@@ -27,7 +27,7 @@
         "Greed": 5,
         "Lust": 5,
         "Envy": 8,
-        "Wrath": 75,
+        "Wrath": 85,
         "Stupidity": 48
       }
     },
@@ -51,7 +51,7 @@
         "Greed": 5,
         "Lust": 5,
         "Envy": 12,
-        "Wrath": 82,
+        "Wrath": 90,
         "Stupidity": 62
       }
     },
@@ -75,7 +75,7 @@
         "Greed": 5,
         "Lust": 5,
         "Envy": 10,
-        "Wrath": 71,
+        "Wrath": 80,
         "Stupidity": 63
       }
     },
@@ -98,7 +98,7 @@
         }
       ],
       "scores": {
-        "Pride": 81,
+        "Pride": 85,
         "Greed": 5,
         "Lust": 5,
         "Envy": 10,
@@ -126,7 +126,7 @@
         "Greed": 5,
         "Lust": 12,
         "Envy": 14,
-        "Wrath": 94,
+        "Wrath": 97,
         "Stupidity": 53
       }
     },
@@ -153,7 +153,7 @@
         "Greed": 5,
         "Lust": 5,
         "Envy": 7,
-        "Wrath": 80,
+        "Wrath": 87,
         "Stupidity": 38
       }
     },
@@ -173,7 +173,7 @@
         }
       ],
       "scores": {
-        "Pride": 88,
+        "Pride": 92,
         "Greed": 5,
         "Lust": 18,
         "Envy": 12,
@@ -197,7 +197,7 @@
         "Greed": 5,
         "Lust": 5,
         "Envy": 8,
-        "Wrath": 88,
+        "Wrath": 93,
         "Stupidity": 85
       },
       "attributionUnverified": true
@@ -222,7 +222,7 @@
         "Greed": 5,
         "Lust": 5,
         "Envy": 12,
-        "Wrath": 76,
+        "Wrath": 84,
         "Stupidity": 52
       }
     },
@@ -243,7 +243,7 @@
       ],
       "scores": {
         "Pride": 92,
-        "Greed": 85,
+        "Greed": 93,
         "Lust": 5,
         "Envy": 5,
         "Wrath": 37,
@@ -266,7 +266,7 @@
         }
       ],
       "scores": {
-        "Pride": 88,
+        "Pride": 95,
         "Greed": 60,
         "Lust": 75,
         "Envy": 12,
@@ -297,7 +297,7 @@
         "Greed": 5,
         "Lust": 5,
         "Envy": 9,
-        "Wrath": 76,
+        "Wrath": 90,
         "Stupidity": 88
       }
     }

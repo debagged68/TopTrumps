@@ -3,7 +3,7 @@
   "deck": {
     "slug": "unreality-tv",
     "name": "Un-Reality TV",
-    "document_version": "0.2"
+    "document_version": "0.3"
   },
   "publication_status": "playable",
   "cards": [
@@ -28,7 +28,7 @@
         "Lust": 8,
         "Envy": 6,
         "Wrath": 8,
-        "Stupidity": 89
+        "Stupidity": 94
       }
     },
     {
@@ -52,7 +52,7 @@
         "Lust": 8,
         "Envy": 7,
         "Wrath": 9,
-        "Stupidity": 86
+        "Stupidity": 90
       }
     },
     {
@@ -76,7 +76,7 @@
         "Lust": 6,
         "Envy": 5,
         "Wrath": 6,
-        "Stupidity": 90
+        "Stupidity": 93
       }
     },
     {
@@ -124,7 +124,7 @@
         "Lust": 5,
         "Envy": 5,
         "Wrath": 7,
-        "Stupidity": 93
+        "Stupidity": 96
       }
     },
     {
@@ -215,7 +215,7 @@
         }
       ],
       "scores": {
-        "Pride": 81,
+        "Pride": 89,
         "Greed": 28,
         "Lust": 40,
         "Envy": 8,
@@ -239,7 +239,7 @@
         }
       ],
       "scores": {
-        "Pride": 93,
+        "Pride": 96,
         "Greed": 61,
         "Lust": 43,
         "Envy": 12,
@@ -263,7 +263,7 @@
         }
       ],
       "scores": {
-        "Pride": 95,
+        "Pride": 97,
         "Greed": 35,
         "Lust": 61,
         "Envy": 16,
@@ -292,7 +292,7 @@
         "Lust": 8,
         "Envy": 5,
         "Wrath": 5,
-        "Stupidity": 91
+        "Stupidity": 94
       }
     },
     {
@@ -316,7 +316,7 @@
         "Lust": 5,
         "Envy": 5,
         "Wrath": 5,
-        "Stupidity": 96
+        "Stupidity": 98
       }
     },
     {
@@ -436,7 +436,7 @@
         "Lust": 16,
         "Envy": 5,
         "Wrath": 7,
-        "Stupidity": 94
+        "Stupidity": 96
       }
     },
     {
@@ -503,7 +503,7 @@
         }
       ],
       "scores": {
-        "Pride": 91,
+        "Pride": 94,
         "Greed": 12,
         "Lust": 25,
         "Envy": 17,
@@ -596,7 +596,7 @@
         "Greed": 17,
         "Lust": 53,
         "Envy": 15,
-        "Wrath": 88,
+        "Wrath": 91,
         "Stupidity": 75
       }
     },
@@ -669,7 +669,7 @@
         "Lust": 5,
         "Envy": 5,
         "Wrath": 5,
-        "Stupidity": 86
+        "Stupidity": 91
       }
     },
     {
@@ -693,7 +693,7 @@
         "Lust": 5,
         "Envy": 5,
         "Wrath": 5,
-        "Stupidity": 95
+        "Stupidity": 97
       }
     },
     {
@@ -717,7 +717,7 @@
         "Lust": 5,
         "Envy": 5,
         "Wrath": 5,
-        "Stupidity": 92
+        "Stupidity": 95
       }
     },
     {
