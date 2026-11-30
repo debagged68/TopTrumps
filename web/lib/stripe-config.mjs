@@ -14,6 +14,6 @@ export async function stripeSecrets(env = process.env) {
   } catch {
     return null;
   }
-  if (!/^sk_(test|live)_/.test(parsed?.secretKey ?? "") || !/^whsec_/.test(parsed?.webhookSecret ?? "")) return null;
+  if (!/^(sk|rk)_(test|live)_/.test(parsed?.secretKey ?? "") || !/^whsec_/.test(parsed?.webhookSecret ?? "")) return null;
   return { secretKey: parsed.secretKey, webhookSecret: parsed.webhookSecret };
 }
