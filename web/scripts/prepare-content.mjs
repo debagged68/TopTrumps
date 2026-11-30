@@ -1,5 +1,5 @@
 import { mkdir, copyFile, readFile, readdir, access, writeFile } from "node:fs/promises";
-import { PACKS } from "../lib/packs.mjs";
+import { cardArtwork, PACKS } from "../lib/packs.mjs";
 const root = new URL("../", import.meta.url);
 await mkdir(new URL("data/", root), { recursive: true });
 await mkdir(new URL("public/", root), { recursive: true });
@@ -56,4 +56,13 @@ for (const f of await readdir(packArt).catch(() => []))
   if (/\.(png|webp)$/.test(f))
     await copyFile(new URL(f, packArt), new URL("public/packs/" + f, root));
 for (const pack of PACKS) await access(new URL("public" + pack.art, root));
+await mkdir(new URL("public/portraits/", root), { recursive: true });
+const portraitPaths = new Set(cards.map((card) => cardArtwork(card.id, card.speaker).src)
+  .filter((src) => src.startsWith("/portraits/")));
+for (const src of portraitPaths) {
+  await copyFile(
+    new URL(`../assets/artwork${src}`, root),
+    new URL(`public${src}`, root),
+  );
+}
 console.log("Prepared canonical card content and artwork.");

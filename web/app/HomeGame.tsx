@@ -6,7 +6,8 @@ import { emptyTally, parseTally, recordResult } from "../lib/tally.mjs";
 import CardKey from "./components/CardKey";
 import RoundResult from "./components/RoundResult";
 import RoundCelebration from "./components/RoundCelebration";
-import CardHand, { OpponentCard, ReadingDialog } from "./components/CardHand";
+import CardHand, { ReadingDialog } from "./components/CardHand";
+import PlayingCard from "./components/PlayingCard";
 import PackPicker from "./components/PackPicker";
 const TALLY_KEY = "toptrumps-tally-v1";
 export default function HomeGame({
@@ -23,6 +24,8 @@ export default function HomeGame({
     [selected, setSelected] = useState<any>(null),
     [picked, setPicked] = useState(""),
     [help, setHelp] = useState(false);
+  const [cardTab, setCardTab] = useState(0);
+  const [flipped, setFlipped] = useState(false);
   const [tally, setTally] = useState(emptyTally),
     [celebration, setCelebration] = useState<"win" | "loss" | "draw" | null>(
       null,
@@ -94,6 +97,8 @@ export default function HomeGame({
       setGame(d);
       setSelected(d?.cards?.[0] ?? null);
       setPicked("");
+      setCardTab(0);
+      setFlipped(false);
       if (input.action === "deal") setChoosingPacks(false);
     } catch (e) {
       setError((e as Error).message);
@@ -103,6 +108,15 @@ export default function HomeGame({
     }
   }
   const current = selected || game?.cards?.[0];
+  const choosingResponse = Boolean(game?.opponentFront && !game.committed && !game.done);
+  const showingOpponent = cardTab === 0;
+  const tabLabels = ["The Donald", ...(game?.cards ?? []).map((_: unknown, index: number) => `Card ${index + 1}`)];
+  const shownCard = showingOpponent ? game?.opponentFront : game?.cards[cardTab - 1];
+  function showCard(tab: number) {
+    if (tab === cardTab) return;
+    setCardTab(tab);
+    setFlipped(false);
+  }
   const result = game?.done
     ? {
         ...game.result,
@@ -118,7 +132,7 @@ export default function HomeGame({
     <main
       className={
         game
-          ? `game-screen two-card-game donald-game ${game.done ? "round-result-mode" : ""}`
+          ? `game-screen two-card-game donald-game ${game.done ? "round-result-mode" : ""} ${choosingResponse ? "response-game" : ""}`
           : "home-screen new-home"
       }
     >
@@ -151,7 +165,7 @@ export default function HomeGame({
           ?
         </button>
       </header>
-      {game && <CardKey />}
+      {game && !choosingResponse && <CardKey />}
       {!game ? (
         <>
           <div className="home-intro">
@@ -180,20 +194,10 @@ export default function HomeGame({
       ) : (
         <>
           {!game.done && !game.committed && (
-            <>
-              {game.opponentFront && (
-                <OpponentCard
-                  card={game.opponentFront}
-                  name="The Donald"
-                  owner="computer"
-                  categories={game.categories}
-                />
-              )}
-              <div className="turn-banner">
-                <strong>{game.mode === "first" ? "Choose a card and a sin" : "Choose your card"}</strong>
-                {game.mode !== "first" && <span>The Donald’s chosen sin decides the winner.</span>}
-              </div>
-            </>
+            <div className="turn-banner">
+              <strong>{game.mode === "first" ? "Choose a card and a sin" : "Choose your card"}</strong>
+              {game.mode !== "first" && <span>The Donald’s chosen sin decides the winner.</span>}
+            </div>
           )}
           {game.done ? (
             <RoundResult
@@ -204,6 +208,43 @@ export default function HomeGame({
               opponentOwner="computer"
               result={result!}
             />
+          ) : choosingResponse ? (
+            <section className="response-hand" aria-label="Cards in play">
+              <div
+                className="response-tabs"
+                role="group"
+                aria-label="Switch cards"
+                style={{ gridTemplateColumns: `repeat(${tabLabels.length}, minmax(0, 1fr))` }}
+              >
+                {tabLabels.map((label, tab) => (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-pressed={cardTab === tab}
+                    disabled={busy}
+                    onClick={() => showCard(tab)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <div className="hand-page response-card">
+                <PlayingCard
+                  key={cardTab}
+                  card={shownCard}
+                  owner={showingOpponent ? "computer" : "you"}
+                  tag={showingOpponent ? "The Donald’s card" : `Your card ${cardTab}`}
+                  categories={game.categories}
+                  flipped={flipped}
+                  onFlip={() => setFlipped((face) => !face)}
+                  hiddenScores={showingOpponent}
+                  heading={showingOpponent ? "Sins" : "Sins & scores"}
+                  subheading={showingOpponent ? "Scores revealed after you play" : undefined}
+                  disabled={busy}
+                />
+              </div>
+              <p className="response-flip-hint">{flipped ? "Tap card for quote" : "Tap card for sins"}</p>
+            </section>
           ) : !game.committed && (
             <CardHand
               key={game.roundId}
@@ -231,6 +272,18 @@ export default function HomeGame({
                   Retry loading result
                 </button>
               )
+            ) : choosingResponse ? (
+              <button
+                disabled={busy}
+                onClick={() =>
+                  showingOpponent
+                    ? showCard(1)
+                    : act({ action: "play", card: shownCard.id, showResult: true })
+                }
+              >
+                {showingOpponent ? "Choose my card" : `Play Card ${cardTab}`}
+                <ArrowRight size={18} />
+              </button>
             ) : (
               <button
                 disabled={busy || (game.mode === "first" && !picked)}

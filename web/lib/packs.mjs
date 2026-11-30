@@ -1,3 +1,5 @@
+import speakerPortraits from "./speaker-portraits.json" with { type: "json" };
+
 // Shared catalogue. Ownership stays server controlled until checkout is connected.
 export const PACKS = [
   {
@@ -42,10 +44,21 @@ export const PACKS = [
   },
 ];
 
-export function cardArtwork(id) {
+export function cardArtwork(id, speaker) {
+  const name = speaker?.replace(/^Attributed to /i, "").trim();
   const pack = PACKS.find(
     (pack) => pack.id !== "donald" && id?.startsWith(`${pack.id}-`),
   );
+  const portrait = name && Object.hasOwn(speakerPortraits, name)
+    ? speakerPortraits[name]
+    : undefined;
+  if (portrait) {
+    return {
+      src: `/portraits/${portrait}`,
+      alt: `Caricature of ${name}`,
+      type: "image/webp",
+    };
+  }
   return pack
     ? { src: pack.art, alt: `${pack.short} pack artwork`, type: "image/webp" }
     : { src: "/trump-art.png", alt: "Satirical portrait of Donald Trump", type: "image/png" };
