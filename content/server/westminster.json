@@ -3,7 +3,7 @@
   "deck": {
     "slug": "westminster",
     "name": "The Westminster Pack",
-    "document_version": "0.6"
+    "document_version": "0.7"
   },
   "publication_status": "draft",
   "cards": [
@@ -504,6 +504,30 @@
         "Envy": 5,
         "Wrath": 94,
         "Stupidity": 10
+      }
+    },
+    {
+      "id": "westminster-21",
+      "n": 21,
+      "label": "Westminster #21",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "You have the charisma of a damp rag and the appearance of a low-grade bank clerk.",
+      "speaker": "Nigel Farage",
+      "setting": "European Parliament, 24 February 2010",
+      "description": "Farage addressed European Council president Herman Van Rompuy, mocking his charisma and appearance.",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/world/2010/feb/25/nigel-farage-herman-van-rompuy-damp-rag"
+        }
+      ],
+      "scores": {
+        "Pride": 72,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 95,
+        "Stupidity": 14
       }
     }
   ]
