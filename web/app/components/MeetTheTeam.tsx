@@ -1,16 +1,26 @@
 import team from "../../data/team.json";
 import { PACKS } from "../../lib/packs";
 
+const donaldDeckIds = ["donald", "donald-extended"];
+const donaldDeckNames = PACKS.filter(({ id }) => donaldDeckIds.includes(id)).map(({ name }) => name);
+const sections = [
+  { title: "The Donald", packNames: donaldDeckNames },
+  ...PACKS.filter(({ id }) => !donaldDeckIds.includes(id)).map(({ name }) => ({
+    title: name,
+    packNames: [name],
+  })),
+];
+
 export default function MeetTheTeam() {
   return (
     <section className="meet-the-team" aria-label="Meet the Team">
       <h2>Meet the Team</h2>
-      {PACKS.map(({ id, name: deckName }) => {
-        const characters = team.filter(({ packs }) => packs.includes(deckName));
+      {sections.map(({ title, packNames }) => {
+        const characters = team.filter(({ packs }) => packNames.some((name) => packs.includes(name)));
         if (!characters.length) return null;
         return (
-          <div className="team-deck" key={id}>
-            <h3>{deckName}</h3>
+          <div className="team-deck" key={title}>
+            <h3>{title}</h3>
             <ul className="team-grid">
               {characters.map(({ name, portrait, quoteCount }) => (
                 <li key={name}>
