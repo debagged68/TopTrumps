@@ -66,9 +66,10 @@ for (const pack of PACKS) {
     const name = speakerName(card.speaker);
     if (!name) continue;
     if (!team.has(name)) {
-      team.set(name, { name, portrait: cardArtwork(card.id, card.speaker).src, packs: [] });
+      team.set(name, { name, portrait: cardArtwork(card.id, card.speaker).src, packs: [], quoteCount: 0 });
     }
     const character = team.get(name);
+    character.quoteCount += 1;
     if (!character.packs.includes(pack.name)) character.packs.push(pack.name);
   }
 }

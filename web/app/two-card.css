@@ -1418,6 +1418,24 @@
   overflow-wrap: anywhere;
 }
 
+.team-portrait {
+  position: relative;
+}
+
+.team-quote-count {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  min-width: 24px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .team-grid img {
   display: block;
   width: 100%;

@@ -12,9 +12,14 @@ export default function MeetTheTeam() {
           <div className="team-deck" key={id}>
             <h3>{deckName}</h3>
             <ul className="team-grid">
-              {characters.map(({ name, portrait }) => (
+              {characters.map(({ name, portrait, quoteCount }) => (
                 <li key={name}>
-                  <img src={portrait} alt="" loading="lazy" width={560} height={460} />
+                  <div className="team-portrait">
+                    <img src={portrait} alt="" loading="lazy" width={560} height={460} />
+                    <span className="team-quote-count" title={`${quoteCount} ${quoteCount === 1 ? "quote" : "quotes"} across all decks`}>
+                      {quoteCount}<span className="sr-only">{quoteCount === 1 ? " quote" : " quotes"} across all decks</span>
+                    </span>
+                  </div>
                   <strong>{name}</strong>
                 </li>
               ))}
