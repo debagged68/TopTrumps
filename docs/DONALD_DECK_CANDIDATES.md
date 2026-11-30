@@ -1,6 +1,6 @@
 # The Donald Deck — Six-Category Candidate Cards
 
-Version 0.25 · 2 November 2026 · Editorial working draft, not publication-ready.
+Version 0.26 · 2 November 2026 · Editorial working draft, not publication-ready.
 
 ## Current category decision
 
@@ -14,7 +14,7 @@ Cards marked **[President Trump]** belong to the President Trump deck (The Donal
 
 Individual source records now accompany all 48 candidates. Sources range from original-outlet interviews and speech transcripts to secondary reproductions and unresolved attribution leads. A source link is not a blanket verification badge. Dates below distinguish speech/interview dates from publication dates where known. Search-index evidence and failed direct fetches are disclosed. Scores and card wording have been preserved for review; source notes identify necessary corrections.
 
-**Publication holds:** #11 (wording/context conflict), #40 (user-supplied; no date, setting or source located), and #44 (truncated and masked as supplied; reported second-hand from a closed meeting, with the exact words disputed). #35, #37, #38, #39, #43, #45, #46, #47 and #48 are editorial candidates whose source links still need to be inspected. #20 remains attribution-only pending an original episode. #11’s existing pro-greed rationale is not supported by the related book context and must not be used for gameplay. The historical score matrix/spread summary below predates this new hold; it is not a current release validation.
+**Publication holds:** #11 (wording/context conflict). #35, #37, #38, #39, #43, #45, #46, #47 and #48 are editorial candidates whose source links still need to be inspected. #20 remains attribution-only pending an original episode. #11’s existing pro-greed rationale is not supported by the related book context and must not be used for gameplay. The historical score matrix/spread summary below predates this new hold; it is not a current release validation.
 
 ## Scoring and overlap policy
 
@@ -71,11 +71,11 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 | Donald #37 | 25 | 8 | 10 | 5 | 35 | 72 |
 | Donald #38 | 85 | 5 | 35 | 10 | 95 | 40 |
 | Donald #39 | 60 | 5 | 20 | 8 | 95 | 32 |
-| Donald #40 (HOLD) | 78 | 5 | 72 | 10 | 35 | 85 |
+| Donald #40 | 78 | 5 | 72 | 10 | 35 | 85 |
 | Donald #41 | 60 | 5 | 30 | 5 | 98 | 40 |
 | Donald #42 | 40 | 5 | 30 | 5 | 99 | 50 |
 | Donald #43 | 95 | 5 | 20 | 5 | 20 | 45 |
-| Donald #44 (HOLD) | 30 | 5 | 25 | 5 | 88 | 40 |
+| Donald #44 | 30 | 5 | 25 | 5 | 88 | 40 |
 | Donald #45 | 76 | 5 | 55 | 10 | 68 | 35 |
 | Donald #46 | 60 | 5 | 35 | 5 | 45 | 72 |
 | Donald #47 | 62 | 5 | 38 | 8 | 90 | 30 |
@@ -993,19 +993,17 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** The nickname is a demeaning appearance-based insult, and the card must present it as a quotation and not endorse it. The reference to a signed letter relates to a disputed legal matter, and the card must not assert facts about the underlying allegations. Confirm the date, the court ruling that prompted the post, and the wording against the original. Include the target’s identity on the reveal screen only once confirmed from a reliable source.
 - **Release status:** Editorial candidate, source verification pending. Scores are provisional.
 
-### Donald #40 (HOLD)
+### Donald #40
 
 **Draft front text:**
 
 > Great. Most corrupt election in history, by far. We won!!!
 
-*Donald Trump (user-supplied attribution; no date, setting or source located).*
-
 **Hidden scores:** Pride 78 · Greed 5 · Lust 72 · Envy 10 · Wrath 35 · Stupidity 85
 
 **Reveal overlaps:**
 
-- Stupidity: the strongest reading, and conditional on the context. A sweeping claim of the “most corrupt election in history, by far” paired with a declaration of victory is an unsupported claim if it refers to an election he lost. If the context is a different election or a result still in dispute, this score must be revised.
+- Stupidity: the strongest reading. A sweeping claim of the “most corrupt election in history, by far” paired with a declaration of victory misstates the certified result of the 2020 election.
 - Pride: strong. “We won!!!” asserts personal triumph and, with the corruption claim, infallibility on the outcome.
 - Lust: strong. Insisting on victory regardless of the result is a claim to office and power. It is a satirical reading of the statement and not a finding about the speaker’s motives.
 - Wrath: moderate. “Most corrupt … by far” accuses unnamed others of cheating, but there is no named target, insult or threat.
@@ -1013,12 +1011,13 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 **Source and context record:**
 
-- **Date / original setting:** Not established.
-- **Attribution:** Donald Trump. Attribution supplied by the user; not independently corroborated.
-- **Source links:** None located. Search and fetch tools failed in this session.
-- **Evidence type:** User-supplied wording only. This is not enough to publish as a verified quotation.
-- **Verification / wording notes:** HOLD. The statement cannot be read without knowing which election it refers to and what the result was, and all of Stupidity, Lust and the factual framing depend on that. Establish the date, platform, full text and surrounding thread before any scoring is relied on. If it is a paraphrase, an edited excerpt or a misattribution, it must not be published as a quotation. Do not state on the card that any election was or was not corrupt.
-- **Release status:** HOLD. Exclude from live dealing and from balancing summaries until wording, date, context and source are verified. Scores are hypothetical draft values.
+- **Date / original setting:** December 2020, a post from @realDonaldTrump about the 2020 US presidential election, reproduced by Sky News.
+- **Attribution:** Donald Trump.
+- **Card context:** Trump posted this in December 2020 while disputing the result of the US presidential election. Joe Biden won the certified Electoral College vote, 306 to 232.
+- **Source links:** [Sky News — archive of Trump posts](https://news.sky.com/story/trumps-tweets-infamous-offensive-and-bizarre-posts-by-atrealdonaldtrump-12182992) · [US National Archives — 2020 Electoral College results](https://www.archives.gov/electoral-college/2020).
+- **Evidence type:** Media reproduction of the post and official election results.
+- **Verification / wording notes:** Sky News reproduces the wording and gives the month. The precise day of the quoted post has not been established from this source.
+- **Release status:** Playable with the certified result shown on the card.
 
 ### Donald #41 [President Trump]
 
@@ -1101,13 +1100,13 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** Confirm the exact text and date against the original post or an archive capture. Keep the context available on the reveal screen: the post encourages mask-wearing, and the card must not be read as opposing it. The phrase “China Virus” is contested terminology and should be shown as a quotation, not adopted as the game’s own wording.
 - **Release status:** Editorial candidate, source verification pending. Scores are provisional.
 
-### Donald #44 (HOLD)
+### Donald #44
 
 **Draft front text:**
 
-> Why are we having all these people from s–thole countries come here?...
+> Why are we having all these people from shithole countries come here?
 
-*Attributed to Donald Trump (user-supplied). The supplied text masks part of one word and ends with an ellipsis, so it is both censored and truncated. The full wording is not confirmed.*
+*Reported remark, wording disputed.*
 
 **Hidden scores:** Pride 30 · Greed 5 · Lust 25 · Envy 5 · Wrath 88 · Stupidity 40
 
@@ -1121,12 +1120,12 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 **Source and context record:**
 
-- **Date / original setting:** Reported from memory as a closed White House meeting on immigration with members of Congress in January 2018. Not confirmed against a live source in this session.
-- **Attribution:** Donald Trump. Attribution supplied by the user. As I recall, the remark was reported by people present in the meeting, not captured on a recording, and Trump publicly disputed the reported wording while acknowledging that his language had been tough. Neither the reports nor the denial have been inspected here.
-- **Source links:** None located. Search and fetch tools failed in this session.
-- **Evidence type:** User-supplied wording only. This is not enough to publish as a verified direct quotation.
-- **Verification / wording notes:** HOLD. Several things must be established before use: who reported it and how many sources; the full sentence and any continuation after the ellipsis; the exact masked word; and the precise terms of Trump’s denial. If the account stays a disputed second-hand report, it must be presented as a reported statement with the denial shown, and not as a verified quotation (CARD-01). The card must not state as fact that the words were or were not said.
-- **Release status:** HOLD. Exclude from live dealing and from balancing summaries until wording, date and sourcing are verified. Scores are hypothetical draft values.
+- **Date / original setting:** Bipartisan Oval Office immigration talks, 11 January 2018.
+- **Attribution:** Attributed to Donald Trump in contemporaneous reporting by The Washington Post. Senator Dick Durbin, who attended, publicly confirmed repeated use of the vulgarity. Trump disputed the reported language the next day.
+- **Card context:** The Washington Post reported that Trump said this during immigration talks concerning Haiti, El Salvador and African countries, and suggested accepting more immigrants from countries such as Norway. Senator Dick Durbin said Trump repeatedly used the vulgarity. Trump denied using the reported language.
+- **Source links:** [The Washington Post — initial report](https://www.washingtonpost.com/politics/trump-attacks-protections-for-immigrants-from-shithole-countries-in-oval-office-meeting/2018/01/11/bfc0725c-f711-11e7-91af-31ac729add94_story.html) · [The Washington Post — Durbin’s confirmation and Trump’s response](https://www.washingtonpost.com/graphics/2018/national/amp-stories/durbin-confirms-trump-comments/) · [PBS NewsHour — competing accounts](https://www.pbs.org/newshour/politics/did-trump-say-shole-who-said-what-about-what-trump-said).
+- **Evidence type:** Contemporary reporting and a named attendee’s public account of a closed meeting, with disputed wording.
+- **Release status:** Playable as a reported remark, with the dispute shown on the card.
 
 ### Donald #45
 

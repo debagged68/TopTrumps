@@ -3,7 +3,7 @@
   "deck": {
     "slug": "donald",
     "name": "The Donald Deck",
-    "document_version": "0.25"
+    "document_version": "0.26"
   },
   "publication_status": "draft",
   "categories": [
@@ -1670,16 +1670,18 @@
     {
       "n": 40,
       "label": "Donald #40",
-      "status": "hold",
+      "status": "candidate",
       "front": "Great. Most corrupt election in history, by far. We won!!!",
-      "attribution": "Donald Trump. Attribution supplied by the user; not independently corroborated.\nDonald Trump (user-supplied attribution; no date, setting or source located).",
-      "description": "Stupidity: the strongest reading, and conditional on the context. A sweeping claim of the “most corrupt election in history, by far” paired with a declaration of victory is an unsupported claim if it refers to an election he lost. If the context is a different election or a result still in dispute, this score must be revised.\nPride: strong. “We won!!!” asserts personal triumph and, with the corruption claim, infallibility on the outcome.\nLust: strong. Insisting on victory regardless of the result is a claim to office and power. It is a satirical reading of the statement and not a finding about the speaker’s motives.\nWrath: moderate. “Most corrupt … by far” accuses unnamed others of cheating, but there is no named target, insult or threat.\nEnvy and Greed have no meaningful support.",
+      "attribution": "Donald Trump.",
+      "description": "Stupidity: the strongest reading. A sweeping claim of the “most corrupt election in history, by far” paired with a declaration of victory misstates the certified result of the 2020 election.\nPride: strong. “We won!!!” asserts personal triumph and, with the corruption claim, infallibility on the outcome.\nLust: strong. Insisting on victory regardless of the result is a claim to office and power. It is a satirical reading of the statement and not a finding about the speaker’s motives.\nWrath: moderate. “Most corrupt … by far” accuses unnamed others of cheating, but there is no named target, insult or threat.\nEnvy and Greed have no meaningful support.",
       "reveal_notes": "Envy and Greed have no meaningful support.",
-      "setting": "Not established.",
-      "evidence": "User-supplied wording only. This is not enough to publish as a verified quotation.",
-      "verif": "HOLD. The statement cannot be read without knowing which election it refers to and what the result was, and all of Stupidity, Lust and the factual framing depend on that. Establish the date, platform, full text and surrounding thread before any scoring is relied on. If it is a paraphrase, an edited excerpt or a misattribution, it must not be published as a quotation. Do not state on the card that any election was or was not corrupt.",
-      "release": "HOLD. Exclude from live dealing and from balancing summaries until wording, date, context and source are verified. Scores are hypothetical draft values.",
-      "extra": {},
+      "setting": "December 2020, a post from @realDonaldTrump about the 2020 US presidential election, reproduced by Sky News.",
+      "evidence": "Media reproduction of the post and official election results.",
+      "verif": "Sky News reproduces the wording and gives the month. The precise day of the quoted post has not been established from this source.",
+      "release": "Playable with the certified result shown on the card.",
+      "extra": {
+        "Card context": "Trump posted this in December 2020 while disputing the result of the US presidential election. Joe Biden won the certified Electoral College vote, 306 to 232."
+      },
       "scores": {
         "Pride": 78,
         "Greed": 5,
@@ -1689,15 +1691,27 @@
         "Stupidity": 85
       },
       "rationale": {
-        "Stupidity": "the strongest reading, and conditional on the context. A sweeping claim of the “most corrupt election in history, by far” paired with a declaration of victory is an unsupported claim if it refers to an election he lost. If the context is a different election or a result still in dispute, this score must be revised.",
+        "Stupidity": "the strongest reading. A sweeping claim of the “most corrupt election in history, by far” paired with a declaration of victory misstates the certified result of the 2020 election.",
         "Pride": "strong. “We won!!!” asserts personal triumph and, with the corruption claim, infallibility on the outcome.",
         "Lust": "strong. Insisting on victory regardless of the result is a claim to office and power. It is a satirical reading of the statement and not a finding about the speaker’s motives.",
         "Wrath": "moderate. “Most corrupt … by far” accuses unnamed others of cheating, but there is no named target, insult or threat."
       },
-      "links": [],
-      "md": "### Donald #40 (HOLD)\n\n**Draft front text:**\n\n> Great. Most corrupt election in history, by far. We won!!!\n\n*Donald Trump (user-supplied attribution; no date, setting or source located).*\n\n**Hidden scores:** Pride 78 · Greed 5 · Lust 72 · Envy 10 · Wrath 35 · Stupidity 85\n\n**Reveal overlaps:**\n\n- Stupidity: the strongest reading, and conditional on the context. A sweeping claim of the “most corrupt election in history, by far” paired with a declaration of victory is an unsupported claim if it refers to an election he lost. If the context is a different election or a result still in dispute, this score must be revised.\n- Pride: strong. “We won!!!” asserts personal triumph and, with the corruption claim, infallibility on the outcome.\n- Lust: strong. Insisting on victory regardless of the result is a claim to office and power. It is a satirical reading of the statement and not a finding about the speaker’s motives.\n- Wrath: moderate. “Most corrupt … by far” accuses unnamed others of cheating, but there is no named target, insult or threat.\n- Envy and Greed have no meaningful support.\n\n**Source and context record:**\n\n- **Date / original setting:** Not established.\n- **Attribution:** Donald Trump. Attribution supplied by the user; not independently corroborated.\n- **Source links:** None located. Search and fetch tools failed in this session.\n- **Evidence type:** User-supplied wording only. This is not enough to publish as a verified quotation.\n- **Verification / wording notes:** HOLD. The statement cannot be read without knowing which election it refers to and what the result was, and all of Stupidity, Lust and the factual framing depend on that. Establish the date, platform, full text and surrounding thread before any scoring is relied on. If it is a paraphrase, an edited excerpt or a misattribution, it must not be published as a quotation. Do not state on the card that any election was or was not corrupt.\n- **Release status:** HOLD. Exclude from live dealing and from balancing summaries until wording, date, context and source are verified. Scores are hypothetical draft values.",
+      "links": [
+        [
+          "Sky News — archive of Trump posts",
+          "https://news.sky.com/story/trumps-tweets-infamous-offensive-and-bizarre-posts-by-atrealdonaldtrump-12182992",
+          "Source links"
+        ],
+        [
+          "US National Archives — 2020 Electoral College results",
+          "https://www.archives.gov/electoral-college/2020",
+          "Source links"
+        ]
+      ],
+      "md": "### Donald #40\n\n**Draft front text:**\n\n> Great. Most corrupt election in history, by far. We won!!!\n\n**Hidden scores:** Pride 78 · Greed 5 · Lust 72 · Envy 10 · Wrath 35 · Stupidity 85\n\n**Reveal overlaps:**\n\n- Stupidity: the strongest reading. A sweeping claim of the “most corrupt election in history, by far” paired with a declaration of victory misstates the certified result of the 2020 election.\n- Pride: strong. “We won!!!” asserts personal triumph and, with the corruption claim, infallibility on the outcome.\n- Lust: strong. Insisting on victory regardless of the result is a claim to office and power. It is a satirical reading of the statement and not a finding about the speaker’s motives.\n- Wrath: moderate. “Most corrupt … by far” accuses unnamed others of cheating, but there is no named target, insult or threat.\n- Envy and Greed have no meaningful support.\n\n**Source and context record:**\n\n- **Date / original setting:** December 2020, a post from @realDonaldTrump about the 2020 US presidential election, reproduced by Sky News.\n- **Attribution:** Donald Trump.\n- **Card context:** Trump posted this in December 2020 while disputing the result of the US presidential election. Joe Biden won the certified Electoral College vote, 306 to 232.\n- **Source links:** [Sky News — archive of Trump posts](https://news.sky.com/story/trumps-tweets-infamous-offensive-and-bizarre-posts-by-atrealdonaldtrump-12182992) · [US National Archives — 2020 Electoral College results](https://www.archives.gov/electoral-college/2020).\n- **Evidence type:** Media reproduction of the post and official election results.\n- **Verification / wording notes:** Sky News reproduces the wording and gives the month. The precise day of the quoted post has not been established from this source.\n- **Release status:** Playable with the certified result shown on the card.",
       "id": "donald-40",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "Trump posted this in December 2020 while disputing the result of the US presidential election. Joe Biden won the certified Electoral College vote, 306 to 232."
     },
     {
       "n": 43,
@@ -1734,16 +1748,18 @@
     {
       "n": 44,
       "label": "Donald #44",
-      "status": "hold",
-      "front": "Why are we having all these people from s–thole countries come here?...",
-      "attribution": "Donald Trump. Attribution supplied by the user. As I recall, the remark was reported by people present in the meeting, not captured on a recording, and Trump publicly disputed the reported wording while acknowledging that his language had been tough. Neither the reports nor the denial have been inspected here.\nAttributed to Donald Trump (user-supplied). The supplied text masks part of one word and ends with an ellipsis, so it is both censored and truncated. The full wording is not confirmed.",
+      "status": "candidate",
+      "front": "Why are we having all these people from shithole countries come here?",
+      "attribution": "Attributed to Donald Trump in contemporaneous reporting by The Washington Post. Senator Dick Durbin, who attended, publicly confirmed repeated use of the vulgarity. Trump disputed the reported language the next day.\nReported remark, wording disputed.",
       "description": "Wrath: the dominant reading. If the wording is accurate, it expresses open contempt for entire countries and the people from them. No threat or revenge is expressed, so this is strong rather than extreme.\nStupidity: weak to moderate. Dismissing many countries and their people with one sweeping label is an overgeneralisation. The score reflects the weakness of the reasoning only, and offensiveness alone does not earn it.\nPride: weak. The remark implies the speaker’s preferences about who should be admitted, but not explicit self-praise. The fuller reported account of the remark (which must be checked) may support a stronger or different reading.\nLust: weak. Questioning who is allowed to enter is a control framing about admission policy, not a desire for office.\nGreed and Envy have no meaningful support in the supplied text.",
       "reveal_notes": "Greed and Envy have no meaningful support in the supplied text.",
-      "setting": "Reported from memory as a closed White House meeting on immigration with members of Congress in January 2018. Not confirmed against a live source in this session.",
-      "evidence": "User-supplied wording only. This is not enough to publish as a verified direct quotation.",
-      "verif": "HOLD. Several things must be established before use: who reported it and how many sources; the full sentence and any continuation after the ellipsis; the exact masked word; and the precise terms of Trump’s denial. If the account stays a disputed second-hand report, it must be presented as a reported statement with the denial shown, and not as a verified quotation (CARD-01). The card must not state as fact that the words were or were not said.",
-      "release": "HOLD. Exclude from live dealing and from balancing summaries until wording, date and sourcing are verified. Scores are hypothetical draft values.",
-      "extra": {},
+      "setting": "Bipartisan Oval Office immigration talks, 11 January 2018.",
+      "evidence": "Contemporary reporting and a named attendee’s public account of a closed meeting, with disputed wording.",
+      "verif": null,
+      "release": "Playable as a reported remark, with the dispute shown on the card.",
+      "extra": {
+        "Card context": "The Washington Post reported that Trump said this during immigration talks concerning Haiti, El Salvador and African countries, and suggested accepting more immigrants from countries such as Norway. Senator Dick Durbin said Trump repeatedly used the vulgarity. Trump denied using the reported language."
+      },
       "scores": {
         "Pride": 30,
         "Greed": 5,
@@ -1758,10 +1774,27 @@
         "Pride": "weak. The remark implies the speaker’s preferences about who should be admitted, but not explicit self-praise. The fuller reported account of the remark (which must be checked) may support a stronger or different reading.",
         "Lust": "weak. Questioning who is allowed to enter is a control framing about admission policy, not a desire for office."
       },
-      "links": [],
-      "md": "### Donald #44 (HOLD)\n\n**Draft front text:**\n\n> Why are we having all these people from s–thole countries come here?...\n\n*Attributed to Donald Trump (user-supplied). The supplied text masks part of one word and ends with an ellipsis, so it is both censored and truncated. The full wording is not confirmed.*\n\n**Hidden scores:** Pride 30 · Greed 5 · Lust 25 · Envy 5 · Wrath 88 · Stupidity 40\n\n**Reveal overlaps:**\n\n- Wrath: the dominant reading. If the wording is accurate, it expresses open contempt for entire countries and the people from them. No threat or revenge is expressed, so this is strong rather than extreme.\n- Stupidity: weak to moderate. Dismissing many countries and their people with one sweeping label is an overgeneralisation. The score reflects the weakness of the reasoning only, and offensiveness alone does not earn it.\n- Pride: weak. The remark implies the speaker’s preferences about who should be admitted, but not explicit self-praise. The fuller reported account of the remark (which must be checked) may support a stronger or different reading.\n- Lust: weak. Questioning who is allowed to enter is a control framing about admission policy, not a desire for office.\n- Greed and Envy have no meaningful support in the supplied text.\n\n**Source and context record:**\n\n- **Date / original setting:** Reported from memory as a closed White House meeting on immigration with members of Congress in January 2018. Not confirmed against a live source in this session.\n- **Attribution:** Donald Trump. Attribution supplied by the user. As I recall, the remark was reported by people present in the meeting, not captured on a recording, and Trump publicly disputed the reported wording while acknowledging that his language had been tough. Neither the reports nor the denial have been inspected here.\n- **Source links:** None located. Search and fetch tools failed in this session.\n- **Evidence type:** User-supplied wording only. This is not enough to publish as a verified direct quotation.\n- **Verification / wording notes:** HOLD. Several things must be established before use: who reported it and how many sources; the full sentence and any continuation after the ellipsis; the exact masked word; and the precise terms of Trump’s denial. If the account stays a disputed second-hand report, it must be presented as a reported statement with the denial shown, and not as a verified quotation (CARD-01). The card must not state as fact that the words were or were not said.\n- **Release status:** HOLD. Exclude from live dealing and from balancing summaries until wording, date and sourcing are verified. Scores are hypothetical draft values.",
+      "links": [
+        [
+          "The Washington Post — initial report",
+          "https://www.washingtonpost.com/politics/trump-attacks-protections-for-immigrants-from-shithole-countries-in-oval-office-meeting/2018/01/11/bfc0725c-f711-11e7-91af-31ac729add94_story.html",
+          "Source links"
+        ],
+        [
+          "The Washington Post — Durbin’s confirmation and Trump’s response",
+          "https://www.washingtonpost.com/graphics/2018/national/amp-stories/durbin-confirms-trump-comments/",
+          "Source links"
+        ],
+        [
+          "PBS NewsHour — competing accounts",
+          "https://www.pbs.org/newshour/politics/did-trump-say-shole-who-said-what-about-what-trump-said",
+          "Source links"
+        ]
+      ],
+      "md": "### Donald #44\n\n**Draft front text:**\n\n> Why are we having all these people from shithole countries come here?\n\n*Reported remark, wording disputed.*\n\n**Hidden scores:** Pride 30 · Greed 5 · Lust 25 · Envy 5 · Wrath 88 · Stupidity 40\n\n**Reveal overlaps:**\n\n- Wrath: the dominant reading. If the wording is accurate, it expresses open contempt for entire countries and the people from them. No threat or revenge is expressed, so this is strong rather than extreme.\n- Stupidity: weak to moderate. Dismissing many countries and their people with one sweeping label is an overgeneralisation. The score reflects the weakness of the reasoning only, and offensiveness alone does not earn it.\n- Pride: weak. The remark implies the speaker’s preferences about who should be admitted, but not explicit self-praise. The fuller reported account of the remark (which must be checked) may support a stronger or different reading.\n- Lust: weak. Questioning who is allowed to enter is a control framing about admission policy, not a desire for office.\n- Greed and Envy have no meaningful support in the supplied text.\n\n**Source and context record:**\n\n- **Date / original setting:** Bipartisan Oval Office immigration talks, 11 January 2018.\n- **Attribution:** Attributed to Donald Trump in contemporaneous reporting by The Washington Post. Senator Dick Durbin, who attended, publicly confirmed repeated use of the vulgarity. Trump disputed the reported language the next day.\n- **Card context:** The Washington Post reported that Trump said this during immigration talks concerning Haiti, El Salvador and African countries, and suggested accepting more immigrants from countries such as Norway. Senator Dick Durbin said Trump repeatedly used the vulgarity. Trump denied using the reported language.\n- **Source links:** [The Washington Post — initial report](https://www.washingtonpost.com/politics/trump-attacks-protections-for-immigrants-from-shithole-countries-in-oval-office-meeting/2018/01/11/bfc0725c-f711-11e7-91af-31ac729add94_story.html) · [The Washington Post — Durbin’s confirmation and Trump’s response](https://www.washingtonpost.com/graphics/2018/national/amp-stories/durbin-confirms-trump-comments/) · [PBS NewsHour — competing accounts](https://www.pbs.org/newshour/politics/did-trump-say-shole-who-said-what-about-what-trump-said).\n- **Evidence type:** Contemporary reporting and a named attendee’s public account of a closed meeting, with disputed wording.\n- **Release status:** Playable as a reported remark, with the dispute shown on the card.",
       "id": "donald-44",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "The Washington Post reported that Trump said this during immigration talks concerning Haiti, El Salvador and African countries, and suggested accepting more immigrants from countries such as Norway. Senator Dick Durbin said Trump repeatedly used the vulgarity. Trump denied using the reported language."
     },
     {
       "n": 45,

@@ -12,7 +12,7 @@ INTERP = {
     "Stupidity": "Absurd claims, poor reasoning or lazy thinking; physical inactivity alone does not count.",
 }
 # From the "Publication holds" paragraph plus the (HOLD) headings in the document.
-HOLDS = {11, 40, 44}
+HOLDS = {11}
 
 
 def parse(text):
