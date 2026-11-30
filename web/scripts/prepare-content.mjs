@@ -19,7 +19,7 @@ for (const pack of PACKS.filter(({ id, available }) => id !== "donald" && availa
   const playable = content.cards.filter((card) => card.status === "candidate");
   const ids = new Set(content.cards.map(({ id }) => id));
   if (content.deck.slug !== pack.id || playable.length !== pack.cards ||
-      playable.length < (pack.computerOnly ? 1 : 4) || ids.size !== content.cards.length)
+      playable.length < (pack.id === "donald-extended" ? 2 : 4) || ids.size !== content.cards.length)
     throw Error(`${pack.name} card IDs or playable card count are invalid.`);
   for (const card of playable) {
     if (pack.id === "donald-extended") {
@@ -31,7 +31,8 @@ for (const pack of PACKS.filter(({ id, available }) => id !== "donald" && availa
             card.scores[name] >= 1 && card.scores[name] <= 100
           ))
         throw Error(`${card.id} needs a quote, speaker, attribution, verification note, and six scores.`);
-      cards.push({ ...card, packId: pack.id, context: "Attributed to Donald Trump. Exact wording unverified." });
+      const context = `Attributed to Donald Trump. Exact wording unverified.${card.n === 42 ? " The supplied quote is an incomplete excerpt." : ""}`;
+      cards.push({ ...card, packId: pack.id, context });
       continue;
     }
     const hasSource = Array.isArray(card.sources) &&

@@ -30,7 +30,7 @@ test('two-card hands are distinct, eligible and cannot draw from locked packs',(
   assert(cards.every(c=>dataset.cards.find(x=>x.id===c.id).status==='candidate'));
  }
  assert.throws(()=>drawHand({...dataset,cards:dataset.cards.slice(0,1)},['donald','donald']));
- assert.throws(()=>drawHand(dataset,['donald','donald-extended']));
+ assert.throws(()=>drawHand(dataset,['donald','unknown-pack']));
 });
 test('a dealer can choose a low-ranked sin but no hints are returned',()=>{
  const d=draft(),o=S.lock(d,'A','Stupidity',T0+1,config,d.senderCards[1].id);

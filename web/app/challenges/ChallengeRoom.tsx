@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import CardHand, { OpponentCard } from "../components/CardHand";
-import PackPicker, { DEFAULT_PACKS } from "../components/PackPicker";
+import PackPicker from "../components/PackPicker";
 import CardKey from "../components/CardKey";
 import RoundResult from "../components/RoundResult";
 import RoundCelebration from "../components/RoundCelebration";
@@ -35,7 +35,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false);
-  const [packs, setPacks] = useState(DEFAULT_PACKS),
+  const [packs, setPacks] = useState<string[]>([]),
     [picked, setPicked] = useState(""),
     [selected, setSelected] = useState<any>(null);
   const [celebrate, setCelebrate] = useState<"win" | "loss" | "draw" | null>(
@@ -276,9 +276,9 @@ export default function ChallengeRoom({ id }: { id: string }) {
         />
       ) : needsHand ? (
         <section className="challenge-panel">
-          <PackPicker value={packs} onChange={setPacks} />
-          <button disabled={busy} onClick={() => act("hand", { packs })}>
-            Deal my two cards
+          <PackPicker value={packs} onChange={setPacks} disabled={busy} />
+          <button disabled={busy || packs.length !== 2} onClick={() => act("hand", { packs })}>
+            Deal my 2 Cards
             <ArrowRight size={18} />
           </button>
           <MeetTheTeam />

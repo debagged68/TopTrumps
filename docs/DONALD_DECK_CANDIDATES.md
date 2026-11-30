@@ -1,6 +1,6 @@
 # The Donald Deck — Six-Category Candidate Cards
 
-Version 0.21 · 2 November 2026 · Editorial working draft, not publication-ready.
+Version 0.22 · 2 November 2026 · Editorial working draft, not publication-ready.
 
 ## Current category decision
 
@@ -14,7 +14,7 @@ Cards marked **[President Trump]** belong to the President Trump deck (The Donal
 
 Individual source records now accompany all 48 candidates. Sources range from original-outlet interviews and speech transcripts to secondary reproductions and unresolved attribution leads. A source link is not a blanket verification badge. Dates below distinguish speech/interview dates from publication dates where known. Search-index evidence and failed direct fetches are disclosed. Scores and card wording have been preserved for review; source notes identify necessary corrections.
 
-**Publication holds:** #11 (wording/context conflict), #19 (disputed second-hand account), #27 (1992 quotation/context requires original-page verification), #36 (user-supplied; no source located, exact wording unconfirmed), #40 (user-supplied; no date, setting or source located), #41 (user-supplied; masked word, so exact wording unconfirmed), #42 (user-supplied; incomplete as supplied, no date, setting or source located), and #44 (truncated and masked as supplied; reported second-hand from a closed meeting, with the exact words disputed). #35, #37, #38, #39, #43, #45, #46, #47 and #48 are editorial candidates whose source links still need to be inspected. #20 remains attribution-only pending an original episode. #11’s existing pro-greed rationale is not supported by the related book context and must not be used for gameplay. The historical score matrix/spread summary below predates this new hold; it is not a current release validation.
+**Publication holds:** #11 (wording/context conflict), #19 (disputed second-hand account), #27 (1992 quotation/context requires original-page verification), #36 (user-supplied; no source located, exact wording unconfirmed), #40 (user-supplied; no date, setting or source located), and #44 (truncated and masked as supplied; reported second-hand from a closed meeting, with the exact words disputed). #35, #37, #38, #39, #43, #45, #46, #47 and #48 are editorial candidates whose source links still need to be inspected. #20 remains attribution-only pending an original episode. #11’s existing pro-greed rationale is not supported by the related book context and must not be used for gameplay. The historical score matrix/spread summary below predates this new hold; it is not a current release validation.
 
 ## Scoring and overlap policy
 
@@ -72,8 +72,8 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 | Donald #38 | 85 | 5 | 35 | 10 | 95 | 40 |
 | Donald #39 | 60 | 5 | 20 | 8 | 95 | 32 |
 | Donald #40 (HOLD) | 78 | 5 | 72 | 10 | 35 | 85 |
-| Donald #41 (HOLD) | 60 | 5 | 30 | 5 | 98 | 40 |
-| Donald #42 (HOLD) | 40 | 5 | 30 | 5 | 99 | 50 |
+| Donald #41 | 60 | 5 | 30 | 5 | 98 | 40 |
+| Donald #42 | 40 | 5 | 30 | 5 | 99 | 50 |
 | Donald #43 | 95 | 5 | 20 | 5 | 20 | 45 |
 | Donald #44 (HOLD) | 30 | 5 | 25 | 5 | 88 | 40 |
 | Donald #45 | 76 | 5 | 55 | 10 | 68 | 35 |
@@ -1032,7 +1032,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** HOLD. The statement cannot be read without knowing which election it refers to and what the result was, and all of Stupidity, Lust and the factual framing depend on that. Establish the date, platform, full text and surrounding thread before any scoring is relied on. If it is a paraphrase, an edited excerpt or a misattribution, it must not be published as a quotation. Do not state on the card that any election was or was not corrupt.
 - **Release status:** HOLD. Exclude from live dealing and from balancing summaries until wording, date, context and source are verified. Scores are hypothetical draft values.
 
-### Donald #41 (HOLD) [President Trump]
+### Donald #41 [President Trump]
 
 **Draft front text:**
 
@@ -1056,10 +1056,10 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Attribution:** Donald Trump. Attribution supplied by the user; not independently corroborated.
 - **Source links:** None located. Search and fetch tools failed in this session.
 - **Evidence type:** User-supplied wording only.
-- **Verification / wording notes:** HOLD. The masked word must be confirmed from the original post and not guessed. The threat must appear in full, unshortened, with the context that prompted it, and the card must present it as a quotation criticised on the reveal screen, not endorsed. Confirm which strait is named and the event it responded to.
-- **Release status:** HOLD. Exclude from live dealing and from balancing summaries until wording, date and source are verified. Scores are hypothetical draft values.
+- **Verification / wording notes:** The masked word must be confirmed from the original post and not guessed. The threat must appear in full, unshortened, with the context that prompted it, and the card must present it as a quotation criticised on the reveal screen, not endorsed. Confirm which strait is named and the event it responded to.
+- **Release status:** Released for gameplay by owner request, with the supplied wording marked unverified.
 
-### Donald #42 (HOLD) [President Trump]
+### Donald #42 [President Trump]
 
 **Draft front text:**
 
@@ -1083,8 +1083,8 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Attribution:** Donald Trump. Attribution supplied by the user; not independently corroborated.
 - **Source links:** None located. Search and fetch tools failed in this session.
 - **Evidence type:** User-supplied wording only. This is not enough to publish as a verified quotation.
-- **Verification / wording notes:** HOLD. The supplied text ends with a trailing comma, so it is incomplete and the rest of the sentence must be found. The full statement, its date, platform and context must be verified before any scoring is relied on. A partial or paraphrased threat must not be published as a quotation (CARD-01). Because this card quotes a threat of mass harm, it also needs editorial and legal review before any publication decision.
-- **Release status:** HOLD. Exclude from live dealing and from balancing summaries until wording, date and source are verified. Scores are hypothetical draft values.
+- **Verification / wording notes:** The supplied text ends with a trailing comma, so it is incomplete and the rest of the sentence must be found. The full statement, its date, platform and context must be verified before any scoring is relied on. A partial or paraphrased threat must not be published as a quotation (CARD-01). Because this card quotes a threat of mass harm, it also needs editorial and legal review before any publication decision.
+- **Release status:** Released for gameplay by owner request, with the supplied wording marked unverified.
 
 ### Donald #43
 

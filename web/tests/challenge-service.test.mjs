@@ -266,7 +266,7 @@ test('public card preview contains only the locked quote front and cannot claim 
 });
 test('unowned pack requests are rejected on the server',async()=>{
  const w=world();
- assert.equal(await reason(()=>svc.createDraft(w.ctx,null,{nickname:'Ann',idempotencyKey:'packs',packs:['donald','donald-extended']})),'invalid');
+ assert.equal(await reason(()=>svc.createDraft(w.ctx,null,{nickname:'Ann',idempotencyKey:'packs',packs:['donald','unknown-pack']})),'invalid');
 });
 
 test('friend recency history is per guest, private and idempotent across draft and hand retries',async()=>{
@@ -334,14 +334,15 @@ test('friend label edits reject invalid values and non-participants',async()=>{
 });
 
 test('either friend can select and play cards from the additional packs', async (t) => {
-  for (const pack of ['unreality-tv', 'westminster']) await t.test(pack, async () => {
+  for (const pack of ['unreality-tv', 'westminster', 'donald-extended']) await t.test(pack, async () => {
     const w = world();
     w.ctx.dataset = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
     const { view, issuedCredential } = await svc.createDraft(w.ctx, null, {
       nickname: 'Ann', idempotencyKey: pack, packs: [pack, 'donald'],
     });
     const opening = view.cards[0];
-    assert(opening.id.startsWith(pack + '-'));
+    const belongsToPack = (card) => w.ctx.dataset.cards.find(({ id }) => id === card.id)?.packId === pack;
+    assert(belongsToPack(opening));
     await svc.lock(w.ctx, issuedCredential, view.id, { card: opening.id, category: 'Stupidity' });
     const path = (await svc.invitation(w.ctx, issuedCredential, view.id)).path;
     const preview = await svc.publicCard(w.ctx, view.id);
@@ -349,9 +350,10 @@ test('either friend can select and play cards from the additional packs', async 
     assert(!('scores' in preview));
     const friend = await svc.accept(w.ctx, null, view.id, { invite: tokenOf(path), nickname: 'Bob' });
     const hand = await svc.dealHand(w.ctx, friend.issuedCredential, view.id, {
-      packs: [pack, pack],
+      packs: [pack, pack === 'donald-extended' ? 'donald' : pack],
     });
-    assert(hand.cards.every(card => card.id.startsWith(pack + '-') && card.id !== opening.id));
+    assert(belongsToPack(hand.cards[0]));
+    assert(hand.cards.every(card => card.id !== opening.id));
     await svc.respond(w.ctx, friend.issuedCredential, view.id, { card: hand.cards[0].id });
     const result = await svc.reveal(w.ctx, friend.issuedCredential, view.id);
     assert.equal(result.status, 'completed');

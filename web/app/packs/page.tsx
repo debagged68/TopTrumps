@@ -47,7 +47,7 @@ export default function Page() {
           </p>
           {p.owned ? (
             <p className="pack-owned">
-              {p.computerOnly ? "Included in Challenge The Donald" : "Included, you already have this"}
+              Included, you already have this
             </p>
           ) : (
             <BuyButton name={p.name} available={p.available} />

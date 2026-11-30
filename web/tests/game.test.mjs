@@ -108,8 +108,12 @@ test('Challenge The Donald deals one Donald opponent and returns both score sets
     game.cards.filter(card => card.packId === 'westminster').map(card => card.n),
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
   );
+  assert.deepEqual(
+    game.cards.filter(card => card.packId === 'donald-extended').map(card => card.n),
+    [41, 42, 48],
+  );
   await assert.rejects(
-    transact(memory(), game, 'duplicate-singleton', { action: 'deal', mode: 'donald', packs: ['donald-extended', 'donald-extended'] }),
+    transact(memory(), game, 'duplicate-small-deck', { action: 'deal', mode: 'donald', packs: ['donald-extended', 'donald-extended'] }),
     /different pack/,
   );
   for (const packs of packChoices) {
@@ -117,7 +121,7 @@ test('Challenge The Donald deals one Donald opponent and returns both score sets
     const id = 'donald-solo';
     const hand = await transact(store, game, id, { action: 'deal', mode: 'donald', packs });
     const { round, recentCards } = await store.read(id);
-    assert(hand.cards.every((card, index) => packs[index] === 'donald-extended' ? card.id === 'donald-48' : card.id.startsWith(packs[index] + '-')));
+    assert(hand.cards.every((card, index) => packs[index] === 'donald-extended' ? ['donald-41', 'donald-42', 'donald-48'].includes(card.id) : card.id.startsWith(packs[index] + '-')));
     assert(hand.opponentFront.id.startsWith('donald-'));
     assert.equal(new Set([...hand.cards.map(card => card.id), hand.opponentFront.id]).size, 3);
     assert.equal(recentCards.length, 3);

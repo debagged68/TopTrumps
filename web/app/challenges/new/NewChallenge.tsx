@@ -9,7 +9,7 @@ import {
   rememberedNickname,
   rememberNickname,
 } from "../../../lib/challenge-client";
-import PackPicker, { DEFAULT_PACKS } from "../../components/PackPicker";
+import PackPicker from "../../components/PackPicker";
 import { Header } from "../ChallengeRoom";
 
 function Form() {
@@ -17,7 +17,7 @@ function Form() {
   const back = useSearchParams().get("back");
   const [name, setName] = useState("");
   const [friendName, setFriendName] = useState("");
-  const [packs, setPacks] = useState(DEFAULT_PACKS);
+  const [packs, setPacks] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [key] = useState(newRequestKey); // one key per form, so a double tap cannot create two drafts
@@ -25,7 +25,7 @@ function Form() {
 
   async function start(event: React.FormEvent) {
     event.preventDefault();
-    if (busy) return;
+    if (busy || packs.length !== 2 || !name.trim()) return;
     setBusy(true);
     setError("");
     const r = await api("POST", "/api/challenges/draft", {
@@ -85,9 +85,9 @@ function Form() {
             {error}
           </p>
         )}
-        <PackPicker value={packs} onChange={setPacks} />
-        <button disabled={busy || !name.trim()}>
-          Deal my two cards
+        <PackPicker value={packs} onChange={setPacks} disabled={busy} />
+        <button disabled={busy || packs.length !== 2 || !name.trim()}>
+          Deal my 2 Cards
           <ArrowRight size={18} />
         </button>
       </form>

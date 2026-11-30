@@ -20,7 +20,7 @@ export default function HomeGame({
     [ready, setReady] = useState(false),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
-  const [packs, setPacks] = useState(["", ""]),
+  const [packs, setPacks] = useState<string[]>([]),
     [choosingPacks, setChoosingPacks] = useState(false),
     [selected, setSelected] = useState<any>(null),
     [picked, setPicked] = useState(""),
@@ -67,7 +67,7 @@ export default function HomeGame({
   }, [game?.done, game?.roundId]);
   function choosePacks() {
     setError("");
-    setPacks(["", ""]);
+    setPacks([]);
     setChoosingPacks(true);
   }
   function closePackPicker() {
@@ -297,15 +297,15 @@ export default function HomeGame({
           title="Can you beat the Donald?"
           onClose={closePackPicker}
         >
-          <p>Pick 2 cards from any 2 packs - play Donald against Donald or bring in help from other great quotes. The Winner is the one with the most Sinful Quote</p>
-          <PackPicker value={packs} onChange={setPacks} disabled={busy} allowComputerOnly />
+          <p>Pick two decks to draw one card from each. The Winner is the one with the most Sinful Quote.</p>
+          <PackPicker value={packs} onChange={setPacks} disabled={busy} />
           <div className="home-deal">
             <button
               className="deal-hand"
-              disabled={busy || !packs.every(Boolean)}
+              disabled={busy || packs.length !== 2}
               onClick={() => act({ action: "deal", mode: "donald", packs })}
             >
-              {busy ? "Dealing…" : "Deal my two cards"}
+              {busy ? "Dealing…" : "Deal my 2 Cards"}
               <ArrowRight size={18} />
             </button>
             {error && <div className="notice error" role="alert">{error}</div>}
