@@ -126,7 +126,7 @@ export default function HomeGame({
         <div className="brand-group">
           <Link className="brand" href="/">
             <Crown />
-            <span>TOP TRUMPS</span>
+            <span>Trump that Quote</span>
           </Link>
           <div className="tally" aria-label="Computer game tally">
             <span>
@@ -155,9 +155,8 @@ export default function HomeGame({
       {!game ? (
         <>
           <div className="home-intro">
-            <p className="eyebrow">TWO CARDS. SIX SINS. YOUR MOVE.</p>
-            <h1 className="sr-only">Top Trumps</h1>
-            <p>Draw two cards. Choose your strongest challenge.</p>
+            <h1 className="sr-only">Trump that Quote</h1>
+            <p>Draw two cards. Choose your worst quote to win</p>
           </div>
           <div className="opponent-options" aria-label="Choose opponent">
             <button type="button" disabled={busy || !ready} onClick={choosePacks}>
@@ -263,7 +262,7 @@ export default function HomeGame({
           title="Can you beat the Donald?"
           onClose={closePackPicker}
         >
-          <p>Pick 2 cards from any 2 packs - play Donald against Donald or bring in help from other great quotes</p>
+          <p>Pick 2 cards from any 2 packs - play Donald against Donald or bring in help from other great quotes. The Winner is the one with the most Sinful Quote</p>
           <PackPicker value={packs} onChange={setPacks} disabled={busy} />
           <div className="home-deal">
             <button

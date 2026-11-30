@@ -462,7 +462,7 @@ export function Header() {
     <header>
       <Link className="brand" href="/">
         <Crown />
-        <span>TOP TRUMPS</span>
+        <span>Trump that Quote</span>
       </Link>
       <nav className="header-links">
         <Link className="header-link" href="/">

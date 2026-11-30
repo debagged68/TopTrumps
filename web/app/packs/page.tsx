@@ -4,8 +4,8 @@ import { PACKS } from "../../lib/packs";
 import BuyButton from "./BuyButton";
 
 export const metadata = {
-  title: "Card packs — Top Trumps",
-  description: "Extend your Top Trumps deck with more cards.",
+  title: "Card packs — Trump that Quote",
+  description: "Extend your Trump that Quote deck with more cards.",
 };
 
 export default function Page() {
@@ -13,9 +13,9 @@ export default function Page() {
     <main className="challenge-page">
       <header>
         <div className="brand-group">
-          <Link className="brand" href="/" aria-label="Top Trumps home">
+          <Link className="brand" href="/" aria-label="Trump that Quote home">
             <Crown />
-            <span>TOP TRUMPS</span>
+            <span>Trump that Quote</span>
           </Link>
         </div>
         <Link className="header-link" href="/">
