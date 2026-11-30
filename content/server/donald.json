@@ -3,7 +3,7 @@
   "deck": {
     "slug": "donald",
     "name": "The Donald Deck",
-    "document_version": "0.22"
+    "document_version": "0.23"
   },
   "publication_status": "draft",
   "categories": [
@@ -753,16 +753,18 @@
     {
       "n": 19,
       "label": "Donald #19",
-      "status": "hold",
-      "front": "Why do we have 7,000 of them and not use them?",
-      "attribution": "Donald Trump. Related allegation reported August 2016 by Joe Scarborough, about an unnamed adviser’s briefing.",
+      "status": "candidate",
+      "front": "If we have them, why can't we use them?",
+      "attribution": "Attributed to Donald Trump by Joe Scarborough, citing an unnamed foreign policy expert.",
       "description": "Stupidity: conditional reading of confusing possession of a deterrent with a reason to deploy it.\nWrath: conditional reading of willingness to use destructive force.\nLust: conditional attraction to exercising exceptional power.",
       "reveal_notes": null,
-      "setting": "Related allegation reported August 2016 by Joe Scarborough, about an unnamed adviser’s briefing.",
-      "evidence": "Second-hand reported allegation, denied by campaign; no direct recording/transcript substantiating this draft.",
-      "verif": "HOLD remains. These sources concern a question about using nuclear weapons; they do not establish the spreadsheet’s exact 7,000 wording. Do not label as a verified direct quote.",
-      "release": null,
-      "extra": {},
+      "setting": "Joe Scarborough reported the claim on MSNBC’s Morning Joe, 3 August 2016. The date of the alleged briefing is unknown.",
+      "evidence": "Disputed second-hand report.",
+      "verif": "The card uses the supplied version of Scarborough’s account. FactCheck.org transcribes it with “had” rather than “have.” There is no direct transcript of the alleged briefing in these sources.",
+      "release": "Playable as a reported remark, with the campaign’s denial shown.",
+      "extra": {
+        "Card context": "On Morning Joe in August 2016, Joe Scarborough said an unnamed foreign policy expert had briefed Trump and that Trump asked three times about using nuclear weapons. Trump’s campaign denied the account."
+      },
       "scores": {
         "Pride": 45,
         "Greed": 20,
@@ -778,19 +780,20 @@
       },
       "links": [
         [
-          "Washington Examiner — reported nuclear question and denial",
-          "https://www.washingtonexaminer.com/news/21347/",
+          "Morning Joe segment and transcript",
+          "https://www.mediamatters.org/donald-trump/msnbcs-joe-scarborough-trump-asked-three-times-hour-briefing-why-cant-we-use-nuclear",
           "Source links"
         ],
         [
-          "The Week — account of Scarborough’s report, 3 August 2016",
-          "https://theweek.com/speedreads/640785/gop-national-security-adviser-lays-waste-donald-trumps-nuclear-weapons-comments",
+          "FactCheck.org on the report and denial",
+          "https://www.factcheck.org/2016/10/factchecking-the-final-presidential-debate-2/",
           "Source links"
         ]
       ],
-      "md": "### Donald #19\n\n**Draft front text:**\n\n> Why do we have 7,000 of them and not use them?\n\n**Hidden scores:** Pride 45 · Greed 20 · Lust 65 · Envy 5 · Wrath 80 · Stupidity 90\n\n**Reveal overlaps:**\n\n- Stupidity: conditional reading of confusing possession of a deterrent with a reason to deploy it.\n- Wrath: conditional reading of willingness to use destructive force.\n- Lust: conditional attraction to exercising exceptional power.\n\n**Source and context record:**\n\n- **Date / original setting:** Related allegation reported August 2016 by Joe Scarborough, about an unnamed adviser’s briefing.\n- **Source links:** [Washington Examiner — reported nuclear question and denial](https://www.washingtonexaminer.com/news/21347/) · [The Week — account of Scarborough’s report, 3 August 2016](https://theweek.com/speedreads/640785/gop-national-security-adviser-lays-waste-donald-trumps-nuclear-weapons-comments)\n- **Evidence type:** Second-hand reported allegation, denied by campaign; no direct recording/transcript substantiating this draft.\n- **Verification / wording notes:** HOLD remains. These sources concern a question about using nuclear weapons; they do not establish the spreadsheet’s exact 7,000 wording. Do not label as a verified direct quote.",
+      "md": "### Donald #19\n\n**Draft front text:**\n\n> If we have them, why can't we use them?\n\n**Hidden scores:** Pride 45 · Greed 20 · Lust 65 · Envy 5 · Wrath 80 · Stupidity 90\n\n**Reveal overlaps:**\n\n- Stupidity: conditional reading of confusing possession of a deterrent with a reason to deploy it.\n- Wrath: conditional reading of willingness to use destructive force.\n- Lust: conditional attraction to exercising exceptional power.\n\n**Source and context record:**\n\n- **Date / original setting:** Joe Scarborough reported the claim on MSNBC’s Morning Joe, 3 August 2016. The date of the alleged briefing is unknown.\n- **Attribution:** Attributed to Donald Trump by Joe Scarborough, citing an unnamed foreign policy expert.\n- **Card context:** On Morning Joe in August 2016, Joe Scarborough said an unnamed foreign policy expert had briefed Trump and that Trump asked three times about using nuclear weapons. Trump’s campaign denied the account.\n- **Source links:** [Morning Joe segment and transcript](https://www.mediamatters.org/donald-trump/msnbcs-joe-scarborough-trump-asked-three-times-hour-briefing-why-cant-we-use-nuclear) · [FactCheck.org on the report and denial](https://www.factcheck.org/2016/10/factchecking-the-final-presidential-debate-2/)\n- **Evidence type:** Disputed second-hand report.\n- **Verification / wording notes:** The card uses the supplied version of Scarborough’s account. FactCheck.org transcribes it with “had” rather than “have.” There is no direct transcript of the alleged briefing in these sources.\n- **Release status:** Playable as a reported remark, with the campaign’s denial shown.",
       "id": "donald-19",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "On Morning Joe in August 2016, Joe Scarborough said an unnamed foreign policy expert had briefed Trump and that Trump asked three times about using nuclear weapons. Trump’s campaign denied the account."
     },
     {
       "n": 20,

@@ -1,6 +1,6 @@
 # The Donald Deck — Six-Category Candidate Cards
 
-Version 0.22 · 2 November 2026 · Editorial working draft, not publication-ready.
+Version 0.23 · 2 November 2026 · Editorial working draft, not publication-ready.
 
 ## Current category decision
 
@@ -14,7 +14,7 @@ Cards marked **[President Trump]** belong to the President Trump deck (The Donal
 
 Individual source records now accompany all 48 candidates. Sources range from original-outlet interviews and speech transcripts to secondary reproductions and unresolved attribution leads. A source link is not a blanket verification badge. Dates below distinguish speech/interview dates from publication dates where known. Search-index evidence and failed direct fetches are disclosed. Scores and card wording have been preserved for review; source notes identify necessary corrections.
 
-**Publication holds:** #11 (wording/context conflict), #19 (disputed second-hand account), #27 (1992 quotation/context requires original-page verification), #36 (user-supplied; no source located, exact wording unconfirmed), #40 (user-supplied; no date, setting or source located), and #44 (truncated and masked as supplied; reported second-hand from a closed meeting, with the exact words disputed). #35, #37, #38, #39, #43, #45, #46, #47 and #48 are editorial candidates whose source links still need to be inspected. #20 remains attribution-only pending an original episode. #11’s existing pro-greed rationale is not supported by the related book context and must not be used for gameplay. The historical score matrix/spread summary below predates this new hold; it is not a current release validation.
+**Publication holds:** #11 (wording/context conflict), #27 (1992 quotation/context requires original-page verification), #36 (user-supplied; no source located, exact wording unconfirmed), #40 (user-supplied; no date, setting or source located), and #44 (truncated and masked as supplied; reported second-hand from a closed meeting, with the exact words disputed). #35, #37, #38, #39, #43, #45, #46, #47 and #48 are editorial candidates whose source links still need to be inspected. #20 remains attribution-only pending an original episode. #11’s existing pro-greed rationale is not supported by the related book context and must not be used for gameplay. The historical score matrix/spread summary below predates this new hold; it is not a current release validation.
 
 ## Scoring and overlap policy
 
@@ -23,7 +23,7 @@ Individual source records now accompany all 48 candidates. Sources range from or
 - Each candidate has **at least three discussed overlaps**. Weak and negligible links are explicitly identified: three explanations do not mean three strong scores. A few quotes do not credibly support three meaningful overlaps and should be replaced before launch if that is a publication requirement.
 - Aim for spread without inventing motives: insults are not automatically Envy; wealth is not automatically Greed; sexual references are not automatically evidence of attraction; political disagreement is not automatically Stupidity. Envy needs a comparison showing resentment of another's advantage.
 - No mechanical conversion/max of the earlier Gluttony/Sloth scores was used. Every candidate was reconsidered for the six-category model.
-- Card 19 is disputed/reported and remains HOLD. Its scores are hypothetical and excluded from balancing summaries. Other cards remain editorial candidates until original wording, attribution, context and rights checks are complete.
+- Card 19 is included as a disputed second-hand account, with the reporting and denial shown on the card. Other cards remain editorial candidates until original wording, attribution, context and rights checks are complete.
 - Neutral fronts: Donald #01, etc. Explanations and category emphasis are reveal-only, to avoid hinting at the answer.
 
 See the [score balance review](SCORE_BALANCE.md) for the current distributions, matchup audit and reasons for each revised score.
@@ -50,7 +50,7 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 | Donald #16 | 60 | 30 | 15 | 25 | 75 | 97 |
 | Donald #17 | 50 | 10 | 5 | 15 | 25 | 20 |
 | Donald #18 | 50 | 5 | 35 | 5 | 62 | 48 |
-| Donald #19 (HOLD) | 45 | 20 | 65 | 5 | 80 | 90 |
+| Donald #19 | 45 | 20 | 65 | 5 | 80 | 90 |
 | Donald #20 | 85 | 5 | 89 | 5 | 5 | 62 |
 | Donald #21 | 78 | 5 | 25 | 20 | 88 | 55 |
 | Donald #22 | 30 | 5 | 65 | 5 | 84 | 45 |
@@ -465,7 +465,7 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 
 **Draft front text:**
 
-> Why do we have 7,000 of them and not use them?
+> If we have them, why can't we use them?
 
 **Hidden scores:** Pride 45 · Greed 20 · Lust 65 · Envy 5 · Wrath 80 · Stupidity 90
 
@@ -477,10 +477,13 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 
 **Source and context record:**
 
-- **Date / original setting:** Related allegation reported August 2016 by Joe Scarborough, about an unnamed adviser’s briefing.
-- **Source links:** [Washington Examiner — reported nuclear question and denial](https://www.washingtonexaminer.com/news/21347/) · [The Week — account of Scarborough’s report, 3 August 2016](https://theweek.com/speedreads/640785/gop-national-security-adviser-lays-waste-donald-trumps-nuclear-weapons-comments)
-- **Evidence type:** Second-hand reported allegation, denied by campaign; no direct recording/transcript substantiating this draft.
-- **Verification / wording notes:** HOLD remains. These sources concern a question about using nuclear weapons; they do not establish the spreadsheet’s exact 7,000 wording. Do not label as a verified direct quote.
+- **Date / original setting:** Joe Scarborough reported the claim on MSNBC’s Morning Joe, 3 August 2016. The date of the alleged briefing is unknown.
+- **Attribution:** Attributed to Donald Trump by Joe Scarborough, citing an unnamed foreign policy expert.
+- **Card context:** On Morning Joe in August 2016, Joe Scarborough said an unnamed foreign policy expert had briefed Trump and that Trump asked three times about using nuclear weapons. Trump’s campaign denied the account.
+- **Source links:** [Morning Joe segment and transcript](https://www.mediamatters.org/donald-trump/msnbcs-joe-scarborough-trump-asked-three-times-hour-briefing-why-cant-we-use-nuclear) · [FactCheck.org on the report and denial](https://www.factcheck.org/2016/10/factchecking-the-final-presidential-debate-2/)
+- **Evidence type:** Disputed second-hand report.
+- **Verification / wording notes:** The card uses the supplied version of Scarborough’s account. FactCheck.org transcribes it with “had” rather than “have.” There is no direct transcript of the alleged briefing in these sources.
+- **Release status:** Playable as a reported remark, with the campaign’s denial shown.
 
 ### Donald #20
 

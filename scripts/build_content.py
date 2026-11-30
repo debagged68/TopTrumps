@@ -23,6 +23,8 @@ def main():
             raise ValueError(f"Invalid text or scores for card {card['n']}")
         card["id"] = f"donald-{card['n']:02d}"
         card["speaker"] = "Donald Trump"
+        if context := card["extra"].get("Card context"):
+            card["context"] = context
     OUT.mkdir(parents=True, exist_ok=True)
     for slug, name in DECKS.items():
         deck_cards = [
