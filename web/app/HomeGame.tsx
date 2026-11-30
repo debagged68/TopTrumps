@@ -148,7 +148,7 @@ export default function HomeGame({
         <>
           <div className="home-intro">
             <h1 className="sr-only">Trump that Quote</h1>
-            <p>Draw two cards. Choose your worst quote to win</p>
+            <p>Draw 2 cards. Commit your worst sin to win.</p>
           </div>
           <div className="opponent-options" aria-label="Choose opponent">
             <button type="button" disabled={busy || !ready} onClick={choosePacks}>
