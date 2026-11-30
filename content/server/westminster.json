@@ -3,7 +3,7 @@
   "deck": {
     "slug": "westminster",
     "name": "The Westminster Pack",
-    "document_version": "0.4"
+    "document_version": "0.5"
   },
   "publication_status": "draft",
   "cards": [
@@ -299,6 +299,186 @@
         "Envy": 9,
         "Wrath": 90,
         "Stupidity": 88
+      }
+    },
+    {
+      "id": "westminster-13",
+      "n": 13,
+      "label": "Westminster #13",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "The hon. Gentleman is undoubtedly living proof that a pig's bladder on a stick can be elected as a Member of Parliament.",
+      "speaker": "Tony Banks",
+      "setting": "House of Commons, 20 February 1990",
+      "description": "Labour MP Tony Banks aimed the comparison at Conservative MP Terry Dicks during a debate on the Royal Shakespeare Company and arts funding.",
+      "sources": [
+        {
+          "url": "https://api.parliament.uk/historic-hansard/commons/1990/feb/20/royal-shakespeare-company"
+        }
+      ],
+      "scores": {
+        "Pride": 76,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 96,
+        "Stupidity": 14
+      }
+    },
+    {
+      "id": "westminster-14",
+      "n": 14,
+      "label": "Westminster #14",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "Captain Hindsight leaping on a bandwagon and opposing a policy that he supported two weeks ago",
+      "speaker": "Boris Johnson",
+      "setting": "Prime Minister’s Questions, 2 September 2020",
+      "description": "Johnson mocked Labour leader Keir Starmer during an exchange about exam grades and the Government’s U-turn.",
+      "sources": [
+        {
+          "url": "https://hansard.parliament.uk/pdf/commons/2020-09-02"
+        },
+        {
+          "url": "https://www.itv.com/news/2020-09-02/12-u-turns-and-rising-johnson-bruised-at-pmqs-over-crisis-littered-wasted-summer"
+        }
+      ],
+      "scores": {
+        "Pride": 66,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 78,
+        "Stupidity": 16
+      }
+    },
+    {
+      "id": "westminster-15",
+      "n": 15,
+      "label": "Westminster #15",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "He is a great pointless human bollard.",
+      "speaker": "Boris Johnson",
+      "setting": "Prime Minister’s Questions, 20 July 2022",
+      "description": "Johnson aimed the remark at Starmer during his final Prime Minister’s Questions in office.",
+      "sources": [
+        {
+          "url": "https://hansard.parliament.uk/commons/2022-07-20/debates/63F450D4-6D44-4D0B-915A-8D06DCDD7E4A/Engagements"
+        }
+      ],
+      "scores": {
+        "Pride": 72,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 92,
+        "Stupidity": 15
+      }
+    },
+    {
+      "id": "westminster-16",
+      "n": 16,
+      "label": "Westminster #16",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "Any one of the eight candidates would wipe the floor with Captain Crasheroony Snoozefest.",
+      "speaker": "Boris Johnson",
+      "setting": "Prime Minister’s Questions, 13 July 2022",
+      "description": "Johnson mocked Starmer while praising the Conservative leadership contenders. The Independent renders the nickname as ‘Captain Crasheroonie Snoozefest’.",
+      "sources": [
+        {
+          "url": "https://www.parallelparliament.co.uk/debate/2022-07-13/commons"
+        },
+        {
+          "url": "https://www.independent.co.uk/tv/news/boris-johnson-keir-starmer-pmqs-b2122263.html"
+        }
+      ],
+      "scores": {
+        "Pride": 84,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 87,
+        "Stupidity": 22
+      }
+    },
+    {
+      "id": "westminster-17",
+      "n": 17,
+      "label": "Westminster #17",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "the return of the sausages",
+      "speaker": "Keir Starmer",
+      "setting": "Labour Party Conference, 24 September 2024",
+      "description": "Starmer said ‘sausages’ when calling for the return of hostages held in Gaza and immediately corrected himself.",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/politics/2024/sep/24/keir-starmer-makes-gaza-sausages-gaffe-in-labour-conference-speech"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=VTFSBJaCXD8"
+        }
+      ],
+      "scores": {
+        "Pride": 8,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 55
+      }
+    },
+    {
+      "id": "westminster-18",
+      "n": 18,
+      "label": "Westminster #18",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "I can see only one chlorinated chicken in the House, and he is sitting on the Opposition Front Bench.",
+      "speaker": "Boris Johnson",
+      "setting": "Prime Minister’s Questions, 4 September 2019",
+      "description": "Responding to Labour leader Jeremy Corbyn’s concerns about a post-Brexit trade deal with the United States, Johnson turned the food-safety issue into a personal jab.",
+      "sources": [
+        {
+          "url": "https://hansard.parliament.uk/Commons/2019-09-04/debates/2FA82982-EB2F-44B7-856F-3EC361593F13/PrimeMinister"
+        }
+      ],
+      "scores": {
+        "Pride": 72,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 90,
+        "Stupidity": 20
+      }
+    },
+    {
+      "id": "westminster-19",
+      "n": 19,
+      "label": "Westminster #19",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "My chances of being PM are about as good as the chances of finding Elvis on Mars, or my being reincarnated as an olive.",
+      "speaker": "Boris Johnson",
+      "setting": "Reader Q&A attributed to The Independent, 17 June 2004",
+      "description": "Asked if he wanted to become prime minister, Johnson used two deliberately impossible comparisons to play down his prospects. Secondary sources cite the original interview.",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/politics/2008/may/01/boris.livingstone"
+        },
+        {
+          "url": "https://quotepark.com/quotes/1910344-boris-johnson-my-chances-of-being-pm-are-about-as-good-as-the-ch/"
+        }
+      ],
+      "scores": {
+        "Pride": 27,
+        "Greed": 5,
+        "Lust": 18,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 29
       }
     }
   ]

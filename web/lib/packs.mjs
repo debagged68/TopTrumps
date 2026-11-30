@@ -29,7 +29,7 @@ export const PACKS = [
     name: "The Westminster Pack",
     short: "Westminster",
     blurb: "When you need to win on Greed, Pride or Wrath.",
-    cards: 12,
+    cards: 19,
     owned: true,
     available: true,
   },
