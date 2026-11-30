@@ -1,4 +1,3 @@
-import MeetTheTeam from "../components/MeetTheTeam";
 import Link from "next/link";
 import { ArrowRight, Crown } from "lucide-react";
 import { PACKS } from "../../lib/packs";
@@ -62,7 +61,6 @@ export default function Page() {
           <ArrowRight size={18} />
         </Link>
       </section>
-      <MeetTheTeam />
     </main>
   );
 }

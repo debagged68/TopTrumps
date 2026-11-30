@@ -50,6 +50,35 @@ function cleanPassword(value) {
 
 const loginFailed = () => new GameError("Wrong username or password.", 401, "login");
 
+// Password guessing is limited per username, not per server: 10 wrong tries inside 15 minutes
+// lock that username for 15 minutes. The counter is a DynamoDB item, so every instance sees
+// it. It applies to any well-formed username, real or not, so it never reveals who exists.
+export const LOCKOUT = Object.freeze({ attempts: 10, windowSeconds: 900, lockSeconds: 900 });
+
+async function lockedFor(ctx, name) {
+  const record = await ctx.store.get(key.lockout(name));
+  return record?.lockedUntil > ctx.now ? record.lockedUntil - ctx.now : 0;
+}
+
+async function recordFailure(ctx, name) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const current = await ctx.store.get(key.lockout(name));
+    const fresh = !current || ctx.now >= current.windowStart + LOCKOUT.windowSeconds;
+    const failures = (fresh ? 0 : current.failures) + 1;
+    const lock = failures >= LOCKOUT.attempts;
+    const next = {
+      ...key.lockout(name),
+      failures: lock ? 0 : failures,
+      windowStart: lock || fresh ? ctx.now : current.windowStart,
+      lockedUntil: lock ? ctx.now + LOCKOUT.lockSeconds : (current?.lockedUntil ?? 0),
+      version: (current?.version ?? 0) + 1,
+      purgeAt: ctx.now + 86400,
+    };
+    // A version check makes concurrent wrong guesses count one by one, not overwrite each other.
+    if (await ctx.store.commit([op.replace(next, current?.version ?? null)])) return;
+  }
+}
+
 export async function signUp(ctx, credential, input) {
   const username = cleanUsername(input?.username);
   const password = cleanPassword(input?.password);
@@ -74,9 +103,19 @@ export async function signUp(ctx, credential, input) {
 export async function logIn(ctx, input) {
   const name = typeof input?.username === "string" ? input.username.trim().toLowerCase() : "";
   const password = typeof input?.password === "string" ? input.password.slice(0, 128) : "";
-  const account = USERNAME.test(name) ? await ctx.store.get(key.account(name)) : null;
+  const wellFormed = USERNAME.test(name);
+  if (wellFormed) {
+    const wait = await lockedFor(ctx, name);
+    if (wait)
+      throw new GameError(`Too many wrong attempts. Try again in ${Math.ceil(wait / 60)} minute${wait > 60 ? "s" : ""}.`, 429, "locked");
+  }
+  const account = wellFormed ? await ctx.store.get(key.account(name)) : null;
   const ok = await checkPassword(password, account?.passwordHash);
-  if (!account || !ok || !password) throw loginFailed();
+  if (!account || !ok || !password) {
+    if (wellFormed) await recordFailure(ctx, name);
+    throw loginFailed();
+  }
+  await ctx.store.commit([op.delete(key.lockout(name))]);
   if (!(await ctx.store.get(key.guest(account.guestId)))) throw loginFailed();
   const { credential } = newGuest();
   const saved = await ctx.store.commit([

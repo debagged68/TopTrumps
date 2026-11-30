@@ -32,6 +32,8 @@ export const key = {
   // Accounts: a username (lowercased) owns one guest identity, and that guest owns the entitlements.
   account: name => ({ pk: `ACCT#${name}`, sk: 'META' }),
   guestAccount: guestId => ({ pk: `GUEST#${guestId}`, sk: 'ACCOUNT' }),
+  // Failed-login counter per username, shared by every server instance.
+  lockout: name => ({ pk: `ACCT#${name}`, sk: 'LOCK' }),
 };
 
 // Ops understood by commit():

@@ -183,3 +183,47 @@ test('someone who already has Person access is not asked to pay again', async ()
   await grant(w, first.issuedCredential);
   assert.equal(await reason(() => pay.startCheckout(w.ctx, first.issuedCredential, { origin: 'https://x', secretKey: 'sk', fetchImpl: async () => { throw Error('must not call Stripe'); } })), 'already_entitled');
 });
+
+test('ten wrong passwords lock a username for 15 minutes, even against the right password', async () => {
+  const w = world();
+  await acct.signUp(w.ctx, null, { username: 'dan', password: 'right' });
+  for (let i = 0; i < acct.LOCKOUT.attempts; i++)
+    assert.equal(await reason(() => acct.logIn(w.ctx, { username: 'dan', password: 'wrong' + i })), 'login');
+  assert.equal(await reason(() => acct.logIn(w.ctx, { username: 'dan', password: 'right' })), 'locked');
+  const during = { ...w.ctx, now: T0 + 899 };
+  assert.equal(await reason(() => acct.logIn(during, { username: 'DAN', password: 'right' })), 'locked');
+  const after = { ...w.ctx, now: T0 + 901 };
+  assert((await acct.logIn(after, { username: 'dan', password: 'right' })).issuedCredential);
+});
+
+test('a few wrong tries do not lock, and a correct login clears the count', async () => {
+  const w = world();
+  await acct.signUp(w.ctx, null, { username: 'sam', password: 'right' });
+  for (let i = 0; i < 9; i++) await reason(() => acct.logIn(w.ctx, { username: 'sam', password: 'no' }));
+  assert((await acct.logIn(w.ctx, { username: 'sam', password: 'right' })).issuedCredential);
+  for (let i = 0; i < 9; i++) await reason(() => acct.logIn(w.ctx, { username: 'sam', password: 'no' }));
+  assert((await acct.logIn(w.ctx, { username: 'sam', password: 'right' })).issuedCredential, 'count restarted after success');
+});
+
+test('old failures expire after the window', async () => {
+  const w = world();
+  await acct.signUp(w.ctx, null, { username: 'kim', password: 'right' });
+  for (let i = 0; i < 9; i++) await reason(() => acct.logIn(w.ctx, { username: 'kim', password: 'no' }));
+  const later = { ...w.ctx, now: T0 + 1000 };
+  await reason(() => acct.logIn(later, { username: 'kim', password: 'no' }));
+  assert((await acct.logIn(later, { username: 'kim', password: 'right' })).issuedCredential);
+});
+
+test('unknown usernames are counted and locked the same way, so existence is not revealed', async () => {
+  const w = world();
+  for (let i = 0; i < acct.LOCKOUT.attempts; i++) await reason(() => acct.logIn(w.ctx, { username: 'ghost', password: 'x' }));
+  assert.equal(await reason(() => acct.logIn(w.ctx, { username: 'ghost', password: 'x' })), 'locked');
+});
+
+test('wrong passwords on one username never lock another', async () => {
+  const w = world();
+  await acct.signUp(w.ctx, null, { username: 'amy', password: 'right' });
+  await acct.signUp(w.ctx, null, { username: 'ben', password: 'right' });
+  for (let i = 0; i < 12; i++) await reason(() => acct.logIn(w.ctx, { username: 'amy', password: 'no' }));
+  assert((await acct.logIn(w.ctx, { username: 'ben', password: 'right' })).issuedCredential);
+});

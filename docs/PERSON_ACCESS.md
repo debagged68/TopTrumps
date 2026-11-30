@@ -21,6 +21,7 @@ Further paid options can be added later as new entitlements beside `person`.
 - An account owns one guest identity, the same one friend challenges use. Logging in on a new device gives that device a fresh session for the same account, so purchases and challenge history follow the user.
 - Account guests do not expire after 30 days of inactivity; they are kept for ten years.
 - Log out ends the session on that browser only.
+- Login lockout: 10 wrong passwords within 15 minutes lock that username for 15 minutes. The counter is stored in DynamoDB, so it holds across every server. It applies to unknown usernames too, so it does not reveal which usernames exist.
 - There is no password reset yet. A forgotten password means a new account.
 
 ## Storage (ChallengeTable, DynamoDB)
@@ -31,6 +32,7 @@ Further paid options can be added later as new entitlements beside `person`.
 | `GUEST#<id>` | `ACCOUNT` | link back to the account |
 | `GUEST#<id>` | `ENT#person` | Person access, with the Stripe session that paid for it |
 | `PAY#<stripe session id>` | `META` | one record per payment, so a repeated webhook cannot grant twice |
+| `ACCT#<username>` | `LOCK` | failed-login counter; removed after a correct login, expires after a day |
 
 ## Payment flow
 

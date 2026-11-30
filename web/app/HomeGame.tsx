@@ -1,5 +1,4 @@
 "use client";
-import MeetTheTeam from "./components/MeetTheTeam";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Crown, RotateCcw, Send, X } from "lucide-react";
@@ -310,7 +309,6 @@ export default function HomeGame({
             </button>
             {error && <div className="notice error" role="alert">{error}</div>}
           </div>
-          <MeetTheTeam />
         </ReadingDialog>
       )}
       {!choosingPacks && (busy || error) && (

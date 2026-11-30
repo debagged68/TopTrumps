@@ -1,5 +1,4 @@
 "use client";
-import MeetTheTeam from "../../components/MeetTheTeam";
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -91,7 +90,6 @@ function Form() {
           <ArrowRight size={18} />
         </button>
       </form>
-      <MeetTheTeam />
     </main>
   );
 }
