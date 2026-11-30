@@ -93,7 +93,10 @@ test('Un-Reality TV can fill either or both pack slots and complete a computer r
   const cabbageCard = game.cards.find(card => card.id === 'unreality-tv-22');
   assert.equal(cabbageCard?.front, 'Cabbage is a bit more colder.');
   assert.equal(cabbageCard.status, 'candidate');
-  assert(!game.cards.some(card => card.id === 'unreality-tv-23'));
+  const essexCard = game.cards.find(card => card.id === 'unreality-tv-23');
+  assert.equal(essexCard?.front, 'Is Essex a continent?');
+  assert.equal(essexCard.status, 'candidate');
+  assert(!game.cards.some(card => card.id === 'unreality-tv-24'));
 });
 
 test('Challenge The Donald deals one Donald opponent and returns both score sets immediately', async () => {

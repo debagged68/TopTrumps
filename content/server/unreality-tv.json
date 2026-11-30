@@ -3,7 +3,7 @@
   "deck": {
     "slug": "unreality-tv",
     "name": "Un-Reality TV",
-    "document_version": "0.4"
+    "document_version": "0.5"
   },
   "publication_status": "playable",
   "cards": [
@@ -541,12 +541,25 @@
       "n": 23,
       "label": "Un-Reality TV #23",
       "packId": "unreality-tv",
-      "status": "hold",
-      "front": "Is London a country?",
-      "speaker": "Gemma Collins",
-      "setting": "The Only Way Is Essex",
-      "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
-      "sources": []
+      "status": "candidate",
+      "front": "Is Essex a continent?",
+      "speaker": "Attributed to Hayley Hughes",
+      "setting": "Love Island UK, series 4 (2018)",
+      "description": "In a discussion about geography, Hughes confused Essex with a continent. The Avery Review transcribes the line as “Essex is a continent.” The card uses the supplied question form.",
+      "sources": [
+        {
+          "url": "https://averyreview.com/media/pages/issues/58/the-villa-and-the-outside/bc752ecc8a-1758991390/seresin-love-island.pdf"
+        }
+      ],
+      "attributionUnverified": true,
+      "scores": {
+        "Pride": 12,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 93
+      }
     },
     {
       "id": "unreality-tv-24",
