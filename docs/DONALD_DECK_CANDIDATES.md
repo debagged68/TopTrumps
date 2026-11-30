@@ -1,6 +1,6 @@
 # The Donald Deck — Six-Category Candidate Cards
 
-Version 0.26 · 2 November 2026 · Editorial working draft, not publication-ready.
+Version 0.27 · 2 November 2026 · Editorial working draft, not publication-ready.
 
 ## Current category decision
 
@@ -1185,11 +1185,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 **Draft front text:**
 
-> ...to Mar-a-Lago 3 nights in a row around New Year’s Eve, and insisted on joining me. She was bleeding badly from a face-lift. I said no!
-
-*Donald Trump, post on Twitter/X, 1:58 PM · 29 June 2017 (date and time as supplied by the user). The leading ellipsis shows this is the second half of a longer post; the first half is not in the supplied text.*
-
-**Who it is about:** Mika Brzezinski, co-host of MSNBC’s *Morning Joe*. The supplied excerpt does not name her, since the name appears in the first half of the post. The identification is from memory of that post, not from a source inspected here. As I recall, the first half also named her co-host Joe Scarborough. The card must show the identification only once confirmed against the full original.
+> She was bleeding badly from a face-lift. I said no!
 
 **Hidden scores:** Pride 62 · Greed 5 · Lust 38 · Envy 8 · Wrath 90 · Stupidity 30
 
@@ -1203,12 +1199,12 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 **Source and context record:**
 
-- **Date / original setting:** Twitter/X post, 1:58 PM, 29 June 2017 (as supplied). The post responded to criticism of him on *Morning Joe*, as I recall. Not confirmed against a live source in this session.
-- **Attribution:** Donald Trump. Attribution supplied by the user; the target is identified from memory, as above.
-- **Source links:** None inspected. Search and fetch tools failed in this session.
-- **Evidence type:** User-supplied wording and timestamp only.
-- **Verification / wording notes:** Obtain the full original post or an archive capture and use the complete text, or mark this clearly as an excerpt with the full post accessible, as the first half changes the context and names the target (CARD-01, CARD-03). The post alleges private facts about a named person; the card must present them as the speaker’s claims, not as established facts, and must not endorse the claim about her appearance or any surgery. The post drew substantial public criticism and a denial or counter-account from the people it named. Neither has been inspected here, so cite them from sources before the reveal screen mentions them. Because the card is an insult to a named woman’s body, it should have editorial review before publication.
-- **Release status:** Editorial candidate, source verification pending, and target identification unconfirmed. Scores are provisional.
+- **Date / original setting:** Twitter, 29 June 2017.
+- **Attribution:** Donald Trump, in the second of two tweets about MSNBC’s Morning Joe co-hosts.
+- **Card context:** “She” refers to Mika Brzezinski, who co-hosted MSNBC’s Morning Joe with Joe Scarborough. Trump attacked both hosts and claimed that they tried to join him at Mar-a-Lago around New Year’s Eve and he turned them down. The facelift remark is Trump’s allegation about Brzezinski.
+- **Source links:** [ABC News — the tweets and the hosts’ response](https://www.abc.net.au/news/2017-07-01/donald-trump-mika-brzezinski-joe-scarborough-respond-to-tweets/8669328).
+- **Evidence type:** Contemporaneous coverage reproducing the two tweets.
+- **Release status:** Playable as a short excerpt with the preceding context supplied on the card.
 
 ### Donald #48 [President Trump]
 
