@@ -1,6 +1,6 @@
 # The Donald Deck — Six-Category Candidate Cards
 
-Version 0.23 · 2 November 2026 · Editorial working draft, not publication-ready.
+Version 0.24 · 2 November 2026 · Editorial working draft, not publication-ready.
 
 ## Current category decision
 
@@ -14,7 +14,7 @@ Cards marked **[President Trump]** belong to the President Trump deck (The Donal
 
 Individual source records now accompany all 48 candidates. Sources range from original-outlet interviews and speech transcripts to secondary reproductions and unresolved attribution leads. A source link is not a blanket verification badge. Dates below distinguish speech/interview dates from publication dates where known. Search-index evidence and failed direct fetches are disclosed. Scores and card wording have been preserved for review; source notes identify necessary corrections.
 
-**Publication holds:** #11 (wording/context conflict), #27 (1992 quotation/context requires original-page verification), #36 (user-supplied; no source located, exact wording unconfirmed), #40 (user-supplied; no date, setting or source located), and #44 (truncated and masked as supplied; reported second-hand from a closed meeting, with the exact words disputed). #35, #37, #38, #39, #43, #45, #46, #47 and #48 are editorial candidates whose source links still need to be inspected. #20 remains attribution-only pending an original episode. #11’s existing pro-greed rationale is not supported by the related book context and must not be used for gameplay. The historical score matrix/spread summary below predates this new hold; it is not a current release validation.
+**Publication holds:** #11 (wording/context conflict), #36 (user-supplied; no source located, exact wording unconfirmed), #40 (user-supplied; no date, setting or source located), and #44 (truncated and masked as supplied; reported second-hand from a closed meeting, with the exact words disputed). #35, #37, #38, #39, #43, #45, #46, #47 and #48 are editorial candidates whose source links still need to be inspected. #20 remains attribution-only pending an original episode. #11’s existing pro-greed rationale is not supported by the related book context and must not be used for gameplay. The historical score matrix/spread summary below predates this new hold; it is not a current release validation.
 
 ## Scoring and overlap policy
 
@@ -58,7 +58,7 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 | Donald #24 | 20 | 5 | 12 | 5 | 5 | 83 |
 | Donald #25 | 40 | 5 | 5 | 5 | 50 | 81 |
 | Donald #26 | 93 | 65 | 94 | 10 | 5 | 35 |
-| Donald #27 (HOLD; paired) | 85 | 10 | 60 | 5 | 88 | 55 |
+| Donald #27 (paired) | 85 | 10 | 60 | 5 | 88 | 55 |
 | Donald #28 | 93 | 10 | 20 | 5 | 55 | 65 |
 | Donald #29 | 82 | 94 | 45 | 5 | 5 | 15 |
 | Donald #30 | 75 | 15 | 65 | 5 | 99 | 55 |
@@ -632,49 +632,36 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 - **Evidence type:** Secondary publications reproducing the passage and identifying the book. The Creative Loafing attribution uses the title *Think Big and Kick Ass in Business and Life* and the year 2008; Esquire uses the title supplied by the user without establishing that edition's year.
 - **Verification / wording notes:** The supplied wording is corroborated by secondary quotations. A legitimate original edition has not been inspected; confirm title variant, edition/year, full surrounding passage and page before publication. Do not infer an actual partner's identity or independently verified sexual history from the boast.
 
-### Donald #27 — Paired statements (HOLD)
+### Donald #27 — Paired statements
 
-**Draft front text — two separately attributed statements on ONE card:**
+**Draft front text — two separately attributed statements on one card:**
 
-**1992 — reported remark about women**
+**1992 — reported remark, later denied**
 
-> “You have to treat ’em like shit.”
-
-*Reported attribution: Julie Baumgold, “Fighting Back,” New York magazine, 9 November 1992. Context/direct-quotation verification pending; see below.*
+> “Women? You have to treat ’em like shit.”
 
 **2015 — Face the Nation**
 
-> “I will be phenomenal to the women. I mean, I want to help women.”
-
-*CBS, Face the Nation, 9 August 2015.*
-
-**Presentation rule:** These are two statements approximately 23 years apart, juxtaposed editorially at the user's request. They are not a single utterance, exchange or continuous quotation. Keep separate source/date labels visible on the front. “Women” is a contextual label for the first remark, not an additional word inside its quotation. Do not claim the pairing itself proves hypocrisy or that the two statements have identical scope.
+> “I’m exactly the opposite. I will be phenomenal to the women. I mean, I want to help women.”
 
 **Hidden scores, provisional for the combined card:** Pride 85 · Greed 10 · Lust 60 · Envy 5 · Wrath 88 · Stupidity 55
 
 **Reveal overlaps:**
 
-- Wrath: the reported 1992 remark expresses contempt through hostile language. This reading depends on establishing what was said and its context.
-- Pride: the 2015 prediction of being “phenomenal” is emphatic self-praise, made in a discussion of women voters, employment and health.
-- Lust: moderate, weaker overlap under the game's power/control definition: the reported 1992 framing concerns how women should be treated or managed. Neither sentence alone expresses sexual desire, so do not score it as a direct sexual statement.
-- Stupidity: the apparent clash in public messaging permits a moderate poor-judgment interpretation, but a long time gap, uncertain earlier context and possible change in views mean contradiction is not established automatically.
+- Wrath: the reported first remark expresses contempt. The score applies to the wording and assumes no finding about whether it was said.
+- Pride: the promise to be phenomenal is emphatic self-praise.
+- Lust: the first remark suggests control in the game’s broad definition of the category.
+- Stupidity: the contrast creates a satirical tension, tempered by the two different settings and the gap of 23 years.
 
-**Source and context record — statement A:**
+**Source and context record:**
 
-- **Date / original setting:** Julie Baumgold, “Fighting Back,” New York magazine, 9 November 1992, pp. 36–47. The relevant treatment of women appears on pp. 41 and 43 according to the contextual review below.
-- **Original issue/archive lead:** [Google Books — 9 November 1992 issue, page 41](https://books.google.be/books?dq=%22Marie+Brenner%22+trump+wine&id=BeUCAAAAMBAJ&lpg=PA41&pg=PA41). The accessible fetch did not expose the scanned page text; neither page 41 nor page 43 has been visually verified in this update.
-- **Contextual sources:** [Truth or Fiction — review of both page 41 and page 43](https://www.truthorfiction.com/did-donald-trump-say-women-you-have-to-treat-them-like-s-in-a-1992-interview/) · [Lead Stories — challenge to the generalised wording](https://leadstories.com/hoax-alert/2019/09/fake-news-donald-trump-women-you-have-to-treat-them-like-shit.html).
-- **Evidence type:** A reported magazine quotation, with secondary fact-checks that differ in scope. Lead Stories challenges the generalised “Women, you have to…” version based on page 41. Truth or Fiction additionally identifies a direct attributed remark on page 43, while noting incomplete conversational context and a later denial.
-- **Verification / wording notes:** Do not treat the narrower page-41 review as establishing that the phrase never appeared elsewhere in the issue. Equally, do not turn the remark into a verified universal instruction about all women. Confirm the actual page-43 print wording/censorship and surrounding conversation, and document the reported later denial before release. The draft retains the user's uncensored wording as a candidate transcription, not as certified original typography.
-
-**Source and context record — statement B:**
-
-- **Date / original setting:** CBS, Face the Nation, interview with John Dickerson, 9 August 2015.
-- **Source links:** [CBS — full programme transcript](https://www.cbsnews.com/news/face-the-nation-transcripts-august-9-2015-trump-fiorina-carson-sanders/) · [CBS New York — contemporary report reproducing the user's exact two-sentence version](https://www.cbsnews.com/newyork/news/donald-trump-megyn-kelly-2/) · [CBS — full interview video](https://www.cbsnews.com/video/full-interview-donald-trump-august-9/).
-- **Evidence type:** Original broadcaster transcript/video and contemporary reporting.
-- **Verification / wording notes:** The full programme transcript prints the two sentences without “I mean”; the contemporary CBS New York report includes it. Verify the audio to settle that small transcription difference. The surrounding exchange concerns why women should vote for him, women in his businesses, women's health and criticism of Jeb Bush.
-
-**Release status:** HOLD pending original 1992 page/context check and final transcription of both segments. Scores and explanations are conditional editorial draft values; exclude this card from live dealing until reviewed. Once approved, one round selects a sin for the entire paired card, not separately for each statement.
+- **Card context:** First quote: reported in connection with a November 1992 New York magazine profile. Trump later denied saying it. Second quote: CBS’s Face the Nation, 9 August 2015. Trump was contrasting his position with Jeb Bush’s remarks on funding for women’s health.
+- **Attribution:** Both statements are attributed to Donald Trump. The wording and context of the 1992 remark are disputed.
+- **Date / original setting:** November 1992 New York magazine coverage and the 9 August 2015 CBS interview with John Dickerson.
+- **Source links:** [Truth or Fiction — earlier reporting and Trump’s denial](https://www.truthorfiction.com/did-donald-trump-say-women-you-have-to-treat-them-like-s-in-a-1992-interview/) · [CBS — full Face the Nation transcript](https://www.cbsnews.com/news/face-the-nation-transcripts-august-9-2015-trump-fiorina-carson-sanders/) · [CBS New York — contemporary report](https://www.cbsnews.com/newyork/news/donald-trump-megyn-kelly-2/).
+- **Evidence type:** Disputed magazine anecdote paired with a broadcaster transcript and contemporary reporting.
+- **Verification / wording notes:** The card uses the supplied 1992 wording. The fact-check identifies the 9 November profile as Julie Baumgold’s “Fighting Back” and discusses Marie Brenner in connection with the reported exchange and later denial. The exact opening “Women?” is unconfirmed. CBS’s main programme transcript omits “I mean,” which appears in its contemporary coverage.
+- **Release status:** Playable as two separate statements with the 1992 denial and distinct dates visible on the card.
 
 ### Donald #28
 

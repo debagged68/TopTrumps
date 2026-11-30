@@ -3,7 +3,7 @@
   "deck": {
     "slug": "donald",
     "name": "The Donald Deck",
-    "document_version": "0.23"
+    "document_version": "0.24"
   },
   "publication_status": "draft",
   "categories": [
@@ -1087,18 +1087,17 @@
     {
       "n": 27,
       "label": "Donald #27",
-      "status": "hold",
-      "front": "“You have to treat ’em like shit.”\n\n“I will be phenomenal to the women. I mean, I want to help women.”",
-      "attribution": "Reported attribution: Julie Baumgold, “Fighting Back,” New York magazine, 9 November 1992. Context/direct-quotation verification pending; see below.\nCBS, Face the Nation, 9 August 2015.",
-      "description": "Wrath: the reported 1992 remark expresses contempt through hostile language. This reading depends on establishing what was said and its context.\nPride: the 2015 prediction of being “phenomenal” is emphatic self-praise, made in a discussion of women voters, employment and health.\nLust: moderate, weaker overlap under the game's power/control definition: the reported 1992 framing concerns how women should be treated or managed. Neither sentence alone expresses sexual desire, so do not score it as a direct sexual statement.\nStupidity: the apparent clash in public messaging permits a moderate poor-judgment interpretation, but a long time gap, uncertain earlier context and possible change in views mean contradiction is not established automatically.",
+      "status": "candidate",
+      "front": "“Women? You have to treat ’em like shit.”\n\n“I’m exactly the opposite. I will be phenomenal to the women. I mean, I want to help women.”",
+      "attribution": "Both statements are attributed to Donald Trump. The wording and context of the 1992 remark are disputed.",
+      "description": "Wrath: the reported first remark expresses contempt. The score applies to the wording and assumes no finding about whether it was said.\nPride: the promise to be phenomenal is emphatic self-praise.\nLust: the first remark suggests control in the game’s broad definition of the category.\nStupidity: the contrast creates a satirical tension, tempered by the two different settings and the gap of 23 years.",
       "reveal_notes": null,
-      "setting": "Julie Baumgold, “Fighting Back,” New York magazine, 9 November 1992, pp. 36–47. The relevant treatment of women appears on pp. 41 and 43 according to the contextual review below.\nCBS, Face the Nation, interview with John Dickerson, 9 August 2015.",
-      "evidence": "A reported magazine quotation, with secondary fact-checks that differ in scope. Lead Stories challenges the generalised “Women, you have to…” version based on page 41. Truth or Fiction additionally identifies a direct attributed remark on page 43, while noting incomplete conversational context and a later denial.\nOriginal broadcaster transcript/video and contemporary reporting.",
-      "verif": "Do not treat the narrower page-41 review as establishing that the phrase never appeared elsewhere in the issue. Equally, do not turn the remark into a verified universal instruction about all women. Confirm the actual page-43 print wording/censorship and surrounding conversation, and document the reported later denial before release. The draft retains the user's uncensored wording as a candidate transcription, not as certified original typography.\nThe full programme transcript prints the two sentences without “I mean”; the contemporary CBS New York report includes it. Verify the audio to settle that small transcription difference. The surrounding exchange concerns why women should vote for him, women in his businesses, women's health and criticism of Jeb Bush.",
-      "release": null,
+      "setting": "November 1992 New York magazine coverage and the 9 August 2015 CBS interview with John Dickerson.",
+      "evidence": "Disputed magazine anecdote paired with a broadcaster transcript and contemporary reporting.",
+      "verif": "The card uses the supplied 1992 wording. The fact-check identifies the 9 November profile as Julie Baumgold’s “Fighting Back” and discusses Marie Brenner in connection with the reported exchange and later denial. The exact opening “Women?” is unconfirmed. CBS’s main programme transcript omits “I mean,” which appears in its contemporary coverage.",
+      "release": "Playable as two separate statements with the 1992 denial and distinct dates visible on the card.",
       "extra": {
-        "Original issue/archive lead": "[Google Books — 9 November 1992 issue, page 41](https://books.google.be/books?dq=%22Marie+Brenner%22+trump+wine&id=BeUCAAAAMBAJ&lpg=PA41&pg=PA41). The accessible fetch did not expose the scanned page text; neither page 41 nor page 43 has been visually verified in this update.",
-        "Contextual sources": "[Truth or Fiction — review of both page 41 and page 43](https://www.truthorfiction.com/did-donald-trump-say-women-you-have-to-treat-them-like-s-in-a-1992-interview/) · [Lead Stories — challenge to the generalised wording](https://leadstories.com/hoax-alert/2019/09/fake-news-donald-trump-women-you-have-to-treat-them-like-shit.html)."
+        "Card context": "First quote: reported in connection with a November 1992 New York magazine profile. Trump later denied saying it. Second quote: CBS’s Face the Nation, 9 August 2015. Trump was contrasting his position with Jeb Bush’s remarks on funding for women’s health."
       },
       "scores": {
         "Pride": 85,
@@ -1109,46 +1108,32 @@
         "Stupidity": 55
       },
       "rationale": {
-        "Wrath": "the reported 1992 remark expresses contempt through hostile language. This reading depends on establishing what was said and its context.",
-        "Pride": "the 2015 prediction of being “phenomenal” is emphatic self-praise, made in a discussion of women voters, employment and health.",
-        "Lust": "moderate, weaker overlap under the game's power/control definition: the reported 1992 framing concerns how women should be treated or managed. Neither sentence alone expresses sexual desire, so do not score it as a direct sexual statement.",
-        "Stupidity": "the apparent clash in public messaging permits a moderate poor-judgment interpretation, but a long time gap, uncertain earlier context and possible change in views mean contradiction is not established automatically."
+        "Wrath": "the reported first remark expresses contempt. The score applies to the wording and assumes no finding about whether it was said.",
+        "Pride": "the promise to be phenomenal is emphatic self-praise.",
+        "Lust": "the first remark suggests control in the game’s broad definition of the category.",
+        "Stupidity": "the contrast creates a satirical tension, tempered by the two different settings and the gap of 23 years."
       },
       "links": [
         [
-          "Google Books — 9 November 1992 issue, page 41",
-          "https://books.google.be/books?dq=%22Marie+Brenner%22+trump+wine&id=BeUCAAAAMBAJ&lpg=PA41&pg=PA41",
-          "Original issue/archive lead"
-        ],
-        [
-          "Truth or Fiction — review of both page 41 and page 43",
+          "Truth or Fiction — earlier reporting and Trump’s denial",
           "https://www.truthorfiction.com/did-donald-trump-say-women-you-have-to-treat-them-like-s-in-a-1992-interview/",
-          "Contextual sources"
+          "Source links"
         ],
         [
-          "Lead Stories — challenge to the generalised wording",
-          "https://leadstories.com/hoax-alert/2019/09/fake-news-donald-trump-women-you-have-to-treat-them-like-shit.html",
-          "Contextual sources"
-        ],
-        [
-          "CBS — full programme transcript",
+          "CBS — full Face the Nation transcript",
           "https://www.cbsnews.com/news/face-the-nation-transcripts-august-9-2015-trump-fiorina-carson-sanders/",
           "Source links"
         ],
         [
-          "CBS New York — contemporary report reproducing the user's exact two-sentence version",
+          "CBS New York — contemporary report",
           "https://www.cbsnews.com/newyork/news/donald-trump-megyn-kelly-2/",
-          "Source links"
-        ],
-        [
-          "CBS — full interview video",
-          "https://www.cbsnews.com/video/full-interview-donald-trump-august-9/",
           "Source links"
         ]
       ],
-      "md": "### Donald #27 — Paired statements (HOLD)\n\n**Draft front text — two separately attributed statements on ONE card:**\n\n**1992 — reported remark about women**\n\n> “You have to treat ’em like shit.”\n\n*Reported attribution: Julie Baumgold, “Fighting Back,” New York magazine, 9 November 1992. Context/direct-quotation verification pending; see below.*\n\n**2015 — Face the Nation**\n\n> “I will be phenomenal to the women. I mean, I want to help women.”\n\n*CBS, Face the Nation, 9 August 2015.*\n\n**Presentation rule:** These are two statements approximately 23 years apart, juxtaposed editorially at the user's request. They are not a single utterance, exchange or continuous quotation. Keep separate source/date labels visible on the front. “Women” is a contextual label for the first remark, not an additional word inside its quotation. Do not claim the pairing itself proves hypocrisy or that the two statements have identical scope.\n\n**Hidden scores, provisional for the combined card:** Pride 85 · Greed 10 · Lust 60 · Envy 5 · Wrath 88 · Stupidity 55\n\n**Reveal overlaps:**\n\n- Wrath: the reported 1992 remark expresses contempt through hostile language. This reading depends on establishing what was said and its context.\n- Pride: the 2015 prediction of being “phenomenal” is emphatic self-praise, made in a discussion of women voters, employment and health.\n- Lust: moderate, weaker overlap under the game's power/control definition: the reported 1992 framing concerns how women should be treated or managed. Neither sentence alone expresses sexual desire, so do not score it as a direct sexual statement.\n- Stupidity: the apparent clash in public messaging permits a moderate poor-judgment interpretation, but a long time gap, uncertain earlier context and possible change in views mean contradiction is not established automatically.\n\n**Source and context record — statement A:**\n\n- **Date / original setting:** Julie Baumgold, “Fighting Back,” New York magazine, 9 November 1992, pp. 36–47. The relevant treatment of women appears on pp. 41 and 43 according to the contextual review below.\n- **Original issue/archive lead:** [Google Books — 9 November 1992 issue, page 41](https://books.google.be/books?dq=%22Marie+Brenner%22+trump+wine&id=BeUCAAAAMBAJ&lpg=PA41&pg=PA41). The accessible fetch did not expose the scanned page text; neither page 41 nor page 43 has been visually verified in this update.\n- **Contextual sources:** [Truth or Fiction — review of both page 41 and page 43](https://www.truthorfiction.com/did-donald-trump-say-women-you-have-to-treat-them-like-s-in-a-1992-interview/) · [Lead Stories — challenge to the generalised wording](https://leadstories.com/hoax-alert/2019/09/fake-news-donald-trump-women-you-have-to-treat-them-like-shit.html).\n- **Evidence type:** A reported magazine quotation, with secondary fact-checks that differ in scope. Lead Stories challenges the generalised “Women, you have to…” version based on page 41. Truth or Fiction additionally identifies a direct attributed remark on page 43, while noting incomplete conversational context and a later denial.\n- **Verification / wording notes:** Do not treat the narrower page-41 review as establishing that the phrase never appeared elsewhere in the issue. Equally, do not turn the remark into a verified universal instruction about all women. Confirm the actual page-43 print wording/censorship and surrounding conversation, and document the reported later denial before release. The draft retains the user's uncensored wording as a candidate transcription, not as certified original typography.\n\n**Source and context record — statement B:**\n\n- **Date / original setting:** CBS, Face the Nation, interview with John Dickerson, 9 August 2015.\n- **Source links:** [CBS — full programme transcript](https://www.cbsnews.com/news/face-the-nation-transcripts-august-9-2015-trump-fiorina-carson-sanders/) · [CBS New York — contemporary report reproducing the user's exact two-sentence version](https://www.cbsnews.com/newyork/news/donald-trump-megyn-kelly-2/) · [CBS — full interview video](https://www.cbsnews.com/video/full-interview-donald-trump-august-9/).\n- **Evidence type:** Original broadcaster transcript/video and contemporary reporting.\n- **Verification / wording notes:** The full programme transcript prints the two sentences without “I mean”; the contemporary CBS New York report includes it. Verify the audio to settle that small transcription difference. The surrounding exchange concerns why women should vote for him, women in his businesses, women's health and criticism of Jeb Bush.\n\n**Release status:** HOLD pending original 1992 page/context check and final transcription of both segments. Scores and explanations are conditional editorial draft values; exclude this card from live dealing until reviewed. Once approved, one round selects a sin for the entire paired card, not separately for each statement.",
+      "md": "### Donald #27 — Paired statements\n\n**Draft front text — two separately attributed statements on one card:**\n\n**1992 — reported remark, later denied**\n\n> “Women? You have to treat ’em like shit.”\n\n**2015 — Face the Nation**\n\n> “I’m exactly the opposite. I will be phenomenal to the women. I mean, I want to help women.”\n\n**Hidden scores, provisional for the combined card:** Pride 85 · Greed 10 · Lust 60 · Envy 5 · Wrath 88 · Stupidity 55\n\n**Reveal overlaps:**\n\n- Wrath: the reported first remark expresses contempt. The score applies to the wording and assumes no finding about whether it was said.\n- Pride: the promise to be phenomenal is emphatic self-praise.\n- Lust: the first remark suggests control in the game’s broad definition of the category.\n- Stupidity: the contrast creates a satirical tension, tempered by the two different settings and the gap of 23 years.\n\n**Source and context record:**\n\n- **Card context:** First quote: reported in connection with a November 1992 New York magazine profile. Trump later denied saying it. Second quote: CBS’s Face the Nation, 9 August 2015. Trump was contrasting his position with Jeb Bush’s remarks on funding for women’s health.\n- **Attribution:** Both statements are attributed to Donald Trump. The wording and context of the 1992 remark are disputed.\n- **Date / original setting:** November 1992 New York magazine coverage and the 9 August 2015 CBS interview with John Dickerson.\n- **Source links:** [Truth or Fiction — earlier reporting and Trump’s denial](https://www.truthorfiction.com/did-donald-trump-say-women-you-have-to-treat-them-like-s-in-a-1992-interview/) · [CBS — full Face the Nation transcript](https://www.cbsnews.com/news/face-the-nation-transcripts-august-9-2015-trump-fiorina-carson-sanders/) · [CBS New York — contemporary report](https://www.cbsnews.com/newyork/news/donald-trump-megyn-kelly-2/).\n- **Evidence type:** Disputed magazine anecdote paired with a broadcaster transcript and contemporary reporting.\n- **Verification / wording notes:** The card uses the supplied 1992 wording. The fact-check identifies the 9 November profile as Julie Baumgold’s “Fighting Back” and discusses Marie Brenner in connection with the reported exchange and later denial. The exact opening “Women?” is unconfirmed. CBS’s main programme transcript omits “I mean,” which appears in its contemporary coverage.\n- **Release status:** Playable as two separate statements with the 1992 denial and distinct dates visible on the card.",
       "id": "donald-27",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "First quote: reported in connection with a November 1992 New York magazine profile. Trump later denied saying it. Second quote: CBS’s Face the Nation, 9 August 2015. Trump was contrasting his position with Jeb Bush’s remarks on funding for women’s health."
     },
     {
       "n": 28,
