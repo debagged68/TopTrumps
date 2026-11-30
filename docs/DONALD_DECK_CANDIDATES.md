@@ -1,6 +1,6 @@
 # The Donald Deck — Six-Category Candidate Cards
 
-Version 0.24 · 2 November 2026 · Editorial working draft, not publication-ready.
+Version 0.25 · 2 November 2026 · Editorial working draft, not publication-ready.
 
 ## Current category decision
 
@@ -14,7 +14,7 @@ Cards marked **[President Trump]** belong to the President Trump deck (The Donal
 
 Individual source records now accompany all 48 candidates. Sources range from original-outlet interviews and speech transcripts to secondary reproductions and unresolved attribution leads. A source link is not a blanket verification badge. Dates below distinguish speech/interview dates from publication dates where known. Search-index evidence and failed direct fetches are disclosed. Scores and card wording have been preserved for review; source notes identify necessary corrections.
 
-**Publication holds:** #11 (wording/context conflict), #36 (user-supplied; no source located, exact wording unconfirmed), #40 (user-supplied; no date, setting or source located), and #44 (truncated and masked as supplied; reported second-hand from a closed meeting, with the exact words disputed). #35, #37, #38, #39, #43, #45, #46, #47 and #48 are editorial candidates whose source links still need to be inspected. #20 remains attribution-only pending an original episode. #11’s existing pro-greed rationale is not supported by the related book context and must not be used for gameplay. The historical score matrix/spread summary below predates this new hold; it is not a current release validation.
+**Publication holds:** #11 (wording/context conflict), #40 (user-supplied; no date, setting or source located), and #44 (truncated and masked as supplied; reported second-hand from a closed meeting, with the exact words disputed). #35, #37, #38, #39, #43, #45, #46, #47 and #48 are editorial candidates whose source links still need to be inspected. #20 remains attribution-only pending an original episode. #11’s existing pro-greed rationale is not supported by the related book context and must not be used for gameplay. The historical score matrix/spread summary below predates this new hold; it is not a current release validation.
 
 ## Scoring and overlap policy
 
@@ -67,7 +67,7 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 | Donald #33 | 70 | 15 | 85 | 20 | 5 | 15 |
 | Donald #34 | 69 | 5 | 20 | 5 | 65 | 40 |
 | Donald #35 | 98 | 5 | 12 | 8 | 66 | 48 |
-| Donald #36 (HOLD) | 90 | 5 | 18 | 5 | 5 | 62 |
+| Donald #36 | 94 | 5 | 18 | 5 | 5 | 32 |
 | Donald #37 | 25 | 8 | 10 | 5 | 35 | 72 |
 | Donald #38 | 85 | 5 | 35 | 10 | 95 | 40 |
 | Donald #39 | 60 | 5 | 20 | 8 | 95 | 32 |
@@ -889,31 +889,29 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** The supplied text is normalised. Reports of the original post may differ on punctuation, such as a dash before “and you all know it” and the comma before “it’s not your fault”. Compare against the original before choosing final verbatim wording. The post concerns his own claimed intelligence; keep that context on the reveal screen.
 - **Release status:** Editorial candidate, source verification pending. Scores are provisional.
 
-### Donald #36 (HOLD)
+### Donald #36
 
 **Draft front text:**
 
-> Nobody knows more about drones than anybody.
+> I know more about drones than anybody. I know about every form of safety that you can have.
 
-*Donald Trump (user-supplied attribution; no source, date or setting located).*
-
-**Hidden scores:** Pride 90 · Greed 5 · Lust 18 · Envy 5 · Wrath 5 · Stupidity 62
+**Hidden scores:** Pride 94 · Greed 5 · Lust 18 · Envy 5 · Wrath 5 · Stupidity 32
 
 **Reveal overlaps:**
 
-- Pride: a claim of unmatched expertise, with no supporting evidence, is a strong self-importance reading.
-- Stupidity: moderate and conditional. As worded, “nobody knows more … than anybody” is logically garbled, because it literally says no one knows more than any other person. This reading disappears if the verified wording turns out to be a different construction, for example “than I do” or “than me”. An unsupported expertise claim is a weak argument, but it is not shown to be false.
-- Lust: a weaker authority or mastery reading, in which claimed expertise is a basis for control over the subject. It is not a desire for office or power, and the score stays low.
-- Wrath, Envy and Greed have no textual support in this line.
+- Pride: the two sentences claim unmatched expertise about drones and sweeping knowledge about safety.
+- Stupidity: the unsupported appeal to personal expertise supplies a weak overlap. The verified wording is coherent.
+- Lust: weak overlap through the assertion of expertise and authority.
+- Wrath, Envy and Greed have negligible support in the excerpt.
 
 **Source and context record:**
 
-- **Date / original setting:** Not established.
-- **Attribution:** Donald Trump. Attribution supplied by the user; not independently corroborated.
-- **Source links:** None located. Search and fetch tools failed during this edit.
-- **Evidence type:** User-supplied wording only. This is not enough to publish as a verified quotation.
-- **Verification / wording notes:** HOLD. The speaker often uses the construction “nobody knows more about X than me”, so the exact wording, in particular “anybody” versus “me”, must be confirmed from a transcript or recording before any scoring is relied on. If it is a paraphrase or misattribution it must not be published as a quotation. Record the date, venue and speaker once found.
-- **Release status:** HOLD. Exclude from live dealing and from balancing summaries until the wording, date and source are verified. Scores are hypothetical draft values.
+- **Date / original setting:** White House Cabinet meeting, 2 January 2019.
+- **Attribution:** Donald Trump, as recorded in the archived White House transcript.
+- **Card context:** At a White House Cabinet meeting on 2 January 2019, Trump argued that drones and other surveillance technology could not replace a physical barrier on the US–Mexico border.
+- **Source links:** [Archived White House transcript](https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-cabinet-meeting-12/) · [Global News clip](https://globalnews.ca/video/4808511/donald-trump-i-know-more-about-drones-than-anybody).
+- **Evidence type:** Official meeting transcript and news video.
+- **Release status:** Playable.
 
 ### Donald #37
 

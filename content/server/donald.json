@@ -3,7 +3,7 @@
   "deck": {
     "slug": "donald",
     "name": "The Donald Deck",
-    "document_version": "0.24"
+    "document_version": "0.25"
   },
   "publication_status": "draft",
   "categories": [
@@ -1530,33 +1530,47 @@
     {
       "n": 36,
       "label": "Donald #36",
-      "status": "hold",
-      "front": "Nobody knows more about drones than anybody.",
-      "attribution": "Donald Trump. Attribution supplied by the user; not independently corroborated.\nDonald Trump (user-supplied attribution; no source, date or setting located).",
-      "description": "Pride: a claim of unmatched expertise, with no supporting evidence, is a strong self-importance reading.\nStupidity: moderate and conditional. As worded, “nobody knows more … than anybody” is logically garbled, because it literally says no one knows more than any other person. This reading disappears if the verified wording turns out to be a different construction, for example “than I do” or “than me”. An unsupported expertise claim is a weak argument, but it is not shown to be false.\nLust: a weaker authority or mastery reading, in which claimed expertise is a basis for control over the subject. It is not a desire for office or power, and the score stays low.\nWrath, Envy and Greed have no textual support in this line.",
-      "reveal_notes": "Wrath, Envy and Greed have no textual support in this line.",
-      "setting": "Not established.",
-      "evidence": "User-supplied wording only. This is not enough to publish as a verified quotation.",
-      "verif": "HOLD. The speaker often uses the construction “nobody knows more about X than me”, so the exact wording, in particular “anybody” versus “me”, must be confirmed from a transcript or recording before any scoring is relied on. If it is a paraphrase or misattribution it must not be published as a quotation. Record the date, venue and speaker once found.",
-      "release": "HOLD. Exclude from live dealing and from balancing summaries until the wording, date and source are verified. Scores are hypothetical draft values.",
-      "extra": {},
+      "status": "candidate",
+      "front": "I know more about drones than anybody. I know about every form of safety that you can have.",
+      "attribution": "Donald Trump, as recorded in the archived White House transcript.",
+      "description": "Pride: the two sentences claim unmatched expertise about drones and sweeping knowledge about safety.\nStupidity: the unsupported appeal to personal expertise supplies a weak overlap. The verified wording is coherent.\nLust: weak overlap through the assertion of expertise and authority.\nWrath, Envy and Greed have negligible support in the excerpt.",
+      "reveal_notes": "Wrath, Envy and Greed have negligible support in the excerpt.",
+      "setting": "White House Cabinet meeting, 2 January 2019.",
+      "evidence": "Official meeting transcript and news video.",
+      "verif": null,
+      "release": "Playable.",
+      "extra": {
+        "Card context": "At a White House Cabinet meeting on 2 January 2019, Trump argued that drones and other surveillance technology could not replace a physical barrier on the US–Mexico border."
+      },
       "scores": {
-        "Pride": 90,
+        "Pride": 94,
         "Greed": 5,
         "Lust": 18,
         "Envy": 5,
         "Wrath": 5,
-        "Stupidity": 62
+        "Stupidity": 32
       },
       "rationale": {
-        "Pride": "a claim of unmatched expertise, with no supporting evidence, is a strong self-importance reading.",
-        "Stupidity": "moderate and conditional. As worded, “nobody knows more … than anybody” is logically garbled, because it literally says no one knows more than any other person. This reading disappears if the verified wording turns out to be a different construction, for example “than I do” or “than me”. An unsupported expertise claim is a weak argument, but it is not shown to be false.",
-        "Lust": "a weaker authority or mastery reading, in which claimed expertise is a basis for control over the subject. It is not a desire for office or power, and the score stays low."
+        "Pride": "the two sentences claim unmatched expertise about drones and sweeping knowledge about safety.",
+        "Stupidity": "the unsupported appeal to personal expertise supplies a weak overlap. The verified wording is coherent.",
+        "Lust": "weak overlap through the assertion of expertise and authority."
       },
-      "links": [],
-      "md": "### Donald #36 (HOLD)\n\n**Draft front text:**\n\n> Nobody knows more about drones than anybody.\n\n*Donald Trump (user-supplied attribution; no source, date or setting located).*\n\n**Hidden scores:** Pride 90 · Greed 5 · Lust 18 · Envy 5 · Wrath 5 · Stupidity 62\n\n**Reveal overlaps:**\n\n- Pride: a claim of unmatched expertise, with no supporting evidence, is a strong self-importance reading.\n- Stupidity: moderate and conditional. As worded, “nobody knows more … than anybody” is logically garbled, because it literally says no one knows more than any other person. This reading disappears if the verified wording turns out to be a different construction, for example “than I do” or “than me”. An unsupported expertise claim is a weak argument, but it is not shown to be false.\n- Lust: a weaker authority or mastery reading, in which claimed expertise is a basis for control over the subject. It is not a desire for office or power, and the score stays low.\n- Wrath, Envy and Greed have no textual support in this line.\n\n**Source and context record:**\n\n- **Date / original setting:** Not established.\n- **Attribution:** Donald Trump. Attribution supplied by the user; not independently corroborated.\n- **Source links:** None located. Search and fetch tools failed during this edit.\n- **Evidence type:** User-supplied wording only. This is not enough to publish as a verified quotation.\n- **Verification / wording notes:** HOLD. The speaker often uses the construction “nobody knows more about X than me”, so the exact wording, in particular “anybody” versus “me”, must be confirmed from a transcript or recording before any scoring is relied on. If it is a paraphrase or misattribution it must not be published as a quotation. Record the date, venue and speaker once found.\n- **Release status:** HOLD. Exclude from live dealing and from balancing summaries until the wording, date and source are verified. Scores are hypothetical draft values.",
+      "links": [
+        [
+          "Archived White House transcript",
+          "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-cabinet-meeting-12/",
+          "Source links"
+        ],
+        [
+          "Global News clip",
+          "https://globalnews.ca/video/4808511/donald-trump-i-know-more-about-drones-than-anybody",
+          "Source links"
+        ]
+      ],
+      "md": "### Donald #36\n\n**Draft front text:**\n\n> I know more about drones than anybody. I know about every form of safety that you can have.\n\n**Hidden scores:** Pride 94 · Greed 5 · Lust 18 · Envy 5 · Wrath 5 · Stupidity 32\n\n**Reveal overlaps:**\n\n- Pride: the two sentences claim unmatched expertise about drones and sweeping knowledge about safety.\n- Stupidity: the unsupported appeal to personal expertise supplies a weak overlap. The verified wording is coherent.\n- Lust: weak overlap through the assertion of expertise and authority.\n- Wrath, Envy and Greed have negligible support in the excerpt.\n\n**Source and context record:**\n\n- **Date / original setting:** White House Cabinet meeting, 2 January 2019.\n- **Attribution:** Donald Trump, as recorded in the archived White House transcript.\n- **Card context:** At a White House Cabinet meeting on 2 January 2019, Trump argued that drones and other surveillance technology could not replace a physical barrier on the US–Mexico border.\n- **Source links:** [Archived White House transcript](https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-cabinet-meeting-12/) · [Global News clip](https://globalnews.ca/video/4808511/donald-trump-i-know-more-about-drones-than-anybody).\n- **Evidence type:** Official meeting transcript and news video.\n- **Release status:** Playable.",
       "id": "donald-36",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "At a White House Cabinet meeting on 2 January 2019, Trump argued that drones and other surveillance technology could not replace a physical barrier on the US–Mexico border."
     },
     {
       "n": 37,
