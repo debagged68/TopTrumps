@@ -7,3 +7,6 @@ data/donald.json
 data/game.json
 public/trump-art.png
 public/packs/
+
+public/portraits/
+data/team.json

@@ -1,4 +1,5 @@
 import { Crown, ShieldX, Equal } from "lucide-react";
+import { cardArtwork } from "../../lib/packs";
 import SinBadge from "./SinBadge";
 import type { CardOwner } from "./CardKey";
 import type { CardData } from "./PlayingCard";
@@ -82,9 +83,12 @@ export default function RoundResult({
                 </span>
               )}
             </div>
-            <blockquote tabIndex={0} aria-label={`${name}: complete quote`}>
-              “{card.front}”<cite>{card.speaker || "Donald Trump"}</cite>
-            </blockquote>
+            <div className="result-quote-body">
+              <img src={cardArtwork(card.id, card.speaker).src} alt="" />
+              <blockquote tabIndex={0} aria-label={`${name}: complete quote`}>
+                “{card.front}”<cite>{card.speaker || "Donald Trump"}</cite>
+              </blockquote>
+            </div>
             <dl className="result-card-scores" aria-label={`${name} sin scores`}>
               {categories.map((sin) => (
                 <div key={sin} className={sin === result.category ? "deciding" : undefined}>

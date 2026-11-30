@@ -1,19 +1,21 @@
 import { mkdir, copyFile, readFile, readdir, access, writeFile } from "node:fs/promises";
-import { PACKS } from "../lib/packs.mjs";
+import { cardArtwork, PACKS, speakerName } from "../lib/packs.mjs";
 const root = new URL("../", import.meta.url);
 await mkdir(new URL("data/", root), { recursive: true });
 await mkdir(new URL("public/", root), { recursive: true });
 const source = new URL("../content/server/donald.json", root);
-const dataset = JSON.parse(await readFile(source, "utf8"));
+const packContent = new Map(await Promise.all(PACKS.map(async ({ id }) => [
+  id,
+  JSON.parse(await readFile(new URL(`../content/server/${id}.json`, root), "utf8")),
+])));
+const dataset = packContent.get("donald");
 if (!dataset.cards?.length)
   throw Error("Generate canonical content/server/donald.json first.");
 await copyFile(source, new URL("data/donald.json", root));
 const versions = [`donald:${dataset.deck.document_version}`];
 const cards = [...dataset.cards];
 for (const pack of PACKS.filter(({ id, available }) => id !== "donald" && available)) {
-  const content = JSON.parse(
-    await readFile(new URL(`../content/server/${pack.id}.json`, root), "utf8"),
-  );
+  const content = packContent.get(pack.id);
   const playable = content.cards.filter((card) => card.status === "candidate");
   const ids = new Set(content.cards.map(({ id }) => id));
   if (content.deck.slug !== pack.id || playable.length !== pack.cards ||
@@ -56,4 +58,27 @@ for (const f of await readdir(packArt).catch(() => []))
   if (/\.(png|webp)$/.test(f))
     await copyFile(new URL(f, packArt), new URL("public/packs/" + f, root));
 for (const pack of PACKS) await access(new URL("public" + pack.art, root));
+await mkdir(new URL("public/portraits/", root), { recursive: true });
+// Publish only display details. Quotes, scores and editorial fields stay in game.json.
+const team = new Map();
+for (const pack of PACKS) {
+  for (const card of packContent.get(pack.id).cards) {
+    const name = speakerName(card.speaker);
+    if (!name) continue;
+    if (!team.has(name)) {
+      team.set(name, { name, portrait: cardArtwork(card.id, card.speaker).src, packs: [] });
+    }
+    const character = team.get(name);
+    if (!character.packs.includes(pack.name)) character.packs.push(pack.name);
+  }
+}
+await writeFile(new URL("data/team.json", root), JSON.stringify([...team.values()]));
+const portraitPaths = new Set([...team.values()].map(({ portrait }) => portrait)
+  .filter((src) => src.startsWith("/portraits/")));
+for (const src of portraitPaths) {
+  await copyFile(
+    new URL(`../assets/artwork${src}`, root),
+    new URL(`public${src}`, root),
+  );
+}
 console.log("Prepared canonical card content and artwork.");

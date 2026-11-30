@@ -22,6 +22,7 @@ type Props = {
   flipped: boolean;
   onFlip: () => void;
   heading?: string;
+  hiddenScores?: boolean;
   subheading?: string;
   onPick?: (sin: string) => void; // makes rows buttons (sender choosing a sin)
   picked?: string; // sin selected by the sender
@@ -42,6 +43,7 @@ export default function PlayingCard({
   onFlip,
   heading,
   subheading,
+  hiddenScores = false,
   onPick,
   picked,
   deciding,
@@ -51,12 +53,13 @@ export default function PlayingCard({
   onActivate,
   owner = "you",
 }: Props) {
-  const artwork = cardArtwork(card.id);
-  const hasScores = !!card.scores;
-  const tappable = hasScores || !!revealLabel;
-  const showBack = hasScores && flipped;
+  const artwork = cardArtwork(card.id, card.speaker);
+  const hasScores = !!card.scores && !hiddenScores;
+  const hasReverse = hasScores || hiddenScores;
+  const tappable = hasReverse || !!revealLabel;
+  const showBack = hasReverse && flipped;
   const corner = (isBack: boolean) =>
-    hasScores && (
+    hasReverse && (
       <button
         className="fold-corner"
         aria-label={isBack ? "Turn card to quote" : "Turn card to sins"}
@@ -92,7 +95,7 @@ export default function PlayingCard({
                 </small>
               )}
             </span>
-            <strong>{card.scores?.[sin] ?? "—"}</strong>
+            <strong>{hiddenScores ? "?" : card.scores?.[sin] ?? "—"}</strong>
             {won && <Check size={18} />}
           </>
         );
@@ -137,7 +140,7 @@ export default function PlayingCard({
         aria-label={
           revealLabel
             ? `${tag}. ${revealLabel}`
-            : `${tag}. ${showBack ? "Scores" : "Quote"} side.${hasScores ? " Press Enter or tap to turn over." : ""}`
+            : `${tag}. ${showBack ? "Scores" : "Quote"} side.${hasReverse ? " Press Enter or tap to turn over." : ""}`
         }
         aria-disabled={disabled || undefined}
         onFocus={onActivate}
@@ -200,7 +203,7 @@ export default function PlayingCard({
             )}
             {corner(false)}
           </article>
-          {hasScores && (
+          {hasReverse && (
             <article
               className="playing-card score-back"
               aria-hidden={!showBack}
