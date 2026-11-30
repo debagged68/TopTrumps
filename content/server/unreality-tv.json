@@ -3,7 +3,7 @@
   "deck": {
     "slug": "unreality-tv",
     "name": "Un-Reality TV",
-    "document_version": "0.3"
+    "document_version": "0.4"
   },
   "publication_status": "playable",
   "cards": [
@@ -516,12 +516,25 @@
       "n": 22,
       "label": "Un-Reality TV #22",
       "packId": "unreality-tv",
-      "status": "hold",
-      "front": "I thought salmon was a vegetable.",
-      "speaker": "Joey Essex",
-      "setting": "The Only Way Is Essex",
-      "description": "User-supplied quote. Exact wording, attribution and episode are unverified.",
-      "sources": []
+      "status": "candidate",
+      "front": "Cabbage is a bit more colder.",
+      "speaker": "Attributed to Joey Essex",
+      "setting": "I'm a Celebrity… Get Me Out of Here!, 2013, day eight",
+      "description": "ITV's day-eight recap confirms that Essex was surprised to learn cabbage and lettuce were different vegetables. The supplied wording of his explanation is unverified.",
+      "sources": [
+        {
+          "url": "https://www.itv.com/imacelebrity/articles/bushtucker-bulletin-day-eight-highlights"
+        }
+      ],
+      "attributionUnverified": true,
+      "scores": {
+        "Pride": 12,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 85
+      }
     },
     {
       "id": "unreality-tv-23",

@@ -39,7 +39,7 @@ export const PACKS = [
     name: "Un-Reality TV",
     short: "Un-Reality TV",
     blurb: "Surely more Stupid than the Donald?",
-    cards: 25,
+    cards: 26,
     owned: true,
     available: true,
   },
