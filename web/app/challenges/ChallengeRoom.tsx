@@ -1,4 +1,5 @@
 "use client";
+import MeetTheTeam from "../components/MeetTheTeam";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -280,6 +281,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
             Deal my two cards
             <ArrowRight size={18} />
           </button>
+          <MeetTheTeam />
         </section>
       ) : resultCards.length > 0 ? (
         <CardHand

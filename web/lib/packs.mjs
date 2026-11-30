@@ -44,8 +44,12 @@ export const PACKS = [
   },
 ];
 
+export function speakerName(speaker) {
+  return speaker?.replace(/^Attributed to /i, "").trim();
+}
+
 export function cardArtwork(id, speaker) {
-  const name = speaker?.replace(/^Attributed to /i, "").trim();
+  const name = speakerName(speaker);
   const pack = PACKS.find(
     (pack) => pack.id !== "donald" && id?.startsWith(`${pack.id}-`),
   );
