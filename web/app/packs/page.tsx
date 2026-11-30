@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Crown } from "lucide-react";
 import { PACKS } from "../../lib/packs";
 import BuyButton from "./BuyButton";
+import PersonAccess from "./PersonAccess";
 
 export const metadata = {
   title: "Card packs — Trump that Quote",
@@ -31,6 +32,7 @@ export default function Page() {
           in the computer game and in friend challenges.
         </p>
       </section>
+      <PersonAccess />
       {PACKS.map((p) => (
         <section key={p.id} className="challenge-panel pack">
           <img

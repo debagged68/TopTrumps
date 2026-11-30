@@ -1,7 +1,26 @@
 "use client";
-import { Check, Lock } from "lucide-react";
+import { useState } from "react";
+import Link from "next/link";
+import { Check, Lock, UserRound, Layers } from "lucide-react";
+import team from "../../data/team.json";
 import { PACKS } from "../../lib/packs";
+import { personSlot } from "../../lib/people.mjs";
+import { usePersonAccess } from "../../lib/person-access";
 
+type Choice = { id: string; name: string; art: string; size: number };
+
+const PACK_CHOICES: Choice[] = PACKS.filter((pack) => pack.available && pack.owned).map((pack) => ({
+  id: pack.id,
+  name: pack.name,
+  art: pack.art,
+  size: pack.cards ?? 0,
+}));
+const PEOPLE_CHOICES: Choice[] = [...team]
+  .sort((a, b) => b.quoteCount - a.quoteCount || a.name.localeCompare(b.name))
+  .map((person) => ({ id: personSlot(person.name), name: person.name, art: person.portrait, size: person.quoteCount }));
+
+// Two slots, one card from each. A slot is a pack, or (with Person access) a person.
+// Picking the same source twice needs at least four cards, matching the server rule.
 export default function PackPicker({
   value,
   onChange,
@@ -11,35 +30,64 @@ export default function PackPicker({
   onChange: (packs: string[]) => void;
   disabled?: boolean;
 }) {
+  const access = usePersonAccess();
+  const [tab, setTab] = useState<"packs" | "people">("packs");
+  const choices = tab === "packs" ? PACK_CHOICES : PEOPLE_CHOICES;
+  const locked = tab === "people" && !access.person;
+
   return (
-    <section className="pack-picker" aria-label="Choose packs for your two cards">
+    <section className="pack-picker" aria-label="Choose two cards by pack or person">
       <div className="pack-heading">
-        <h2>Choose your packs</h2>
-        <p>Select two different decks · {value.length} of 2 selected</p>
+        <h2>Choose your cards</h2>
+        <p>Pick two · one card from each · {value.length} of 2 selected</p>
       </div>
-      <div className="pack-grid">
-        {PACKS.map((pack) => {
-          const selected = value.includes(pack.id);
-          const selectable = pack.available && pack.owned;
+      <div className="picker-tabs" role="tablist" aria-label="Choose by">
+        <button type="button" role="tab" aria-selected={tab === "packs"} className={tab === "packs" ? "on" : ""} onClick={() => setTab("packs")}>
+          <Layers size={16} />By pack
+        </button>
+        <button type="button" role="tab" aria-selected={tab === "people"} className={tab === "people" ? "on" : ""} onClick={() => setTab("people")}>
+          <UserRound size={16} />By person{!access.person && <Lock size={13} aria-label="Needs Person access" />}
+        </button>
+      </div>
+      {locked && (
+        <div className="person-upsell">
+          <p><strong>Person access</strong> lets you pick a card by who said it, from any pack. One-off £3.50.</p>
+          <Link className="button-link" href="/packs#person-access">Get Person access</Link>
+        </div>
+      )}
+      {value.length > 0 && (
+        <ul className="picker-chosen" aria-label="Your choices">
+          {value.map((id, index) => (
+            <li key={index}>
+              {[...PACK_CHOICES, ...PEOPLE_CHOICES].find((choice) => choice.id === id)?.name ?? id}
+              <button type="button" aria-label="Remove" disabled={disabled} onClick={() => onChange(value.filter((_, i) => i !== index))}>×</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className={"pack-grid" + (tab === "people" ? " people-grid" : "")}>
+        {choices.map((choice) => {
+          const count = value.filter((id) => id === choice.id).length;
+          const canRepeat = choice.size >= 4;
+          const full = value.length >= 2;
+          const blocked = locked || full || (count > 0 && !canRepeat);
           return (
             <button
-              className={`pack-tile ${selectable ? "owned" : "locked"}`}
-              key={pack.id}
+              className={`pack-tile ${locked ? "locked" : "owned"}`}
+              key={choice.id}
               type="button"
-              disabled={disabled || !selectable || (!selected && value.length >= 2)}
-              aria-label={pack.name}
-              aria-pressed={selected}
-              onClick={() =>
-                onChange(selected ? value.filter((id) => id !== pack.id) : [...value, pack.id])
-              }
+              disabled={disabled || blocked}
+              aria-label={`${choice.name}${count ? `, chosen ${count === 2 ? "twice" : "once"}` : ""}`}
+              aria-pressed={count > 0}
+              onClick={() => onChange([...value, choice.id])}
             >
               <span className="pack-cover">
-                <img src={pack.art} alt="" loading="lazy" decoding="async" />
-                <span>{pack.name}</span>
-                {!selectable && <Lock className="pack-lock" size={20} />}
+                <img src={choice.art} alt="" loading="lazy" decoding="async" />
+                <span>{choice.name}</span>
+                {locked && <Lock className="pack-lock" size={20} />}
               </span>
               <span className="pack-selection-status">
-                {selected ? <><Check size={14} /> Selected</> : selectable ? "Select deck" : "Unavailable"}
+                {count ? <><Check size={14} /> {count === 2 ? "Chosen twice" : "Chosen"}</> : locked ? "Locked" : `${choice.size} ${choice.size === 1 ? "card" : "cards"}`}
               </span>
             </button>
           );

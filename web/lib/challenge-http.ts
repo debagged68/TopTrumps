@@ -8,7 +8,7 @@ import { challengeConfig } from './challenge-config.mjs';
 import { memoryStore, dynamoStore } from './challenge-store.mjs';
 import { signingSecret, redact } from './capability.mjs';
 import { secretsManagerLoader } from './challenge-secret.mjs';
-import { readCredential, guestCookie } from './guest.mjs';
+import { readCredential, guestCookie, clearGuestCookie } from './guest.mjs';
 import { rateLimiter } from './rate-limit.mjs';
 import { challengesEnabled } from './challenge-flag';
 
@@ -44,6 +44,7 @@ const limits = (shared.limiters ??= {
   create: rateLimiter({ limit: 30, windowSeconds: 600 }),
   accept: rateLimiter({ limit: 30, windowSeconds: 600 }),
   recover: rateLimiter({ limit: 10, windowSeconds: 600 }),
+  login: rateLimiter({ limit: 10, windowSeconds: 600 }),
 });
 
 export type Ctx = {
@@ -54,7 +55,7 @@ export type Ctx = {
   now: number;
 };
 
-export type Handled = { body: unknown; status?: number; issuedCredential?: string };
+export type Handled = { body: unknown; status?: number; issuedCredential?: string; clearCredential?: boolean };
 type Handler = (args: { ctx: Ctx; credential: string | null; input: Record<string, unknown> }) => Promise<Handled>;
 
 function clientAddress(req: NextRequest) {
@@ -95,7 +96,7 @@ async function readBody(req: NextRequest): Promise<Record<string, unknown>> {
   return value as Record<string, unknown>;
 }
 
-export function handle(handler: Handler, options: { mutate?: boolean; limit?: 'create' | 'accept' | 'recover' } = {}) {
+export function handle(handler: Handler, options: { mutate?: boolean; limit?: 'create' | 'accept' | 'recover' | 'login' } = {}) {
   return async function route(req: NextRequest) {
     if (!challengesEnabled()) return json({ error: 'Not found.', code: 'disabled' }, 404);
     try {
@@ -112,6 +113,7 @@ export function handle(handler: Handler, options: { mutate?: boolean; limit?: 'c
       if (result.issuedCredential) {
         res.headers.append('Set-Cookie', guestCookie(result.issuedCredential, { secure: isSecure(req), maxAgeSeconds: config.guestInactivitySeconds }));
       }
+      if (result.clearCredential) res.headers.append('Set-Cookie', clearGuestCookie({ secure: isSecure(req) }));
       return res;
     } catch (e) {
       if (e instanceof GameError) return json({ error: e.message, code: e.code }, e.status);
@@ -125,6 +127,23 @@ export function handle(handler: Handler, options: { mutate?: boolean; limit?: 'c
 export type IdParams = { params: Promise<{ id: string }> };
 export function withId(make: (id: string) => Handler, options?: Parameters<typeof handle>[1]) {
   return async (req: NextRequest, { params }: IdParams) => handle(make((await params).id), options)(req);
+}
+
+// The payment webhook writes entitlements beside the guest records.
+export function paymentStore() {
+  return store();
+}
+
+// Whether the browser's guest cookie holds Person access. Never creates a guest.
+export async function guestHasPersonAccess(cookieHeader: string | null) {
+  const credential = readCredential(cookieHeader);
+  if (!credential) return false;
+  const svc = await import('./challenge-service.mjs');
+  const ctx = { store: store(), dataset, config: challengeConfig(), secret: loadSecret, now: Math.floor(Date.now() / 1000) };
+  const guest = await svc.authenticate(ctx, credential);
+  if (!guest) return false;
+  const { hasPersonAccess } = await import('./entitlements.mjs');
+  return hasPersonAccess(ctx.store, guest.guestId);
 }
 
 // Crawler reads do not consume an invitation or create a guest.

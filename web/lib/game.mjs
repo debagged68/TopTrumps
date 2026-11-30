@@ -1,5 +1,6 @@
 import { randomInt, randomUUID } from "node:crypto";
 import { PACKS } from "./packs.mjs";
+import { isPersonSlot, personOfSlot, cardPerson } from "./people.mjs";
 export const RULES_VERSION = "3.1";
 // Player-facing rule violations. Anything else thrown is treated as a server fault.
 export class GameError extends Error {
@@ -42,20 +43,46 @@ export function drawDistinct(cards, count, random = randomInt) {
 export function compareScores(first, second) {
   return first > second ? "win" : first < second ? "loss" : "draw";
 }
-// Ownership is server controlled. Only published, included content can be dealt today.
-// Extend this catalogue with verified entitlements when checkout is connected.
-export function validatePacks(packs = ["donald", "donald"]) {
+// A hand is always two slots. Each slot is a pack id or a person slot ("person:<key>"),
+// one card drawn from each. Person slots need Person access, checked by the caller
+// (entitlements.mjs) before dealing; here we only check the slot names a real source.
+const isPackSlot = (id) =>
+  PACKS.some((pack) => pack.id === id && pack.owned && pack.available);
+
+export function slotCards(dataset, slot) {
+  const playable = eligibleCards(dataset);
+  if (isPersonSlot(slot)) {
+    const person = personOfSlot(slot);
+    return playable.filter((card) => cardPerson(card) === person);
+  }
+  return playable.filter((card) => (card.packId || "donald") === slot);
+}
+
+export function validatePacks(packs = ["donald", "donald"], dataset) {
   if (
     !Array.isArray(packs) ||
     packs.length !== 2 ||
-    packs.some(
-      (id) =>
-        !PACKS.some((pack) => pack.id === id && pack.owned && pack.available),
-    )
+    packs.some((id) => typeof id !== "string" || id.length > 80)
   )
     throw new GameError("Choose two available packs.");
-  if (packs[0] === packs[1] && PACKS.some((pack) => pack.id === packs[0] && pack.cards < 4))
-    throw new GameError("Choose a different pack for the other card.");
+  for (const id of packs) {
+    if (isPersonSlot(id)) {
+      if (!dataset || !slotCards(dataset, id).length)
+        throw new GameError("Choose two available packs or people.");
+    } else if (!isPackSlot(id)) throw new GameError("Choose two available packs.");
+  }
+  // The same source twice needs enough cards that two different ones can be drawn.
+  if (packs[0] === packs[1]) {
+    const size = isPersonSlot(packs[0])
+      ? slotCards(dataset, packs[0]).length
+      : PACKS.find((pack) => pack.id === packs[0]).cards;
+    if (size < 4)
+      throw new GameError(
+        isPersonSlot(packs[0])
+          ? "Choose someone else for the other card."
+          : "Choose a different pack for the other card.",
+      );
+  }
   return [...packs];
 }
 // Newest first, bounded and unique. All weights stay positive: recent cards are
@@ -85,7 +112,7 @@ export function drawHand(
   excluded = [],
   recent = [],
 ) {
-  return drawCards(dataset, validatePacks(packs), excluded, (_, cards) =>
+  return drawCards(dataset, validatePacks(packs, dataset), excluded, (_, cards) =>
     selectWeighted(cards, recent, random),
   );
 }
@@ -95,7 +122,8 @@ function drawCards(dataset, packs, excluded, select) {
     (card) => !excluded.includes(card.id),
   );
   return packs.map((pack) => {
-    const eligible = remaining.filter((card) => (card.packId || "donald") === pack);
+    const source = new Set(slotCards(dataset, pack).map((card) => card.id));
+    const eligible = remaining.filter((card) => source.has(card.id));
     if (!eligible.length)
       throw new GameError("Not enough cards in this pack.", 503);
     const selected = select(pack, eligible);
@@ -111,7 +139,7 @@ const COMPUTER_OUTCOME = {
 export function deal(dataset, mode, random = randomInt, packs, drawnByPack = {}) {
   if (!["first", "second", "donald"].includes(mode))
     throw new GameError("Choose who takes the deal.");
-  const nominated = validatePacks(packs);
+  const nominated = validatePacks(packs, dataset);
   // Draw uniformly from the unseen cards in each pack, equivalent to drawing
   // from a shuffled pile. Round exclusions still apply when a cycle refills.
   function select(pack, eligible) {

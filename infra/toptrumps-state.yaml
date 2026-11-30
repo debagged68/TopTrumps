@@ -50,6 +50,15 @@ Resources:
       GenerateSecretString:
         PasswordLength: 64
         ExcludePunctuation: true
+  # Holds {"secretKey":"sk_live_...","webhookSecret":"whsec_..."}. Created empty; fill it in
+  # the Secrets Manager console from your Stripe dashboard. The bank account lives in Stripe.
+  StripeSecret:
+    Type: AWS::SecretsManager::Secret
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Description: Top Trumps Stripe API key and webhook signing secret (server-only)
+      SecretString: '{"secretKey":"","webhookSecret":""}'
   ComputeRole:
     Type: AWS::IAM::Role
     Properties:
@@ -83,7 +92,9 @@ Resources:
               - Effect: Allow
                 Action:
                   - secretsmanager:GetSecretValue
-                Resource: !Ref ChallengeSigningSecret
+                Resource:
+                  - !Ref ChallengeSigningSecret
+                  - !Ref StripeSecret
 Outputs:
   TableName:
     Value: !Ref RoundTable
@@ -91,6 +102,8 @@ Outputs:
     Value: !Ref ChallengeTable
   ChallengeSecretArn:
     Value: !Ref ChallengeSigningSecret
+  StripeSecretArn:
+    Value: !Ref StripeSecret
   ComputeRoleArn:
     Value: !GetAtt ComputeRole.Arn
   Region:

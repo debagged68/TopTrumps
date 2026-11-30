@@ -4,6 +4,8 @@ import dataset from "../../../data/game.json";
 import * as store from "../../../lib/store.mjs";
 import { transact, hasActiveRound } from "../../../lib/service.mjs";
 import { view, GameError } from "../../../lib/game.mjs";
+import { hasPersonSlot } from "../../../lib/entitlements.mjs";
+import { guestHasPersonAccess } from "../../../lib/challenge-http";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "no-store, private" };
@@ -75,6 +77,9 @@ export async function POST(req: NextRequest) {
     } catch {
       return respond(req, id, { error: "Invalid request." }, 400);
     }
+    // Choosing by person is a paid feature, tied to the browser's guest identity.
+    if (hasPersonSlot(input?.packs) && !(await guestHasPersonAccess(req.headers.get("cookie"))))
+      return respond(req, id, { error: "Choose by person needs Person access.", code: "entitlement" }, 403);
     const value = await transact(store, dataset, id, input);
     return respond(req, id, value);
   } catch (e) {

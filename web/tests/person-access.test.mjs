@@ -1,0 +1,185 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHmac } from 'node:crypto';
+import { CHALLENGE_DEFAULTS } from '../lib/challenge-config.mjs';
+import { memoryStore, key, op } from '../lib/challenge-store.mjs';
+import * as svc from '../lib/challenge-service.mjs';
+import * as pay from '../lib/payments.mjs';
+import { drawHand } from '../lib/game.mjs';
+import { personSlot } from '../lib/people.mjs';
+import { authenticate } from '../lib/challenge-service.mjs';
+import { hashCredential } from '../lib/guest.mjs';
+import * as acct from '../lib/accounts.mjs';
+
+const dataset = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
+const SECRET = 'k'.repeat(48);
+const T0 = 2_000_000;
+const world = (now = T0) => {
+  const store = memoryStore();
+  return { store, ctx: { store, dataset, config: CHALLENGE_DEFAULTS, secret: async () => SECRET, now } };
+};
+const reason = fn => fn().then(() => null, e => e.code ?? e.name);
+const farage = personSlot('Nigel Farage');
+const trump = personSlot('Donald Trump');
+
+async function grant(w, credential) {
+  const guest = await authenticate(w.ctx, credential);
+  await w.store.commit([op.put({ ...key.entitlement(guest.guestId, 'person'), grantedAt: T0 })]);
+  return guest.guestId;
+}
+
+test('a person slot draws a card by that speaker from any pack', () => {
+  const hand = drawHand(dataset, [farage, trump]);
+  assert.equal(hand[0].speaker, 'Nigel Farage');
+  assert.equal(hand[1].speaker, 'Donald Trump');
+});
+
+test('the same source twice still needs four cards', () => {
+  assert.throws(() => drawHand(dataset, [farage, farage]), /someone else/i);
+  assert.equal(drawHand(dataset, [personSlot('Joey Essex'), personSlot('Joey Essex')]).length, 2);
+  assert.throws(() => drawHand(dataset, [personSlot('Nobody Real'), 'donald']));
+});
+
+test('without Person access a guest cannot choose by person', async () => {
+  const w = world();
+  assert.equal(await reason(() => svc.createDraft(w.ctx, null, { nickname: 'Ann', idempotencyKey: 'a1', packs: [farage, trump] })), 'entitlement');
+  const ok = await svc.createDraft(w.ctx, null, { nickname: 'Ann', idempotencyKey: 'a2', packs: ['donald', 'westminster'] });
+  assert.equal(ok.view.cards.length, 2);
+});
+
+test('with Person access a guest can choose by person', async () => {
+  const w = world();
+  const first = await svc.createDraft(w.ctx, null, { nickname: 'Ann', idempotencyKey: 'a1', packs: ['donald', 'donald'] });
+  await grant(w, first.issuedCredential);
+  const d = await svc.createDraft(w.ctx, first.issuedCredential, { nickname: 'Ann', idempotencyKey: 'a3', packs: [farage, trump] });
+  assert.deepEqual(d.view.cards.map(c => c.speaker).sort(), ['Donald Trump', 'Nigel Farage']);
+});
+
+test('a buyer’s access does not pass to the friend they play: the friend may only pick packs', async () => {
+  const w = world();
+  const first = await svc.createDraft(w.ctx, null, { nickname: 'Ann', idempotencyKey: 'a1', packs: ['donald', 'donald'] });
+  await grant(w, first.issuedCredential);
+  const d = await svc.createDraft(w.ctx, first.issuedCredential, { nickname: 'Ann', idempotencyKey: 'a3', packs: [farage, trump] });
+  const id = d.view.id;
+  await svc.lock(w.ctx, first.issuedCredential, id, { category: 'Wrath', card: d.view.cards[0].id });
+  const path = (await svc.invitation(w.ctx, first.issuedCredential, id)).path;
+  const acc = await svc.accept(w.ctx, null, id, { invite: path.split('#')[1], nickname: 'Bob' });
+  assert.equal(await reason(() => svc.dealHand(w.ctx, acc.issuedCredential, id, { packs: [trump, trump] })), 'entitlement');
+  const hand = await svc.dealHand(w.ctx, acc.issuedCredential, id, { packs: ['donald', 'westminster'] });
+  assert.equal(hand.cards.length, 2);
+  const resp = await svc.respond(w.ctx, acc.issuedCredential, id, { card: hand.cards[0].id });
+  assert.equal(resp.status, 'result_ready');
+});
+
+const WHSEC = 'whsec_test';
+const event = (over = {}, session = {}) => JSON.stringify({
+  type: 'checkout.session.completed',
+  data: { object: { id: 'cs_test_1', payment_status: 'paid', amount_total: 350, currency: 'gbp', metadata: { product: 'person', guestId: 'g1' }, ...session } },
+  ...over,
+});
+const sign = (body, t, secret = WHSEC) => `t=${t},v1=${createHmac('sha256', secret).update(`${t}.${body}`).digest('hex')}`;
+
+test('webhook grants access once, even if Stripe repeats the event', async () => {
+  const w = world();
+  const body = event();
+  const first = await pay.handleWebhook(w.ctx, body, sign(body, T0), WHSEC);
+  const again = await pay.handleWebhook(w.ctx, body, sign(body, T0), WHSEC);
+  assert.equal(first.granted, true);
+  assert.equal(again.granted, false);
+  assert(await w.store.get(key.entitlement('g1', 'person')));
+});
+
+test('webhook rejects bad signatures, stale timestamps and wrong amounts', async () => {
+  const w = world();
+  const body = event();
+  assert.equal(await reason(() => pay.handleWebhook(w.ctx, body, sign(body, T0, 'whsec_other'), WHSEC)), 'signature');
+  assert.equal(await reason(() => pay.handleWebhook(w.ctx, body, sign(body, T0 - 3600), WHSEC)), 'signature');
+  assert.equal(await reason(() => pay.handleWebhook(w.ctx, body, undefined, WHSEC)), 'signature');
+  const cheap = event({}, { amount_total: 1 });
+  assert.equal(await reason(() => pay.handleWebhook(w.ctx, cheap, sign(cheap, T0), WHSEC)), 'invalid');
+  assert.equal(await w.store.get(key.entitlement('g1', 'person')), null);
+});
+
+test('webhook ignores unpaid sessions and other events', async () => {
+  const w = world();
+  const unpaid = event({}, { payment_status: 'unpaid' });
+  assert.equal((await pay.handleWebhook(w.ctx, unpaid, sign(unpaid, T0), WHSEC)).granted, false);
+  const other = event({ type: 'charge.refunded' });
+  assert.equal((await pay.handleWebhook(w.ctx, other, sign(other, T0), WHSEC)).granted, false);
+  assert.equal(await w.store.get(key.entitlement('g1', 'person')), null);
+});
+
+test('checkout asks Stripe for exactly £3.50 named Person access, bound to the account', async () => {
+  const w = world();
+  const signed = await acct.signUp(w.ctx, null, { username: 'ann', password: 'x' });
+  let sent;
+  const fetchImpl = async (url, init) => { sent = { url, init }; return { ok: true, status: 200, json: async () => ({ url: 'https://checkout.stripe.test/x' }) }; };
+  const out = await pay.startCheckout(w.ctx, signed.issuedCredential, { origin: 'https://site.test', secretKey: 'sk_test', fetchImpl });
+  const form = new URLSearchParams(sent.init.body);
+  assert.equal(form.get('line_items[0][price_data][unit_amount]'), '350');
+  assert.equal(form.get('line_items[0][price_data][currency]'), 'gbp');
+  assert.equal(form.get('line_items[0][price_data][product_data][name]'), 'Person access');
+  assert.equal(form.get('mode'), 'payment');
+  assert.equal(form.get('metadata[guestId]'), form.get('client_reference_id'));
+  assert.equal(out.body.url, 'https://checkout.stripe.test/x');
+});
+
+test('buying needs an account', async () => {
+  const w = world();
+  const guest = await svc.createDraft(w.ctx, null, { nickname: 'Ann', idempotencyKey: 'a1', packs: ['donald', 'donald'] });
+  const noStripe = async () => { throw Error('must not call Stripe'); };
+  assert.equal(await reason(() => pay.startCheckout(w.ctx, null, { origin: 'https://x', secretKey: 'sk', fetchImpl: noStripe })), 'account_required');
+  assert.equal(await reason(() => pay.startCheckout(w.ctx, guest.issuedCredential, { origin: 'https://x', secretKey: 'sk', fetchImpl: noStripe })), 'account_required');
+});
+
+test('account flags: Pack is always YES, Person is YES only after buying', async () => {
+  const w = world();
+  const anon = await acct.me(w.ctx, null);
+  assert.deepEqual(anon.access, { packs: true, person: false });
+  assert.equal(anon.account, null);
+  const signed = await acct.signUp(w.ctx, null, { username: 'Ann.B', password: 'a' });
+  let me = await acct.me(w.ctx, signed.issuedCredential);
+  assert.deepEqual(me, { account: { username: 'Ann.B' }, access: { packs: true, person: false }, payments: false });
+  const guestId = (await authenticate(w.ctx, signed.issuedCredential)).guestId;
+  const body = event({}, { metadata: { product: 'person', guestId } });
+  await pay.handleWebhook(w.ctx, body, sign(body, T0), WHSEC);
+  me = await acct.me(w.ctx, signed.issuedCredential);
+  assert.deepEqual(me.access, { packs: true, person: true });
+});
+
+test('Person access follows the account to a new device and survives logging out', async () => {
+  const w = world();
+  const signed = await acct.signUp(w.ctx, null, { username: 'ann', password: 'pw' });
+  const guestId = (await authenticate(w.ctx, signed.issuedCredential)).guestId;
+  const body = event({}, { metadata: { product: 'person', guestId } });
+  await pay.handleWebhook(w.ctx, body, sign(body, T0), WHSEC);
+  await acct.logOut(w.ctx, signed.issuedCredential);
+  assert.equal((await acct.me(w.ctx, signed.issuedCredential)).access.person, false, 'logged-out browser loses access');
+  const later = { ...w.ctx, now: T0 + 400 * 86400 }; // well past the 30-day guest expiry
+  const phone = await acct.logIn(later, { username: 'ANN', password: 'pw' });
+  assert.notEqual(phone.issuedCredential, signed.issuedCredential);
+  assert.deepEqual((await acct.me(later, phone.issuedCredential)).access, { packs: true, person: true });
+  const d = await svc.createDraft(later, phone.issuedCredential, { nickname: 'Ann', idempotencyKey: 'p1', packs: [farage, trump] });
+  assert.equal(d.view.cards.length, 2);
+});
+
+test('simple accounts: no password rules, but usernames are unique and logins are checked', async () => {
+  const w = world();
+  await acct.signUp(w.ctx, null, { username: 'bob', password: '1' });
+  assert.equal(await reason(() => acct.signUp(w.ctx, null, { username: 'BOB', password: 'other' })), 'username_taken');
+  assert.equal(await reason(() => acct.logIn(w.ctx, { username: 'bob', password: '2' })), 'login');
+  assert.equal(await reason(() => acct.logIn(w.ctx, { username: 'nobody', password: '1' })), 'login');
+  assert.equal(await reason(() => acct.signUp(w.ctx, null, { username: 'x', password: '1' })), 'username');
+  assert.equal(await reason(() => acct.signUp(w.ctx, null, { username: 'carol', password: '' })), 'password');
+  const stored = await w.store.get(key.account('bob'));
+  assert(!JSON.stringify(stored).includes('"1"') && stored.passwordHash.startsWith('s1$'), 'password is stored only as a hash');
+});
+
+test('someone who already has Person access is not asked to pay again', async () => {
+  const w = world();
+  const first = await svc.createDraft(w.ctx, null, { nickname: 'Ann', idempotencyKey: 'a1', packs: ['donald', 'donald'] });
+  await acct.signUp(w.ctx, first.issuedCredential, { username: 'ann', password: 'x' });
+  await grant(w, first.issuedCredential);
+  assert.equal(await reason(() => pay.startCheckout(w.ctx, first.issuedCredential, { origin: 'https://x', secretKey: 'sk', fetchImpl: async () => { throw Error('must not call Stripe'); } })), 'already_entitled');
+});

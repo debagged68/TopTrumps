@@ -1433,3 +1433,30 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Packs / People toggle and Person access */
+.picker-tabs { display: flex; gap: 8px; margin: 4px 0 12px; }
+.picker-tabs button { flex: 1; min-height: 40px; padding: 8px 12px; font-size: 14px; background: #112d39; color: #fff8e9; border-color: #617b83; }
+.picker-tabs button.on { background: var(--gold); color: #14242c; border-color: var(--gold); }
+.person-upsell { border: 1px solid var(--gold); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; background: #16323e; }
+.person-upsell p { margin: 0 0 8px; }
+.person-upsell .button-link { margin-top: 0; min-height: 42px; font-size: 15px; }
+.picker-chosen { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 12px; padding: 0; }
+.picker-chosen li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; border-radius: 999px; background: var(--gold); color: #14242c; font: 700 13px Arial, sans-serif; }
+.picker-chosen button { min-height: 26px; width: 26px; padding: 0; border-radius: 999px; background: #14242c; color: #fff8e9; border: 0; font-size: 16px; }
+.people-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.people-grid .pack-cover { height: 120px; }
+.people-grid .pack-cover > span { font-size: 14px; padding: 16px 6px 8px; }
+.person-access-panel .price { font: 700 28px Georgia, serif; color: var(--gold); margin: 6px 0; }
+.account-form { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.account-form p { margin: 0 0 4px; }
+.account-form .text-link { background: none; border: 0; min-height: 36px; padding: 6px 0; font: 600 14px Arial, sans-serif; text-decoration: underline; color: #fff8e9; align-self: flex-start; }
+.account-box { border: 1px solid #617b83; border-radius: 10px; padding: 10px 12px; margin: 8px 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.account-box p { margin: 0; }
+.account-box .secondary { align-self: flex-start; min-height: 36px; padding: 6px 12px; font-size: 14px; }
+.access-flags { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.access-flags li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font: 700 13px Arial, sans-serif; }
+.access-flags .yes { background: #14653f; color: #fff; }
+.access-flags .no { background: #3a464c; color: #e0e6e8; }
+.people-grid .pack-cover > span { overflow-wrap: normal; word-break: normal; hyphens: auto; font-size: 13px; line-height: 1.15; }
+.people-grid .pack-selection-status { font-size: 12px; }

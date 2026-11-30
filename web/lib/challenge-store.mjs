@@ -25,6 +25,13 @@ export const key = {
   award: (challengeId, guestId) => ({ pk: `CHAL#${challengeId}`, sk: `AWARD#${guestId}` }),
   // Live "challenge back" state: LIVE#sender / LIVE#recipient presence, LIVE#rematch request.
   live: (challengeId, name) => ({ pk: `CHAL#${challengeId}`, sk: `LIVE#${name}` }),
+  // Paid entitlements, written only by the verified payment webhook.
+  entitlement: (guestId, name) => ({ pk: `GUEST#${guestId}`, sk: `ENT#${name}` }),
+  // One record per Stripe checkout session, so a repeated webhook cannot grant twice.
+  payment: sessionId => ({ pk: `PAY#${sessionId}`, sk: 'META' }),
+  // Accounts: a username (lowercased) owns one guest identity, and that guest owns the entitlements.
+  account: name => ({ pk: `ACCT#${name}`, sk: 'META' }),
+  guestAccount: guestId => ({ pk: `GUEST#${guestId}`, sk: 'ACCOUNT' }),
 };
 
 // Ops understood by commit():

@@ -12,6 +12,7 @@ import { key, op, isId, unwrap } from "./challenge-store.mjs";
 import * as S from "./challenge-state.mjs";
 import { projectChallenge, summarizeChallenge } from "./challenge-view.mjs";
 import { outcomeFor } from "./challenge-rules.mjs";
+import { requirePersonAccess } from "./entitlements.mjs";
 
 const unavailable = S.unavailable;
 const STAT_FIELD = { win: "wins", loss: "losses", draw: "draws" };
@@ -22,6 +23,9 @@ const LIST_LIMIT = 50;
 function guestPurgeAt(ctx, from = ctx.now) {
   return from + ctx.config.guestInactivitySeconds;
 }
+
+// A guest linked to an account is kept for years, not 30 days, so logging in later still works.
+export const ACCOUNT_RETAIN_SECONDS = 10 * 365 * 86400;
 
 function newGuestRecords(ctx) {
   const { guestId, credential } = newGuest();
@@ -47,13 +51,17 @@ export async function authenticate(ctx, credential) {
   const auth = await ctx.store.get(key.auth(hash));
   if (!auth) return null;
   const guest = await ctx.store.get(key.guest(auth.guestId));
-  if (!guest || ctx.now >= guest.lastSeenAt + ctx.config.guestInactivitySeconds)
+  if (
+    !guest ||
+    (!guest.accountId &&
+      ctx.now >= guest.lastSeenAt + ctx.config.guestInactivitySeconds)
+  )
     return null;
   if (ctx.now - guest.lastSeenAt >= ctx.config.guestTouchSeconds) {
     const purgeAt = guestPurgeAt(ctx);
     await ctx.store.touch(key.guest(guest.guestId), {
       lastSeenAt: ctx.now,
-      purgeAt,
+      purgeAt: guest.accountId ? ctx.now + ACCOUNT_RETAIN_SECONDS : purgeAt,
     });
     await ctx.store.touch(key.auth(hash), { purgeAt });
   }
@@ -67,6 +75,11 @@ async function requireGuest(ctx, credential) {
 }
 
 // An existing guest, or the records needed to create one in the caller's transaction.
+// Exported for other features (payments) that need the caller's guest, creating one if needed.
+export async function ensureGuest(ctx, credential) {
+  return guestOrNew(ctx, credential);
+}
+
 async function guestOrNew(ctx, credential) {
   const guest = await authenticate(ctx, credential);
   if (guest)
@@ -207,6 +220,7 @@ export async function createDraft(ctx, credential, input) {
     };
   if (input.parentId !== undefined)
     await requireParticipant(ctx, input.parentId, who.guestId);
+  await requirePersonAccess(ctx.store, who.guestId, input.packs);
   const history = await recentHistory(ctx, who.guestId);
   const record = S.createDraft({
     dataset: ctx.dataset,
@@ -528,6 +542,7 @@ export async function answerRematch(ctx, credential, id, input) {
 }
 export async function dealHand(ctx, credential, id, input) {
   const guest = await requireGuest(ctx, credential);
+  await requirePersonAccess(ctx.store, guest.guestId, input?.packs);
   const record = await mutate(ctx, id, async (r) => {
     const history = await recentHistory(ctx, guest.guestId);
     const recent =

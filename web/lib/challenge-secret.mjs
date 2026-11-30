@@ -5,8 +5,8 @@
 // To enable challenges in production, add the dependency:
 //   npm install --save-exact @aws-sdk/client-secrets-manager@<same version as client-dynamodb>
 // Until then this loader fails closed and challenge routes report "unavailable".
-export async function secretsManagerLoader(env = process.env) {
-  const secretId = env.TOPTRUMPS_CHALLENGE_SECRET_ARN;
+export async function secretsManagerLoader(env = process.env, arn = env.TOPTRUMPS_CHALLENGE_SECRET_ARN) {
+  const secretId = arn;
   if (!secretId) return null;
   const packageName = '@aws-sdk/client-secrets-manager';
   let sdk;
