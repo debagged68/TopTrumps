@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { deal,commit,reveal,view,GameError,rememberCards,selectWeighted,drawHand } from '../lib/game.mjs';
+import { deal,commit,reveal,view,GameError,selectWeighted,drawHand } from '../lib/game.mjs';
 import { transact } from '../lib/service.mjs';
 const dataset=JSON.parse(readFileSync(new URL('../data/donald.json',import.meta.url)));
 function memory(){const records=new Map();return {async read(id){return structuredClone(records.get(id)||null)},async compareAndSet(record,version){if((records.get(record.id)?.version??null)!==version)return false;records.set(record.id,structuredClone(record));return true;}}}
@@ -59,19 +59,50 @@ test('recency weights reduce repeat odds while every card remains selectable',()
  const hand=drawHand(tiny,['donald','donald'],()=>0,[],tiny.cards.map(c=>c.id));
  assert.equal(new Set(hand.map(c=>c.id)).size,2);
 });
-test('recent history is bounded and unique, and survives cancel, restore and retries',async()=>{
- assert.deepEqual(rememberCards(['b','a','c'],['a','d']),['a','d','b','c']);
- assert.equal(rememberCards([],Array.from({length:50},(_,i)=>String(i))).length,24);
- const store=memory(),id='recency';const d=await transact(store,dataset,id,{action:'deal',mode:'first'},1000);
- const before=await store.read(id);assert.equal(before.recentCards.length,3);
- await transact(store,dataset,id,{action:'deal',mode:'first'},1001);
- assert.deepEqual((await store.read(id)).recentCards,before.recentCards);
- await transact(store,dataset,id,{action:'cancel'},1002);
- const cancelled=await store.read(id);assert.deepEqual(cancelled.recentCards,before.recentCards);
- const next=await transact(store,dataset,id,{action:'deal',mode:'first'},1003);
- assert.equal(next.cards.length,2);const saved=await store.read(id);
- assert(before.recentCards.every(card=>saved.recentCards.includes(card)));
- assert(!('recentCards' in view(saved.round)));
+test('computer draw piles survive retries, reloads, cancellation and pack switches', async () => {
+  const game = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
+  const store = memory();
+  const id = 'draw-cycle';
+  const play = {action: 'deal', mode: 'donald', packs: ['donald', 'westminster']};
+  const first = await transact(store, game, id, play, 1000);
+  const before = (await store.read(id)).drawnByPack;
+  assert.equal(before.donald.length, 2);
+  assert.equal(before.westminster.length, 1);
+  assert.deepEqual(await transact(store, game, id, play, 1001), first);
+  assert.deepEqual((await store.read(id)).drawnByPack, before);
+  await transact(store, game, id, {action: 'cancel'}, 1002);
+  assert.deepEqual((await store.read(id)).drawnByPack, before);
+  await transact(store, game, id, {...play, packs: ['donald', 'unreality-tv']}, 1003);
+  const saved = await store.read(id);
+  assert.equal(new Set(saved.drawnByPack.donald).size, 4);
+  assert.deepEqual(saved.drawnByPack.westminster, before.westminster);
+  assert.equal(saved.drawnByPack['unreality-tv'].length, 1);
+  assert(!('drawnByPack' in view(saved.round)));
+});
+
+test('each pack cycles through every card before refilling without round duplicates', () => {
+  const game = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
+  const drawn = {};
+  const sequences = {donald: [], westminster: []};
+  for (let i = 0; i < 50; i++) {
+    const round = deal(game, 'donald', () => 0, ['donald', 'westminster'], drawn);
+    const [yours, westminster] = round.cards;
+    assert.equal(new Set([yours.id, westminster.id, round.opponent.id]).size, 3);
+    sequences.donald.push(yours.id, round.opponent.id);
+    sequences.westminster.push(westminster.id);
+  }
+  for (const [pack, sequence] of Object.entries(sequences)) {
+    const size = game.cards.filter(c => (c.packId ?? 'donald') === pack && c.status === 'candidate').length;
+    for (let start = 0; start + size <= sequence.length; start += size)
+      assert.equal(new Set(sequence.slice(start, start + size)).size, size, pack);
+  }
+
+  const donald = game.cards.filter(c => !c.packId && c.status === 'candidate').map(c => c.id);
+  const cycleBoundary = {donald: donald.slice(0, -1)};
+  const round = deal(game, 'donald', () => 0, ['donald', 'westminster'], cycleBoundary);
+  assert.equal(round.cards[0].id, donald.at(-1));
+  assert.notEqual(round.opponent.id, round.cards[0].id);
+  assert.deepEqual(cycleBoundary.donald, [round.opponent.id]);
 });
 
 test('Un-Reality TV can fill either or both pack slots and complete a computer round', () => {
@@ -126,11 +157,11 @@ test('Challenge The Donald deals one Donald opponent and returns both score sets
     const store = memory();
     const id = 'donald-solo';
     const hand = await transact(store, game, id, { action: 'deal', mode: 'donald', packs });
-    const { round, recentCards } = await store.read(id);
+    const { round, drawnByPack } = await store.read(id);
     assert(hand.cards.every((card, index) => (game.cards.find(entry => entry.id === card.id)?.packId ?? 'donald') === packs[index]));
     assert(hand.opponentFront.id.startsWith('donald-'));
     assert.equal(new Set([...hand.cards.map(card => card.id), hand.opponentFront.id]).size, 3);
-    assert.equal(recentCards.length, 3);
+    assert.equal(Object.values(drawnByPack).flat().length, 3);
     assert(!('scores' in hand.opponentFront));
     assert(!('lockedCategory' in hand));
     assert(!('result' in hand));

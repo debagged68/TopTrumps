@@ -4,7 +4,6 @@ import {
   reveal,
   view,
   GameError,
-  rememberCards,
 } from "./game.mjs";
 const DAY = 86400;
 export function hasActiveRound(record, now) {
@@ -26,7 +25,7 @@ export async function transact(
     const active = hasActiveRound(current, now) ? current : null;
     if (input.action === "cancel") {
       if (!active) return null;
-      // End the round immediately but retain recency history until TTL cleanup.
+      // End the round immediately but retain deck progress until TTL cleanup.
       if (
         await store.compareAndSet(
           {
@@ -43,6 +42,7 @@ export async function transact(
     }
     if (input.action !== "deal" && !active)
       throw new GameError("This round has expired. Start a new deal.");
+    const drawnByPack = { ...current?.drawnByPack };
     let round;
     if (input.action === "deal") {
       if (active && active.round.stage !== "revealed")
@@ -53,7 +53,7 @@ export async function transact(
         input.mode,
         undefined,
         input.packs,
-        current?.recentCards ?? [],
+        drawnByPack,
       );
     } else if (input.action === "play") {
       round = commit(active.round, input.card, input.category);
@@ -62,16 +62,9 @@ export async function transact(
     } else round = reveal(active.round);
     if (active && round === active.round) return view(round);
     // A new deal gets a fresh 24h window; play and reveal keep the round's original expiry.
-    const recentCards =
-      input.action === "deal"
-        ? rememberCards(current?.recentCards ?? [], [
-            ...round.cards.map((c) => c.id),
-            round.opponent.id,
-          ])
-        : (current?.recentCards ?? []);
     const next = {
       id,
-      recentCards,
+      drawnByPack,
       version: (current?.version || 0) + 1,
       round,
       roundExpiresAt:

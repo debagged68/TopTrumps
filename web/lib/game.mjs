@@ -85,19 +85,21 @@ export function drawHand(
   excluded = [],
   recent = [],
 ) {
-  const nominated = validatePacks(packs);
-  const remaining = eligibleCards(dataset).filter(
-    (c) => !excluded.includes(c.id),
+  return drawCards(dataset, validatePacks(packs), excluded, (_, cards) =>
+    selectWeighted(cards, recent, random),
   );
-  return nominated.map((pack) => {
-    const eligible = remaining.filter((c) => (c.packId || "donald") === pack);
+}
+
+function drawCards(dataset, packs, excluded, select) {
+  const remaining = eligibleCards(dataset).filter(
+    (card) => !excluded.includes(card.id),
+  );
+  return packs.map((pack) => {
+    const eligible = remaining.filter((card) => (card.packId || "donald") === pack);
     if (!eligible.length)
       throw new GameError("Not enough cards in this pack.", 503);
-    const selected = selectWeighted(eligible, recent, random);
-    remaining.splice(
-      remaining.findIndex((c) => c.id === selected.id),
-      1,
-    );
+    const selected = select(pack, eligible);
+    remaining.splice(remaining.findIndex((card) => card.id === selected.id), 1);
     return snapshot(selected);
   });
 }
@@ -106,24 +108,24 @@ const COMPUTER_OUTCOME = {
   loss: "Computer wins",
   draw: "Draw",
 };
-export function deal(dataset, mode, random = randomInt, packs, recent = []) {
+export function deal(dataset, mode, random = randomInt, packs, drawnByPack = {}) {
   if (!["first", "second", "donald"].includes(mode))
     throw new GameError("Choose who takes the deal.");
-  const cards = drawHand(dataset, packs, random, [], recent);
-  const excluded = cards.map((c) => c.id);
-  const categories = dataset.categories.map((c) => c.name);
-  let opponent;
-  if (mode === "donald") {
-    const donaldCards = eligibleCards(dataset).filter(
-      (c) => (c.packId || "donald") === "donald" && !excluded.includes(c.id),
-    );
-    if (!donaldCards.length)
-      throw new GameError("Not enough cards in the Donald Deck.", 503);
-    opponent = snapshot(selectWeighted(donaldCards, recent, random));
-  } else {
-    const computerCards = drawHand(dataset, packs, random, excluded, recent);
-    opponent = computerCards[random(computerCards.length)];
+  const nominated = validatePacks(packs);
+  // Draw uniformly from the unseen cards in each pack, equivalent to drawing
+  // from a shuffled pile. Round exclusions still apply when a cycle refills.
+  function select(pack, eligible) {
+    const drawn = drawnByPack[pack] ?? [];
+    const unseen = eligible.filter((card) => !drawn.includes(card.id));
+    const pool = unseen.length ? unseen : eligible;
+    const card = pool[random(pool.length)];
+    drawnByPack[pack] = [...(unseen.length ? drawn : []), card.id];
+    return card;
   }
+  const cards = drawCards(dataset, nominated, [], select);
+  const opponentPack = mode === "donald" ? "donald" : nominated[random(nominated.length)];
+  const [opponent] = drawCards(dataset, [opponentPack], cards.map((card) => card.id), select);
+  const categories = dataset.categories.map((c) => c.name);
   const ordered = categories
     .map((category, index) => ({
       category,
