@@ -33,7 +33,7 @@ for (const pack of PACKS.filter(({ id, available }) => id !== "donald" && availa
             card.scores[name] >= 1 && card.scores[name] <= 100
           ))
         throw Error(`${card.id} needs a quote, speaker, attribution, verification note, and six scores.`);
-      const context = `Attributed to Donald Trump. Exact wording unverified.${card.n === 42 ? " The supplied quote is an incomplete excerpt." : ""}`;
+      const context = card.context ?? `Attributed to Donald Trump. Exact wording unverified.${card.n === 42 ? " The supplied quote is an incomplete excerpt." : ""}`;
       cards.push({ ...card, packId: pack.id, context });
       continue;
     }

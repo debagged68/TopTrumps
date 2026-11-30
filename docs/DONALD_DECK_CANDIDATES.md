@@ -1,6 +1,6 @@
 # The Donald Deck — Six-Category Candidate Cards
 
-Version 0.27 · 2 November 2026 · Editorial working draft, not publication-ready.
+Version 0.28 · 2 November 2026 · Editorial working draft, not publication-ready.
 
 ## Current category decision
 
@@ -80,6 +80,9 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 | Donald #46 | 60 | 5 | 35 | 5 | 45 | 72 |
 | Donald #47 | 62 | 5 | 38 | 8 | 90 | 30 |
 | Donald #48 | 72 | 5 | 20 | 80 | 58 | 45 |
+| Donald #49 | 99 | 5 | 73 | 5 | 5 | 27 |
+| Donald #50 | 95 | 35 | 61 | 5 | 76 | 25 |
+| Donald #51 | 96 | 10 | 15 | 5 | 5 | 34 |
 
 ## Card fronts and reveal notes
 
@@ -1232,6 +1235,72 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Evidence type:** User-supplied wording citing a newspaper report. The report is a secondary source, and nothing here shows whether the words come from a recording, a transcript, a written statement or a participant’s account.
 - **Verification / wording notes:** Find the New York Times article and establish whether this is a direct quotation or a paraphrase, the date, the setting, and the continuation. The quotation marks around two separate sentences may mean two separate quoted passages, so check what comes between them. Keep the context available on the reveal screen. Do not state on the card why the prize was or was not awarded, or which body decides it, without a checked source.
 - **Release status:** Editorial candidate, source verification pending; date and setting unknown. Scores are provisional.
+
+### Donald #49 [President Trump]
+
+**Draft front text:**
+
+> And the second time, I run the country and the world.
+
+**Hidden scores:** Pride 99 · Greed 5 · Lust 73 · Envy 5 · Wrath 5 · Stupidity 27
+
+**Reveal overlaps:**
+
+- Pride: an extraordinary claim of personal and global importance.
+- Lust: the claimed reach of his authority supports a strong power-and-control reading.
+- Stupidity: sweeping exaggeration supplies a weak overlap.
+
+**Source and context record:**
+
+- **Date / original setting:** Interview with The Atlantic, published 28 April 2025.
+- **Card context:** Asked how his second presidency differed from his first, Trump described his first term as a struggle to govern and survive, then made this claim about his second term.
+- **Source links:** [Axios — reporting on The Atlantic interview](https://www.axios.com/2025/04/28/trump-interview-atlantic-first-100-days).
+- **Verification / wording notes:** Axios quotes this wording directly from the interview.
+- **Release status:** Playable.
+
+### Donald #50 [President Trump]
+
+**Draft front text:**
+
+> These countries are calling us up kissing my ass.
+
+**Hidden scores:** Pride 95 · Greed 35 · Lust 61 · Envy 5 · Wrath 76 · Stupidity 25
+
+**Reveal overlaps:**
+
+- Pride: presents other governments as personally deferential to him.
+- Wrath: the vulgar phrasing publicly belittles the countries he is describing.
+- Lust: a strong secondary reading of leverage and control over negotiations.
+
+**Source and context record:**
+
+- **Date / original setting:** National Republican Congressional Committee fundraising dinner, Washington, 8 April 2025.
+- **Card context:** Trump was boasting about calls from countries seeking tariff deals with the United States. The card uses an excerpt from his speech.
+- **Source links:** [Roll Call Factba.se — speech transcript](https://rollcall.com/factbase/trump/transcript/donald-trump-speech-nrcc-republican-dinner-april-8-2025/).
+- **Verification / wording notes:** The excerpt starts mid-sentence. Initial capitalisation and final punctuation are normalised.
+- **Release status:** Playable.
+
+### Donald #51 [President Trump]
+
+**Draft front text:**
+
+> I know more about grass than any human being, I think, anywhere in the world.
+
+**Hidden scores:** Pride 96 · Greed 10 · Lust 15 · Envy 5 · Wrath 5 · Stupidity 34
+
+**Reveal overlaps:**
+
+- Pride: claims unmatched expertise worldwide, with a brief qualification.
+- Stupidity: the unsupported superlative supplies a secondary absurdity reading.
+- Lust: weak overlap from claiming authority over a subject.
+
+**Source and context record:**
+
+- **Date / original setting:** Visit with US Park Police officers, Washington, DC, 21 August 2025.
+- **Card context:** Trump cited his experience owning golf courses while discussing plans to regrass Washington’s parks.
+- **Source links:** [Roll Call Factba.se — remarks transcript](https://rollcall.com/factbase/trump/transcript/donald-trump-remarks-park-police-visit-washington-august-21-2025).
+- **Verification / wording notes:** The transcript includes the qualification “I think.”
+- **Release status:** Playable.
 
 ## Spread assessment and next editorial pass
 
