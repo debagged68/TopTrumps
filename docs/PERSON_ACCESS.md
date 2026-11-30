@@ -22,17 +22,21 @@ Further paid options can be added later as new entitlements beside `person`.
 - Account guests do not expire after 30 days of inactivity; they are kept for ten years.
 - Log out ends the session on that browser only.
 - Login lockout: 10 wrong passwords within 15 minutes lock that username for 15 minutes. The counter is stored in DynamoDB, so it holds across every server. It applies to unknown usernames too, so it does not reveal which usernames exist.
-- There is no password reset yet. A forgotten password means a new account.
+- Password reset uses a recovery code, because accounts hold no email. Each account gets a code like `ABCD-EFGH-JKLM-NPQR-STUV` at sign-up, shown once. With the username, the code and a new password, the user can reset and is signed in. A fresh code replaces the used one.
+- A signed-in user can make a new code by confirming their password, for example if they lose theirs. Accounts made before codes existed should do this.
+- Only a hash of the code is stored. Wrong codes have their own lockout (10 tries in 15 minutes), separate from the login lockout.
+- Anyone who loses both the password and the code cannot recover the account in the app. You can still check the Stripe receipt and grant access by hand.
 
 ## Storage (ChallengeTable, DynamoDB)
 
 | pk | sk | Holds |
 |---|---|---|
-| `ACCT#<username>` | `META` | username, guest id, password hash |
+| `ACCT#<username>` | `META` | username, guest id, password hash, recovery code hash |
 | `GUEST#<id>` | `ACCOUNT` | link back to the account |
 | `GUEST#<id>` | `ENT#person` | Person access, with the Stripe session that paid for it |
 | `PAY#<stripe session id>` | `META` | one record per payment, so a repeated webhook cannot grant twice |
 | `ACCT#<username>` | `LOCK` | failed-login counter; removed after a correct login, expires after a day |
+| `ACCT#<username>` | `RESETLOCK` | failed recovery-code counter, kept separate from the login lock |
 
 ## Payment flow
 
@@ -56,5 +60,5 @@ Local testing: run with `TOPTRUMPS_LOCAL_STATE=1 TOPTRUMPS_CHALLENGES=1 TOPTRUMP
 
 ## Before going live
 
-- UK consumer rules for digital content: at checkout the buyer must agree that access starts immediately and that they lose the 14-day cancellation right. Add this wording to the purchase panel before taking live payments.
+- UK consumer rules for digital content: the buyer must tick "I want Person access to start straight away, and I understand I lose my 14-day right to cancel once it starts." before Buy works. The server also refuses checkout without it, and the agreement is recorded on the Stripe payment as `metadata.consent`.
 - Refunds are handled in the Stripe dashboard. A refund does not yet remove access automatically.

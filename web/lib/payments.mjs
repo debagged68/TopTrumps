@@ -33,6 +33,7 @@ export function checkoutBody({ guestId, origin }) {
   body.set("client_reference_id", guestId);
   body.set("metadata[guestId]", guestId);
   body.set("metadata[product]", PRODUCT.id);
+  body.set("metadata[consent]", "immediate-access-waives-14-day-cancellation");
   body.set("line_items[0][quantity]", "1");
   body.set("line_items[0][price_data][currency]", PRODUCT.currency);
   body.set("line_items[0][price_data][unit_amount]", String(PRODUCT.amount));
@@ -40,7 +41,13 @@ export function checkoutBody({ guestId, origin }) {
   return body;
 }
 
-export async function startCheckout(ctx, credential, { origin, secretKey, fetchImpl = fetch }) {
+// Wording the buyer agrees to before paying (UK Consumer Contracts Regulations, digital content).
+export const CONSENT_TEXT =
+  "I want Person access to start straight away, and I understand I lose my 14-day right to cancel once it starts.";
+
+export async function startCheckout(ctx, credential, { origin, secretKey, consent, fetchImpl = fetch }) {
+  if (consent !== true)
+    throw new GameError("Please agree to access starting straight away before you pay.", 400, "consent_required");
   // The purchase belongs to an account, so it survives a lost cookie and works on a new phone.
   const guest = await authenticate(ctx, credential);
   const linked = guest && (await ctx.store.get(key.guestAccount(guest.guestId)));

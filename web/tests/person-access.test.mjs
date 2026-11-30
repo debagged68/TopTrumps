@@ -115,7 +115,7 @@ test('checkout asks Stripe for exactly £3.50 named Person access, bound to the 
   const signed = await acct.signUp(w.ctx, null, { username: 'ann', password: 'x' });
   let sent;
   const fetchImpl = async (url, init) => { sent = { url, init }; return { ok: true, status: 200, json: async () => ({ url: 'https://checkout.stripe.test/x' }) }; };
-  const out = await pay.startCheckout(w.ctx, signed.issuedCredential, { origin: 'https://site.test', secretKey: 'sk_test', fetchImpl });
+  const out = await pay.startCheckout(w.ctx, signed.issuedCredential, { origin: 'https://site.test', secretKey: 'sk_test', consent: true, fetchImpl });
   const form = new URLSearchParams(sent.init.body);
   assert.equal(form.get('line_items[0][price_data][unit_amount]'), '350');
   assert.equal(form.get('line_items[0][price_data][currency]'), 'gbp');
@@ -129,8 +129,8 @@ test('buying needs an account', async () => {
   const w = world();
   const guest = await svc.createDraft(w.ctx, null, { nickname: 'Ann', idempotencyKey: 'a1', packs: ['donald', 'donald'] });
   const noStripe = async () => { throw Error('must not call Stripe'); };
-  assert.equal(await reason(() => pay.startCheckout(w.ctx, null, { origin: 'https://x', secretKey: 'sk', fetchImpl: noStripe })), 'account_required');
-  assert.equal(await reason(() => pay.startCheckout(w.ctx, guest.issuedCredential, { origin: 'https://x', secretKey: 'sk', fetchImpl: noStripe })), 'account_required');
+  assert.equal(await reason(() => pay.startCheckout(w.ctx, null, { origin: 'https://x', secretKey: 'sk', consent: true, fetchImpl: noStripe })), 'account_required');
+  assert.equal(await reason(() => pay.startCheckout(w.ctx, guest.issuedCredential, { origin: 'https://x', secretKey: 'sk', consent: true, fetchImpl: noStripe })), 'account_required');
 });
 
 test('account flags: Pack is always YES, Person is YES only after buying', async () => {
@@ -184,7 +184,7 @@ test('someone who already has Person access is not asked to pay again', async ()
   const first = await svc.createDraft(w.ctx, null, { nickname: 'Ann', idempotencyKey: 'a1', packs: ['donald', 'donald'] });
   await acct.signUp(w.ctx, first.issuedCredential, { username: 'ann', password: 'x' });
   await grant(w, first.issuedCredential);
-  assert.equal(await reason(() => pay.startCheckout(w.ctx, first.issuedCredential, { origin: 'https://x', secretKey: 'sk', fetchImpl: async () => { throw Error('must not call Stripe'); } })), 'already_entitled');
+  assert.equal(await reason(() => pay.startCheckout(w.ctx, first.issuedCredential, { origin: 'https://x', secretKey: 'sk', consent: true, fetchImpl: async () => { throw Error('must not call Stripe'); } })), 'already_entitled');
 });
 
 test('ten wrong passwords lock a username for 15 minutes, even against the right password', async () => {
@@ -229,4 +229,60 @@ test('wrong passwords on one username never lock another', async () => {
   await acct.signUp(w.ctx, null, { username: 'ben', password: 'right' });
   for (let i = 0; i < 12; i++) await reason(() => acct.logIn(w.ctx, { username: 'amy', password: 'no' }));
   assert((await acct.logIn(w.ctx, { username: 'ben', password: 'right' })).issuedCredential);
+});
+
+test('checkout refuses to start until the buyer agrees to immediate access and losing the cancellation right', async () => {
+  const w = world();
+  const signed = await acct.signUp(w.ctx, null, { username: 'cara', password: 'x' });
+  const noStripe = async () => { throw Error('must not call Stripe'); };
+  for (const consent of [undefined, false, 'yes', 1])
+    assert.equal(await reason(() => pay.startCheckout(w.ctx, signed.issuedCredential, { origin: 'https://x', secretKey: 'sk', consent, fetchImpl: noStripe })), 'consent_required');
+  let form;
+  const ok = async (url, init) => { form = new URLSearchParams(init.body); return { ok: true, status: 200, json: async () => ({ url: 'https://checkout.stripe.test/y' }) }; };
+  await pay.startCheckout(w.ctx, signed.issuedCredential, { origin: 'https://x', secretKey: 'sk', consent: true, fetchImpl: ok });
+  assert.equal(form.get('metadata[consent]'), 'immediate-access-waives-14-day-cancellation', 'the agreement is recorded on the Stripe payment');
+});
+
+test('sign-up gives a recovery code, and it resets a forgotten password and signs the browser in', async () => {
+  const w = world();
+  const signed = await acct.signUp(w.ctx, null, { username: 'rita', password: 'old' });
+  assert.match(signed.recoveryCode, /^[A-Z2-9]{4}(-[A-Z2-9]{4}){4}$/);
+  const stored = await w.store.get(key.account('rita'));
+  assert(!JSON.stringify(stored).includes(signed.recoveryCode.replace(/-/g, '')), 'only the hash of the code is stored');
+  const typed = signed.recoveryCode.toLowerCase().replace(/-/g, ' ');
+  const reset = await acct.resetPassword(w.ctx, { username: 'RITA', recoveryCode: typed, newPassword: 'new' });
+  assert(reset.issuedCredential);
+  assert.notEqual(reset.recoveryCode, signed.recoveryCode, 'a fresh code replaces the used one');
+  assert.equal(await reason(() => acct.logIn(w.ctx, { username: 'rita', password: 'old' })), 'login');
+  assert((await acct.logIn(w.ctx, { username: 'rita', password: 'new' })).issuedCredential);
+  assert.equal(await reason(() => acct.resetPassword(w.ctx, { username: 'rita', recoveryCode: signed.recoveryCode, newPassword: 'x' })), 'reset', 'the old code no longer works');
+});
+
+test('a password reset keeps Person access', async () => {
+  const w = world();
+  const signed = await acct.signUp(w.ctx, null, { username: 'paul', password: 'old' });
+  await grant(w, signed.issuedCredential);
+  const reset = await acct.resetPassword(w.ctx, { username: 'paul', recoveryCode: signed.recoveryCode, newPassword: 'new' });
+  assert.deepEqual((await acct.me(w.ctx, reset.issuedCredential)).access, { packs: true, person: true });
+});
+
+test('wrong recovery codes are rejected and locked separately from the login', async () => {
+  const w = world();
+  const signed = await acct.signUp(w.ctx, null, { username: 'gus', password: 'pw' });
+  for (let i = 0; i < acct.LOCKOUT.attempts; i++)
+    assert.equal(await reason(() => acct.resetPassword(w.ctx, { username: 'gus', recoveryCode: 'AAAA-BBBB-CCCC-DDDD-EEEE', newPassword: 'x' })), 'reset');
+  assert.equal(await reason(() => acct.resetPassword(w.ctx, { username: 'gus', recoveryCode: signed.recoveryCode, newPassword: 'x' })), 'locked');
+  assert((await acct.logIn(w.ctx, { username: 'gus', password: 'pw' })).issuedCredential, 'reset guessing never locks the real login');
+  assert.equal(await reason(() => acct.resetPassword(w.ctx, { username: 'nobody', recoveryCode: signed.recoveryCode, newPassword: 'x' })), 'reset');
+});
+
+test('a signed-in user can make a new recovery code after confirming their password', async () => {
+  const w = world();
+  const signed = await acct.signUp(w.ctx, null, { username: 'nia', password: 'pw' });
+  assert.equal(await reason(() => acct.newRecoveryCode(w.ctx, signed.issuedCredential, { password: 'wrong' })), 'login');
+  assert.equal(await reason(() => acct.newRecoveryCode(w.ctx, null, { password: 'pw' })), 'login');
+  const fresh = await acct.newRecoveryCode(w.ctx, signed.issuedCredential, { password: 'pw' });
+  assert.notEqual(fresh.recoveryCode, signed.recoveryCode);
+  assert.equal(await reason(() => acct.resetPassword(w.ctx, { username: 'nia', recoveryCode: signed.recoveryCode, newPassword: 'x' })), 'reset');
+  assert((await acct.resetPassword(w.ctx, { username: 'nia', recoveryCode: fresh.recoveryCode, newPassword: 'x' })).issuedCredential);
 });

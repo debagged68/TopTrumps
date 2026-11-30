@@ -12,10 +12,10 @@ export async function POST(req: NextRequest) {
   const host = req.headers.get('x-forwarded-host') ?? req.headers.get('host');
   const proto = req.headers.get('x-forwarded-proto') ?? new URL(req.url).protocol.replace(':', '');
   const base = host ? `${proto}://${host}` : new URL(req.url).origin;
-  return handle(async ({ ctx, credential }) => {
+  return handle(async ({ ctx, credential, input }) => {
     if (!pay.paymentsEnabled()) throw new GameError('Payments are not open yet.', 404, 'disabled');
     const keys = await stripeSecrets();
     if (!keys) throw new GameError('Payments are not available right now.', 503, 'unconfigured');
-    return pay.startCheckout(ctx, credential, { origin: base, secretKey: keys.secretKey });
+    return pay.startCheckout(ctx, credential, { origin: base, secretKey: keys.secretKey, consent: input.consent === true });
   }, { mutate: true, limit: 'create' })(req);
 }

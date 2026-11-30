@@ -1379,3 +1379,13 @@
 .access-flags .no { background: #3a464c; color: #e0e6e8; }
 .people-grid .pack-cover > span { overflow-wrap: normal; word-break: normal; hyphens: auto; font-size: 13px; line-height: 1.15; }
 .people-grid .pack-selection-status { font-size: 12px; }
+.purchase-consent { display: flex; flex-direction: column; gap: 10px; }
+.challenge-panel label.consent-check { display: flex; align-items: flex-start; gap: 12px; margin: 4px 0; font-size: 14px; line-height: 1.45; font-weight: 400; cursor: pointer; }
+.challenge-panel label.consent-check span { font-weight: 400; }
+.challenge-panel label.consent-check input[type="checkbox"] { appearance: auto; -webkit-appearance: checkbox; width: 22px; min-width: 22px; height: 22px; min-height: 0; padding: 0; margin: 1px 0 0; flex: 0 0 22px; accent-color: #f0cc83; background: transparent; border: 0; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.account-actions .text-link { background: none; border: 0; min-height: 36px; padding: 6px 4px; font: 600 14px Arial, sans-serif; text-decoration: underline; color: #fff8e9; }
+.recovery-code { border: 2px solid var(--gold); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; background: #16323e; display: flex; flex-direction: column; gap: 8px; }
+.recovery-code p { margin: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.recovery-code code { font: 700 20px ui-monospace, Menlo, monospace; letter-spacing: 1px; color: var(--gold); overflow-wrap: anywhere; user-select: all; }
+.recovery-code .account-actions button { min-height: 40px; padding: 8px 14px; font-size: 15px; }

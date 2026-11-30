@@ -24,8 +24,8 @@ export function usePersonAccess(): Access {
   return access;
 }
 
-export async function buyPersonAccess(): Promise<string | null> {
-  const r = await api('POST', '/api/payments/checkout', {});
+export async function buyPersonAccess(consent: boolean): Promise<string | null> {
+  const r = await api('POST', '/api/payments/checkout', { consent });
   if (r.ok && typeof r.data.url === 'string') {
     window.location.assign(r.data.url);
     return null;

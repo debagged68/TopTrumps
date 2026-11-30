@@ -34,6 +34,8 @@ export const key = {
   guestAccount: guestId => ({ pk: `GUEST#${guestId}`, sk: 'ACCOUNT' }),
   // Failed-login counter per username, shared by every server instance.
   lockout: name => ({ pk: `ACCT#${name}`, sk: 'LOCK' }),
+  // Separate counter for password-reset attempts, so guessing a code never locks the real login.
+  resetLock: name => ({ pk: `ACCT#${name}`, sk: 'RESETLOCK' }),
 };
 
 // Ops understood by commit():
