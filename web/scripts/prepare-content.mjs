@@ -14,6 +14,8 @@ if (!dataset.cards?.length)
 await copyFile(source, new URL("data/donald.json", root));
 const versions = [`donald:${dataset.deck.document_version}`];
 const cards = [...dataset.cards];
+if (cards.filter(({ status }) => status === "candidate").length !== PACKS.find(({ id }) => id === "donald").cards)
+  throw Error("The Donald Deck playable card count does not match the pack catalogue.");
 for (const pack of PACKS.filter(({ id, available }) => id !== "donald" && available)) {
   const content = packContent.get(pack.id);
   const playable = content.cards.filter((card) => card.status === "candidate");

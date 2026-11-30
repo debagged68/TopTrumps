@@ -8,7 +8,7 @@ export const PACKS = [
     name: "The Donald Deck",
     short: "Donald",
     blurb: "An all-round favourite demonstrating strength of character across all the sins.",
-    cards: 45,
+    cards: 44,
     owned: true,
     available: true,
   },
