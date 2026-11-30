@@ -57,16 +57,16 @@ export default function RoundResult({
       <div className="result-quotes">
         {[
           {
-            card: yours,
-            name: "Your card",
-            winner: result.outcome === "win",
-            owner: "you",
-          },
-          {
             card: theirs,
             owner: opponentOwner,
             name: `${opponent}’s card`,
             winner: result.outcome === "loss",
+          },
+          {
+            card: yours,
+            name: "Your card",
+            winner: result.outcome === "win",
+            owner: "you",
           },
         ].map(({ card, name, winner, owner }) => (
           <article
