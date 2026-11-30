@@ -298,7 +298,7 @@ export default function HomeGame({
           onClose={closePackPicker}
         >
           <p>Pick 2 cards from any 2 packs - play Donald against Donald or bring in help from other great quotes. The Winner is the one with the most Sinful Quote</p>
-          <PackPicker value={packs} onChange={setPacks} disabled={busy} />
+          <PackPicker value={packs} onChange={setPacks} disabled={busy} allowComputerOnly />
           <div className="home-deal">
             <button
               className="deal-hand"

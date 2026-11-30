@@ -19,8 +19,10 @@ export const PACKS = [
     short: "President Trump",
     subtitle: "The Donald Deck Extended",
     blurb: "Even more, all post Presidency.",
-    cards: 3,
-    available: false,
+    cards: 1,
+    owned: true,
+    available: true,
+    computerOnly: true,
   },
   {
     id: "westminster",

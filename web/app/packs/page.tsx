@@ -43,10 +43,12 @@ export default function Page() {
           {p.subtitle && <p className="pack-subtitle">{p.subtitle}</p>}
           <p>{p.blurb}</p>
           <p className="muted">
-            {p.cards ? `${p.cards} cards` : "Card count to be announced"}
+            {p.cards ? `${p.cards} ${p.cards === 1 ? "card" : "cards"}` : "Card count to be announced"}
           </p>
           {p.owned ? (
-            <p className="pack-owned">Included, you already have this</p>
+            <p className="pack-owned">
+              {p.computerOnly ? "Included in Challenge The Donald" : "Included, you already have this"}
+            </p>
           ) : (
             <BuyButton name={p.name} available={p.available} />
           )}

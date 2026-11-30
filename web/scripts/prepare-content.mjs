@@ -19,9 +19,21 @@ for (const pack of PACKS.filter(({ id, available }) => id !== "donald" && availa
   const playable = content.cards.filter((card) => card.status === "candidate");
   const ids = new Set(content.cards.map(({ id }) => id));
   if (content.deck.slug !== pack.id || playable.length !== pack.cards ||
-      playable.length < 4 || ids.size !== content.cards.length)
+      playable.length < (pack.computerOnly ? 1 : 4) || ids.size !== content.cards.length)
     throw Error(`${pack.name} card IDs or playable card count are invalid.`);
   for (const card of playable) {
+    if (pack.id === "donald-extended") {
+      // This deck uses the same editorial export schema as the main Donald deck.
+      if (!card.id.startsWith("donald-") || !card.front || !card.speaker ||
+          !card.attribution || !card.verif ||
+          !dataset.categories.every(({ name }) =>
+            Number.isInteger(card.scores?.[name]) &&
+            card.scores[name] >= 1 && card.scores[name] <= 100
+          ))
+        throw Error(`${card.id} needs a quote, speaker, attribution, verification note, and six scores.`);
+      cards.push({ ...card, packId: pack.id, context: "Attributed to Donald Trump. Exact wording unverified." });
+      continue;
+    }
     const hasSource = Array.isArray(card.sources) &&
       (card.sources.length > 0 ||
         (card.attributionUnverified === true && card.description &&
@@ -41,6 +53,8 @@ for (const pack of PACKS.filter(({ id, available }) => id !== "donald" && availa
   }
   versions.push(`${pack.id}:${content.deck.document_version}`);
 }
+if (new Set(cards.map(({ id }) => id)).size !== cards.length)
+  throw Error("Card IDs must be unique across playable packs.");
 await writeFile(new URL("data/game.json", root), JSON.stringify({
   ...dataset,
   deck: { ...dataset.deck, document_version: versions.join("+") },

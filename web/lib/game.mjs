@@ -44,16 +44,19 @@ export function compareScores(first, second) {
 }
 // Ownership is server controlled. Only published, included content can be dealt today.
 // Extend this catalogue with verified entitlements when checkout is connected.
-export function validatePacks(packs = ["donald", "donald"]) {
+export function validatePacks(packs = ["donald", "donald"], allowComputerOnly = false) {
   if (
     !Array.isArray(packs) ||
     packs.length !== 2 ||
     packs.some(
       (id) =>
-        !PACKS.some((pack) => pack.id === id && pack.owned && pack.available),
+        !PACKS.some((pack) => pack.id === id && pack.owned && pack.available &&
+          (!pack.computerOnly || allowComputerOnly)),
     )
   )
     throw new GameError("Choose two available packs.");
+  if (packs[0] === packs[1] && PACKS.some((pack) => pack.id === packs[0] && pack.cards < 2))
+    throw new GameError("Choose a different pack for the other card.");
   return [...packs];
 }
 // Newest first, bounded and unique. All weights stay positive: recent cards are
@@ -82,8 +85,9 @@ export function drawHand(
   random = randomInt,
   excluded = [],
   recent = [],
+  allowComputerOnly = false,
 ) {
-  const nominated = validatePacks(packs);
+  const nominated = validatePacks(packs, allowComputerOnly);
   const remaining = eligibleCards(dataset).filter(
     (c) => !excluded.includes(c.id),
   );
@@ -107,7 +111,7 @@ const COMPUTER_OUTCOME = {
 export function deal(dataset, mode, random = randomInt, packs, recent = []) {
   if (!["first", "second", "donald"].includes(mode))
     throw new GameError("Choose who takes the deal.");
-  const cards = drawHand(dataset, packs, random, [], recent);
+  const cards = drawHand(dataset, packs, random, [], recent, mode === "donald");
   const excluded = cards.map((c) => c.id);
   const categories = dataset.categories.map((c) => c.name);
   let opponent;
