@@ -193,6 +193,12 @@
   font: 24px Georgia;
   color: #fff5df;
 }
+.turn-banner h1 {
+  margin: 0;
+  color: #fff5df;
+  font: 700 clamp(26px, 5.5vw, 40px)/1.12 Georgia, serif;
+  text-wrap: balance;
+}
 .turn-banner > span {
   font-size: 13px;
   color: var(--muted);
@@ -746,9 +752,10 @@
 }
 .result-card-scores {
   display: grid;
+  flex-shrink: 0;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px 6px;
-  margin: 8px 0 0;
+  margin: 0 0 8px;
 }
 .result-card-scores > div {
   display: flex;
@@ -807,6 +814,12 @@
   gap: 6px;
   padding-bottom: 6px;
   font-size: 12px;
+}
+.result-quote-label > strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .result-quote-label > span {
   display: inline-flex;

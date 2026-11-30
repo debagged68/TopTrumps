@@ -27,15 +27,9 @@ export default function HomeGame({
     [help, setHelp] = useState(false);
   const [cardTab, setCardTab] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [tally, setTally] = useState(emptyTally),
-    [celebration, setCelebration] = useState<"win" | "loss" | "draw" | null>(
-      null,
-    );
+  const [celebration, setCelebration] = useState<"win" | "loss" | "draw" | null>(null);
   const pending = useRef(false);
   useEffect(() => {
-    try {
-      setTally(parseTally(localStorage.getItem(TALLY_KEY)));
-    } catch {}
     fetch("/api/game")
       .then(async (r) => {
         const d = await r.json();
@@ -59,7 +53,6 @@ export default function HomeGame({
       before = parseTally(localStorage.getItem(TALLY_KEY));
     } catch {}
     const next = recordResult(before, game.roundId, game.result.outcome);
-    setTally(next);
     try {
       localStorage.setItem(TALLY_KEY, JSON.stringify(next));
     } catch {}
@@ -138,26 +131,10 @@ export default function HomeGame({
       }
     >
       <header>
-        <div className="brand-group">
-          <Link className="brand" href="/">
-            <Crown />
-            <span>Trump that Quote</span>
-          </Link>
-          <div className="tally" aria-label="Computer game tally">
-            <span>
-              <strong>{tally.wins}</strong>
-              <small>You</small>
-            </span>
-            <span>
-              <strong>{tally.losses}</strong>
-              <small>The Donald</small>
-            </span>
-            <span>
-              <strong>{tally.draws}</strong>
-              <small>Draws</small>
-            </span>
-          </div>
-        </div>
+        <Link className="brand" href="/">
+          <Crown />
+          <span>Trump that Quote</span>
+        </Link>
         <button
           className="help-button"
           onClick={() => setHelp(true)}
@@ -196,7 +173,11 @@ export default function HomeGame({
         <>
           {!game.done && !game.committed && (
             <div className="turn-banner">
-              <strong>{game.mode === "first" ? "Choose a card and a sin" : "Choose your card"}</strong>
+              {game.mode === "first" ? (
+                <strong>Choose a card and a sin</strong>
+              ) : (
+                <h1>Will your card Trump this Sin?</h1>
+              )}
               {game.mode !== "first" && <span>The Donald’s chosen sin decides the winner.</span>}
             </div>
           )}

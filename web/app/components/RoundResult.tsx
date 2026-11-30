@@ -83,12 +83,6 @@ export default function RoundResult({
                 </span>
               )}
             </div>
-            <div className="result-quote-body">
-              <img src={cardArtwork(card.id, card.speaker).src} alt="" />
-              <blockquote tabIndex={0} aria-label={`${name}: complete quote`}>
-                “{card.front}”<cite>{card.speaker || "Donald Trump"}</cite>
-              </blockquote>
-            </div>
             <dl className="result-card-scores" aria-label={`${name} sin scores`}>
               {categories.map((sin) => (
                 <div key={sin} className={sin === result.category ? "deciding" : undefined}>
@@ -100,6 +94,12 @@ export default function RoundResult({
                 </div>
               ))}
             </dl>
+            <div className="result-quote-body">
+              <img src={cardArtwork(card.id, card.speaker).src} alt="" />
+              <blockquote tabIndex={0} aria-label={`${name}: complete quote`}>
+                “{card.front}”<cite>{card.speaker || "Donald Trump"}</cite>
+              </blockquote>
+            </div>
           </article>
         ))}
       </div>
