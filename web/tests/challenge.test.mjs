@@ -50,6 +50,27 @@ test('resolve is viewer-neutral and outcomes are role-aware, including draws', (
   assert.equal(outcomeFor(d, 'recipient'), 'draw');
 });
 
+test('the dealer keeps their score and both players see the responder’s Donald Deck penalty after reveal', () => {
+  const a = accepted();
+  const dealer = { ...a.senderCard, id: 'donald-1', packId: 'donald', scores: { Wrath: 1 } };
+  const responder = { ...a.recipientCard, id: 'donald-2', packId: 'donald', scores: { Wrath: 3 } };
+  const r = S.respond({ ...a, senderCard: dealer, recipientCards: [responder] }, 'B', responder.id, T0 + 3);
+  assert.equal(projectChallenge(r, 'recipient', T0 + 3).result, undefined);
+
+  const bothRevealed = S.reveal(S.reveal(r, 'A', T0 + 4), 'B', T0 + 5);
+  assert.deepEqual(projectChallenge(bothRevealed, 'sender', T0 + 5).result, {
+    category: 'Wrath', yours: 1, theirs: 0, outcome: 'win', rawTheirs: 3, penalty: 5,
+  });
+  assert.deepEqual(projectChallenge(bothRevealed, 'recipient', T0 + 5).result, {
+    category: 'Wrath', yours: 0, theirs: 1, outcome: 'loss', rawYours: 3, penalty: 5,
+  });
+
+  const president = { ...responder, packId: 'donald-extended' };
+  assert.deepEqual(resolve(dealer, president, 'Wrath'), {
+    category: 'Wrath', senderScore: 1, recipientScore: 3, winnerRole: 'recipient',
+  });
+});
+
 test('happy path draft -> lock -> accept -> respond -> reveals', () => {
   const d = draft();
   assert.equal(d.state, 'draft');
