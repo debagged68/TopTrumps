@@ -3,7 +3,7 @@
   "deck": {
     "slug": "westminster",
     "name": "The Westminster Pack",
-    "document_version": "0.7"
+    "document_version": "0.8"
   },
   "publication_status": "draft",
   "cards": [
@@ -528,6 +528,30 @@
         "Envy": 5,
         "Wrath": 95,
         "Stupidity": 14
+      }
+    },
+    {
+      "id": "westminster-22",
+      "n": 22,
+      "label": "Westminster #22",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "Would Labour Members cough up €100 billion? Would you, or you, or you? I think they would, the supine, protoplasmic, invertebrate jellies.",
+      "speaker": "Boris Johnson",
+      "setting": "House of Commons, 17 October 2017",
+      "description": "As foreign secretary, Johnson mocked Labour MPs during an exchange about the proposed Brexit settlement bill.",
+      "sources": [
+        {
+          "url": "https://hansard.parliament.uk/commons/2017-10-17/debates/0BDB6BB8-AD16-4BA9-9C51-10E09C865684/TopicalQuestions"
+        }
+      ],
+      "scores": {
+        "Pride": 74,
+        "Greed": 22,
+        "Lust": 10,
+        "Envy": 5,
+        "Wrath": 91,
+        "Stupidity": 17
       }
     }
   ]
