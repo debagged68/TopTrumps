@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
+import sharp from "sharp";
 import { cardArtwork } from "../../../../../lib/packs";
 import { join } from "node:path";
 import {
@@ -16,11 +16,12 @@ export async function GET(_req: Request, { params }: IdParams) {
       status: 404,
       headers: PRIVATE_HEADERS,
     });
-  const artwork = cardArtwork(card.id);
-  const art = artwork.type === "image/png"
-    ? await readFile(join(process.cwd(), "public", artwork.src))
-    : null;
-  return new ImageResponse(
+  const artwork = cardArtwork(card.id, card.speaker, card.packId);
+  const art = await sharp(join(process.cwd(), "public", artwork.src))
+    .resize({ width: 330, height: 500, fit: "inside" })
+    .png()
+    .toBuffer();
+  const image = new ImageResponse(
     (
       <div
         style={{
@@ -43,31 +44,13 @@ export async function GET(_req: Request, { params }: IdParams) {
             gap: 35,
           }}
         >
-          {art ? (
-            <img
-              src={`data:image/png;base64,${art.toString("base64")}`}
-              width="330"
-              height="500"
-              style={{ objectFit: "contain" }}
-              alt=""
-            />
-          ) : (
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: 330,
-                height: 500,
-                borderRadius: 12,
-                background: "#102b31",
-                color: "#fff5df",
-                fontSize: 38,
-              }}
-            >
-              Un-Reality TV
-            </div>
-          )}
+          <img
+            src={`data:image/png;base64,${art.toString("base64")}`}
+            width="330"
+            height="500"
+            style={{ objectFit: "contain" }}
+            alt=""
+          />
           <div
             style={{
               display: "flex",
@@ -100,6 +83,10 @@ export async function GET(_req: Request, { params }: IdParams) {
         </div>
       </div>
     ),
-    { width: 1200, height: 630, headers: PRIVATE_HEADERS },
+    { width: 1200, height: 630 },
   );
+  const jpeg = await sharp(Buffer.from(await image.arrayBuffer())).jpeg({ quality: 82 }).toBuffer();
+  return new Response(new Uint8Array(jpeg), {
+    headers: { ...PRIVATE_HEADERS, "Content-Type": "image/jpeg" },
+  });
 }

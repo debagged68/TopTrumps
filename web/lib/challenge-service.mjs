@@ -676,5 +676,6 @@ export async function publicCard(ctx, id) {
     label: card.label,
     front: card.front,
     speaker: card.speaker,
+    packId: card.packId,
   };
 }

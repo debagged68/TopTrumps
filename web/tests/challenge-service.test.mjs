@@ -259,7 +259,7 @@ test('public card preview contains only the locked quote front and cannot claim 
  await svc.lock(w.ctx,d.sender,d.id,{card:d.view.cards[1].id,category:'Pride'});
  const front=await svc.publicCard(w.ctx,d.id);
  assert.equal(front.id,d.view.cards[1].id);
- assert.deepEqual(Object.keys(front).sort(),['front','id','label','speaker']);
+ assert.deepEqual(Object.keys(front).sort(),['front','id','label','packId','speaker']);
  assert.equal((await svc.getChallenge(w.ctx,d.sender,d.id)).status,'awaiting_reply');
  await svc.cancel(w.ctx,d.sender,d.id);
  assert.equal(await reason(()=>svc.publicCard(w.ctx,d.id)),'unavailable');

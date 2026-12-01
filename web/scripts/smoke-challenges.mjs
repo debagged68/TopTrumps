@@ -72,9 +72,9 @@ await bob('POST',`/api/challenges/${next}/respond`,{card:bh.data.cards[0].id});
 const br=await bob('POST',`/api/challenges/${next}/reveal`);
 check(br.data.result.category==='Greed','rematch uses first player locked sin');
 const image=await fetch(base+`/api/challenges/${id}/image`);
-check(image.status===200&&image.headers.get('content-type')?.includes('image/png'),'actual challenge card image renders');
-const preview=await (await fetch(base+`/c/${id}`)).text();
-check(preview.includes(`/api/challenges/${id}/image`),'invitation has card-specific image metadata');
+check(image.status===200&&image.headers.get('content-type')?.includes('image/jpeg'),'actual challenge card image renders');
+const preview=await (await fetch(base+`/c/${id}`, { headers: { 'user-agent': 'WhatsApp/2.24.20.78' } })).text();
+check(preview.split('</head>')[0].includes(`/api/challenges/${id}/image`),'WhatsApp crawler receives card-specific image metadata in the head');
 
 check(preview.includes('property="og:title" content="Click to play"'), 'preview call to action is Click to play');
 const description = preview.match(/property="og:description" content="([^"]*)"/);
