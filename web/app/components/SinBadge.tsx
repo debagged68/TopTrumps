@@ -5,7 +5,7 @@ import type {CSSProperties} from 'react';
 const SINS:Record<string,{title:string;Icon:LucideIcon;ink:string;fill:string}>={
   Pride:{title:"Oooh!",Icon:Crown,ink:'#753d96',fill:'#dec7ec'},
   Greed:{title:"Losers!",Icon:Coins,ink:'#845500',fill:'#f2d184'},
-  Lust:{title:"Eww!",Icon:Heart,ink:'#ad2452',fill:'#f5c5d5'},
+  Lust:{title:"Ewww!",Icon:Heart,ink:'#ad2452',fill:'#f5c5d5'},
   Envy:{title:"Pfft!",Icon:Eye,ink:'#216c42',fill:'#bde0c9'},
   Wrath:{title:"Aargh!",Icon:Flame,ink:'#aa3719',fill:'#f7c1a1'},
   Stupidity:{title:"Doh!",Icon:Brain,ink:'#285a97',fill:'#c6daf1'}
