@@ -88,8 +88,10 @@ export default function PersonAccess() {
         <a
           className="person-charity"
           href="https://friendsoftheearth.uk/climate/resistance-donald-trump-climate-snapshot"
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          <span>Supporting Friends of the Earth</span>
+          <span>Resistance to Donald Trump Climate Wrecking Policies</span>
           <img src="/charities/friends-of-the-earth.svg" alt="" width={86} height={34} />
         </a>
       </div>

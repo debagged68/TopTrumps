@@ -19,9 +19,15 @@ const PACK_CHOICES: Choice[] = PACKS.filter((pack) => pack.available && pack.own
 const PEOPLE_CHOICES = team.filter((person) => person.playableCount > 0)
   .sort((a, b) => b.quoteCount - a.quoteCount || a.name.localeCompare(b.name))
   .map((person) => ({ id: personSlot(person.name), name: person.name, art: person.portrait, size: person.playableCount, packs: person.packs }));
-const PEOPLE_GROUPS: ChoiceGroup[] = PACKS.map((pack) => ({
-  name: pack.name,
-  choices: PEOPLE_CHOICES.filter((person) => person.packs.includes(pack.name)),
+// The Donald Deck and President Trump are both "The Donald", so they share one heading.
+const DONALD_PACK_IDS = ["donald", "donald-extended"];
+const PEOPLE_SECTIONS = [
+  { name: "The Donald", packNames: PACKS.filter((pack) => DONALD_PACK_IDS.includes(pack.id)).map((pack) => pack.name) },
+  ...PACKS.filter((pack) => !DONALD_PACK_IDS.includes(pack.id)).map((pack) => ({ name: pack.name, packNames: [pack.name] })),
+];
+const PEOPLE_GROUPS: ChoiceGroup[] = PEOPLE_SECTIONS.map(({ name, packNames }) => ({
+  name,
+  choices: PEOPLE_CHOICES.filter((person) => packNames.some((packName) => person.packs.includes(packName))),
 })).filter((group) => group.choices.length > 0);
 const PACK_GROUPS: ChoiceGroup[] = [{ choices: PACK_CHOICES }];
 
