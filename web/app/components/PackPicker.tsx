@@ -19,9 +19,19 @@ const PACK_CHOICES: Choice[] = PACKS.filter((pack) => pack.available && pack.own
 const PEOPLE_CHOICES = team.filter((person) => person.playableCount > 0)
   .sort((a, b) => b.quoteCount - a.quoteCount || a.name.localeCompare(b.name))
   .map((person) => ({ id: personSlot(person.name), name: person.name, art: person.portrait, size: person.playableCount, packs: person.packs }));
+const FREE_PERSON_PACKS: Record<string, string> = {
+  donald: personSlot("Donald Trump"),
+  "donald-extended": personSlot("President Donald"),
+};
 const PEOPLE_GROUPS: ChoiceGroup[] = PACKS.map((pack) => ({
   name: pack.name,
-  choices: PEOPLE_CHOICES.filter((person) => person.packs.includes(pack.name)),
+  choices: PEOPLE_CHOICES.filter((person) => person.packs.includes(pack.name)).map((person) => {
+    const freePack = person.id === FREE_PERSON_PACKS[pack.id]
+      ? PACK_CHOICES.find((choice) => choice.id === pack.id)
+      : undefined;
+    // Use the pack ID so this tile follows the same rules as choosing the pack directly.
+    return freePack ? { ...person, id: freePack.id, size: freePack.size } : person;
+  }),
 })).filter((group) => group.choices.length > 0);
 const PACK_GROUPS: ChoiceGroup[] = [{ choices: PACK_CHOICES }];
 
@@ -39,7 +49,7 @@ export default function PackPicker({
   const access = usePersonAccess();
   const [tab, setTab] = useState<"packs" | "people">("packs");
   const groups = tab === "packs" ? PACK_GROUPS : PEOPLE_GROUPS;
-  const locked = tab === "people" && !access.person;
+  const showUpsell = tab === "people" && !access.person;
 
   return (
     <section className="pack-picker" aria-label="Choose two cards by pack or person">
@@ -55,9 +65,9 @@ export default function PackPicker({
           <UserRound size={16} />By person{!access.person && <Lock size={13} aria-label="Needs Person access" />}
         </button>
       </div>
-      {locked && (
+      {showUpsell && (
         <div className="person-upsell">
-          <p><strong>Person access</strong> lets you pick a card by who said it, from any pack. One-off £3.50.</p>
+          <p><strong>Person access</strong> unlocks the other people for a one-off £3.50.</p>
           <Link className="button-link" href="/packs#person-access">Get Person access</Link>
         </div>
       )}
@@ -76,6 +86,7 @@ export default function PackPicker({
           {name && <h3>{name}</h3>}
           <div className={"pack-grid" + (tab === "people" ? " people-grid" : "")}>
             {choices.map((choice) => {
+              const locked = showUpsell && !PACK_CHOICES.some((pack) => pack.id === choice.id);
               const count = value.filter((id) => id === choice.id).length;
               const canRepeat = choice.size >= 4;
               const full = value.length >= 2;
