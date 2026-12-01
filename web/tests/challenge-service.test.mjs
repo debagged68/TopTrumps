@@ -349,14 +349,38 @@ test('either friend can select and play cards from the additional packs', async 
     assert.equal(preview.id, opening.id);
     assert(!('scores' in preview));
     const friend = await svc.accept(w.ctx, null, view.id, { invite: tokenOf(path), nickname: 'Bob' });
-    const hand = await svc.dealHand(w.ctx, friend.issuedCredential, view.id, {
+    const hand = await svc.dealHand(w.ctx, friend.sender, view.id, {
       packs: [pack, pack === 'donald-extended' ? 'donald' : pack],
     });
     assert(belongsToPack(hand.cards[0]));
     assert(hand.cards.every(card => card.id !== opening.id));
-    await svc.respond(w.ctx, friend.issuedCredential, view.id, { card: hand.cards[0].id });
-    const result = await svc.reveal(w.ctx, friend.issuedCredential, view.id);
+    await svc.respond(w.ctx, friend.sender, view.id, { card: hand.cards[0].id });
+    const result = await svc.reveal(w.ctx, friend.sender, view.id);
     assert.equal(result.status, 'completed');
     assert.equal(result.result.category, 'Stupidity');
   });
+});
+
+test('clearing challenges withdraws old invites and allows a new invite to the same friend', async () => {
+  const w = world();
+  const old = await startDraft(w);
+  const oldPath = await sendInvite(w, old.sender, old.id);
+  const friend = await startDraft(w, 'Bob');
+  const before = await svc.list(w.ctx, old.sender);
+
+  await svc.clearList(w.ctx, old.sender);
+  await svc.clearList(w.ctx, old.sender);
+  assert.deepEqual(await svc.list(w.ctx, old.sender), { challenges: [], totals: before.totals });
+  const oldInvite = { invite: tokenOf(oldPath), nickname: 'Bob' };
+  assert.equal((await svc.inspectInvitation(w.ctx, friend.sender, old.id, oldInvite)).availability, 'cancelled');
+  assert.equal(await reason(() => svc.accept(w.ctx, friend.sender, old.id, oldInvite)), 'cancelled');
+
+  const { view } = await svc.createDraft(w.ctx, old.sender, {
+    nickname: 'Ann', friendName: 'Bob', idempotencyKey: 'replacement',
+  });
+  const path = await sendInvite(w, old.sender, view.id);
+  assert.notEqual(path, oldPath);
+  const accepted = await svc.accept(w.ctx, friend.sender, view.id, { invite: tokenOf(path), nickname: 'Bob' });
+  assert.equal(accepted.view.id, view.id);
+  assert.equal(accepted.view.role, 'recipient');
 });
