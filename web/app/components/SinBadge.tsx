@@ -16,15 +16,16 @@ export function sinLabel(name: string) {
   return Object.hasOwn(SINS, name) ? `${SINS[name].title} (${name})` : name;
 }
 
+const SIN_IMAGES: Partial<Record<string, string>> = {
+  Pride: '/reactions/oooh.webp',
+  Greed: '/reactions/losers.webp',
+  Lust: '/reactions/ewww.webp',
+  Stupidity: 'https://media0.giphy.com/media/l2Je66bykb2gkboQw/200w_s.gif',
+};
+
 export default function SinBadge({name, hiddenScore = false}:{name:string; hiddenScore?:boolean}){
   const {title,Icon,ink,fill}=SINS[name]||{title:name,Icon:HelpCircle,ink:'#344851',fill:'#dae2e5'};
-  const image = name === 'Pride'
-    ? '/reactions/oooh.webp'
-    : name === 'Lust'
-      ? '/reactions/ewww.webp'
-      : name === 'Stupidity'
-        ? 'https://media0.giphy.com/media/l2Je66bykb2gkboQw/200w_s.gif'
-        : undefined;
+  const image = SIN_IMAGES[name];
   const icon = image ? (
     <img
       className="sin-icon"
