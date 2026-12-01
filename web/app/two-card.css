@@ -691,7 +691,7 @@
 .challenge-room .turn-banner {
   position: relative;
 }
-.challenge-room .turn-banner > strong {
+.challenge-room .turn-banner > h1 {
   padding-inline: 34px;
 }
 .room-sound {
@@ -1561,25 +1561,25 @@
   flex-direction: column;
 }
 
-.result-card-stack.has-reaction {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 8px;
-}
-
 .result-winning-gif {
-  position: relative;
   display: block;
   overflow: hidden;
+  width: 100%;
   border-radius: 12px;
   background: #112d39;
 }
 
+@media (min-width: 700px) {
+  .result-winning-gif { width: calc((100% - 10px) / 2); }
+  .round-result.win .result-winning-gif { align-self: flex-end; }
+  .round-result.loss .result-winning-gif { align-self: flex-start; }
+}
+
 .result-winning-gif img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 2 / 1;
+  height: auto;
   object-fit: contain;
 }
 
@@ -1618,3 +1618,24 @@
 .picker-chosen li.has-advantage { border-radius: 16px; padding-bottom: 6px; }
 .result-penalty { margin: 6px 2px 0; font: 600 12px Arial, sans-serif; color: #9c1f18; line-height: 1.3; }
 .result-card-scores s { opacity: 0.6; margin-right: 2px; }
+
+.response-tabs button[data-card-owner="friend"],
+.response-tabs button[data-card-owner="computer"] {
+  border-color: var(--owner-line);
+}
+.response-tabs button[data-card-owner="friend"][aria-pressed="true"],
+.response-tabs button[data-card-owner="computer"][aria-pressed="true"] {
+  background: var(--owner-paper);
+}
+.response-tabs button { overflow-wrap: anywhere; }
+.friend-header .header-link { white-space: nowrap; }
+@media (max-width: 520px) {
+  .friend-header { gap: 8px; flex-wrap: nowrap; }
+  .friend-header .brand { font-size: 13px; letter-spacing: .3px; gap: 5px; }
+  .friend-header .brand span { white-space: nowrap; }
+  .friend-header .brand svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .friend-header .header-links { gap: 8px; flex-shrink: 0; }
+  .friend-header .header-link { font-size: 12px; }
+  .friend-header .account-logout { padding: 5px 9px; min-height: 32px; }
+  .friend-header .account-logout span { display: none; }
+}

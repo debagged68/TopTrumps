@@ -14,8 +14,10 @@ type Props = {
   result: {
     category: string;
     outcome: "win" | "loss" | "draw";
-    /** Score before the Donald Deck handicap, when one applied to your card. */
+    yours: number;
+    theirs: number;
     rawYours?: number;
+    rawTheirs?: number;
     penalty?: number;
   };
 };
@@ -59,6 +61,18 @@ export default function RoundResult({
         </p>
       </div>
       <h2 className="result-sin">{sinLabel(result.category)}</h2>
+      {result.outcome !== "draw" && reaction && (
+        <picture className="result-winning-gif" aria-hidden="true">
+          <source media="(prefers-reduced-motion: no-preference)" srcSet={reaction.src} />
+          <img
+            src={SIN_IMAGES[result.category]}
+            alt=""
+            width={reaction.width}
+            height={reaction.height}
+            referrerPolicy="no-referrer"
+          />
+        </picture>
+      )}
       <div className="result-quotes">
         {[
           {
@@ -66,27 +80,19 @@ export default function RoundResult({
             owner: opponentOwner,
             name: `${opponent}’s card`,
             winner: result.outcome === "loss",
+            rawScore: result.rawTheirs,
+            score: result.theirs,
           },
           {
             card: yours,
             name: "Your card",
             winner: result.outcome === "win",
             owner: "you",
+            rawScore: result.rawYours,
+            score: result.yours,
           },
-        ].map(({ card, name, winner, owner }) => (
-          <div className={winner && reaction ? "result-card-stack has-reaction" : "result-card-stack"} key={name}>
-            {winner && reaction && (
-              <picture className="result-winning-gif" aria-hidden="true">
-                <source media="(prefers-reduced-motion: no-preference)" srcSet={reaction.src} />
-                <img
-                  src={SIN_IMAGES[result.category]}
-                  alt=""
-                  width={reaction.width}
-                  height={reaction.height}
-                  referrerPolicy="no-referrer"
-                />
-              </picture>
-            )}
+        ].map(({ card, name, winner, owner, rawScore, score }) => (
+          <div className="result-card-stack" key={name}>
             <article
               className={`result-quote ${winner ? "winner" : ""}`}
               data-card-owner={owner}
@@ -108,10 +114,10 @@ export default function RoundResult({
                       {sin === result.category && <span className="sr-only"> (deciding sin)</span>}
                     </dt>
                     <dd>
-                      {owner === "you" && sin === result.category && result.penalty ? (
+                      {sin === result.category && rawScore !== undefined ? (
                         <>
-                          <s aria-label={`was ${result.rawYours}`}>{result.rawYours}</s>{" "}
-                          {Math.max(0, (result.rawYours ?? 0) - result.penalty)}
+                          <s aria-label={`was ${rawScore}`}>{rawScore}</s>{" "}
+                          {score}
                         </>
                       ) : (
                         (card.scores?.[sin] ?? "—")
@@ -120,7 +126,7 @@ export default function RoundResult({
                   </div>
                 ))}
               </dl>
-              {owner === "you" && result.penalty ? (
+              {rawScore !== undefined && result.penalty ? (
                 <p className="result-penalty" role="note">
                   Dealer advantage: −{result.penalty} on {sinLabel(result.category)} for a Donald Deck card
                 </p>

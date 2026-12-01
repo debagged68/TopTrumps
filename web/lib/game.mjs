@@ -1,7 +1,7 @@
 import { randomInt, randomUUID } from "node:crypto";
 import { PACKS, DEALER_ADVANTAGE, hasDealerAdvantage } from "./packs.mjs";
 import { isPersonSlot, personOfSlot, cardPerson } from "./people.mjs";
-export const RULES_VERSION = "3.2"; // 3.2: Donald Deck cards lose 5 points on the sin played
+export const RULES_VERSION = "3.3"; // The Donald Deck penalty also applies to friend responses.
 // Player-facing rule violations. Anything else thrown is treated as a server fault.
 export class GameError extends Error {
   constructor(message, status = 400, code = "invalid") {
@@ -187,6 +187,12 @@ export function deal(dataset, mode, random = randomInt, packs, drawnByPack = {})
     result: null,
   };
 }
+export function scoreAgainstDealer(card, category) {
+  const rawScore = card.scores[category];
+  const penalty = hasDealerAdvantage(card) ? DEALER_ADVANTAGE : 0;
+  return { rawScore, penalty, score: Math.max(0, rawScore - penalty) };
+}
+
 export function commit(round, cardId, category) {
   if (round.stage !== "dealt") return round;
   const card = round.cards.find((c) => c.id === cardId);
@@ -194,10 +200,8 @@ export function commit(round, cardId, category) {
   const sin = round.mode === "first" ? category : round.lockedCategory;
   if (!round.categories.includes(sin))
     throw new GameError("Choose a valid sin.");
-  const rawYours = card.scores[sin],
-    theirs = round.opponent.scores[sin];
-  const penalty = hasDealerAdvantage(card) ? DEALER_ADVANTAGE : 0;
-  const yours = Math.max(0, rawYours - penalty);
+  const { rawScore: rawYours, penalty, score: yours } = scoreAgainstDealer(card, sin);
+  const theirs = round.opponent.scores[sin];
   return {
     ...round,
     stage: round.mode === "donald" ? "revealed" : "committed",

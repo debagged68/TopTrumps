@@ -77,6 +77,14 @@ export function projectChallenge(record, role, now) {
         yours,
         theirs,
         outcome: outcomeFor(record.result, role),
+        ...(record.result.penalty
+          ? {
+              penalty: record.result.penalty,
+              ...(role === "recipient"
+                ? { rawYours: record.result.rawRecipientScore }
+                : { rawTheirs: record.result.rawRecipientScore }),
+            }
+          : {}),
       };
     }
   }

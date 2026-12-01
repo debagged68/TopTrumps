@@ -11,11 +11,11 @@ import {
   Send,
   X,
 } from "lucide-react";
-import CardHand, { OpponentCard } from "../components/CardHand";
+import CardHand from "../components/CardHand";
+import RoundHand from "../components/RoundHand";
 import PackPicker from "../components/PackPicker";
 import AccountMenu from "../components/AccountMenu";
 import CardKey from "../components/CardKey";
-import { sinLabel } from "../components/SinBadge";
 import RoundResult from "../components/RoundResult";
 import RoundCelebration from "../components/RoundCelebration";
 import { api, daysLeft, STATUS_TEXT } from "../../lib/challenge-client";
@@ -37,8 +37,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false);
   const [packs, setPacks] = useState<string[]>([]),
-    [picked, setPicked] = useState(""),
-    [selected, setSelected] = useState<any>(null);
+    [sound, setSoundState] = useState(true);
   const [celebrate, setCelebrate] = useState<"win" | "loss" | "draw" | null>(
       null,
     ),
@@ -46,7 +45,6 @@ export default function ChallengeRoom({ id }: { id: string }) {
     [shareFile, setShareFile] = useState<File | null>(null),
     [imageFailed, setImageFailed] = useState(false),
     [rematch, setRematch] = useState<any>(null);
-  const [sound, setSoundState] = useState(true);
   useEffect(() => setSoundState(soundOn()), []);
   const pending = useRef(false),
     lastStatus = useRef("");
@@ -133,8 +131,6 @@ export default function ChallengeRoom({ id }: { id: string }) {
       }
       lastStatus.current = r.data.status;
       setView(r.data);
-      setSelected(null);
-      setPicked("");
       return r.data;
     } catch {
       setError("Connection lost. Try again; your cards are saved.");
@@ -195,28 +191,33 @@ export default function ChallengeRoom({ id }: { id: string }) {
     revealed = !!view.result;
   const choosing = view.status === "draft" || view.status === "your_turn";
   const cards = view.cards?.length ? view.cards : view.card ? [view.card] : [];
-  const current = selected || cards[0];
   const needsHand = choosing && !cards.length;
-  const resultCards = revealed
-    ? [view.card, view.opponent]
-    : view.status === "result_ready"
-      ? [view.card, view.opponentFront]
-      : choosing
-        ? cards
-        : view.card
-          ? [view.card]
-          : [];
+  const resultReady = view.status === "result_ready";
+  const showHand = (choosing && !needsHand) || resultReady;
+  const cancelButton = (
+    <button
+      className="secondary compact-cancel"
+      disabled={busy}
+      aria-label={view.role === "sender" ? "Cancel challenge" : "Decline challenge"}
+      onClick={() => {
+        if (confirm("End this challenge without a result?"))
+          void act(view.role === "sender" ? "cancel" : "decline");
+      }}
+    >
+      <X size={18} />
+    </button>
+  );
   const status = STATUS_TEXT[view.status] || view.status;
   return (
     <main
       className={
         needsHand
           ? "challenge-page hand-setup"
-          : `game-screen two-card-game challenge-room ${revealed ? "round-result-mode" : ""}`
+          : `game-screen two-card-game challenge-room ${revealed ? "round-result-mode" : ""} ${showHand ? "response-game" : ""}`
       }
     >
       <Header />
-      <CardKey />
+      {!showHand && <CardKey />}
       {!revealed && (
         <div className="turn-banner" aria-live="polite">
           <button
@@ -232,39 +233,23 @@ export default function ChallengeRoom({ id }: { id: string }) {
           >
             {sound ? <Bell size={17} /> : <BellOff size={17} />}
           </button>
-          <strong>
-            {revealed
-              ? view.result.outcome === "win"
-                ? "You win"
-                : view.result.outcome === "loss"
-                  ? `${opponent} wins`
-                  : "Draw"
-              : view.status === "draft"
-                ? "You have the deal"
-                : view.status === "your_turn"
-                  ? `${opponent} has the deal`
-                  : status}
-          </strong>
+          <h1>
+            {view.status === "draft"
+              ? "You have the deal"
+              : view.status === "your_turn"
+                ? "Will your card Trump this Sin?"
+                : status}
+          </h1>
           <span>
-            {revealed
-              ? `${sinLabel(view.result.category)}: ${view.result.yours}–${view.result.theirs}`
-              : view.status === "draft"
-                ? "Choose one card and a hidden sin."
-                : view.status === "your_turn"
-                  ? "Which sin did they choose? Pick your response."
-                  : view.status === "waiting_for_sender"
-                    ? `${opponent} is choosing their card and sin.`
-                    : daysLeft(view.deadline)}
+            {view.status === "draft"
+              ? "Choose one card and a hidden sin."
+              : view.status === "your_turn"
+                ? `${opponent}’s chosen sin decides the winner.`
+                : view.status === "waiting_for_sender"
+                  ? `${opponent} is choosing their card and sin.`
+                  : daysLeft(view.deadline)}
           </span>
         </div>
-      )}
-      {view.role === "recipient" && choosing && view.opponentFront && (
-        <OpponentCard
-          card={view.opponentFront}
-          name={opponent}
-          owner="friend"
-          categories={view.categories}
-        />
       )}
       {revealed ? (
         <RoundResult
@@ -277,38 +262,30 @@ export default function ChallengeRoom({ id }: { id: string }) {
         />
       ) : needsHand ? (
         <section className="challenge-panel">
-          <PackPicker value={packs} onChange={setPacks} disabled={busy} />
+          <PackPicker value={packs} onChange={setPacks} disabled={busy} dealerAdvantage={view.role === "recipient"} />
           <button disabled={busy || packs.length !== 2} onClick={() => act("hand", { packs })}>
             Deal my 2 Cards
             <ArrowRight size={18} />
           </button>
         </section>
-      ) : resultCards.length > 0 ? (
-        <CardHand
-          overlap={view.status === "result_ready"}
-          owners={
-            view.status === "result_ready" ? ["you", "friend"] : undefined
-          }
+      ) : showHand ? (
+        <RoundHand
           key={id + ":" + view.status}
-          cards={resultCards}
+          cards={resultReady ? [view.card] : cards}
           categories={view.categories}
-          onActive={(c) => {
-            setSelected(c);
-            setPicked("");
+          opponent={view.opponentFront ? { card: view.opponentFront, name: opponent, owner: "friend" } : undefined}
+          mode={resultReady ? "reveal" : view.status === "draft" ? "deal" : "respond"}
+          busy={busy}
+          onPlay={(card, category) => {
+            if (resultReady) return void reveal();
+            if (view.status === "draft") return void act("lock", { category, card: card.id });
+            void act("respond", { card: card.id });
           }}
-          onPick={view.status === "draft" ? setPicked : undefined}
-          picked={picked}
-          disabled={busy}
-          heading={
-            view.status === "draft" ? "Choose your sin" : "Sins & scores"
-          }
-          result={view.result}
-          tags={
-            revealed || view.status === "result_ready"
-              ? ["Your card", `${opponent}’s card`]
-              : undefined
-          }
-        />
+        >
+          {choosing && cancelButton}
+        </RoundHand>
+      ) : view.card ? (
+        <CardHand cards={[view.card]} categories={view.categories} disabled={busy} />
       ) : (
         <section className="challenge-panel">
           <p>
@@ -316,27 +293,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
           </p>
         </section>
       )}
-      <div className="bottom-actions primary-actions">
-        {view.status === "draft" && !needsHand && (
-          <button
-            disabled={busy || !picked}
-            onClick={() => act("lock", { category: picked, card: current.id })}
-          >
-            {picked
-              ? `Challenge with ${sinLabel(picked)} · ${current.scores[picked]}`
-              : "Flip a card and choose a sin"}
-            <ArrowRight size={18} />
-          </button>
-        )}
-        {view.status === "your_turn" && !needsHand && (
-          <button
-            disabled={busy}
-            onClick={() => act("respond", { card: current.id })}
-          >
-            Play this card
-            <ArrowRight size={18} />
-          </button>
-        )}
+      {(!showHand || (resultReady && view.role === "recipient")) && <div className="bottom-actions primary-actions">
         {view.status === "awaiting_reply" && (
           <button
             disabled={busy || !shareUrl || (!shareFile && !imageFailed)}
@@ -344,12 +301,6 @@ export default function ChallengeRoom({ id }: { id: string }) {
           >
             <MessageCircle size={18} />
             {imageFailed ? "Share challenge link" : "Share card"}
-          </button>
-        )}
-        {view.status === "result_ready" && (
-          <button disabled={busy} onClick={reveal}>
-            Reveal the sin & result
-            <ArrowRight size={18} />
           </button>
         )}
         {view.status === "completed" &&
@@ -406,24 +357,8 @@ export default function ChallengeRoom({ id }: { id: string }) {
             New challenge
           </Link>
         )}
-        {["draft", "awaiting_reply", "accepted", "your_turn"].includes(
-          view.status,
-        ) && (
-          <button
-            className="secondary compact-cancel"
-            disabled={busy}
-            aria-label={
-              view.role === "sender" ? "Cancel challenge" : "Decline challenge"
-            }
-            onClick={() => {
-              if (confirm("End this challenge without a result?"))
-                void act(view.role === "sender" ? "cancel" : "decline");
-            }}
-          >
-            <X size={18} />
-          </button>
-        )}
-      </div>
+        {!showHand && ["draft", "awaiting_reply", "accepted", "your_turn"].includes(view.status) && cancelButton}
+      </div>}
       {shareUrl && view.status === "awaiting_reply" && (
         <div className="share-tools">
           <button
@@ -461,15 +396,12 @@ export default function ChallengeRoom({ id }: { id: string }) {
 }
 export function Header() {
   return (
-    <header>
+    <header className="friend-header">
       <Link className="brand" href="/">
         <Crown />
         <span>Trump that Quote</span>
       </Link>
       <nav className="header-links">
-        <Link className="header-link" href="/">
-          Home
-        </Link>
         <Link className="header-link" href="/challenges">
           My challenges
         </Link>

@@ -187,6 +187,7 @@ export function respond(record, guestId, cardId, now) {
     state: "responded",
     recipientCard,
     respondedAt: now,
+    rulesVersion: RULES_VERSION,
     result,
   });
 }

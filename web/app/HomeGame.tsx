@@ -9,7 +9,7 @@ import { sinLabel, SIN_IMAGES } from "./components/SinBadge";
 import RoundResult from "./components/RoundResult";
 import RoundCelebration from "./components/RoundCelebration";
 import CardHand, { ReadingDialog } from "./components/CardHand";
-import PlayingCard from "./components/PlayingCard";
+import RoundHand from "./components/RoundHand";
 import PackPicker from "./components/PackPicker";
 import AccountMenu from "./components/AccountMenu";
 import CharityLink from "./components/CharityLink";
@@ -28,8 +28,6 @@ export default function HomeGame({
     [selected, setSelected] = useState<any>(null),
     [picked, setPicked] = useState(""),
     [help, setHelp] = useState(false);
-  const [cardTab, setCardTab] = useState(0);
-  const [flipped, setFlipped] = useState(false);
   const [celebration, setCelebration] = useState<"win" | "loss" | "draw" | null>(null);
   const pending = useRef(false);
   useEffect(() => {
@@ -94,8 +92,6 @@ export default function HomeGame({
       setGame(d);
       setSelected(d?.cards?.[0] ?? null);
       setPicked("");
-      setCardTab(0);
-      setFlipped(false);
       if (input.action === "deal") setChoosingPacks(false);
     } catch (e) {
       setError((e as Error).message);
@@ -106,14 +102,12 @@ export default function HomeGame({
   }
   const current = selected || game?.cards?.[0];
   const choosingResponse = Boolean(game?.opponentFront && !game.committed && !game.done);
-  const showingOpponent = cardTab === 0;
-  const tabLabels = ["The Donald", ...(game?.cards ?? []).map((_: unknown, index: number) => `Card ${index + 1}`)];
-  const shownCard = showingOpponent ? game?.opponentFront : game?.cards[cardTab - 1];
-  function showCard(tab: number) {
-    if (tab === cardTab) return;
-    setCardTab(tab);
-    setFlipped(false);
-  }
+  const cancelButton = (
+    <button className="secondary compact-cancel" disabled={busy}
+      onClick={() => act({ action: "cancel" })} aria-label="Return home">
+      <X size={18} />
+    </button>
+  );
   const result = game?.done
     ? {
         ...game.result,
@@ -223,42 +217,17 @@ export default function HomeGame({
               result={result!}
             />
           ) : choosingResponse ? (
-            <section className="response-hand" aria-label="Cards in play">
-              <div
-                className="response-tabs"
-                role="group"
-                aria-label="Switch cards"
-                style={{ gridTemplateColumns: `repeat(${tabLabels.length}, minmax(0, 1fr))` }}
-              >
-                {tabLabels.map((label, tab) => (
-                  <button
-                    key={label}
-                    type="button"
-                    aria-pressed={cardTab === tab}
-                    disabled={busy}
-                    onClick={() => showCard(tab)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-              <div className="hand-page response-card">
-                <PlayingCard
-                  key={cardTab}
-                  card={shownCard}
-                  owner={showingOpponent ? "computer" : "you"}
-                  tag={showingOpponent ? "The Donald’s card" : `Your card ${cardTab}`}
-                  categories={game.categories}
-                  flipped={flipped}
-                  onFlip={() => setFlipped((face) => !face)}
-                  hiddenScores={showingOpponent}
-                  heading={showingOpponent ? "Sins" : "Sins & scores"}
-                  subheading={showingOpponent ? "Scores revealed after you play" : undefined}
-                  disabled={busy}
-                />
-              </div>
-              <p className="response-flip-hint">{flipped ? "Tap card for quote" : "Tap card for sins"}</p>
-            </section>
+            <RoundHand
+              key={game.roundId}
+              cards={game.cards}
+              categories={game.categories}
+              opponent={{ card: game.opponentFront, name: "The Donald", owner: "computer" }}
+              mode="respond"
+              busy={busy}
+              onPlay={(card) => act({ action: "play", card: card.id, showResult: true })}
+            >
+              {cancelButton}
+            </RoundHand>
           ) : !game.committed && (
             <CardHand
               key={game.roundId}
@@ -274,7 +243,7 @@ export default function HomeGame({
               heading={game.mode === "first" ? "Choose your sin" : "Sins & scores"}
             />
           )}
-          <div className="bottom-actions primary-actions">
+          {!choosingResponse && <div className="bottom-actions primary-actions">
             {game.done ? (
               <button onClick={choosePacks} disabled={busy}>
                 <RotateCcw size={18} />
@@ -286,18 +255,6 @@ export default function HomeGame({
                   Retry loading result
                 </button>
               )
-            ) : choosingResponse ? (
-              <button
-                disabled={busy}
-                onClick={() =>
-                  showingOpponent
-                    ? showCard(1)
-                    : act({ action: "play", card: shownCard.id, showResult: true })
-                }
-              >
-                {showingOpponent ? "Choose my card" : `Play Card ${cardTab}`}
-                <ArrowRight size={18} />
-              </button>
             ) : (
               <button
                 disabled={busy || (game.mode === "first" && !picked)}
@@ -313,15 +270,8 @@ export default function HomeGame({
                 <ArrowRight size={18} />
               </button>
             )}
-            <button
-              className="secondary compact-cancel"
-              disabled={busy}
-              onClick={() => act({ action: "cancel" })}
-              aria-label="Return home"
-            >
-              <X size={18} />
-            </button>
-          </div>
+            {cancelButton}
+          </div>}
         </>
       )}
       {choosingPacks && (
@@ -360,8 +310,7 @@ export default function HomeGame({
             can fill both slots.
           </p>
           <p>
-            Swipe between cards, tap to flip and inspect the six sins. Enlarge
-            for reading or Compare to see scores together.
+            Use the tabs to switch cards. Tap a card to flip it and see its six sins.
           </p>
           <p>
             The Donald plays one card and chooses a hidden sin. Read his quote
@@ -369,9 +318,9 @@ export default function HomeGame({
             wins. Equal scores draw.
           </p>
           <p>
-            The Donald Deck is the strongest, so the dealer gets a 5 point
-            advantage: a card from that deck loses 5 points on the sin it plays.
-            President Trump and the other decks are not affected.
+            In solo and friend games, the responding player loses 5 points on
+            the chosen sin when they play a card from The Donald Deck. The
+            dealer’s card keeps its full score.
           </p>
           <p>
             Against friends, the first player to take the next deal chooses the
