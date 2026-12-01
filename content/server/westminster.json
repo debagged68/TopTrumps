@@ -3,7 +3,7 @@
   "deck": {
     "slug": "westminster",
     "name": "The Westminster Pack",
-    "document_version": "0.8"
+    "document_version": "0.9"
   },
   "publication_status": "draft",
   "cards": [
@@ -552,6 +552,30 @@
         "Envy": 5,
         "Wrath": 91,
         "Stupidity": 17
+      }
+    },
+    {
+      "id": "westminster-23",
+      "n": 23,
+      "label": "Westminster #23",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "This approach is stuck in the past, and I want to talk about the future. He was the future once.",
+      "speaker": "David Cameron",
+      "setting": "Prime Minister’s Questions, House of Commons, 7 December 2005",
+      "description": "In his first PMQs exchange with Tony Blair as Conservative leader, Cameron cast Blair as yesterday’s man during a discussion about school admissions and the Government’s education White Paper.",
+      "sources": [
+        {
+          "url": "https://hansard.parliament.uk/commons/2005-12-07/debates/f5a6c8dc-7cd5-4848-8192-42d9c6cb66b0/CommonsChamber"
+        }
+      ],
+      "scores": {
+        "Pride": 88,
+        "Greed": 5,
+        "Lust": 24,
+        "Envy": 5,
+        "Wrath": 71,
+        "Stupidity": 13
       }
     }
   ]
