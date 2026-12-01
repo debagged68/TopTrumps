@@ -721,13 +721,11 @@
   color: var(--muted);
 }
 .result-sin {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
   margin: 0;
-  color: var(--muted);
-  font-size: 13px;
+  text-align: center;
+  color: #fff5df;
+  font-size: clamp(20px, 5vw, 30px);
+  font-weight: 700;
 }
 .result-card-scores {
   display: grid;
@@ -1434,60 +1432,6 @@
   white-space: nowrap;
 }
 
-.result-quote.winner {
-  position: relative;
-}
-
-.winning-sin-overlay {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  animation: winning-sin-pop 1.8s both;
-}
-
-.winning-sin-reaction {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  max-width: calc(100% - 12px);
-}
-
-.winning-sin-reaction img {
-  width: clamp(64px, 20vw, 110px);
-  height: auto;
-  border-radius: 10px;
-}
-
-.winning-sin-overlay .sin-badge {
-  padding: 12px 18px;
-  border: 2px solid var(--sin-ink);
-  border-radius: 14px;
-  background: var(--sin-fill);
-  color: var(--sin-ink);
-  box-shadow: 0 5px 20px #0006;
-  font: 700 clamp(24px, 6vw, 38px)/1.1 Georgia, serif;
-  text-align: center;
-}
-
-.winning-sin-overlay .sin-icon {
-  width: 1em;
-  height: 1em;
-}
-
-@keyframes winning-sin-pop {
-  0% { opacity: 0; transform: translateY(14px) scale(.65); }
-  18% { opacity: 1; transform: scale(1.08); }
-  28%, 72% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: translateY(-12px) scale(.96); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .winning-sin-overlay { display: none; }
-}
-
 .home-sin-reactions {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1571,4 +1515,34 @@
 .sin-score-reaction.winning {
   border-color: #69e6a8;
   box-shadow: inset 0 0 0 1px #69e6a8;
+}
+
+
+.result-card-stack {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.result-card-stack.has-reaction {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+}
+
+.result-winning-gif {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #112d39;
+}
+
+.result-winning-gif img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
