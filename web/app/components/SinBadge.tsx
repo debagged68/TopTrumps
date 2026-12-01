@@ -16,7 +16,7 @@ export function sinLabel(name: string) {
   return Object.hasOwn(SINS, name) ? `${SINS[name].title} (${name})` : name;
 }
 
-const SIN_IMAGES: Partial<Record<string, string>> = {
+export const SIN_IMAGES: Partial<Record<string, string>> = {
   Pride: '/reactions/oooh.webp',
   Greed: '/reactions/losers.webp',
   Lust: '/reactions/ewww.webp',
