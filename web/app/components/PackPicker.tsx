@@ -25,10 +25,21 @@ const PEOPLE_SECTIONS = [
   { name: "The Donald", packNames: PACKS.filter((pack) => DONALD_PACK_IDS.includes(pack.id)).map((pack) => pack.name) },
   ...PACKS.filter((pack) => !DONALD_PACK_IDS.includes(pack.id)).map((pack) => ({ name: pack.name, packNames: [pack.name] })),
 ];
+// Both Donald decks are free, so on By person their tiles select the pack itself. They keep
+// their portraits but follow the same rules as choosing the pack directly (PR #22).
+const FREE_PERSON_PACKS: Record<string, string> = {
+  [personSlot("Donald Trump")]: "donald",
+  [personSlot("President Donald")]: "donald-extended",
+};
+const asFreePack = (person: (typeof PEOPLE_CHOICES)[number]) => {
+  const pack = PACK_CHOICES.find((choice) => choice.id === FREE_PERSON_PACKS[person.id]);
+  return pack ? { ...person, id: pack.id, size: pack.size } : person;
+};
 const PEOPLE_GROUPS: ChoiceGroup[] = PEOPLE_SECTIONS.map(({ name, packNames }) => ({
   name,
-  choices: PEOPLE_CHOICES.filter((person) => packNames.some((packName) => person.packs.includes(packName))),
+  choices: PEOPLE_CHOICES.filter((person) => packNames.some((packName) => person.packs.includes(packName))).map(asFreePack),
 })).filter((group) => group.choices.length > 0);
+const isFreeChoice = (id: string) => PACK_CHOICES.some((pack) => pack.id === id);
 const PACK_GROUPS: ChoiceGroup[] = [{ choices: PACK_CHOICES }];
 
 // Two slots, one card from each. A slot is a pack, or (with Person access) a person.
@@ -45,7 +56,7 @@ export default function PackPicker({
   const access = usePersonAccess();
   const [tab, setTab] = useState<"packs" | "people">("packs");
   const groups = tab === "packs" ? PACK_GROUPS : PEOPLE_GROUPS;
-  const locked = tab === "people" && !access.person;
+  const showUpsell = tab === "people" && !access.person;
 
   return (
     <section className="pack-picker" aria-label="Choose two cards by pack or person">
@@ -61,9 +72,9 @@ export default function PackPicker({
           <UserRound size={16} />By person{!access.person && <Lock size={13} aria-label="Needs Person access" />}
         </button>
       </div>
-      {locked && (
+      {showUpsell && (
         <div className="person-upsell">
-          <p><strong>Person access</strong> lets you pick a card by who said it, from any pack. One-off £3.50.</p>
+          <p><strong>Person access</strong> unlocks the other people for a one-off £3.50. The Donald is always free.</p>
           <Link className="button-link" href="/packs#person-access">Get Person access</Link>
         </div>
       )}
@@ -82,6 +93,7 @@ export default function PackPicker({
           {name && <h3>{name}</h3>}
           <div className={"pack-grid" + (tab === "people" ? " people-grid" : "")}>
             {choices.map((choice) => {
+              const locked = showUpsell && !isFreeChoice(choice.id);
               const count = value.filter((id) => id === choice.id).length;
               const canRepeat = choice.size >= 4;
               const full = value.length >= 2;
