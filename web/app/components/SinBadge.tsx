@@ -18,11 +18,11 @@ export function sinLabel(name: string) {
 
 export const SIN_IMAGES: Partial<Record<string, string>> = {
   Pride: '/reactions/oooh.webp',
-  Greed: '/reactions/losers.webp',
+  Greed: 'https://media0.giphy.com/media/fY56XVMZcVRCtkegup/200w_s.gif',
   Lust: '/reactions/ewww.webp',
   Envy: '/reactions/pfft.webp',
   Wrath: '/reactions/aargh.webp',
-  Stupidity: 'https://media0.giphy.com/media/l2Je66bykb2gkboQw/200w_s.gif',
+  Stupidity: 'https://media0.giphy.com/media/xT5LMzIK1AdZJ4cYW4/200w_s.gif',
 };
 
 export default function SinBadge({name, hiddenScore = false}:{name:string; hiddenScore?:boolean}){

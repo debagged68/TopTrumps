@@ -2,7 +2,8 @@
 import { Check, Crown, RotateCcw } from "lucide-react";
 import type { CardOwner } from "./CardKey";
 import { cardArtwork } from "../../lib/packs";
-import SinBadge, { sinLabel } from "./SinBadge";
+import { SIN_IMAGES, sinLabel } from "./SinBadge";
+import { SIN_REACTIONS } from "../../lib/sin-reactions";
 
 export type CardData = {
   id: string;
@@ -75,10 +76,17 @@ export default function PlayingCard({
       {categories.map((sin) => {
         const isDeciding = deciding?.sin === sin;
         const won = isDeciding && deciding!.winner;
+        const reaction = SIN_REACTIONS[sin];
         const body = (
           <>
+            {reaction && (
+              <picture className="sin-score-art" aria-hidden="true">
+                <source media="(prefers-reduced-motion: no-preference)" srcSet={reaction.src} />
+                <img src={SIN_IMAGES[sin]} alt="" referrerPolicy="no-referrer" />
+              </picture>
+            )}
             <span className="sin-description">
-              <SinBadge name={sin} />
+              <span className="sin-score-label">{sinLabel(sin)}</span>
               {isDeciding && (
                 <small>
                   {won && <Check size={12} />}
@@ -103,7 +111,7 @@ export default function PlayingCard({
         return onPick ? (
           <button
             className={
-              "sin-score " +
+              "sin-score sin-score-reaction " +
               (picked === sin ? "deciding winning" : "")
             }
             key={sin}
@@ -117,7 +125,7 @@ export default function PlayingCard({
         ) : (
           <div
             className={
-              "sin-score " +
+              "sin-score sin-score-reaction " +
               (isDeciding ? "deciding " : "") +
               (won ? "winning" : "")
             }
