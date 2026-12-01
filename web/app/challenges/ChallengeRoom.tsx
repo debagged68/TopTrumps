@@ -15,6 +15,7 @@ import CardHand, { OpponentCard } from "../components/CardHand";
 import PackPicker from "../components/PackPicker";
 import AccountMenu from "../components/AccountMenu";
 import CardKey from "../components/CardKey";
+import { sinLabel } from "../components/SinBadge";
 import RoundResult from "../components/RoundResult";
 import RoundCelebration from "../components/RoundCelebration";
 import { api, daysLeft, STATUS_TEXT } from "../../lib/challenge-client";
@@ -246,7 +247,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
           </strong>
           <span>
             {revealed
-              ? `${view.result.category}: ${view.result.yours}–${view.result.theirs}`
+              ? `${sinLabel(view.result.category)}: ${view.result.yours}–${view.result.theirs}`
               : view.status === "draft"
                 ? "Choose one card and a hidden sin."
                 : view.status === "your_turn"
@@ -322,7 +323,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
             onClick={() => act("lock", { category: picked, card: current.id })}
           >
             {picked
-              ? `Challenge with ${picked} · ${current.scores[picked]}`
+              ? `Challenge with ${sinLabel(picked)} · ${current.scores[picked]}`
               : "Flip a card and choose a sin"}
             <ArrowRight size={18} />
           </button>

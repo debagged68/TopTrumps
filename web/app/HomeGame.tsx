@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Crown, RotateCcw, Send, X } from "lucide-react";
 import { emptyTally, parseTally, recordResult } from "../lib/tally.mjs";
 import CardKey from "./components/CardKey";
+import { sinLabel } from "./components/SinBadge";
 import RoundResult from "./components/RoundResult";
 import RoundCelebration from "./components/RoundCelebration";
 import CardHand, { ReadingDialog } from "./components/CardHand";
@@ -279,7 +280,7 @@ export default function HomeGame({
               >
                 {game.mode === "first"
                   ? picked
-                    ? `Play ${picked} · ${current.scores[picked]}`
+                    ? `Play ${sinLabel(picked)} · ${current.scores[picked]}`
                     : "Flip a card and choose a sin"
                   : "Play this card"}
                 <ArrowRight size={18} />

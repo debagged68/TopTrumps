@@ -2,7 +2,7 @@
 import { Check, Crown, RotateCcw } from "lucide-react";
 import type { CardOwner } from "./CardKey";
 import { cardArtwork } from "../../lib/packs";
-import SinBadge from "./SinBadge";
+import SinBadge, { sinLabel } from "./SinBadge";
 
 export type CardData = {
   id: string;
@@ -110,7 +110,7 @@ export default function PlayingCard({
             disabled={disabled}
             aria-pressed={picked === sin}
             onClick={() => onPick(sin)}
-            aria-label={`Choose ${sin}, score ${card.scores?.[sin]}`}
+            aria-label={`Choose ${sinLabel(sin)}, score ${card.scores?.[sin]}`}
           >
             {body}
           </button>

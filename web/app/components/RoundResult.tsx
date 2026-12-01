@@ -74,6 +74,11 @@ export default function RoundResult({
             data-card-owner={owner}
             key={name}
           >
+            {winner && (
+              <div className="winning-sin-overlay" aria-hidden="true">
+                <SinBadge name={result.category} />
+              </div>
+            )}
             <div className="result-quote-label">
               <strong>{name}</strong>
               {winner && (
