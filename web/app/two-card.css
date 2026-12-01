@@ -1546,3 +1546,27 @@
   height: 100%;
   object-fit: contain;
 }
+
+.person-price-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.person-charity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  font-size: 13px;
+}
+
+.person-charity img {
+  display: block;
+  width: 86px;
+  height: auto;
+  padding: 3px 5px;
+  border-radius: 5px;
+  background: #fff;
+}

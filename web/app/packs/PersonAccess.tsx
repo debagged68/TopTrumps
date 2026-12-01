@@ -83,7 +83,16 @@ export default function PersonAccess() {
       <h2><UserRound size={22} /> Person access</h2>
       <p>Choose your cards by who said them, not only by pack. Pick any two people from any pack, or mix a person with a pack. The two-card rule stays the same.</p>
       <p className="muted">Your friends still pick by pack unless they have Person access too.</p>
-      <p className="price">£3.50 <small className="muted">one-off</small></p>
+      <div className="person-price-row">
+        <p className="price">£3.50 <small className="muted">one-off</small></p>
+        <a
+          className="person-charity"
+          href="https://friendsoftheearth.uk/climate/resistance-donald-trump-climate-snapshot"
+        >
+          <span>Supporting Friends of the Earth</span>
+          <img src="/charities/friends-of-the-earth.svg" alt="" width={86} height={34} />
+        </a>
+      </div>
 
       {signedIn && (
         <div className="account-box">
