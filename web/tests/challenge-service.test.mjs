@@ -349,13 +349,13 @@ test('either friend can select and play cards from the additional packs', async 
     assert.equal(preview.id, opening.id);
     assert(!('scores' in preview));
     const friend = await svc.accept(w.ctx, null, view.id, { invite: tokenOf(path), nickname: 'Bob' });
-    const hand = await svc.dealHand(w.ctx, friend.sender, view.id, {
+    const hand = await svc.dealHand(w.ctx, friend.issuedCredential, view.id, {
       packs: [pack, pack === 'donald-extended' ? 'donald' : pack],
     });
     assert(belongsToPack(hand.cards[0]));
     assert(hand.cards.every(card => card.id !== opening.id));
-    await svc.respond(w.ctx, friend.sender, view.id, { card: hand.cards[0].id });
-    const result = await svc.reveal(w.ctx, friend.sender, view.id);
+    await svc.respond(w.ctx, friend.issuedCredential, view.id, { card: hand.cards[0].id });
+    const result = await svc.reveal(w.ctx, friend.issuedCredential, view.id);
     assert.equal(result.status, 'completed');
     assert.equal(result.result.category, 'Stupidity');
   });
