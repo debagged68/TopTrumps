@@ -3,7 +3,7 @@
   "deck": {
     "slug": "donald-extended",
     "name": "President Trump",
-    "document_version": "0.28"
+    "document_version": "0.29"
   },
   "publication_status": "draft",
   "categories": [
@@ -255,6 +255,86 @@
       "id": "donald-51",
       "speaker": "Donald Trump",
       "context": "Trump cited his experience owning golf courses while discussing plans to regrass Washington’s parks."
+    },
+    {
+      "n": 52,
+      "label": "Donald #52",
+      "status": "candidate",
+      "front": "I hate my opponent and I don't want the best for them.",
+      "attribution": "Donald Trump. Charlie Kirk’s memorial, Glendale, Arizona, 21 September 2025.",
+      "description": "Wrath: an explicit declaration of hostility towards an opponent.\nPride: weak overlap from putting his own combative approach at the centre of the contrast.\nStupidity: weak overlap from treating hostility as an answer to a difference in approach.",
+      "reveal_notes": null,
+      "setting": "Charlie Kirk’s memorial, Glendale, Arizona, 21 September 2025.",
+      "evidence": null,
+      "verif": "The transcript gives this wording in the paragraph immediately after Trump said Kirk did not hate his opponents.",
+      "release": "Playable.",
+      "extra": {
+        "Card context": "Trump said Kirk wanted the best for his opponents, then contrasted that with his own attitude."
+      },
+      "scores": {
+        "Pride": 35,
+        "Greed": 5,
+        "Lust": 10,
+        "Envy": 5,
+        "Wrath": 97,
+        "Stupidity": 18
+      },
+      "rationale": {
+        "Wrath": "an explicit declaration of hostility towards an opponent.",
+        "Pride": "weak overlap from putting his own combative approach at the centre of the contrast.",
+        "Stupidity": "weak overlap from treating hostility as an answer to a difference in approach."
+      },
+      "links": [
+        [
+          "Roll Call Factba.se — memorial speech transcript",
+          "https://rollcall.com/factbase/trump/transcript/donald-trump-speech-charlie-kirk-memorial-glendale-arizona-september-21-2025",
+          "Source links"
+        ]
+      ],
+      "md": "### Donald #52 [President Trump]\n\n**Draft front text:**\n\n> I hate my opponent and I don't want the best for them.\n\n**Hidden scores:** Pride 35 · Greed 5 · Lust 10 · Envy 5 · Wrath 97 · Stupidity 18\n\n**Reveal overlaps:**\n\n- Wrath: an explicit declaration of hostility towards an opponent.\n- Pride: weak overlap from putting his own combative approach at the centre of the contrast.\n- Stupidity: weak overlap from treating hostility as an answer to a difference in approach.\n\n**Source and context record:**\n\n- **Date / original setting:** Charlie Kirk’s memorial, Glendale, Arizona, 21 September 2025.\n- **Card context:** Trump said Kirk wanted the best for his opponents, then contrasted that with his own attitude.\n- **Source links:** [Roll Call Factba.se — memorial speech transcript](https://rollcall.com/factbase/trump/transcript/donald-trump-speech-charlie-kirk-memorial-glendale-arizona-september-21-2025).\n- **Verification / wording notes:** The transcript gives this wording in the paragraph immediately after Trump said Kirk did not hate his opponents.\n- **Release status:** Playable.",
+      "id": "donald-52",
+      "speaker": "Donald Trump",
+      "context": "Trump said Kirk wanted the best for his opponents, then contrasted that with his own attitude."
+    },
+    {
+      "n": 53,
+      "label": "Donald #53",
+      "status": "candidate",
+      "front": "I'm a dictator. But sometimes you need a dictator.",
+      "attribution": "Donald Trump. World Economic Forum reception with business leaders, Davos, Switzerland, 21 January 2026.",
+      "description": "Lust: the game’s power-and-control category. The line suggests a role for concentrated personal authority, with the joking delivery tempering the score.\nPride: a self-referential joke about how his authority is perceived.\nStupidity: a weak overlap from the broad, unsupported suggestion that dictatorship is sometimes needed.",
+      "reveal_notes": null,
+      "setting": "World Economic Forum reception with business leaders, Davos, Switzerland, 21 January 2026.",
+      "evidence": null,
+      "verif": "The quote preserves both sentences and leaves the transcript’s stage direction out of the quotation.",
+      "release": "Playable.",
+      "extra": {
+        "Card context": "Trump was joking about how his speeches are covered. The official transcript records audience laughter between the two sentences."
+      },
+      "scores": {
+        "Pride": 68,
+        "Greed": 5,
+        "Lust": 88,
+        "Envy": 5,
+        "Wrath": 9,
+        "Stupidity": 31
+      },
+      "rationale": {
+        "Lust": "the game’s power-and-control category. The line suggests a role for concentrated personal authority, with the joking delivery tempering the score.",
+        "Pride": "a self-referential joke about how his authority is perceived.",
+        "Stupidity": "a weak overlap from the broad, unsupported suggestion that dictatorship is sometimes needed."
+      },
+      "links": [
+        [
+          "GovInfo — official transcript of the Davos reception",
+          "https://www.govinfo.gov/content/pkg/DCPD-202600049/html/DCPD-202600049.htm",
+          "Source links"
+        ]
+      ],
+      "md": "### Donald #53 [President Trump]\n\n**Draft front text:**\n\n> I'm a dictator. But sometimes you need a dictator.\n\n**Hidden scores:** Pride 68 · Greed 5 · Lust 88 · Envy 5 · Wrath 9 · Stupidity 31\n\n**Reveal overlaps:**\n\n- Lust: the game’s power-and-control category. The line suggests a role for concentrated personal authority, with the joking delivery tempering the score.\n- Pride: a self-referential joke about how his authority is perceived.\n- Stupidity: a weak overlap from the broad, unsupported suggestion that dictatorship is sometimes needed.\n\n**Source and context record:**\n\n- **Date / original setting:** World Economic Forum reception with business leaders, Davos, Switzerland, 21 January 2026.\n- **Card context:** Trump was joking about how his speeches are covered. The official transcript records audience laughter between the two sentences.\n- **Source links:** [GovInfo — official transcript of the Davos reception](https://www.govinfo.gov/content/pkg/DCPD-202600049/html/DCPD-202600049.htm).\n- **Verification / wording notes:** The quote preserves both sentences and leaves the transcript’s stage direction out of the quotation.\n- **Release status:** Playable.",
+      "id": "donald-53",
+      "speaker": "Donald Trump",
+      "context": "Trump was joking about how his speeches are covered. The official transcript records audience laughter between the two sentences."
     }
   ]
 }

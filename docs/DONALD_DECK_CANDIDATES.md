@@ -1,6 +1,6 @@
 # The Donald Deck — Six-Category Candidate Cards
 
-Version 0.28 · 2 November 2026 · Editorial working draft, not publication-ready.
+Version 0.29 · 2 November 2026 · Editorial working draft, not publication-ready.
 
 ## Current category decision
 
@@ -83,6 +83,8 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 | Donald #49 | 99 | 5 | 73 | 5 | 5 | 27 |
 | Donald #50 | 95 | 35 | 61 | 5 | 76 | 25 |
 | Donald #51 | 96 | 10 | 15 | 5 | 5 | 34 |
+| Donald #52 | 35 | 5 | 10 | 5 | 97 | 18 |
+| Donald #53 | 68 | 5 | 88 | 5 | 9 | 31 |
 
 ## Card fronts and reveal notes
 
@@ -1300,6 +1302,50 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Card context:** Trump cited his experience owning golf courses while discussing plans to regrass Washington’s parks.
 - **Source links:** [Roll Call Factba.se — remarks transcript](https://rollcall.com/factbase/trump/transcript/donald-trump-remarks-park-police-visit-washington-august-21-2025).
 - **Verification / wording notes:** The transcript includes the qualification “I think.”
+- **Release status:** Playable.
+
+### Donald #52 [President Trump]
+
+**Draft front text:**
+
+> I hate my opponent and I don't want the best for them.
+
+**Hidden scores:** Pride 35 · Greed 5 · Lust 10 · Envy 5 · Wrath 97 · Stupidity 18
+
+**Reveal overlaps:**
+
+- Wrath: an explicit declaration of hostility towards an opponent.
+- Pride: weak overlap from putting his own combative approach at the centre of the contrast.
+- Stupidity: weak overlap from treating hostility as an answer to a difference in approach.
+
+**Source and context record:**
+
+- **Date / original setting:** Charlie Kirk’s memorial, Glendale, Arizona, 21 September 2025.
+- **Card context:** Trump said Kirk wanted the best for his opponents, then contrasted that with his own attitude.
+- **Source links:** [Roll Call Factba.se — memorial speech transcript](https://rollcall.com/factbase/trump/transcript/donald-trump-speech-charlie-kirk-memorial-glendale-arizona-september-21-2025).
+- **Verification / wording notes:** The transcript gives this wording in the paragraph immediately after Trump said Kirk did not hate his opponents.
+- **Release status:** Playable.
+
+### Donald #53 [President Trump]
+
+**Draft front text:**
+
+> I'm a dictator. But sometimes you need a dictator.
+
+**Hidden scores:** Pride 68 · Greed 5 · Lust 88 · Envy 5 · Wrath 9 · Stupidity 31
+
+**Reveal overlaps:**
+
+- Lust: the game’s power-and-control category. The line suggests a role for concentrated personal authority, with the joking delivery tempering the score.
+- Pride: a self-referential joke about how his authority is perceived.
+- Stupidity: a weak overlap from the broad, unsupported suggestion that dictatorship is sometimes needed.
+
+**Source and context record:**
+
+- **Date / original setting:** World Economic Forum reception with business leaders, Davos, Switzerland, 21 January 2026.
+- **Card context:** Trump was joking about how his speeches are covered. The official transcript records audience laughter between the two sentences.
+- **Source links:** [GovInfo — official transcript of the Davos reception](https://www.govinfo.gov/content/pkg/DCPD-202600049/html/DCPD-202600049.htm).
+- **Verification / wording notes:** The quote preserves both sentences and leaves the transcript’s stage direction out of the quotation.
 - **Release status:** Playable.
 
 ## Spread assessment and next editorial pass
