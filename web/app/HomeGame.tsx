@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Crown, RotateCcw, Send, X } from "lucide-react";
 import { emptyTally, parseTally, recordResult } from "../lib/tally.mjs";
+import { SIN_REACTIONS } from "../lib/sin-reactions";
 import CardKey from "./components/CardKey";
+import { sinLabel, SIN_IMAGES } from "./components/SinBadge";
 import RoundResult from "./components/RoundResult";
 import RoundCelebration from "./components/RoundCelebration";
 import CardHand, { ReadingDialog } from "./components/CardHand";
@@ -153,6 +155,23 @@ export default function HomeGame({
             <h1 className="sr-only">Trump that Quote</h1>
             <p>Draw 2 cards. Commit your worst sin to win.</p>
           </div>
+          <ul className="home-sin-reactions" aria-label="The six sins">
+            {Object.entries(SIN_REACTIONS).map(([name, reaction]) => (
+              <li key={name}>
+                <picture>
+                  <source media="(prefers-reduced-motion: no-preference)" srcSet={reaction.src} />
+                  <img
+                    src={SIN_IMAGES[name]}
+                    alt=""
+                    width={reaction.width}
+                    height={reaction.height}
+                    referrerPolicy="no-referrer"
+                  />
+                </picture>
+                <span>{sinLabel(name)}</span>
+              </li>
+            ))}
+          </ul>
           <div className="opponent-options" aria-label="Choose opponent">
             <button type="button" disabled={busy || !ready} onClick={choosePacks}>
               Challenge The Donald
@@ -279,7 +298,7 @@ export default function HomeGame({
               >
                 {game.mode === "first"
                   ? picked
-                    ? `Play ${picked} · ${current.scores[picked]}`
+                    ? `Play ${sinLabel(picked)} · ${current.scores[picked]}`
                     : "Flip a card and choose a sin"
                   : "Play this card"}
                 <ArrowRight size={18} />

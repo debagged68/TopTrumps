@@ -1,5 +1,6 @@
 import { Crown, ShieldX, Equal } from "lucide-react";
 import { cardArtwork } from "../../lib/packs";
+import { SIN_REACTIONS } from "../../lib/sin-reactions";
 import SinBadge from "./SinBadge";
 import type { CardOwner } from "./CardKey";
 import type { CardData } from "./PlayingCard";
@@ -25,6 +26,7 @@ export default function RoundResult({
   categories,
   result,
 }: Props) {
+  const reaction = SIN_REACTIONS[result.category];
   const Icon =
     result.outcome === "win"
       ? Crown
@@ -74,6 +76,14 @@ export default function RoundResult({
             data-card-owner={owner}
             key={name}
           >
+            {winner && (
+              <div className="winning-sin-overlay" aria-hidden="true">
+                <div className="winning-sin-reaction">
+                  {reaction && <img {...reaction} alt="" referrerPolicy="no-referrer" />}
+                  <SinBadge name={result.category} />
+                </div>
+              </div>
+            )}
             <div className="result-quote-label">
               <strong>{name}</strong>
               {winner && (
