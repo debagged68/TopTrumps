@@ -20,6 +20,7 @@ const SIN_IMAGES: Partial<Record<string, string>> = {
   Pride: '/reactions/oooh.webp',
   Greed: '/reactions/losers.webp',
   Lust: '/reactions/ewww.webp',
+  Envy: '/reactions/pfft.webp',
   Stupidity: 'https://media0.giphy.com/media/l2Je66bykb2gkboQw/200w_s.gif',
 };
 
