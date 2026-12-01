@@ -25,6 +25,7 @@ import {
   shareCard,
   prepareCardImage,
   copyText,
+  copyCardImage,
   openWhatsApp,
 } from "../../lib/share";
 import { challengeUpdateMessage } from "../../lib/challenge-notifications.mjs";
@@ -102,13 +103,13 @@ export default function ChallengeRoom({ id }: { id: string }) {
     let alive = true;
     void api("GET", `/api/challenges/${id}/invitation`).then(async (r) => {
       if (!r.ok || !alive) return;
-      setShareUrl(new URL(r.data.path, window.location.origin).toString());
       try {
         const file = await prepareCardImage(view.card);
         if (alive) setShareFile(file);
       } catch {
-        // The invitation still has a card preview when file sharing is unavailable.
+        // WhatsApp can still open the invitation link if the file cannot be prepared.
       }
+      if (alive) setShareUrl(new URL(r.data.path, window.location.origin).toString());
     });
     return () => {
       alive = false;
@@ -166,7 +167,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
       outcome === "shared"
         ? "Your challenge is saved. Your friend can respond later."
         : outcome === "whatsapp"
-          ? "Choose a contact in WhatsApp. To attach the picture, use Download card and add it to the chat."
+          ? "Choose a contact in WhatsApp. Copy the card image and paste it into the chat to include the picture."
           : "",
     );
   }
@@ -354,7 +355,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
         {!showHand && ["draft", "awaiting_reply", "accepted", "your_turn"].includes(view.status) && cancelButton}
       </div>}
       {shareUrl && view.status === "awaiting_reply" && (
-        <div className="share-tools">
+        <div className="share-tools challenge-share-tools">
           <button
             className="text-control"
             onClick={async () =>
@@ -368,6 +369,15 @@ export default function ChallengeRoom({ id }: { id: string }) {
             <Copy size={14} />
             Copy link
           </button>
+          {shareFile && (
+            <button className="text-control" onClick={async () => {
+              setNotice((await copyCardImage(shareFile))
+                ? "Card image copied. Paste it into WhatsApp."
+                : "Use Download card to attach the image in WhatsApp.");
+            }}>
+              Copy card image
+            </button>
+          )}
           <a href={`/api/challenges/${id}/image`} download="toptrumps-challenge.jpg">
             Download card
           </a>
@@ -376,13 +386,12 @@ export default function ChallengeRoom({ id }: { id: string }) {
           </a>
         </div>
       )}
-      {(busy || error || notice) && (
+      {(busy || error || (view.status === "awaiting_reply" && notice)) && (
         <div
-          className={"notice " + (error ? "error" : "")}
+          className={"notice challenge-notice " + (error ? "error" : "")}
           role={error ? "alert" : "status"}
-          onClick={() => setNotice("")}
         >
-          {error || notice || "Saving your move…"}
+          {error || (busy ? "Saving your move…" : notice)}
         </div>
       )}
       {celebrate && (

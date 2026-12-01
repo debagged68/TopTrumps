@@ -1639,3 +1639,16 @@
   .friend-header .account-logout { padding: 5px 9px; min-height: 32px; }
   .friend-header .account-logout span { display: none; }
 }
+
+
+.challenge-share-tools {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.challenge-room .challenge-notice {
+  position: static;
+  transform: none;
+  align-self: center;
+  margin: 8px auto;
+}
