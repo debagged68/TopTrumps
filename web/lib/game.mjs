@@ -21,20 +21,21 @@ export function quoteFront(card) {
     ...(card.context ? { context: card.context } : {}),
   };
 }
-// The other player's card before the reveal: quote, speaker and label only. Context can explain
-// the sin scores, so it stays hidden until the result is revealed (full card in `opponent`).
+// Only explicitly approved front context can accompany an opponent’s quote before reveal.
 export function hiddenFront(card) {
   return {
     id: card.id,
     label: card.label,
     front: card.front,
     speaker: card.speaker,
+    ...(card.contextOnFront && card.context ? { context: card.context } : {}),
     ...(card.packId === "donald-extended" ? { packId: card.packId } : {}),
   };
 }
 export function snapshot(card) {
   return {
     ...quoteFront(card),
+    ...(card.contextOnFront ? { contextOnFront: true } : {}),
     scores: { ...card.scores },
     rationale: { ...card.rationale },
     links: card.links.map((x) => [...x]),

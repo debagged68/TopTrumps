@@ -176,18 +176,21 @@ test('Challenge The Donald deals one Donald opponent and returns both score sets
   }
 });
 
-test('the opponent front never carries context before the reveal, but the revealed card does', () => {
+test('only editorially approved front context is shown before reveal', () => {
   const game = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
   // Give every card context, so whichever card the computer draws must have it stripped.
   const all = { ...game, cards: game.cards.map(c => ({ ...c, context: c.context ?? 'Explains the scores.' })) };
   for (const mode of ['donald', 'second', 'first']) {
-    const round = deal(all, mode, undefined, ['donald', 'westminster']);
-    const before = view(round);
-    if (before.opponentFront) assert.deepEqual(Object.keys(before.opponentFront).sort(), ['front', 'id', 'label', 'speaker']);
-    const played = commit(round, round.cards[0].id, mode === 'first' ? 'Pride' : undefined);
-    assert(!('context' in view(played).opponentFront), `${mode}: no context after play, before reveal`);
-    const after = view(reveal(played));
-    assert.equal(after.opponent.context, round.opponent.context, `${mode}: context returns on reveal`);
-    assert(after.cards.every(c => 'context' in c), 'your own cards keep their context');
+    for (const ticket of [0, 3]) {
+      const round = deal(all, mode, n => Math.min(ticket, n - 1), ['donald', 'westminster']);
+      const before = view(round);
+      const expected = round.opponent.contextOnFront ? round.opponent.context : undefined;
+      if (before.opponentFront) assert.equal(before.opponentFront.context, expected);
+      const played = commit(round, round.cards[0].id, mode === 'first' ? 'Pride' : undefined);
+      assert.equal(view(played).opponentFront.context, expected);
+      const after = view(reveal(played));
+      assert.equal(after.opponent.context, round.opponent.context, `${mode}: context returns on reveal`);
+      assert(after.cards.every(c => 'context' in c), 'your own cards keep their context');
+    }
   }
 });

@@ -1151,7 +1151,7 @@
 
 /* An illustrated panel with a speech bubble on the quote face. */
 .hand-page .quote-front {
-  grid-template-rows: auto minmax(0, 1fr) minmax(0, 42%);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 7px;
   padding-bottom: 19px;
 }
@@ -1192,6 +1192,12 @@
   height: 100%;
   padding: 7px 10px 4px;
   text-align: left;
+}
+
+.hand-page .quote-bubble .quote small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
 }
 
 .hand-page .quote-bubble .quote p {
@@ -1252,7 +1258,7 @@
 
   .hand-rail:not(.overlap-rail) .quote-front {
     position: relative;
-    grid-template-rows: auto clamp(180px, 58vw, 254px) auto 1fr;
+    grid-template-rows: auto clamp(110px, 29vw, 180px) auto 1fr;
     gap: 12px;
     min-height: 100%;
     padding: 10px 10px 26px;
@@ -1327,7 +1333,19 @@
 }
 
 .response-card {
-  height: clamp(355px, calc(100dvh - 245px), 570px);
+  height: clamp(310px, calc(100dvh - 238px), 570px);
+}
+
+@media (max-width: 420px) and (max-height: 680px) and (orientation: portrait) {
+  .response-game .turn-banner h1 {
+    font-size: clamp(19px, 6vw, 24px);
+  }
+  .response-card .quote-bubble .quote p {
+    font-size: 14px;
+  }
+  .response-game .response-flip-hint {
+    margin-block: 3px 5px;
+  }
 }
 
 .response-flip-hint {

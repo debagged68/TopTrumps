@@ -25,6 +25,7 @@ def main():
         card["speaker"] = "Donald Trump"
         if context := card["extra"].get("Card context"):
             card["context"] = context
+            card["contextOnFront"] = True
     OUT.mkdir(parents=True, exist_ok=True)
     for slug, name in DECKS.items():
         deck_cards = [

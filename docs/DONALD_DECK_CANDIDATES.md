@@ -1,6 +1,6 @@
 # The Donald Deck — Six-Category Candidate Cards
 
-Version 0.29 · 2 November 2026 · Editorial working draft, not publication-ready.
+Version 0.30 · 2 November 2026 · Editorial working draft, not publication-ready.
 
 ## Current category decision
 
@@ -104,6 +104,8 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 
 **Source and context record:**
 
+- **Card context:** Trump repeated a false claim about Obama’s Hawaiian birth certificate.
+- **Context source:** [Reporting or transcript](https://www.factcheck.org/2016/09/trump-on-birtherism-wrong-and-wrong/)
 - **Date / original setting:** 6 August 2012; Twitter/X post.
 - **Source links:** [ABC News — Donald Trump Hates ‘Sources’ Except When They’re His](https://abcnews.com/Politics/donald-trump-hates-sources/story?id=42488088)
 - **Evidence type:** Secondary reporting reproducing the dated post.
@@ -188,6 +190,8 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 
 **Source and context record:**
 
+- **Card context:** At his 2015 campaign launch, Trump was talking about people coming to the US from Mexico.
+- **Context source:** [Reporting or transcript](https://www.washingtonpost.com/news/post-politics/wp/2015/06/16/full-text-donald-trump-announces-a-presidential-bid/)
 - **Date / original setting:** 16 June 2015; same candidacy announcement.
 - **Source links:** [Roll Call / Factba.se — announcement transcript](https://rollcall.com/factbase/trump/transcript/donald-trump-announcement-speech-new-york-ny-june-16-2015/)
 - **Evidence type:** Transcript of the speech (primary-content transcription).
@@ -335,6 +339,7 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 
 **Source and context record:**
 
+- **Card context:** Trump was explaining his opposition to same-sex marriage in a 2011 interview.
 - **Date / original setting:** May 2011; New York Times interview, After Roasting, Trump Reacts in Character.
 - **Source links:** [The Advocate — contemporary coverage, 3 May 2011](https://www.advocate.com/news/daily-news/2011/05/03/trump-gays-and-threefooters) · [Yahoo Sports — contemporary coverage](https://sports.yahoo.com/blogs/golf-devil-ball-golf/trump-compares-gay-marriage-long-putters-course-does-130900707.html)
 - **Evidence type:** Secondary reports identifying and quoting the original interview.
@@ -356,6 +361,8 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 
 **Source and context record:**
 
+- **Card context:** Speaking in Buffalo, Trump said “7-Eleven” when recalling the first responders to 9/11.
+- **Context source:** [Reporting or transcript](https://www.washingtonpost.com/news/post-politics/wp/2016/04/18/oops-donald-trump-accidentally-says-7-eleven-instead-of-911/)
 - **Date / original setting:** 18 April 2016; campaign speech, Buffalo, New York.
 - **Source links:** [Roll Call / Factba.se — Buffalo speech](https://rollcall.com/factbase/trump/transcript/donald-trump-speech-buffalo-ny-april-18-2016/)
 - **Evidence type:** Transcript of the speech; relevant passage 00:11:35–00:12:33.
@@ -461,6 +468,8 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 
 **Source and context record:**
 
+- **Card context:** A baby cried at a 2016 rally. Trump first said he loved babies, then changed his response.
+- **Context source:** [Reporting or transcript](https://prod.transcripts.cnn.com/show/sitroom/date/2016-08-02/segment/01)
 - **Date / original setting:** 2 August 2016; campaign rally in Ashburn, Virginia.
 - **Source links:** [CNN — transcript of the recorded exchange](https://transcripts.cnn.com/show/wolf/date/2016-08-02/segment/01) · [CBS — contemporary report](https://www.cbsnews.com/amp/news/donald-trump-you-can-get-the-baby-out-of-here/)
 - **Evidence type:** Broadcast transcript containing video-clip dialogue; contemporary secondary report.
@@ -484,7 +493,7 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 
 - **Date / original setting:** Joe Scarborough reported the claim on MSNBC’s Morning Joe, 3 August 2016. The date of the alleged briefing is unknown.
 - **Attribution:** Attributed to Donald Trump by Joe Scarborough, citing an unnamed foreign policy expert.
-- **Card context:** On Morning Joe in August 2016, Joe Scarborough said an unnamed foreign policy expert had briefed Trump and that Trump asked three times about using nuclear weapons. Trump’s campaign denied the account.
+- **Card context:** Joe Scarborough reported that Trump asked about nuclear weapons. Trump’s campaign denied the account.
 - **Source links:** [Morning Joe segment and transcript](https://www.mediamatters.org/donald-trump/msnbcs-joe-scarborough-trump-asked-three-times-hour-briefing-why-cant-we-use-nuclear) · [FactCheck.org on the report and denial](https://www.factcheck.org/2016/10/factchecking-the-final-presidential-debate-2/)
 - **Evidence type:** Disputed second-hand report.
 - **Verification / wording notes:** The card uses the supplied version of Scarborough’s account. FactCheck.org transcribes it with “had” rather than “have.” There is no direct transcript of the alleged briefing in these sources.
@@ -527,6 +536,7 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 
 **Source and context record:**
 
+- **Card context:** At an Iowa rally, Trump questioned why voters believed his rival Ben Carson’s stories.
 - **Date / original setting:** 12 November 2015; Fort Dodge, Iowa, discussion of Ben Carson’s autobiographical stories.
 - **Source links:** [ABC News — contemporary rally report](https://abcnews.com/Politics/donald-trump-ben-carson-stories-stupid-people-iowa/story?id=35168986) · [PolitiFact — contextual transcript/excerpt](https://politifact.com/article/2016/jan/26/ted-cruz-ad-abortion-donald-trump-saying-how-stupi/)
 - **Evidence type:** Contemporary reporting and contextual transcription.
@@ -548,6 +558,7 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 
 **Source and context record:**
 
+- **Card context:** Asked what should happen to women who had abortions if banned, Trump said this, then walked it back.
 - **Date / original setting:** 30 March 2016; MSNBC town hall with Chris Matthews; transcript published 31 March.
 - **Source links:** [PolitiFact — in-context transcript](https://politifact.com/article/2016/mar/31/context-heres-transcript-what-donald-trump-said-ab/) · [FactCheck.org — retraction/context](https://www.factcheck.org/2023/09/trump-walked-back-abortion-statement-misleadingly-used-in-biden-harris-ad/)
 - **Evidence type:** Transcript of the exchange plus secondary contextual reporting.
@@ -569,6 +580,7 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 
 **Source and context record:**
 
+- **Card context:** “He” refers to Barack Obama. Trump made the false claim at a 2016 rally.
 - **Date / original setting:** 10 August 2016; Sunrise/Fort Lauderdale-area rally, Florida; repeated 11 August.
 - **Source links:** [ABC News — contemporary report of the rally](https://abcnews.com/Politics/donald-trump-president-barack-obama-founder-isis/story?id=41286869) · [FactCheck.org — historical check and subsequent explanation](https://www.factcheck.org/2016/08/trumps-false-obama-isis-link/)
 - **Evidence type:** Contemporary rally reporting plus fact-check.
@@ -590,6 +602,8 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 
 **Source and context record:**
 
+- **Card context:** Trump said this on Howard Stern’s show. HIV does not spread through saliva or closed-mouth kissing.
+- **Context source:** [Reporting or transcript](https://www.cdc.gov/hiv/causes/index.html)
 - **Date / original setting:** 11 January 1993; The Howard Stern Show.
 - **Source links:** [CNN KFile reporting republished by WRAL](https://www.wral.com/archive/19121536/) · [Trump on Stern — dated episode index](https://www.trumponstern.com/episode/auto-draft-32/)
 - **Evidence type:** Investigative reporting based on recordings; independent episode index, with discussion at approximately 07:20.
@@ -660,7 +674,7 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 
 **Source and context record:**
 
-- **Card context:** First quote: reported in connection with a November 1992 New York magazine profile. Trump later denied saying it. Second quote: CBS’s Face the Nation, 9 August 2015. Trump was contrasting his position with Jeb Bush’s remarks on funding for women’s health.
+- **Card context:** The reported 1992 remark was denied by Trump. His 2015 CBS reply followed a question about women voters.
 - **Attribution:** Both statements are attributed to Donald Trump. The wording and context of the 1992 remark are disputed.
 - **Date / original setting:** November 1992 New York magazine coverage and the 9 August 2015 CBS interview with John Dickerson.
 - **Source links:** [Truth or Fiction — earlier reporting and Trump’s denial](https://www.truthorfiction.com/did-donald-trump-say-women-you-have-to-treat-them-like-s-in-a-1992-interview/) · [CBS — full Face the Nation transcript](https://www.cbsnews.com/news/face-the-nation-transcripts-august-9-2015-trump-fiorina-carson-sanders/) · [CBS New York — contemporary report](https://www.cbsnews.com/newyork/news/donald-trump-megyn-kelly-2/).
@@ -861,6 +875,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 **Source and context record:**
 
+- **Card context:** Trump suggested bowing instead of shaking hands because of germs.
 - **Date / original setting:** Interview in Trump's Fifth Avenue office, reported by David Segal for the Washington Post; syndicated article published by The Spokesman-Review on 23 September 2004. Exact interview day and original Washington Post publication date are not established here.
 - **User-supplied source:** [BrainyQuote — Donald Trump quotation](https://www.brainyquote.com/quotes/donald_trump_733834). Search-index text reproduces the quotation; direct retrieval returned 403. A quotation database alone does not establish the original context.
 - **Stronger source:** [The Spokesman-Review — “Look but don’t touch,” David Segal / Washington Post, 23 September 2004](https://www.spokesman.com/stories/2004/sep/23/look-but-dont-touch/).
@@ -913,7 +928,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 - **Date / original setting:** White House Cabinet meeting, 2 January 2019.
 - **Attribution:** Donald Trump, as recorded in the archived White House transcript.
-- **Card context:** At a White House Cabinet meeting on 2 January 2019, Trump argued that drones and other surveillance technology could not replace a physical barrier on the US–Mexico border.
+- **Card context:** At a 2019 Cabinet meeting, Trump argued drones could not replace a US–Mexico border barrier.
 - **Source links:** [Archived White House transcript](https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-cabinet-meeting-12/) · [Global News clip](https://globalnews.ca/video/4808511/donald-trump-i-know-more-about-drones-than-anybody).
 - **Evidence type:** Official meeting transcript and news video.
 - **Release status:** Playable.
@@ -964,6 +979,8 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 **Source and context record:**
 
+- **Card context:** Biden had said he would have fought Trump over his remarks about women if they’d been in high school together.
+- **Context source:** [Reporting or transcript](https://abcnews.com/Politics/biden-beat-hell-trump-high-school-disrespecting-women/story?id=53897309)
 - **Date / original setting:** Twitter/X post. Reported from memory as 22 March 2018, replying to remarks by Joe Biden the day before. Not confirmed against a live source in this session.
 - **Attribution:** Donald Trump. Attribution supplied by the user.
 - **Source links:** None inspected. Search and fetch tools failed in this session.
@@ -991,6 +1008,8 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 **Source and context record:**
 
+- **Card context:** “Horseface” refers to Stormy Daniels. Trump posted this after a judge dismissed her defamation lawsuit.
+- **Context source:** [Reporting or transcript](https://www.washingtonpost.com/politics/judge-throws-out-stormy-danielss-lawsuit-against-trump/2018/10/15/402935e8-d0cc-11e8-b2d2-f397227b43f0_story.html)
 - **Date / original setting:** Twitter/X post. Reported from memory as 16 October 2018, after a US court ruling in a lawsuit brought by Stormy Daniels. Not confirmed against a live source in this session.
 - **Attribution:** Donald Trump. Attribution supplied by the user. The target is not named in the text and is identified here from memory and context.
 - **Source links:** None inspected. Search and fetch tools failed in this session.
@@ -1018,7 +1037,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 - **Date / original setting:** December 2020, a post from @realDonaldTrump about the 2020 US presidential election, reproduced by Sky News.
 - **Attribution:** Donald Trump.
-- **Card context:** Trump posted this in December 2020 while disputing the result of the US presidential election. Joe Biden won the certified Electoral College vote, 306 to 232.
+- **Card context:** Trump disputed the 2020 election result. Biden won the certified Electoral College vote, 306–232.
 - **Source links:** [Sky News — archive of Trump posts](https://news.sky.com/story/trumps-tweets-infamous-offensive-and-bizarre-posts-by-atrealdonaldtrump-12182992) · [US National Archives — 2020 Electoral College results](https://www.archives.gov/electoral-college/2020).
 - **Evidence type:** Media reproduction of the post and official election results.
 - **Verification / wording notes:** Sky News reproduces the wording and gives the month. The precise day of the quoted post has not been established from this source.
@@ -1044,18 +1063,20 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 **Source and context record:**
 
-- **Date / original setting:** Not established. The text does not name the strait, and the event it responded to is not identified here.
-- **Attribution:** Donald Trump. Attribution supplied by the user; not independently corroborated.
+- **Card context:** On 5 April 2026, Trump demanded that Iran reopen the Strait of Hormuz. Profanity is masked.
+- **Context source:** [Reporting or transcript](https://www.reuters.com/world/middle-east/trump-says-us-will-target-irans-infrastructure-tuesday-2026-04-05/)
+- **Date / original setting:** Truth Social post directed at Iran, 5 April 2026.
+- **Attribution:** Donald Trump, as reported in the linked coverage.
 - **Source links:** None located. Search and fetch tools failed in this session.
-- **Evidence type:** User-supplied wording only.
-- **Verification / wording notes:** The masked word must be confirmed from the original post and not guessed. The threat must appear in full, unshortened, with the context that prompted it, and the card must present it as a quotation criticised on the reveal screen, not endorsed. Confirm which strait is named and the event it responded to.
-- **Release status:** Released for gameplay by owner request, with the supplied wording marked unverified.
+- **Evidence type:** Contemporaneous reporting.
+- **Verification / wording notes:** Reuters reproduces the post. The card masks the first profanity.
+- **Release status:** Playable with the context shown on the card.
 
 ### Donald #42 [President Trump]
 
 **Draft front text:**
 
-> A whole civilization will die tonight, never to be brought back again,
+> A whole civilization will die tonight, never to be brought back again …
 
 *Donald Trump (user-supplied attribution; no date, platform, setting or source located).*
 
@@ -1071,12 +1092,14 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 **Source and context record:**
 
-- **Date / original setting:** Not established.
-- **Attribution:** Donald Trump. Attribution supplied by the user; not independently corroborated.
+- **Card context:** An excerpt from Trump’s 7 April 2026 post warning Iran over his deadline for a deal.
+- **Context source:** [Reporting or transcript](https://www.reuters.com/world/middle-east/trump-says-a-whole-civilization-will-die-tonight-if-iran-does-not-make-deal-2026-04-07/)
+- **Date / original setting:** Truth Social post about Iran, 7 April 2026.
+- **Attribution:** Donald Trump, as reported in the linked coverage.
 - **Source links:** None located. Search and fetch tools failed in this session.
-- **Evidence type:** User-supplied wording only. This is not enough to publish as a verified quotation.
-- **Verification / wording notes:** The supplied text ends with a trailing comma, so it is incomplete and the rest of the sentence must be found. The full statement, its date, platform and context must be verified before any scoring is relied on. A partial or paraphrased threat must not be published as a quotation (CARD-01). Because this card quotes a threat of mass harm, it also needs editorial and legal review before any publication decision.
-- **Release status:** Released for gameplay by owner request, with the supplied wording marked unverified.
+- **Evidence type:** Contemporaneous reporting.
+- **Verification / wording notes:** Reuters confirms the post and its setting. The card presents a marked excerpt.
+- **Release status:** Playable with the context shown on the card.
 
 ### Donald #43
 
@@ -1127,7 +1150,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 - **Date / original setting:** Bipartisan Oval Office immigration talks, 11 January 2018.
 - **Attribution:** Attributed to Donald Trump in contemporaneous reporting by The Washington Post. Senator Dick Durbin, who attended, publicly confirmed repeated use of the vulgarity. Trump disputed the reported language the next day.
-- **Card context:** The Washington Post reported that Trump said this during immigration talks concerning Haiti, El Salvador and African countries, and suggested accepting more immigrants from countries such as Norway. Senator Dick Durbin said Trump repeatedly used the vulgarity. Trump denied using the reported language.
+- **Card context:** Senator Dick Durbin said Trump used this wording during immigration talks. Trump denied using it.
 - **Source links:** [The Washington Post — initial report](https://www.washingtonpost.com/politics/trump-attacks-protections-for-immigrants-from-shithole-countries-in-oval-office-meeting/2018/01/11/bfc0725c-f711-11e7-91af-31ac729add94_story.html) · [The Washington Post — Durbin’s confirmation and Trump’s response](https://www.washingtonpost.com/graphics/2018/national/amp-stories/durbin-confirms-trump-comments/) · [PBS NewsHour — competing accounts](https://www.pbs.org/newshour/politics/did-trump-say-shole-who-said-what-about-what-trump-said).
 - **Evidence type:** Contemporary reporting and a named attendee’s public account of a closed meeting, with disputed wording.
 - **Release status:** Playable as a reported remark, with the dispute shown on the card.
@@ -1152,6 +1175,8 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 **Source and context record:**
 
+- **Card context:** “Little Rocket Man” is Kim Jong Un. Trump dismissed Secretary of State Rex Tillerson’s efforts to open talks.
+- **Context source:** [Reporting or transcript](https://www.washingtonpost.com/news/post-politics/wp/2017/10/01/trump-says-tillerson-is-wasting-his-time-trying-to-pursue-negotiations-with-north-korea/)
 - **Date / original setting:** Twitter/X post. Reported from memory as 1 October 2017, concerning Kim Jong-un. Not confirmed against a live source in this session.
 - **Attribution:** Donald Trump. Attribution supplied by the user; the target is identified from the submitter’s note and from memory.
 - **Source links:** None inspected. Search and fetch tools failed in this session.
@@ -1179,6 +1204,8 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 **Source and context record:**
 
+- **Card context:** In February 2017, Trump posted this as polls showed opposition to his administration’s travel ban.
+- **Context source:** [Reporting or transcript](https://www.cbsnews.com/news/trump-claims-that-any-negative-polls-are-fake-news/)
 - **Date / original setting:** Twitter/X post. Reported from memory as early February 2017, around the first weeks of the administration. Not confirmed against a live source in this session.
 - **Attribution:** Donald Trump. Attribution supplied by the user (“attribute X”), read as meaning a post on X.
 - **Source links:** None inspected. Search and fetch tools failed in this session.
@@ -1206,7 +1233,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 - **Date / original setting:** Twitter, 29 June 2017.
 - **Attribution:** Donald Trump, in the second of two tweets about MSNBC’s Morning Joe co-hosts.
-- **Card context:** “She” refers to Mika Brzezinski, who co-hosted MSNBC’s Morning Joe with Joe Scarborough. Trump attacked both hosts and claimed that they tried to join him at Mar-a-Lago around New Year’s Eve and he turned them down. The facelift remark is Trump’s allegation about Brzezinski.
+- **Card context:** “She” is Morning Joe co-host Mika Brzezinski. Trump claimed he turned her and Joe Scarborough away at Mar-a-Lago.
 - **Source links:** [ABC News — the tweets and the hosts’ response](https://www.abc.net.au/news/2017-07-01/donald-trump-mika-brzezinski-joe-scarborough-respond-to-tweets/8669328).
 - **Evidence type:** Contemporaneous coverage reproducing the two tweets.
 - **Release status:** Playable as a short excerpt with the preceding context supplied on the card.
@@ -1231,12 +1258,14 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 
 **Source and context record:**
 
-- **Date / original setting:** Not established. The remark was reported by the New York Times according to the submitter. The date, the occasion, and whether it was spoken, written or relayed by others are not known here.
-- **Attribution:** Donald Trump, as supplied by the user. The speaker is not named in the supplied text.
+- **Card context:** At a Michigan rally, Trump blamed Norway after missing out on the Nobel Peace Prize. Norway’s government doesn’t choose the winner.
+- **Context source:** [Reporting or transcript](https://gvwire.com/2026/10/26/norway-pushes-back-after-trump-disparages-it-over-nobel-prize-decision/)
+- **Date / original setting:** Campaign rally in Port Huron, Michigan, 25 October 2026.
+- **Attribution:** Donald Trump, as reported in the linked coverage.
 - **Source links:** None located. Search and fetch tools failed in this session, so the New York Times report has not been inspected and no link is recorded.
-- **Evidence type:** User-supplied wording citing a newspaper report. The report is a secondary source, and nothing here shows whether the words come from a recording, a transcript, a written statement or a participant’s account.
-- **Verification / wording notes:** Find the New York Times article and establish whether this is a direct quotation or a paraphrase, the date, the setting, and the continuation. The quotation marks around two separate sentences may mean two separate quoted passages, so check what comes between them. Keep the context available on the reveal screen. Do not state on the card why the prize was or was not awarded, or which body decides it, without a checked source.
-- **Release status:** Editorial candidate, source verification pending; date and setting unknown. Scores are provisional.
+- **Evidence type:** Contemporaneous reporting.
+- **Verification / wording notes:** The New York Times report reproduced by GV Wire identifies the event and quotes the remarks.
+- **Release status:** Playable with the context shown on the card.
 
 ### Donald #49 [President Trump]
 
@@ -1255,7 +1284,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 **Source and context record:**
 
 - **Date / original setting:** Interview with The Atlantic, published 28 April 2025.
-- **Card context:** Asked how his second presidency differed from his first, Trump described his first term as a struggle to govern and survive, then made this claim about his second term.
+- **Card context:** Trump was comparing his first and second presidential terms.
 - **Source links:** [Axios — reporting on The Atlantic interview](https://www.axios.com/2025/04/28/trump-interview-atlantic-first-100-days).
 - **Verification / wording notes:** Axios quotes this wording directly from the interview.
 - **Release status:** Playable.
@@ -1277,7 +1306,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 **Source and context record:**
 
 - **Date / original setting:** National Republican Congressional Committee fundraising dinner, Washington, 8 April 2025.
-- **Card context:** Trump was boasting about calls from countries seeking tariff deals with the United States. The card uses an excerpt from his speech.
+- **Card context:** Trump was boasting about calls from countries seeking US tariff deals.
 - **Source links:** [Roll Call Factba.se — speech transcript](https://rollcall.com/factbase/trump/transcript/donald-trump-speech-nrcc-republican-dinner-april-8-2025/).
 - **Verification / wording notes:** The excerpt starts mid-sentence. Initial capitalisation and final punctuation are normalised.
 - **Release status:** Playable.
@@ -1299,7 +1328,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 **Source and context record:**
 
 - **Date / original setting:** Visit with US Park Police officers, Washington, DC, 21 August 2025.
-- **Card context:** Trump cited his experience owning golf courses while discussing plans to regrass Washington’s parks.
+- **Card context:** Trump cited his golf courses while discussing plans to regrass Washington’s parks.
 - **Source links:** [Roll Call Factba.se — remarks transcript](https://rollcall.com/factbase/trump/transcript/donald-trump-remarks-park-police-visit-washington-august-21-2025).
 - **Verification / wording notes:** The transcript includes the qualification “I think.”
 - **Release status:** Playable.
@@ -1321,7 +1350,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 **Source and context record:**
 
 - **Date / original setting:** Charlie Kirk’s memorial, Glendale, Arizona, 21 September 2025.
-- **Card context:** Trump said Kirk wanted the best for his opponents, then contrasted that with his own attitude.
+- **Card context:** At Charlie Kirk’s memorial, Trump contrasted his attitude to opponents with Kirk’s.
 - **Source links:** [Roll Call Factba.se — memorial speech transcript](https://rollcall.com/factbase/trump/transcript/donald-trump-speech-charlie-kirk-memorial-glendale-arizona-september-21-2025).
 - **Verification / wording notes:** The transcript gives this wording in the paragraph immediately after Trump said Kirk did not hate his opponents.
 - **Release status:** Playable.
@@ -1343,7 +1372,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 **Source and context record:**
 
 - **Date / original setting:** World Economic Forum reception with business leaders, Davos, Switzerland, 21 January 2026.
-- **Card context:** Trump was joking about how his speeches are covered. The official transcript records audience laughter between the two sentences.
+- **Card context:** Trump was joking about press coverage at Davos. The transcript records laughter.
 - **Source links:** [GovInfo — official transcript of the Davos reception](https://www.govinfo.gov/content/pkg/DCPD-202600049/html/DCPD-202600049.htm).
 - **Verification / wording notes:** The quote preserves both sentences and leaves the transcript’s stage direction out of the quotation.
 - **Release status:** Playable.

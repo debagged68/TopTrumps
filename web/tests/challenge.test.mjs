@@ -160,7 +160,7 @@ test('disclosure matrix: after response, before reveal, only the other card fron
   for (const role of ['sender', 'recipient']) {
     const v = projectChallenge(r, role, T0 + 4);
     const other = role === 'sender' ? r.recipientCard : r.senderCard;
-    assert.deepEqual(Object.keys(v.opponentFront).sort(), ['front', 'id', 'label', 'speaker']);
+    assert.deepEqual(Object.keys(v.opponentFront).sort(), other.contextOnFront ? ['context', 'front', 'id', 'label', 'speaker'] : ['front', 'id', 'label', 'speaker']);
     assert.equal(v.opponentFront.front, other.front);
     assert(!('result' in v) && !('opponent' in v));
     assert(!v.cards.some(c=>c.id===other.id));
@@ -220,7 +220,7 @@ test('legacy one-card challenges can still respond and reveal without a redraw',
 
 test('a challenge opponent front never carries context before the reveal', () => {
   const r = responded();
-  const withContext = { ...r, senderCard: { ...r.senderCard, context: 'Wrath: explains the score.' }, recipientCard: { ...r.recipientCard, context: 'Pride: explains the score.' } };
+  const withContext = { ...r, senderCard: { ...r.senderCard, contextOnFront: false, context: 'Wrath: explains the score.' }, recipientCard: { ...r.recipientCard, contextOnFront: false, context: 'Pride: explains the score.' } };
   for (const role of ['sender', 'recipient']) {
     const v = projectChallenge(withContext, role, T0 + 4);
     assert(!('context' in v.opponentFront), `${role} must not see the other card's context early`);

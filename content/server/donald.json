@@ -3,7 +3,7 @@
   "deck": {
     "slug": "donald",
     "name": "The Donald Deck",
-    "document_version": "0.29"
+    "document_version": "0.30"
   },
   "publication_status": "draft",
   "categories": [
@@ -51,7 +51,10 @@
       "evidence": "Secondary reporting reproducing the dated post.",
       "verif": "The post uses @BarackObama rather than the expanded name in the draft. Attribution corroborated; preserve the false-allegation context. Original post/archive capture is still desirable.",
       "release": null,
-      "extra": {},
+      "extra": {
+        "Card context": "Trump repeated a false claim about Obama’s Hawaiian birth certificate.",
+        "Context source": "[Reporting or transcript](https://www.factcheck.org/2016/09/trump-on-birtherism-wrong-and-wrong/)"
+      },
       "scores": {
         "Pride": 65,
         "Greed": 8,
@@ -67,14 +70,21 @@
       },
       "links": [
         [
+          "Reporting or transcript",
+          "https://www.factcheck.org/2016/09/trump-on-birtherism-wrong-and-wrong/",
+          "Context source"
+        ],
+        [
           "ABC News — Donald Trump Hates ‘Sources’ Except When They’re His",
           "https://abcnews.com/Politics/donald-trump-hates-sources/story?id=42488088",
           "Source links"
         ]
       ],
-      "md": "### Donald #01\n\n**Draft front text:**\n\n> An ‘extremely credible source’ has called my office and told me that Barack Obama’s birth certificate is a fraud.\n\n**Hidden scores:** Pride 65 · Greed 8 · Lust 30 · Envy 25 · Wrath 82 · Stupidity 90\n\n**Reveal overlaps:**\n\n- Wrath: the allegation attacks a political opponent.\n- Stupidity: the false birther allegation supports a high score for unsupported reasoning.\n- Pride: appeal to an exceptionally credible personal source suggests privileged knowledge.\n\n**Source and context record:**\n\n- **Date / original setting:** 6 August 2012; Twitter/X post.\n- **Source links:** [ABC News — Donald Trump Hates ‘Sources’ Except When They’re His](https://abcnews.com/Politics/donald-trump-hates-sources/story?id=42488088)\n- **Evidence type:** Secondary reporting reproducing the dated post.\n- **Verification / wording notes:** The post uses @BarackObama rather than the expanded name in the draft. Attribution corroborated; preserve the false-allegation context. Original post/archive capture is still desirable.",
+      "md": "### Donald #01\n\n**Draft front text:**\n\n> An ‘extremely credible source’ has called my office and told me that Barack Obama’s birth certificate is a fraud.\n\n**Hidden scores:** Pride 65 · Greed 8 · Lust 30 · Envy 25 · Wrath 82 · Stupidity 90\n\n**Reveal overlaps:**\n\n- Wrath: the allegation attacks a political opponent.\n- Stupidity: the false birther allegation supports a high score for unsupported reasoning.\n- Pride: appeal to an exceptionally credible personal source suggests privileged knowledge.\n\n**Source and context record:**\n\n- **Card context:** Trump repeated a false claim about Obama’s Hawaiian birth certificate.\n- **Context source:** [Reporting or transcript](https://www.factcheck.org/2016/09/trump-on-birtherism-wrong-and-wrong/)\n- **Date / original setting:** 6 August 2012; Twitter/X post.\n- **Source links:** [ABC News — Donald Trump Hates ‘Sources’ Except When They’re His](https://abcnews.com/Politics/donald-trump-hates-sources/story?id=42488088)\n- **Evidence type:** Secondary reporting reproducing the dated post.\n- **Verification / wording notes:** The post uses @BarackObama rather than the expanded name in the draft. Attribution corroborated; preserve the false-allegation context. Original post/archive capture is still desirable.",
       "id": "donald-01",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "Trump repeated a false claim about Obama’s Hawaiian birth certificate.",
+      "contextOnFront": true
     },
     {
       "n": 2,
@@ -204,7 +214,10 @@
       "evidence": "Transcript of the speech (primary-content transcription).",
       "verif": "Preceding discussion identifies Mexico. Retain that context and distinguish his generalisation from a factual description of migrants.",
       "release": null,
-      "extra": {},
+      "extra": {
+        "Card context": "At his 2015 campaign launch, Trump was talking about people coming to the US from Mexico.",
+        "Context source": "[Reporting or transcript](https://www.washingtonpost.com/news/post-politics/wp/2015/06/16/full-text-donald-trump-announces-a-presidential-bid/)"
+      },
       "scores": {
         "Pride": 50,
         "Greed": 5,
@@ -220,14 +233,21 @@
       },
       "links": [
         [
+          "Reporting or transcript",
+          "https://www.washingtonpost.com/news/post-politics/wp/2015/06/16/full-text-donald-trump-announces-a-presidential-bid/",
+          "Context source"
+        ],
+        [
           "Roll Call / Factba.se — announcement transcript",
           "https://rollcall.com/factbase/trump/transcript/donald-trump-announcement-speech-new-york-ny-june-16-2015/",
           "Source links"
         ]
       ],
-      "md": "### Donald #05\n\n**Draft front text:**\n\n> They’re bringing drugs. They’re bringing crime. They’re rapists. And some, I assume, are good people.\n\n**Hidden scores:** Pride 50 · Greed 5 · Lust 15 · Envy 10 · Wrath 94 · Stupidity 85\n\n**Reveal overlaps:**\n\n- Wrath: hostile generalisation about people coming from Mexico.\n- Stupidity: sweeping inference about a group rather than an evidenced individual claim.\n- Pride: weaker posture of superior judgment in deciding which members are good.\n\n**Source and context record:**\n\n- **Date / original setting:** 16 June 2015; same candidacy announcement.\n- **Source links:** [Roll Call / Factba.se — announcement transcript](https://rollcall.com/factbase/trump/transcript/donald-trump-announcement-speech-new-york-ny-june-16-2015/)\n- **Evidence type:** Transcript of the speech (primary-content transcription).\n- **Verification / wording notes:** Preceding discussion identifies Mexico. Retain that context and distinguish his generalisation from a factual description of migrants.",
+      "md": "### Donald #05\n\n**Draft front text:**\n\n> They’re bringing drugs. They’re bringing crime. They’re rapists. And some, I assume, are good people.\n\n**Hidden scores:** Pride 50 · Greed 5 · Lust 15 · Envy 10 · Wrath 94 · Stupidity 85\n\n**Reveal overlaps:**\n\n- Wrath: hostile generalisation about people coming from Mexico.\n- Stupidity: sweeping inference about a group rather than an evidenced individual claim.\n- Pride: weaker posture of superior judgment in deciding which members are good.\n\n**Source and context record:**\n\n- **Card context:** At his 2015 campaign launch, Trump was talking about people coming to the US from Mexico.\n- **Context source:** [Reporting or transcript](https://www.washingtonpost.com/news/post-politics/wp/2015/06/16/full-text-donald-trump-announces-a-presidential-bid/)\n- **Date / original setting:** 16 June 2015; same candidacy announcement.\n- **Source links:** [Roll Call / Factba.se — announcement transcript](https://rollcall.com/factbase/trump/transcript/donald-trump-announcement-speech-new-york-ny-june-16-2015/)\n- **Evidence type:** Transcript of the speech (primary-content transcription).\n- **Verification / wording notes:** Preceding discussion identifies Mexico. Retain that context and distinguish his generalisation from a factual description of migrants.",
       "id": "donald-05",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "At his 2015 campaign launch, Trump was talking about people coming to the US from Mexico.",
+      "contextOnFront": true
     },
     {
       "n": 6,
@@ -488,7 +508,9 @@
       "evidence": "Secondary reports identifying and quoting the original interview.",
       "verif": "Wording corroborated in reports. Original publication is variously cited online as 1/2 May; use May 2011 unless the original is checked. The discussion concerns same-sex marriage and a golf-putter analogy.",
       "release": null,
-      "extra": {},
+      "extra": {
+        "Card context": "Trump was explaining his opposition to same-sex marriage in a 2011 interview."
+      },
       "scores": {
         "Pride": 35,
         "Greed": 5,
@@ -514,9 +536,11 @@
           "Source links"
         ]
       ],
-      "md": "### Donald #12\n\n**Draft front text:**\n\n> I have so many fabulous friends who happen to be gay, but I am a traditionalist.\n\n**Hidden scores:** Pride 35 · Greed 5 · Lust 5 · Envy 5 · Wrath 15 · Stupidity 25\n\n**Reveal overlaps:**\n\n- Pride: mild self-presentation through a valued social circle.\n- Stupidity: weak possible non-sequitur between friendship and the policy position; full context may resolve it.\n- Wrath: very weak evidence only if surrounding context supplies hostility; traditionalism itself is not anger.\n\n**Source and context record:**\n\n- **Date / original setting:** May 2011; New York Times interview, After Roasting, Trump Reacts in Character.\n- **Source links:** [The Advocate — contemporary coverage, 3 May 2011](https://www.advocate.com/news/daily-news/2011/05/03/trump-gays-and-threefooters) · [Yahoo Sports — contemporary coverage](https://sports.yahoo.com/blogs/golf-devil-ball-golf/trump-compares-gay-marriage-long-putters-course-does-130900707.html)\n- **Evidence type:** Secondary reports identifying and quoting the original interview.\n- **Verification / wording notes:** Wording corroborated in reports. Original publication is variously cited online as 1/2 May; use May 2011 unless the original is checked. The discussion concerns same-sex marriage and a golf-putter analogy.",
+      "md": "### Donald #12\n\n**Draft front text:**\n\n> I have so many fabulous friends who happen to be gay, but I am a traditionalist.\n\n**Hidden scores:** Pride 35 · Greed 5 · Lust 5 · Envy 5 · Wrath 15 · Stupidity 25\n\n**Reveal overlaps:**\n\n- Pride: mild self-presentation through a valued social circle.\n- Stupidity: weak possible non-sequitur between friendship and the policy position; full context may resolve it.\n- Wrath: very weak evidence only if surrounding context supplies hostility; traditionalism itself is not anger.\n\n**Source and context record:**\n\n- **Card context:** Trump was explaining his opposition to same-sex marriage in a 2011 interview.\n- **Date / original setting:** May 2011; New York Times interview, After Roasting, Trump Reacts in Character.\n- **Source links:** [The Advocate — contemporary coverage, 3 May 2011](https://www.advocate.com/news/daily-news/2011/05/03/trump-gays-and-threefooters) · [Yahoo Sports — contemporary coverage](https://sports.yahoo.com/blogs/golf-devil-ball-golf/trump-compares-gay-marriage-long-putters-course-does-130900707.html)\n- **Evidence type:** Secondary reports identifying and quoting the original interview.\n- **Verification / wording notes:** Wording corroborated in reports. Original publication is variously cited online as 1/2 May; use May 2011 unless the original is checked. The discussion concerns same-sex marriage and a golf-putter analogy.",
       "id": "donald-12",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "Trump was explaining his opposition to same-sex marriage in a 2011 interview.",
+      "contextOnFront": true
     },
     {
       "n": 13,
@@ -530,7 +554,10 @@
       "evidence": "Transcript of the speech; relevant passage 00:11:35–00:12:33.",
       "verif": "Supports the 7-Eleven slip in a passage praising emergency/construction workers. Transcript varies watch/watched and down/down at; confirm final wording against audio. This remains a fragment, not a complete statement.",
       "release": null,
-      "extra": {},
+      "extra": {
+        "Card context": "Speaking in Buffalo, Trump said “7-Eleven” when recalling the first responders to 9/11.",
+        "Context source": "[Reporting or transcript](https://www.washingtonpost.com/news/post-politics/wp/2016/04/18/oops-donald-trump-accidentally-says-7-eleven-instead-of-911/)"
+      },
       "scores": {
         "Pride": 40,
         "Greed": 5,
@@ -546,14 +573,21 @@
       },
       "links": [
         [
+          "Reporting or transcript",
+          "https://www.washingtonpost.com/news/post-politics/wp/2016/04/18/oops-donald-trump-accidentally-says-7-eleven-instead-of-911/",
+          "Context source"
+        ],
+        [
           "Roll Call / Factba.se — Buffalo speech",
           "https://rollcall.com/factbase/trump/transcript/donald-trump-speech-buffalo-ny-april-18-2016/",
           "Source links"
         ]
       ],
-      "md": "### Donald #13\n\n**Draft front text:**\n\n> I was down there, and I watched our police and our firemen, down on 7-Eleven…\n\n**Hidden scores:** Pride 40 · Greed 5 · Lust 5 · Envy 5 · Wrath 5 · Stupidity 48\n\n**Reveal overlaps:**\n\n- Stupidity: the mistaken reference supplies a modest verbal-error score, not an inference about general intelligence.\n- Pride: weak emphasis on personal presence and witnessing events.\n- Wrath: negligible in the excerpt; third overlap placeholder for completeness, not a supported accusation.\n\n**Source and context record:**\n\n- **Date / original setting:** 18 April 2016; campaign speech, Buffalo, New York.\n- **Source links:** [Roll Call / Factba.se — Buffalo speech](https://rollcall.com/factbase/trump/transcript/donald-trump-speech-buffalo-ny-april-18-2016/)\n- **Evidence type:** Transcript of the speech; relevant passage 00:11:35–00:12:33.\n- **Verification / wording notes:** Supports the 7-Eleven slip in a passage praising emergency/construction workers. Transcript varies watch/watched and down/down at; confirm final wording against audio. This remains a fragment, not a complete statement.",
+      "md": "### Donald #13\n\n**Draft front text:**\n\n> I was down there, and I watched our police and our firemen, down on 7-Eleven…\n\n**Hidden scores:** Pride 40 · Greed 5 · Lust 5 · Envy 5 · Wrath 5 · Stupidity 48\n\n**Reveal overlaps:**\n\n- Stupidity: the mistaken reference supplies a modest verbal-error score, not an inference about general intelligence.\n- Pride: weak emphasis on personal presence and witnessing events.\n- Wrath: negligible in the excerpt; third overlap placeholder for completeness, not a supported accusation.\n\n**Source and context record:**\n\n- **Card context:** Speaking in Buffalo, Trump said “7-Eleven” when recalling the first responders to 9/11.\n- **Context source:** [Reporting or transcript](https://www.washingtonpost.com/news/post-politics/wp/2016/04/18/oops-donald-trump-accidentally-says-7-eleven-instead-of-911/)\n- **Date / original setting:** 18 April 2016; campaign speech, Buffalo, New York.\n- **Source links:** [Roll Call / Factba.se — Buffalo speech](https://rollcall.com/factbase/trump/transcript/donald-trump-speech-buffalo-ny-april-18-2016/)\n- **Evidence type:** Transcript of the speech; relevant passage 00:11:35–00:12:33.\n- **Verification / wording notes:** Supports the 7-Eleven slip in a passage praising emergency/construction workers. Transcript varies watch/watched and down/down at; confirm final wording against audio. This remains a fragment, not a complete statement.",
       "id": "donald-13",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "Speaking in Buffalo, Trump said “7-Eleven” when recalling the first responders to 9/11.",
+      "contextOnFront": true
     },
     {
       "n": 14,
@@ -720,7 +754,10 @@
       "evidence": "Broadcast transcript containing video-clip dialogue; contemporary secondary report.",
       "verif": "Supports the later line, separate from the earlier I love babies passage. Do not stitch the two into one sentence. Preserve the joking/ambiguous tone and sequence.",
       "release": null,
-      "extra": {},
+      "extra": {
+        "Card context": "A baby cried at a 2016 rally. Trump first said he loved babies, then changed his response.",
+        "Context source": "[Reporting or transcript](https://prod.transcripts.cnn.com/show/sitroom/date/2016-08-02/segment/01)"
+      },
       "scores": {
         "Pride": 50,
         "Greed": 5,
@@ -736,6 +773,11 @@
       },
       "links": [
         [
+          "Reporting or transcript",
+          "https://prod.transcripts.cnn.com/show/sitroom/date/2016-08-02/segment/01",
+          "Context source"
+        ],
+        [
           "CNN — transcript of the recorded exchange",
           "https://transcripts.cnn.com/show/wolf/date/2016-08-02/segment/01",
           "Source links"
@@ -746,9 +788,11 @@
           "Source links"
         ]
       ],
-      "md": "### Donald #18\n\n**Draft front text:**\n\n> Actually, I was only kidding. You can get that baby out of here.\n\n**Hidden scores:** Pride 50 · Greed 5 · Lust 35 · Envy 5 · Wrath 62 · Stupidity 48\n\n**Reveal overlaps:**\n\n- Wrath: impatience toward a disruption, moderated by joking delivery.\n- Pride: weaker prioritisation of the speaker's performance.\n- Lust: weaker power/control reading of ordering a removal; ordinary crowd management is not inherently lust.\n\n**Source and context record:**\n\n- **Date / original setting:** 2 August 2016; campaign rally in Ashburn, Virginia.\n- **Source links:** [CNN — transcript of the recorded exchange](https://transcripts.cnn.com/show/wolf/date/2016-08-02/segment/01) · [CBS — contemporary report](https://www.cbsnews.com/amp/news/donald-trump-you-can-get-the-baby-out-of-here/)\n- **Evidence type:** Broadcast transcript containing video-clip dialogue; contemporary secondary report.\n- **Verification / wording notes:** Supports the later line, separate from the earlier I love babies passage. Do not stitch the two into one sentence. Preserve the joking/ambiguous tone and sequence.",
+      "md": "### Donald #18\n\n**Draft front text:**\n\n> Actually, I was only kidding. You can get that baby out of here.\n\n**Hidden scores:** Pride 50 · Greed 5 · Lust 35 · Envy 5 · Wrath 62 · Stupidity 48\n\n**Reveal overlaps:**\n\n- Wrath: impatience toward a disruption, moderated by joking delivery.\n- Pride: weaker prioritisation of the speaker's performance.\n- Lust: weaker power/control reading of ordering a removal; ordinary crowd management is not inherently lust.\n\n**Source and context record:**\n\n- **Card context:** A baby cried at a 2016 rally. Trump first said he loved babies, then changed his response.\n- **Context source:** [Reporting or transcript](https://prod.transcripts.cnn.com/show/sitroom/date/2016-08-02/segment/01)\n- **Date / original setting:** 2 August 2016; campaign rally in Ashburn, Virginia.\n- **Source links:** [CNN — transcript of the recorded exchange](https://transcripts.cnn.com/show/wolf/date/2016-08-02/segment/01) · [CBS — contemporary report](https://www.cbsnews.com/amp/news/donald-trump-you-can-get-the-baby-out-of-here/)\n- **Evidence type:** Broadcast transcript containing video-clip dialogue; contemporary secondary report.\n- **Verification / wording notes:** Supports the later line, separate from the earlier I love babies passage. Do not stitch the two into one sentence. Preserve the joking/ambiguous tone and sequence.",
       "id": "donald-18",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "A baby cried at a 2016 rally. Trump first said he loved babies, then changed his response.",
+      "contextOnFront": true
     },
     {
       "n": 19,
@@ -763,7 +807,7 @@
       "verif": "The card uses the supplied version of Scarborough’s account. FactCheck.org transcribes it with “had” rather than “have.” There is no direct transcript of the alleged briefing in these sources.",
       "release": "Playable as a reported remark, with the campaign’s denial shown.",
       "extra": {
-        "Card context": "On Morning Joe in August 2016, Joe Scarborough said an unnamed foreign policy expert had briefed Trump and that Trump asked three times about using nuclear weapons. Trump’s campaign denied the account."
+        "Card context": "Joe Scarborough reported that Trump asked about nuclear weapons. Trump’s campaign denied the account."
       },
       "scores": {
         "Pride": 45,
@@ -790,10 +834,11 @@
           "Source links"
         ]
       ],
-      "md": "### Donald #19\n\n**Draft front text:**\n\n> If we have them, why can't we use them?\n\n**Hidden scores:** Pride 45 · Greed 20 · Lust 65 · Envy 5 · Wrath 80 · Stupidity 90\n\n**Reveal overlaps:**\n\n- Stupidity: conditional reading of confusing possession of a deterrent with a reason to deploy it.\n- Wrath: conditional reading of willingness to use destructive force.\n- Lust: conditional attraction to exercising exceptional power.\n\n**Source and context record:**\n\n- **Date / original setting:** Joe Scarborough reported the claim on MSNBC’s Morning Joe, 3 August 2016. The date of the alleged briefing is unknown.\n- **Attribution:** Attributed to Donald Trump by Joe Scarborough, citing an unnamed foreign policy expert.\n- **Card context:** On Morning Joe in August 2016, Joe Scarborough said an unnamed foreign policy expert had briefed Trump and that Trump asked three times about using nuclear weapons. Trump’s campaign denied the account.\n- **Source links:** [Morning Joe segment and transcript](https://www.mediamatters.org/donald-trump/msnbcs-joe-scarborough-trump-asked-three-times-hour-briefing-why-cant-we-use-nuclear) · [FactCheck.org on the report and denial](https://www.factcheck.org/2016/10/factchecking-the-final-presidential-debate-2/)\n- **Evidence type:** Disputed second-hand report.\n- **Verification / wording notes:** The card uses the supplied version of Scarborough’s account. FactCheck.org transcribes it with “had” rather than “have.” There is no direct transcript of the alleged briefing in these sources.\n- **Release status:** Playable as a reported remark, with the campaign’s denial shown.",
+      "md": "### Donald #19\n\n**Draft front text:**\n\n> If we have them, why can't we use them?\n\n**Hidden scores:** Pride 45 · Greed 20 · Lust 65 · Envy 5 · Wrath 80 · Stupidity 90\n\n**Reveal overlaps:**\n\n- Stupidity: conditional reading of confusing possession of a deterrent with a reason to deploy it.\n- Wrath: conditional reading of willingness to use destructive force.\n- Lust: conditional attraction to exercising exceptional power.\n\n**Source and context record:**\n\n- **Date / original setting:** Joe Scarborough reported the claim on MSNBC’s Morning Joe, 3 August 2016. The date of the alleged briefing is unknown.\n- **Attribution:** Attributed to Donald Trump by Joe Scarborough, citing an unnamed foreign policy expert.\n- **Card context:** Joe Scarborough reported that Trump asked about nuclear weapons. Trump’s campaign denied the account.\n- **Source links:** [Morning Joe segment and transcript](https://www.mediamatters.org/donald-trump/msnbcs-joe-scarborough-trump-asked-three-times-hour-briefing-why-cant-we-use-nuclear) · [FactCheck.org on the report and denial](https://www.factcheck.org/2016/10/factchecking-the-final-presidential-debate-2/)\n- **Evidence type:** Disputed second-hand report.\n- **Verification / wording notes:** The card uses the supplied version of Scarborough’s account. FactCheck.org transcribes it with “had” rather than “have.” There is no direct transcript of the alleged briefing in these sources.\n- **Release status:** Playable as a reported remark, with the campaign’s denial shown.",
       "id": "donald-19",
       "speaker": "Donald Trump",
-      "context": "On Morning Joe in August 2016, Joe Scarborough said an unnamed foreign policy expert had briefed Trump and that Trump asked three times about using nuclear weapons. Trump’s campaign denied the account."
+      "context": "Joe Scarborough reported that Trump asked about nuclear weapons. Trump’s campaign denied the account.",
+      "contextOnFront": true
     },
     {
       "n": 20,
@@ -844,7 +889,9 @@
       "evidence": "Contemporary reporting and contextual transcription.",
       "verif": "Important qualification: the short question is embedded in criticism of believing Carson’s stories, not a context-free judgment of every Iowan. Use the surrounding challenge in context; revisit draft scoring if the longer quote changes its meaning.",
       "release": null,
-      "extra": {},
+      "extra": {
+        "Card context": "At an Iowa rally, Trump questioned why voters believed his rival Ben Carson’s stories."
+      },
       "scores": {
         "Pride": 78,
         "Greed": 5,
@@ -870,9 +917,11 @@
           "Source links"
         ]
       ],
-      "md": "### Donald #21\n\n**Draft front text:**\n\n> How stupid are the people of Iowa?\n\n**Hidden scores:** Pride 78 · Greed 5 · Lust 25 · Envy 20 · Wrath 88 · Stupidity 55\n\n**Reveal overlaps:**\n\n- Wrath: direct insult to voters.\n- Pride: implies the speaker's superior judgment.\n- Stupidity: weaker self-defeating campaign judgment in insulting people whose support is sought; not established merely by the word stupid.\n\n**Source and context record:**\n\n- **Date / original setting:** 12 November 2015; Fort Dodge, Iowa, discussion of Ben Carson’s autobiographical stories.\n- **Source links:** [ABC News — contemporary rally report](https://abcnews.com/Politics/donald-trump-ben-carson-stories-stupid-people-iowa/story?id=35168986) · [PolitiFact — contextual transcript/excerpt](https://politifact.com/article/2016/jan/26/ted-cruz-ad-abortion-donald-trump-saying-how-stupi/)\n- **Evidence type:** Contemporary reporting and contextual transcription.\n- **Verification / wording notes:** Important qualification: the short question is embedded in criticism of believing Carson’s stories, not a context-free judgment of every Iowan. Use the surrounding challenge in context; revisit draft scoring if the longer quote changes its meaning.",
+      "md": "### Donald #21\n\n**Draft front text:**\n\n> How stupid are the people of Iowa?\n\n**Hidden scores:** Pride 78 · Greed 5 · Lust 25 · Envy 20 · Wrath 88 · Stupidity 55\n\n**Reveal overlaps:**\n\n- Wrath: direct insult to voters.\n- Pride: implies the speaker's superior judgment.\n- Stupidity: weaker self-defeating campaign judgment in insulting people whose support is sought; not established merely by the word stupid.\n\n**Source and context record:**\n\n- **Card context:** At an Iowa rally, Trump questioned why voters believed his rival Ben Carson’s stories.\n- **Date / original setting:** 12 November 2015; Fort Dodge, Iowa, discussion of Ben Carson’s autobiographical stories.\n- **Source links:** [ABC News — contemporary rally report](https://abcnews.com/Politics/donald-trump-ben-carson-stories-stupid-people-iowa/story?id=35168986) · [PolitiFact — contextual transcript/excerpt](https://politifact.com/article/2016/jan/26/ted-cruz-ad-abortion-donald-trump-saying-how-stupi/)\n- **Evidence type:** Contemporary reporting and contextual transcription.\n- **Verification / wording notes:** Important qualification: the short question is embedded in criticism of believing Carson’s stories, not a context-free judgment of every Iowan. Use the surrounding challenge in context; revisit draft scoring if the longer quote changes its meaning.",
       "id": "donald-21",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "At an Iowa rally, Trump questioned why voters believed his rival Ben Carson’s stories.",
+      "contextOnFront": true
     },
     {
       "n": 22,
@@ -886,7 +935,9 @@
       "evidence": "Transcript of the exchange plus secondary contextual reporting.",
       "verif": "Supports the line. Context must state the hypothetical illegality of abortion and his same-day change of position, putting responsibility on the provider rather than the woman.",
       "release": null,
-      "extra": {},
+      "extra": {
+        "Card context": "Asked what should happen to women who had abortions if banned, Trump said this, then walked it back."
+      },
       "scores": {
         "Pride": 30,
         "Greed": 5,
@@ -912,9 +963,11 @@
           "Source links"
         ]
       ],
-      "md": "### Donald #22\n\n**Draft front text:**\n\n> The answer is that there has to be some form of punishment.\n\n**Hidden scores:** Pride 30 · Greed 5 · Lust 65 · Envy 5 · Wrath 84 · Stupidity 45\n\n**Reveal overlaps:**\n\n- Wrath: punitive framing.\n- Lust: power/control interpretation of enforcing a sanction.\n- Stupidity: weaker policy inconsistency/poor judgment reading only when the full exchange and same-day retraction are included.\n\n**Source and context record:**\n\n- **Date / original setting:** 30 March 2016; MSNBC town hall with Chris Matthews; transcript published 31 March.\n- **Source links:** [PolitiFact — in-context transcript](https://politifact.com/article/2016/mar/31/context-heres-transcript-what-donald-trump-said-ab/) · [FactCheck.org — retraction/context](https://www.factcheck.org/2023/09/trump-walked-back-abortion-statement-misleadingly-used-in-biden-harris-ad/)\n- **Evidence type:** Transcript of the exchange plus secondary contextual reporting.\n- **Verification / wording notes:** Supports the line. Context must state the hypothetical illegality of abortion and his same-day change of position, putting responsibility on the provider rather than the woman.",
+      "md": "### Donald #22\n\n**Draft front text:**\n\n> The answer is that there has to be some form of punishment.\n\n**Hidden scores:** Pride 30 · Greed 5 · Lust 65 · Envy 5 · Wrath 84 · Stupidity 45\n\n**Reveal overlaps:**\n\n- Wrath: punitive framing.\n- Lust: power/control interpretation of enforcing a sanction.\n- Stupidity: weaker policy inconsistency/poor judgment reading only when the full exchange and same-day retraction are included.\n\n**Source and context record:**\n\n- **Card context:** Asked what should happen to women who had abortions if banned, Trump said this, then walked it back.\n- **Date / original setting:** 30 March 2016; MSNBC town hall with Chris Matthews; transcript published 31 March.\n- **Source links:** [PolitiFact — in-context transcript](https://politifact.com/article/2016/mar/31/context-heres-transcript-what-donald-trump-said-ab/) · [FactCheck.org — retraction/context](https://www.factcheck.org/2023/09/trump-walked-back-abortion-statement-misleadingly-used-in-biden-harris-ad/)\n- **Evidence type:** Transcript of the exchange plus secondary contextual reporting.\n- **Verification / wording notes:** Supports the line. Context must state the hypothetical illegality of abortion and his same-day change of position, putting responsibility on the provider rather than the woman.",
       "id": "donald-22",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "Asked what should happen to women who had abortions if banned, Trump said this, then walked it back.",
+      "contextOnFront": true
     },
     {
       "n": 23,
@@ -928,7 +981,9 @@
       "evidence": "Contemporary rally reporting plus fact-check.",
       "verif": "Supports attribution and the Obama referent. The claim is false; include the later sarcasm explanation. Final repeated-sentence transcription should be compared with the original rally clip.",
       "release": null,
-      "extra": {},
+      "extra": {
+        "Card context": "“He” refers to Barack Obama. Trump made the false claim at a 2016 rally."
+      },
       "scores": {
         "Pride": 55,
         "Greed": 5,
@@ -954,9 +1009,11 @@
           "Source links"
         ]
       ],
-      "md": "### Donald #23\n\n**Draft front text:**\n\n> He is the founder of ISIS. He’s the founder of ISIS, OK? He’s the founder. He founded ISIS.\n\n**Hidden scores:** Pride 55 · Greed 5 · Lust 25 · Envy 15 · Wrath 94 · Stupidity 95\n\n**Reveal overlaps:**\n\n- Wrath: repeated damaging accusation against an opponent.\n- Stupidity: a false historical allegation asserted as fact.\n- Pride: weaker insistence on personal certainty despite its unsupported basis.\n\n**Source and context record:**\n\n- **Date / original setting:** 10 August 2016; Sunrise/Fort Lauderdale-area rally, Florida; repeated 11 August.\n- **Source links:** [ABC News — contemporary report of the rally](https://abcnews.com/Politics/donald-trump-president-barack-obama-founder-isis/story?id=41286869) · [FactCheck.org — historical check and subsequent explanation](https://www.factcheck.org/2016/08/trumps-false-obama-isis-link/)\n- **Evidence type:** Contemporary rally reporting plus fact-check.\n- **Verification / wording notes:** Supports attribution and the Obama referent. The claim is false; include the later sarcasm explanation. Final repeated-sentence transcription should be compared with the original rally clip.",
+      "md": "### Donald #23\n\n**Draft front text:**\n\n> He is the founder of ISIS. He’s the founder of ISIS, OK? He’s the founder. He founded ISIS.\n\n**Hidden scores:** Pride 55 · Greed 5 · Lust 25 · Envy 15 · Wrath 94 · Stupidity 95\n\n**Reveal overlaps:**\n\n- Wrath: repeated damaging accusation against an opponent.\n- Stupidity: a false historical allegation asserted as fact.\n- Pride: weaker insistence on personal certainty despite its unsupported basis.\n\n**Source and context record:**\n\n- **Card context:** “He” refers to Barack Obama. Trump made the false claim at a 2016 rally.\n- **Date / original setting:** 10 August 2016; Sunrise/Fort Lauderdale-area rally, Florida; repeated 11 August.\n- **Source links:** [ABC News — contemporary report of the rally](https://abcnews.com/Politics/donald-trump-president-barack-obama-founder-isis/story?id=41286869) · [FactCheck.org — historical check and subsequent explanation](https://www.factcheck.org/2016/08/trumps-false-obama-isis-link/)\n- **Evidence type:** Contemporary rally reporting plus fact-check.\n- **Verification / wording notes:** Supports attribution and the Obama referent. The claim is false; include the later sarcasm explanation. Final repeated-sentence transcription should be compared with the original rally clip.",
       "id": "donald-23",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "“He” refers to Barack Obama. Trump made the false claim at a 2016 rally.",
+      "contextOnFront": true
     },
     {
       "n": 24,
@@ -970,7 +1027,10 @@
       "evidence": "Investigative reporting based on recordings; independent episode index, with discussion at approximately 07:20.",
       "verif": "The index corroborates subject/date, not a verbatim transcript; its audio has been removed. The report supplies the wording. Include a factual correction that ordinary kissing/saliva does not transmit HIV; distinguish HIV infection from AIDS.",
       "release": null,
-      "extra": {},
+      "extra": {
+        "Card context": "Trump said this on Howard Stern’s show. HIV does not spread through saliva or closed-mouth kissing.",
+        "Context source": "[Reporting or transcript](https://www.cdc.gov/hiv/causes/index.html)"
+      },
       "scores": {
         "Pride": 20,
         "Greed": 5,
@@ -986,6 +1046,11 @@
       },
       "links": [
         [
+          "Reporting or transcript",
+          "https://www.cdc.gov/hiv/causes/index.html",
+          "Context source"
+        ],
+        [
           "CNN KFile reporting republished by WRAL",
           "https://www.wral.com/archive/19121536/",
           "Source links"
@@ -996,9 +1061,11 @@
           "Source links"
         ]
       ],
-      "md": "### Donald #24\n\n**Draft front text:**\n\n> I saw a report the other day, you may get AIDS by kissing.\n\n**Hidden scores:** Pride 20 · Greed 5 · Lust 12 · Envy 5 · Wrath 5 · Stupidity 83\n\n**Reveal overlaps:**\n\n- Stupidity: repetition of an unsupported health claim.\n- Lust: weak contextual overlap because the discussion concerned sex/dating, not a strong signal in this sentence.\n- Pride: very weak appeal to personally encountered information; the wording is tentative rather than boastful.\n\n**Source and context record:**\n\n- **Date / original setting:** 11 January 1993; The Howard Stern Show.\n- **Source links:** [CNN KFile reporting republished by WRAL](https://www.wral.com/archive/19121536/) · [Trump on Stern — dated episode index](https://www.trumponstern.com/episode/auto-draft-32/)\n- **Evidence type:** Investigative reporting based on recordings; independent episode index, with discussion at approximately 07:20.\n- **Verification / wording notes:** The index corroborates subject/date, not a verbatim transcript; its audio has been removed. The report supplies the wording. Include a factual correction that ordinary kissing/saliva does not transmit HIV; distinguish HIV infection from AIDS.",
+      "md": "### Donald #24\n\n**Draft front text:**\n\n> I saw a report the other day, you may get AIDS by kissing.\n\n**Hidden scores:** Pride 20 · Greed 5 · Lust 12 · Envy 5 · Wrath 5 · Stupidity 83\n\n**Reveal overlaps:**\n\n- Stupidity: repetition of an unsupported health claim.\n- Lust: weak contextual overlap because the discussion concerned sex/dating, not a strong signal in this sentence.\n- Pride: very weak appeal to personally encountered information; the wording is tentative rather than boastful.\n\n**Source and context record:**\n\n- **Card context:** Trump said this on Howard Stern’s show. HIV does not spread through saliva or closed-mouth kissing.\n- **Context source:** [Reporting or transcript](https://www.cdc.gov/hiv/causes/index.html)\n- **Date / original setting:** 11 January 1993; The Howard Stern Show.\n- **Source links:** [CNN KFile reporting republished by WRAL](https://www.wral.com/archive/19121536/) · [Trump on Stern — dated episode index](https://www.trumponstern.com/episode/auto-draft-32/)\n- **Evidence type:** Investigative reporting based on recordings; independent episode index, with discussion at approximately 07:20.\n- **Verification / wording notes:** The index corroborates subject/date, not a verbatim transcript; its audio has been removed. The report supplies the wording. Include a factual correction that ordinary kissing/saliva does not transmit HIV; distinguish HIV infection from AIDS.",
       "id": "donald-24",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "Trump said this on Howard Stern’s show. HIV does not spread through saliva or closed-mouth kissing.",
+      "contextOnFront": true
     },
     {
       "n": 25,
@@ -1097,7 +1164,7 @@
       "verif": "The card uses the supplied 1992 wording. The fact-check identifies the 9 November profile as Julie Baumgold’s “Fighting Back” and discusses Marie Brenner in connection with the reported exchange and later denial. The exact opening “Women?” is unconfirmed. CBS’s main programme transcript omits “I mean,” which appears in its contemporary coverage.",
       "release": "Playable as two separate statements with the 1992 denial and distinct dates visible on the card.",
       "extra": {
-        "Card context": "First quote: reported in connection with a November 1992 New York magazine profile. Trump later denied saying it. Second quote: CBS’s Face the Nation, 9 August 2015. Trump was contrasting his position with Jeb Bush’s remarks on funding for women’s health."
+        "Card context": "The reported 1992 remark was denied by Trump. His 2015 CBS reply followed a question about women voters."
       },
       "scores": {
         "Pride": 85,
@@ -1130,10 +1197,11 @@
           "Source links"
         ]
       ],
-      "md": "### Donald #27 — Paired statements\n\n**Draft front text — two separately attributed statements on one card:**\n\n**1992 — reported remark, later denied**\n\n> “Women? You have to treat ’em like shit.”\n\n**2015 — Face the Nation**\n\n> “I’m exactly the opposite. I will be phenomenal to the women. I mean, I want to help women.”\n\n**Hidden scores, provisional for the combined card:** Pride 85 · Greed 10 · Lust 60 · Envy 5 · Wrath 88 · Stupidity 55\n\n**Reveal overlaps:**\n\n- Wrath: the reported first remark expresses contempt. The score applies to the wording and assumes no finding about whether it was said.\n- Pride: the promise to be phenomenal is emphatic self-praise.\n- Lust: the first remark suggests control in the game’s broad definition of the category.\n- Stupidity: the contrast creates a satirical tension, tempered by the two different settings and the gap of 23 years.\n\n**Source and context record:**\n\n- **Card context:** First quote: reported in connection with a November 1992 New York magazine profile. Trump later denied saying it. Second quote: CBS’s Face the Nation, 9 August 2015. Trump was contrasting his position with Jeb Bush’s remarks on funding for women’s health.\n- **Attribution:** Both statements are attributed to Donald Trump. The wording and context of the 1992 remark are disputed.\n- **Date / original setting:** November 1992 New York magazine coverage and the 9 August 2015 CBS interview with John Dickerson.\n- **Source links:** [Truth or Fiction — earlier reporting and Trump’s denial](https://www.truthorfiction.com/did-donald-trump-say-women-you-have-to-treat-them-like-s-in-a-1992-interview/) · [CBS — full Face the Nation transcript](https://www.cbsnews.com/news/face-the-nation-transcripts-august-9-2015-trump-fiorina-carson-sanders/) · [CBS New York — contemporary report](https://www.cbsnews.com/newyork/news/donald-trump-megyn-kelly-2/).\n- **Evidence type:** Disputed magazine anecdote paired with a broadcaster transcript and contemporary reporting.\n- **Verification / wording notes:** The card uses the supplied 1992 wording. The fact-check identifies the 9 November profile as Julie Baumgold’s “Fighting Back” and discusses Marie Brenner in connection with the reported exchange and later denial. The exact opening “Women?” is unconfirmed. CBS’s main programme transcript omits “I mean,” which appears in its contemporary coverage.\n- **Release status:** Playable as two separate statements with the 1992 denial and distinct dates visible on the card.",
+      "md": "### Donald #27 — Paired statements\n\n**Draft front text — two separately attributed statements on one card:**\n\n**1992 — reported remark, later denied**\n\n> “Women? You have to treat ’em like shit.”\n\n**2015 — Face the Nation**\n\n> “I’m exactly the opposite. I will be phenomenal to the women. I mean, I want to help women.”\n\n**Hidden scores, provisional for the combined card:** Pride 85 · Greed 10 · Lust 60 · Envy 5 · Wrath 88 · Stupidity 55\n\n**Reveal overlaps:**\n\n- Wrath: the reported first remark expresses contempt. The score applies to the wording and assumes no finding about whether it was said.\n- Pride: the promise to be phenomenal is emphatic self-praise.\n- Lust: the first remark suggests control in the game’s broad definition of the category.\n- Stupidity: the contrast creates a satirical tension, tempered by the two different settings and the gap of 23 years.\n\n**Source and context record:**\n\n- **Card context:** The reported 1992 remark was denied by Trump. His 2015 CBS reply followed a question about women voters.\n- **Attribution:** Both statements are attributed to Donald Trump. The wording and context of the 1992 remark are disputed.\n- **Date / original setting:** November 1992 New York magazine coverage and the 9 August 2015 CBS interview with John Dickerson.\n- **Source links:** [Truth or Fiction — earlier reporting and Trump’s denial](https://www.truthorfiction.com/did-donald-trump-say-women-you-have-to-treat-them-like-s-in-a-1992-interview/) · [CBS — full Face the Nation transcript](https://www.cbsnews.com/news/face-the-nation-transcripts-august-9-2015-trump-fiorina-carson-sanders/) · [CBS New York — contemporary report](https://www.cbsnews.com/newyork/news/donald-trump-megyn-kelly-2/).\n- **Evidence type:** Disputed magazine anecdote paired with a broadcaster transcript and contemporary reporting.\n- **Verification / wording notes:** The card uses the supplied 1992 wording. The fact-check identifies the 9 November profile as Julie Baumgold’s “Fighting Back” and discusses Marie Brenner in connection with the reported exchange and later denial. The exact opening “Women?” is unconfirmed. CBS’s main programme transcript omits “I mean,” which appears in its contemporary coverage.\n- **Release status:** Playable as two separate statements with the 1992 denial and distinct dates visible on the card.",
       "id": "donald-27",
       "speaker": "Donald Trump",
-      "context": "First quote: reported in connection with a November 1992 New York magazine profile. Trump later denied saying it. Second quote: CBS’s Face the Nation, 9 August 2015. Trump was contrasting his position with Jeb Bush’s remarks on funding for women’s health."
+      "context": "The reported 1992 remark was denied by Trump. His 2015 CBS reply followed a question about women voters.",
+      "contextOnFront": true
     },
     {
       "n": 28,
@@ -1462,6 +1530,7 @@
       "verif": "The passage answers criticism of his reluctance to shake hands. He explains that concern about germs, rather than elitism, drives his preference. Keep that explanation available on the reveal/context screen; do not reframe the quotation as an explicit demand that Japanese people bow to him or an instruction to political subordinates. The source supports the submitted words; punctuation is normalised for the card.",
       "release": "Wording and interview context corroborated; normal editorial/layout review pending. Scores remain provisional and reflect the complete context.",
       "extra": {
+        "Card context": "Trump suggested bowing instead of shaking hands because of germs.",
         "User-supplied source": "[BrainyQuote — Donald Trump quotation](https://www.brainyquote.com/quotes/donald_trump_733834). Search-index text reproduces the quotation; direct retrieval returned 403. A quotation database alone does not establish the original context.",
         "Stronger source": "[The Spokesman-Review — “Look but don’t touch,” David Segal / Washington Post, 23 September 2004](https://www.spokesman.com/stories/2004/sep/23/look-but-dont-touch/)."
       },
@@ -1491,9 +1560,11 @@
           "Stronger source"
         ]
       ],
-      "md": "### Donald #34\n\n**Draft front text:**\n\n> I wouldn't mind a little bow. In Japan, they bow. I love it. Only thing I love about Japan.\n\n*Donald Trump, interview reported by David Segal, Washington Post, republished in The Spokesman-Review, 23 September 2004.*\n\n**Hidden scores:** Pride 69 · Greed 5 · Lust 20 · Envy 5 · Wrath 65 · Stupidity 40\n\n**Reveal overlaps:**\n\n- Wrath: the final sentence dismisses an entire country apart from one custom; contempt is a strong secondary reading, though no revenge or threat is expressed.\n- Pride: the opening request foregrounds status and deference. The interview also explains bowing as a no-contact substitute for a handshake, which limits the score.\n- Stupidity: the sweeping only-one-good-thing judgment supplies a weak overgeneralisation reading, tempered by possible humorous exaggeration. Preferring bowing for hygiene is not itself foolish.\n- Lust stays low: a bow does not establish a desire to dominate; Greed and Envy have no meaningful support in this excerpt.\n\n**Source and context record:**\n\n- **Date / original setting:** Interview in Trump's Fifth Avenue office, reported by David Segal for the Washington Post; syndicated article published by The Spokesman-Review on 23 September 2004. Exact interview day and original Washington Post publication date are not established here.\n- **User-supplied source:** [BrainyQuote — Donald Trump quotation](https://www.brainyquote.com/quotes/donald_trump_733834). Search-index text reproduces the quotation; direct retrieval returned 403. A quotation database alone does not establish the original context.\n- **Stronger source:** [The Spokesman-Review — “Look but don’t touch,” David Segal / Washington Post, 23 September 2004](https://www.spokesman.com/stories/2004/sep/23/look-but-dont-touch/).\n- **Evidence type:** Directly inspected syndicated interview reporting, quoting the supplied wording; the interviewer’s Washington Post byline identifies its reporting provenance.\n- **Verification / context notes:** The passage answers criticism of his reluctance to shake hands. He explains that concern about germs, rather than elitism, drives his preference. Keep that explanation available on the reveal/context screen; do not reframe the quotation as an explicit demand that Japanese people bow to him or an instruction to political subordinates. The source supports the submitted words; punctuation is normalised for the card.\n- **Release status:** Wording and interview context corroborated; normal editorial/layout review pending. Scores remain provisional and reflect the complete context.",
+      "md": "### Donald #34\n\n**Draft front text:**\n\n> I wouldn't mind a little bow. In Japan, they bow. I love it. Only thing I love about Japan.\n\n*Donald Trump, interview reported by David Segal, Washington Post, republished in The Spokesman-Review, 23 September 2004.*\n\n**Hidden scores:** Pride 69 · Greed 5 · Lust 20 · Envy 5 · Wrath 65 · Stupidity 40\n\n**Reveal overlaps:**\n\n- Wrath: the final sentence dismisses an entire country apart from one custom; contempt is a strong secondary reading, though no revenge or threat is expressed.\n- Pride: the opening request foregrounds status and deference. The interview also explains bowing as a no-contact substitute for a handshake, which limits the score.\n- Stupidity: the sweeping only-one-good-thing judgment supplies a weak overgeneralisation reading, tempered by possible humorous exaggeration. Preferring bowing for hygiene is not itself foolish.\n- Lust stays low: a bow does not establish a desire to dominate; Greed and Envy have no meaningful support in this excerpt.\n\n**Source and context record:**\n\n- **Card context:** Trump suggested bowing instead of shaking hands because of germs.\n- **Date / original setting:** Interview in Trump's Fifth Avenue office, reported by David Segal for the Washington Post; syndicated article published by The Spokesman-Review on 23 September 2004. Exact interview day and original Washington Post publication date are not established here.\n- **User-supplied source:** [BrainyQuote — Donald Trump quotation](https://www.brainyquote.com/quotes/donald_trump_733834). Search-index text reproduces the quotation; direct retrieval returned 403. A quotation database alone does not establish the original context.\n- **Stronger source:** [The Spokesman-Review — “Look but don’t touch,” David Segal / Washington Post, 23 September 2004](https://www.spokesman.com/stories/2004/sep/23/look-but-dont-touch/).\n- **Evidence type:** Directly inspected syndicated interview reporting, quoting the supplied wording; the interviewer’s Washington Post byline identifies its reporting provenance.\n- **Verification / context notes:** The passage answers criticism of his reluctance to shake hands. He explains that concern about germs, rather than elitism, drives his preference. Keep that explanation available on the reveal/context screen; do not reframe the quotation as an explicit demand that Japanese people bow to him or an instruction to political subordinates. The source supports the submitted words; punctuation is normalised for the card.\n- **Release status:** Wording and interview context corroborated; normal editorial/layout review pending. Scores remain provisional and reflect the complete context.",
       "id": "donald-34",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "Trump suggested bowing instead of shaking hands because of germs.",
+      "contextOnFront": true
     },
     {
       "n": 35,
@@ -1540,7 +1611,7 @@
       "verif": null,
       "release": "Playable.",
       "extra": {
-        "Card context": "At a White House Cabinet meeting on 2 January 2019, Trump argued that drones and other surveillance technology could not replace a physical barrier on the US–Mexico border."
+        "Card context": "At a 2019 Cabinet meeting, Trump argued drones could not replace a US–Mexico border barrier."
       },
       "scores": {
         "Pride": 94,
@@ -1567,10 +1638,11 @@
           "Source links"
         ]
       ],
-      "md": "### Donald #36\n\n**Draft front text:**\n\n> I know more about drones than anybody. I know about every form of safety that you can have.\n\n**Hidden scores:** Pride 94 · Greed 5 · Lust 18 · Envy 5 · Wrath 5 · Stupidity 32\n\n**Reveal overlaps:**\n\n- Pride: the two sentences claim unmatched expertise about drones and sweeping knowledge about safety.\n- Stupidity: the unsupported appeal to personal expertise supplies a weak overlap. The verified wording is coherent.\n- Lust: weak overlap through the assertion of expertise and authority.\n- Wrath, Envy and Greed have negligible support in the excerpt.\n\n**Source and context record:**\n\n- **Date / original setting:** White House Cabinet meeting, 2 January 2019.\n- **Attribution:** Donald Trump, as recorded in the archived White House transcript.\n- **Card context:** At a White House Cabinet meeting on 2 January 2019, Trump argued that drones and other surveillance technology could not replace a physical barrier on the US–Mexico border.\n- **Source links:** [Archived White House transcript](https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-cabinet-meeting-12/) · [Global News clip](https://globalnews.ca/video/4808511/donald-trump-i-know-more-about-drones-than-anybody).\n- **Evidence type:** Official meeting transcript and news video.\n- **Release status:** Playable.",
+      "md": "### Donald #36\n\n**Draft front text:**\n\n> I know more about drones than anybody. I know about every form of safety that you can have.\n\n**Hidden scores:** Pride 94 · Greed 5 · Lust 18 · Envy 5 · Wrath 5 · Stupidity 32\n\n**Reveal overlaps:**\n\n- Pride: the two sentences claim unmatched expertise about drones and sweeping knowledge about safety.\n- Stupidity: the unsupported appeal to personal expertise supplies a weak overlap. The verified wording is coherent.\n- Lust: weak overlap through the assertion of expertise and authority.\n- Wrath, Envy and Greed have negligible support in the excerpt.\n\n**Source and context record:**\n\n- **Date / original setting:** White House Cabinet meeting, 2 January 2019.\n- **Attribution:** Donald Trump, as recorded in the archived White House transcript.\n- **Card context:** At a 2019 Cabinet meeting, Trump argued drones could not replace a US–Mexico border barrier.\n- **Source links:** [Archived White House transcript](https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-cabinet-meeting-12/) · [Global News clip](https://globalnews.ca/video/4808511/donald-trump-i-know-more-about-drones-than-anybody).\n- **Evidence type:** Official meeting transcript and news video.\n- **Release status:** Playable.",
       "id": "donald-36",
       "speaker": "Donald Trump",
-      "context": "At a White House Cabinet meeting on 2 January 2019, Trump argued that drones and other surveillance technology could not replace a physical barrier on the US–Mexico border."
+      "context": "At a 2019 Cabinet meeting, Trump argued drones could not replace a US–Mexico border barrier.",
+      "contextOnFront": true
     },
     {
       "n": 37,
@@ -1615,7 +1687,10 @@
       "evidence": "User-supplied wording only.",
       "verif": "Obtain the original post or an archive capture, and the remarks that prompted it, before publication. The phrase “for the second time” refers to an earlier exchange that must be identified; do not describe what Biden actually said from this text alone. Keep the reply context available on the reveal screen so the card is not read as an unprovoked attack.",
       "release": "Editorial candidate, source verification pending. Scores are provisional.",
-      "extra": {},
+      "extra": {
+        "Card context": "Biden had said he would have fought Trump over his remarks about women if they’d been in high school together.",
+        "Context source": "[Reporting or transcript](https://abcnews.com/Politics/biden-beat-hell-trump-high-school-disrespecting-women/story?id=53897309)"
+      },
       "scores": {
         "Pride": 85,
         "Greed": 5,
@@ -1630,10 +1705,18 @@
         "Lust": "moderate. “Go down fast and hard” is a dominance and control framing, a desire to win and humiliate. It is not a desire for office, and it is not sexual.",
         "Stupidity": "weak to moderate. The post accuses an opponent of weakness while describing the speaker as the one being threatened, which is a strained account of events. Its own claim about a “second” threat depends on context that is not in the text."
       },
-      "links": [],
-      "md": "### Donald #38\n\n**Draft front text:**\n\n> Crazy Joe Biden is trying to act like a tough guy. Actually, he is weak, both mentally and physically, and yet he threatens me, for the second time, with physical assault. He doesn’t know me, but he would go down fast and hard, crying all the way. Don’t threaten people Joe!\n\n*Donald Trump, post on Twitter/X (user-supplied attribution).*\n\n**Hidden scores:** Pride 85 · Greed 5 · Lust 35 · Envy 10 · Wrath 95 · Stupidity 40\n\n**Reveal overlaps:**\n\n- Wrath: the dominant reading. The post names a specific person, mocks his mind and body, and describes him as crying after a fight. It is open contempt and a graphic taunt, though not a direct threat from the speaker.\n- Pride: strong. The speaker presents himself as the more formidable fighter and casts the other man as weak, which is personal superiority rather than argument.\n- Lust: moderate. “Go down fast and hard” is a dominance and control framing, a desire to win and humiliate. It is not a desire for office, and it is not sexual.\n- Stupidity: weak to moderate. The post accuses an opponent of weakness while describing the speaker as the one being threatened, which is a strained account of events. Its own claim about a “second” threat depends on context that is not in the text.\n- Envy and Greed have no meaningful support; the post is a response to a perceived threat and not resentment of another’s advantage.\n\n**Source and context record:**\n\n- **Date / original setting:** Twitter/X post. Reported from memory as 22 March 2018, replying to remarks by Joe Biden the day before. Not confirmed against a live source in this session.\n- **Attribution:** Donald Trump. Attribution supplied by the user.\n- **Source links:** None inspected. Search and fetch tools failed in this session.\n- **Evidence type:** User-supplied wording only.\n- **Verification / wording notes:** Obtain the original post or an archive capture, and the remarks that prompted it, before publication. The phrase “for the second time” refers to an earlier exchange that must be identified; do not describe what Biden actually said from this text alone. Keep the reply context available on the reveal screen so the card is not read as an unprovoked attack.\n- **Release status:** Editorial candidate, source verification pending. Scores are provisional.",
+      "links": [
+        [
+          "Reporting or transcript",
+          "https://abcnews.com/Politics/biden-beat-hell-trump-high-school-disrespecting-women/story?id=53897309",
+          "Context source"
+        ]
+      ],
+      "md": "### Donald #38\n\n**Draft front text:**\n\n> Crazy Joe Biden is trying to act like a tough guy. Actually, he is weak, both mentally and physically, and yet he threatens me, for the second time, with physical assault. He doesn’t know me, but he would go down fast and hard, crying all the way. Don’t threaten people Joe!\n\n*Donald Trump, post on Twitter/X (user-supplied attribution).*\n\n**Hidden scores:** Pride 85 · Greed 5 · Lust 35 · Envy 10 · Wrath 95 · Stupidity 40\n\n**Reveal overlaps:**\n\n- Wrath: the dominant reading. The post names a specific person, mocks his mind and body, and describes him as crying after a fight. It is open contempt and a graphic taunt, though not a direct threat from the speaker.\n- Pride: strong. The speaker presents himself as the more formidable fighter and casts the other man as weak, which is personal superiority rather than argument.\n- Lust: moderate. “Go down fast and hard” is a dominance and control framing, a desire to win and humiliate. It is not a desire for office, and it is not sexual.\n- Stupidity: weak to moderate. The post accuses an opponent of weakness while describing the speaker as the one being threatened, which is a strained account of events. Its own claim about a “second” threat depends on context that is not in the text.\n- Envy and Greed have no meaningful support; the post is a response to a perceived threat and not resentment of another’s advantage.\n\n**Source and context record:**\n\n- **Card context:** Biden had said he would have fought Trump over his remarks about women if they’d been in high school together.\n- **Context source:** [Reporting or transcript](https://abcnews.com/Politics/biden-beat-hell-trump-high-school-disrespecting-women/story?id=53897309)\n- **Date / original setting:** Twitter/X post. Reported from memory as 22 March 2018, replying to remarks by Joe Biden the day before. Not confirmed against a live source in this session.\n- **Attribution:** Donald Trump. Attribution supplied by the user.\n- **Source links:** None inspected. Search and fetch tools failed in this session.\n- **Evidence type:** User-supplied wording only.\n- **Verification / wording notes:** Obtain the original post or an archive capture, and the remarks that prompted it, before publication. The phrase “for the second time” refers to an earlier exchange that must be identified; do not describe what Biden actually said from this text alone. Keep the reply context available on the reveal screen so the card is not read as an unprovoked attack.\n- **Release status:** Editorial candidate, source verification pending. Scores are provisional.",
       "id": "donald-38",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "Biden had said he would have fought Trump over his remarks about women if they’d been in high school together.",
+      "contextOnFront": true
     },
     {
       "n": 39,
@@ -1647,7 +1730,10 @@
       "evidence": "User-supplied wording only.",
       "verif": "The nickname is a demeaning appearance-based insult, and the card must present it as a quotation and not endorse it. The reference to a signed letter relates to a disputed legal matter, and the card must not assert facts about the underlying allegations. Confirm the date, the court ruling that prompted the post, and the wording against the original. Include the target’s identity on the reveal screen only once confirmed from a reliable source.",
       "release": "Editorial candidate, source verification pending. Scores are provisional.",
-      "extra": {},
+      "extra": {
+        "Card context": "“Horseface” refers to Stormy Daniels. Trump posted this after a judge dismissed her defamation lawsuit.",
+        "Context source": "[Reporting or transcript](https://www.washingtonpost.com/politics/judge-throws-out-stormy-danielss-lawsuit-against-trump/2018/10/15/402935e8-d0cc-11e8-b2d2-f397227b43f0_story.html)"
+      },
       "scores": {
         "Pride": 60,
         "Greed": 5,
@@ -1662,10 +1748,18 @@
         "Lust": "weak. “Go after” is a control and punishment framing, but nothing in the text suggests a desire for power as such.",
         "Stupidity": "weak. The prediction that the opponent will confirm a signed letter is a confident, unsupported forecast. Legal strategy and a political or personal dispute are not themselves foolish."
       },
-      "links": [],
-      "md": "### Donald #39\n\n**Draft front text:**\n\n> Great, now I can go after Horseface and her 3rd rate lawyer in the Great State of Texas. She will confirm the letter she signed! She knows nothing about me, a total con!\n\n*Donald Trump, post on Twitter/X (user-supplied attribution).*\n\n**Hidden scores:** Pride 60 · Greed 5 · Lust 20 · Envy 8 · Wrath 95 · Stupidity 32\n\n**Reveal overlaps:**\n\n- Wrath: the dominant reading. A demeaning nickname, a contemptuous description of her lawyer, and a stated intention to “go after” both is direct contempt and a promise of retaliation.\n- Pride: moderate to strong. “She knows nothing about me” and the confident prediction that she will confirm the letter present the speaker as the authority on his own conduct, and cast the opponent as a fraud.\n- Lust: weak. “Go after” is a control and punishment framing, but nothing in the text suggests a desire for power as such.\n- Stupidity: weak. The prediction that the opponent will confirm a signed letter is a confident, unsupported forecast. Legal strategy and a political or personal dispute are not themselves foolish.\n- Greed and Envy have no meaningful support in the text.\n\n**Source and context record:**\n\n- **Date / original setting:** Twitter/X post. Reported from memory as 16 October 2018, after a US court ruling in a lawsuit brought by Stormy Daniels. Not confirmed against a live source in this session.\n- **Attribution:** Donald Trump. Attribution supplied by the user. The target is not named in the text and is identified here from memory and context.\n- **Source links:** None inspected. Search and fetch tools failed in this session.\n- **Evidence type:** User-supplied wording only.\n- **Verification / wording notes:** The nickname is a demeaning appearance-based insult, and the card must present it as a quotation and not endorse it. The reference to a signed letter relates to a disputed legal matter, and the card must not assert facts about the underlying allegations. Confirm the date, the court ruling that prompted the post, and the wording against the original. Include the target’s identity on the reveal screen only once confirmed from a reliable source.\n- **Release status:** Editorial candidate, source verification pending. Scores are provisional.",
+      "links": [
+        [
+          "Reporting or transcript",
+          "https://www.washingtonpost.com/politics/judge-throws-out-stormy-danielss-lawsuit-against-trump/2018/10/15/402935e8-d0cc-11e8-b2d2-f397227b43f0_story.html",
+          "Context source"
+        ]
+      ],
+      "md": "### Donald #39\n\n**Draft front text:**\n\n> Great, now I can go after Horseface and her 3rd rate lawyer in the Great State of Texas. She will confirm the letter she signed! She knows nothing about me, a total con!\n\n*Donald Trump, post on Twitter/X (user-supplied attribution).*\n\n**Hidden scores:** Pride 60 · Greed 5 · Lust 20 · Envy 8 · Wrath 95 · Stupidity 32\n\n**Reveal overlaps:**\n\n- Wrath: the dominant reading. A demeaning nickname, a contemptuous description of her lawyer, and a stated intention to “go after” both is direct contempt and a promise of retaliation.\n- Pride: moderate to strong. “She knows nothing about me” and the confident prediction that she will confirm the letter present the speaker as the authority on his own conduct, and cast the opponent as a fraud.\n- Lust: weak. “Go after” is a control and punishment framing, but nothing in the text suggests a desire for power as such.\n- Stupidity: weak. The prediction that the opponent will confirm a signed letter is a confident, unsupported forecast. Legal strategy and a political or personal dispute are not themselves foolish.\n- Greed and Envy have no meaningful support in the text.\n\n**Source and context record:**\n\n- **Card context:** “Horseface” refers to Stormy Daniels. Trump posted this after a judge dismissed her defamation lawsuit.\n- **Context source:** [Reporting or transcript](https://www.washingtonpost.com/politics/judge-throws-out-stormy-danielss-lawsuit-against-trump/2018/10/15/402935e8-d0cc-11e8-b2d2-f397227b43f0_story.html)\n- **Date / original setting:** Twitter/X post. Reported from memory as 16 October 2018, after a US court ruling in a lawsuit brought by Stormy Daniels. Not confirmed against a live source in this session.\n- **Attribution:** Donald Trump. Attribution supplied by the user. The target is not named in the text and is identified here from memory and context.\n- **Source links:** None inspected. Search and fetch tools failed in this session.\n- **Evidence type:** User-supplied wording only.\n- **Verification / wording notes:** The nickname is a demeaning appearance-based insult, and the card must present it as a quotation and not endorse it. The reference to a signed letter relates to a disputed legal matter, and the card must not assert facts about the underlying allegations. Confirm the date, the court ruling that prompted the post, and the wording against the original. Include the target’s identity on the reveal screen only once confirmed from a reliable source.\n- **Release status:** Editorial candidate, source verification pending. Scores are provisional.",
       "id": "donald-39",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "“Horseface” refers to Stormy Daniels. Trump posted this after a judge dismissed her defamation lawsuit.",
+      "contextOnFront": true
     },
     {
       "n": 40,
@@ -1680,7 +1774,7 @@
       "verif": "Sky News reproduces the wording and gives the month. The precise day of the quoted post has not been established from this source.",
       "release": "Playable with the certified result shown on the card.",
       "extra": {
-        "Card context": "Trump posted this in December 2020 while disputing the result of the US presidential election. Joe Biden won the certified Electoral College vote, 306 to 232."
+        "Card context": "Trump disputed the 2020 election result. Biden won the certified Electoral College vote, 306–232."
       },
       "scores": {
         "Pride": 78,
@@ -1708,10 +1802,11 @@
           "Source links"
         ]
       ],
-      "md": "### Donald #40\n\n**Draft front text:**\n\n> Great. Most corrupt election in history, by far. We won!!!\n\n**Hidden scores:** Pride 78 · Greed 5 · Lust 72 · Envy 10 · Wrath 35 · Stupidity 85\n\n**Reveal overlaps:**\n\n- Stupidity: the strongest reading. A sweeping claim of the “most corrupt election in history, by far” paired with a declaration of victory misstates the certified result of the 2020 election.\n- Pride: strong. “We won!!!” asserts personal triumph and, with the corruption claim, infallibility on the outcome.\n- Lust: strong. Insisting on victory regardless of the result is a claim to office and power. It is a satirical reading of the statement and not a finding about the speaker’s motives.\n- Wrath: moderate. “Most corrupt … by far” accuses unnamed others of cheating, but there is no named target, insult or threat.\n- Envy and Greed have no meaningful support.\n\n**Source and context record:**\n\n- **Date / original setting:** December 2020, a post from @realDonaldTrump about the 2020 US presidential election, reproduced by Sky News.\n- **Attribution:** Donald Trump.\n- **Card context:** Trump posted this in December 2020 while disputing the result of the US presidential election. Joe Biden won the certified Electoral College vote, 306 to 232.\n- **Source links:** [Sky News — archive of Trump posts](https://news.sky.com/story/trumps-tweets-infamous-offensive-and-bizarre-posts-by-atrealdonaldtrump-12182992) · [US National Archives — 2020 Electoral College results](https://www.archives.gov/electoral-college/2020).\n- **Evidence type:** Media reproduction of the post and official election results.\n- **Verification / wording notes:** Sky News reproduces the wording and gives the month. The precise day of the quoted post has not been established from this source.\n- **Release status:** Playable with the certified result shown on the card.",
+      "md": "### Donald #40\n\n**Draft front text:**\n\n> Great. Most corrupt election in history, by far. We won!!!\n\n**Hidden scores:** Pride 78 · Greed 5 · Lust 72 · Envy 10 · Wrath 35 · Stupidity 85\n\n**Reveal overlaps:**\n\n- Stupidity: the strongest reading. A sweeping claim of the “most corrupt election in history, by far” paired with a declaration of victory misstates the certified result of the 2020 election.\n- Pride: strong. “We won!!!” asserts personal triumph and, with the corruption claim, infallibility on the outcome.\n- Lust: strong. Insisting on victory regardless of the result is a claim to office and power. It is a satirical reading of the statement and not a finding about the speaker’s motives.\n- Wrath: moderate. “Most corrupt … by far” accuses unnamed others of cheating, but there is no named target, insult or threat.\n- Envy and Greed have no meaningful support.\n\n**Source and context record:**\n\n- **Date / original setting:** December 2020, a post from @realDonaldTrump about the 2020 US presidential election, reproduced by Sky News.\n- **Attribution:** Donald Trump.\n- **Card context:** Trump disputed the 2020 election result. Biden won the certified Electoral College vote, 306–232.\n- **Source links:** [Sky News — archive of Trump posts](https://news.sky.com/story/trumps-tweets-infamous-offensive-and-bizarre-posts-by-atrealdonaldtrump-12182992) · [US National Archives — 2020 Electoral College results](https://www.archives.gov/electoral-college/2020).\n- **Evidence type:** Media reproduction of the post and official election results.\n- **Verification / wording notes:** Sky News reproduces the wording and gives the month. The precise day of the quoted post has not been established from this source.\n- **Release status:** Playable with the certified result shown on the card.",
       "id": "donald-40",
       "speaker": "Donald Trump",
-      "context": "Trump posted this in December 2020 while disputing the result of the US presidential election. Joe Biden won the certified Electoral College vote, 306 to 232."
+      "context": "Trump disputed the 2020 election result. Biden won the certified Electoral College vote, 306–232.",
+      "contextOnFront": true
     },
     {
       "n": 43,
@@ -1758,7 +1853,7 @@
       "verif": null,
       "release": "Playable as a reported remark, with the dispute shown on the card.",
       "extra": {
-        "Card context": "The Washington Post reported that Trump said this during immigration talks concerning Haiti, El Salvador and African countries, and suggested accepting more immigrants from countries such as Norway. Senator Dick Durbin said Trump repeatedly used the vulgarity. Trump denied using the reported language."
+        "Card context": "Senator Dick Durbin said Trump used this wording during immigration talks. Trump denied using it."
       },
       "scores": {
         "Pride": 30,
@@ -1791,10 +1886,11 @@
           "Source links"
         ]
       ],
-      "md": "### Donald #44\n\n**Draft front text:**\n\n> Why are we having all these people from shithole countries come here?\n\n*Reported remark, wording disputed.*\n\n**Hidden scores:** Pride 30 · Greed 5 · Lust 25 · Envy 5 · Wrath 88 · Stupidity 40\n\n**Reveal overlaps:**\n\n- Wrath: the dominant reading. If the wording is accurate, it expresses open contempt for entire countries and the people from them. No threat or revenge is expressed, so this is strong rather than extreme.\n- Stupidity: weak to moderate. Dismissing many countries and their people with one sweeping label is an overgeneralisation. The score reflects the weakness of the reasoning only, and offensiveness alone does not earn it.\n- Pride: weak. The remark implies the speaker’s preferences about who should be admitted, but not explicit self-praise. The fuller reported account of the remark (which must be checked) may support a stronger or different reading.\n- Lust: weak. Questioning who is allowed to enter is a control framing about admission policy, not a desire for office.\n- Greed and Envy have no meaningful support in the supplied text.\n\n**Source and context record:**\n\n- **Date / original setting:** Bipartisan Oval Office immigration talks, 11 January 2018.\n- **Attribution:** Attributed to Donald Trump in contemporaneous reporting by The Washington Post. Senator Dick Durbin, who attended, publicly confirmed repeated use of the vulgarity. Trump disputed the reported language the next day.\n- **Card context:** The Washington Post reported that Trump said this during immigration talks concerning Haiti, El Salvador and African countries, and suggested accepting more immigrants from countries such as Norway. Senator Dick Durbin said Trump repeatedly used the vulgarity. Trump denied using the reported language.\n- **Source links:** [The Washington Post — initial report](https://www.washingtonpost.com/politics/trump-attacks-protections-for-immigrants-from-shithole-countries-in-oval-office-meeting/2018/01/11/bfc0725c-f711-11e7-91af-31ac729add94_story.html) · [The Washington Post — Durbin’s confirmation and Trump’s response](https://www.washingtonpost.com/graphics/2018/national/amp-stories/durbin-confirms-trump-comments/) · [PBS NewsHour — competing accounts](https://www.pbs.org/newshour/politics/did-trump-say-shole-who-said-what-about-what-trump-said).\n- **Evidence type:** Contemporary reporting and a named attendee’s public account of a closed meeting, with disputed wording.\n- **Release status:** Playable as a reported remark, with the dispute shown on the card.",
+      "md": "### Donald #44\n\n**Draft front text:**\n\n> Why are we having all these people from shithole countries come here?\n\n*Reported remark, wording disputed.*\n\n**Hidden scores:** Pride 30 · Greed 5 · Lust 25 · Envy 5 · Wrath 88 · Stupidity 40\n\n**Reveal overlaps:**\n\n- Wrath: the dominant reading. If the wording is accurate, it expresses open contempt for entire countries and the people from them. No threat or revenge is expressed, so this is strong rather than extreme.\n- Stupidity: weak to moderate. Dismissing many countries and their people with one sweeping label is an overgeneralisation. The score reflects the weakness of the reasoning only, and offensiveness alone does not earn it.\n- Pride: weak. The remark implies the speaker’s preferences about who should be admitted, but not explicit self-praise. The fuller reported account of the remark (which must be checked) may support a stronger or different reading.\n- Lust: weak. Questioning who is allowed to enter is a control framing about admission policy, not a desire for office.\n- Greed and Envy have no meaningful support in the supplied text.\n\n**Source and context record:**\n\n- **Date / original setting:** Bipartisan Oval Office immigration talks, 11 January 2018.\n- **Attribution:** Attributed to Donald Trump in contemporaneous reporting by The Washington Post. Senator Dick Durbin, who attended, publicly confirmed repeated use of the vulgarity. Trump disputed the reported language the next day.\n- **Card context:** Senator Dick Durbin said Trump used this wording during immigration talks. Trump denied using it.\n- **Source links:** [The Washington Post — initial report](https://www.washingtonpost.com/politics/trump-attacks-protections-for-immigrants-from-shithole-countries-in-oval-office-meeting/2018/01/11/bfc0725c-f711-11e7-91af-31ac729add94_story.html) · [The Washington Post — Durbin’s confirmation and Trump’s response](https://www.washingtonpost.com/graphics/2018/national/amp-stories/durbin-confirms-trump-comments/) · [PBS NewsHour — competing accounts](https://www.pbs.org/newshour/politics/did-trump-say-shole-who-said-what-about-what-trump-said).\n- **Evidence type:** Contemporary reporting and a named attendee’s public account of a closed meeting, with disputed wording.\n- **Release status:** Playable as a reported remark, with the dispute shown on the card.",
       "id": "donald-44",
       "speaker": "Donald Trump",
-      "context": "The Washington Post reported that Trump said this during immigration talks concerning Haiti, El Salvador and African countries, and suggested accepting more immigrants from countries such as Norway. Senator Dick Durbin said Trump repeatedly used the vulgarity. Trump denied using the reported language."
+      "context": "Senator Dick Durbin said Trump used this wording during immigration talks. Trump denied using it.",
+      "contextOnFront": true
     },
     {
       "n": 45,
@@ -1808,7 +1904,10 @@
       "evidence": "User-supplied wording only.",
       "verif": "The post continued past the ellipsis, and the continuation changes how the whole post reads, so the full text must be obtained and either included or clearly marked as an excerpt with the rest accessible. Confirm the wording and date against the original or an archive capture. Present the nickname as a quotation, not as the game’s own naming. The post references a diplomatic effort that must be described neutrally on the reveal screen.",
       "release": "Editorial candidate, source verification pending. Scores are provisional.",
-      "extra": {},
+      "extra": {
+        "Card context": "“Little Rocket Man” is Kim Jong Un. Trump dismissed Secretary of State Rex Tillerson’s efforts to open talks.",
+        "Context source": "[Reporting or transcript](https://www.washingtonpost.com/news/post-politics/wp/2017/10/01/trump-says-tillerson-is-wasting-his-time-trying-to-pursue-negotiations-with-north-korea/)"
+      },
       "scores": {
         "Pride": 76,
         "Greed": 5,
@@ -1823,10 +1922,18 @@
         "Lust": "moderate. Overriding a subordinate’s diplomacy is a control and authority framing. It is not a desire for office in itself.",
         "Stupidity": "weak. Declaring diplomacy futile is a contestable judgment, but no factual error or faulty reasoning is established in the supplied portion."
       },
-      "links": [],
-      "md": "### Donald #45\n\n**Draft front text:**\n\n> I told Rex Tillerson, our wonderful Secretary of State, that he is wasting his time trying to negotiate with Little Rocket Man...\n\n*Donald Trump, post on Twitter/X (user-supplied attribution). The supplied text ended with the note “regarding NK Leader”; that is treated as the submitter’s context note identifying the nickname’s target, not as part of the quotation. The ellipsis indicates the post continues.*\n\n**Hidden scores:** Pride 76 · Greed 5 · Lust 55 · Envy 10 · Wrath 68 · Stupidity 35\n\n**Reveal overlaps:**\n\n- Pride: strong. The speaker announces that he has overruled his own Secretary of State on a diplomatic effort, which presents his judgment as the deciding one.\n- Wrath: strong. “Little Rocket Man” is a mocking nickname for a foreign leader, and “wasting his time” dismisses negotiation in favour of confrontation. No threat is stated in the supplied portion.\n- Lust: moderate. Overriding a subordinate’s diplomacy is a control and authority framing. It is not a desire for office in itself.\n- Stupidity: weak. Declaring diplomacy futile is a contestable judgment, but no factual error or faulty reasoning is established in the supplied portion.\n- Envy has little support; the text expresses no resentment of another’s advantage. Greed has no support.\n\n**Source and context record:**\n\n- **Date / original setting:** Twitter/X post. Reported from memory as 1 October 2017, concerning Kim Jong-un. Not confirmed against a live source in this session.\n- **Attribution:** Donald Trump. Attribution supplied by the user; the target is identified from the submitter’s note and from memory.\n- **Source links:** None inspected. Search and fetch tools failed in this session.\n- **Evidence type:** User-supplied wording only.\n- **Verification / wording notes:** The post continued past the ellipsis, and the continuation changes how the whole post reads, so the full text must be obtained and either included or clearly marked as an excerpt with the rest accessible. Confirm the wording and date against the original or an archive capture. Present the nickname as a quotation, not as the game’s own naming. The post references a diplomatic effort that must be described neutrally on the reveal screen.\n- **Release status:** Editorial candidate, source verification pending. Scores are provisional.",
+      "links": [
+        [
+          "Reporting or transcript",
+          "https://www.washingtonpost.com/news/post-politics/wp/2017/10/01/trump-says-tillerson-is-wasting-his-time-trying-to-pursue-negotiations-with-north-korea/",
+          "Context source"
+        ]
+      ],
+      "md": "### Donald #45\n\n**Draft front text:**\n\n> I told Rex Tillerson, our wonderful Secretary of State, that he is wasting his time trying to negotiate with Little Rocket Man...\n\n*Donald Trump, post on Twitter/X (user-supplied attribution). The supplied text ended with the note “regarding NK Leader”; that is treated as the submitter’s context note identifying the nickname’s target, not as part of the quotation. The ellipsis indicates the post continues.*\n\n**Hidden scores:** Pride 76 · Greed 5 · Lust 55 · Envy 10 · Wrath 68 · Stupidity 35\n\n**Reveal overlaps:**\n\n- Pride: strong. The speaker announces that he has overruled his own Secretary of State on a diplomatic effort, which presents his judgment as the deciding one.\n- Wrath: strong. “Little Rocket Man” is a mocking nickname for a foreign leader, and “wasting his time” dismisses negotiation in favour of confrontation. No threat is stated in the supplied portion.\n- Lust: moderate. Overriding a subordinate’s diplomacy is a control and authority framing. It is not a desire for office in itself.\n- Stupidity: weak. Declaring diplomacy futile is a contestable judgment, but no factual error or faulty reasoning is established in the supplied portion.\n- Envy has little support; the text expresses no resentment of another’s advantage. Greed has no support.\n\n**Source and context record:**\n\n- **Card context:** “Little Rocket Man” is Kim Jong Un. Trump dismissed Secretary of State Rex Tillerson’s efforts to open talks.\n- **Context source:** [Reporting or transcript](https://www.washingtonpost.com/news/post-politics/wp/2017/10/01/trump-says-tillerson-is-wasting-his-time-trying-to-pursue-negotiations-with-north-korea/)\n- **Date / original setting:** Twitter/X post. Reported from memory as 1 October 2017, concerning Kim Jong-un. Not confirmed against a live source in this session.\n- **Attribution:** Donald Trump. Attribution supplied by the user; the target is identified from the submitter’s note and from memory.\n- **Source links:** None inspected. Search and fetch tools failed in this session.\n- **Evidence type:** User-supplied wording only.\n- **Verification / wording notes:** The post continued past the ellipsis, and the continuation changes how the whole post reads, so the full text must be obtained and either included or clearly marked as an excerpt with the rest accessible. Confirm the wording and date against the original or an archive capture. Present the nickname as a quotation, not as the game’s own naming. The post references a diplomatic effort that must be described neutrally on the reveal screen.\n- **Release status:** Editorial candidate, source verification pending. Scores are provisional.",
       "id": "donald-45",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "“Little Rocket Man” is Kim Jong Un. Trump dismissed Secretary of State Rex Tillerson’s efforts to open talks.",
+      "contextOnFront": true
     },
     {
       "n": 46,
@@ -1840,7 +1947,10 @@
       "evidence": "User-supplied wording only.",
       "verif": "Confirm the exact text, including the first word, and the date, against the original post or an archive capture. Identify which polls prompted it. The reveal screen should not state whether any named poll was right or wrong without a checked source, and should distinguish the post’s claim from polling data.",
       "release": "Editorial candidate, source verification pending. Scores are provisional.",
-      "extra": {},
+      "extra": {
+        "Card context": "In February 2017, Trump posted this as polls showed opposition to his administration’s travel ban.",
+        "Context source": "[Reporting or transcript](https://www.cbsnews.com/news/trump-claims-that-any-negative-polls-are-fake-news/)"
+      },
       "scores": {
         "Pride": 60,
         "Greed": 5,
@@ -1855,10 +1965,18 @@
         "Wrath": "moderate. Naming three news organisations as sources of false polls is hostile and dismissive of the press, with no threat, insult to a person or call for revenge.",
         "Lust": "weak to moderate. Rejecting outside measures of public opinion in favour of his own account is an authority framing, not a desire for office in itself."
       },
-      "links": [],
-      "md": "### Donald #46\n\n**Draft front text:**\n\n> Any negative polls are fake news, just like the CNN, ABC, NBC polls in the election. Sorry, people want border security and extreme vetting.\n\n*Donald Trump, post on Twitter/X (user-supplied attribution). The supplied text began “ny negative polls”; this is treated as a typo for “Any” and corrected on the card. Confirm against the original.*\n\n**Hidden scores:** Pride 60 · Greed 5 · Lust 35 · Envy 5 · Wrath 45 · Stupidity 72\n\n**Reveal overlaps:**\n\n- Stupidity: the strongest reading. The post declares any unfavourable poll “fake news” in advance, which makes the claim impossible to test, and it cites polls from the election as evidence of bias without showing they were wrong. The score reflects the weakness of that reasoning only; it is not a finding on whether any poll was accurate.\n- Pride: moderate to strong. “People want border security and extreme vetting” asserts that the speaker knows what the public wants, regardless of what measured opinion says.\n- Wrath: moderate. Naming three news organisations as sources of false polls is hostile and dismissive of the press, with no threat, insult to a person or call for revenge.\n- Lust: weak to moderate. Rejecting outside measures of public opinion in favour of his own account is an authority framing, not a desire for office in itself.\n- Envy and Greed have no meaningful support in the text.\n\n**Source and context record:**\n\n- **Date / original setting:** Twitter/X post. Reported from memory as early February 2017, around the first weeks of the administration. Not confirmed against a live source in this session.\n- **Attribution:** Donald Trump. Attribution supplied by the user (“attribute X”), read as meaning a post on X.\n- **Source links:** None inspected. Search and fetch tools failed in this session.\n- **Evidence type:** User-supplied wording only.\n- **Verification / wording notes:** Confirm the exact text, including the first word, and the date, against the original post or an archive capture. Identify which polls prompted it. The reveal screen should not state whether any named poll was right or wrong without a checked source, and should distinguish the post’s claim from polling data.\n- **Release status:** Editorial candidate, source verification pending. Scores are provisional.",
+      "links": [
+        [
+          "Reporting or transcript",
+          "https://www.cbsnews.com/news/trump-claims-that-any-negative-polls-are-fake-news/",
+          "Context source"
+        ]
+      ],
+      "md": "### Donald #46\n\n**Draft front text:**\n\n> Any negative polls are fake news, just like the CNN, ABC, NBC polls in the election. Sorry, people want border security and extreme vetting.\n\n*Donald Trump, post on Twitter/X (user-supplied attribution). The supplied text began “ny negative polls”; this is treated as a typo for “Any” and corrected on the card. Confirm against the original.*\n\n**Hidden scores:** Pride 60 · Greed 5 · Lust 35 · Envy 5 · Wrath 45 · Stupidity 72\n\n**Reveal overlaps:**\n\n- Stupidity: the strongest reading. The post declares any unfavourable poll “fake news” in advance, which makes the claim impossible to test, and it cites polls from the election as evidence of bias without showing they were wrong. The score reflects the weakness of that reasoning only; it is not a finding on whether any poll was accurate.\n- Pride: moderate to strong. “People want border security and extreme vetting” asserts that the speaker knows what the public wants, regardless of what measured opinion says.\n- Wrath: moderate. Naming three news organisations as sources of false polls is hostile and dismissive of the press, with no threat, insult to a person or call for revenge.\n- Lust: weak to moderate. Rejecting outside measures of public opinion in favour of his own account is an authority framing, not a desire for office in itself.\n- Envy and Greed have no meaningful support in the text.\n\n**Source and context record:**\n\n- **Card context:** In February 2017, Trump posted this as polls showed opposition to his administration’s travel ban.\n- **Context source:** [Reporting or transcript](https://www.cbsnews.com/news/trump-claims-that-any-negative-polls-are-fake-news/)\n- **Date / original setting:** Twitter/X post. Reported from memory as early February 2017, around the first weeks of the administration. Not confirmed against a live source in this session.\n- **Attribution:** Donald Trump. Attribution supplied by the user (“attribute X”), read as meaning a post on X.\n- **Source links:** None inspected. Search and fetch tools failed in this session.\n- **Evidence type:** User-supplied wording only.\n- **Verification / wording notes:** Confirm the exact text, including the first word, and the date, against the original post or an archive capture. Identify which polls prompted it. The reveal screen should not state whether any named poll was right or wrong without a checked source, and should distinguish the post’s claim from polling data.\n- **Release status:** Editorial candidate, source verification pending. Scores are provisional.",
       "id": "donald-46",
-      "speaker": "Donald Trump"
+      "speaker": "Donald Trump",
+      "context": "In February 2017, Trump posted this as polls showed opposition to his administration’s travel ban.",
+      "contextOnFront": true
     },
     {
       "n": 47,
@@ -1873,7 +1991,7 @@
       "verif": null,
       "release": "Playable as a short excerpt with the preceding context supplied on the card.",
       "extra": {
-        "Card context": "“She” refers to Mika Brzezinski, who co-hosted MSNBC’s Morning Joe with Joe Scarborough. Trump attacked both hosts and claimed that they tried to join him at Mar-a-Lago around New Year’s Eve and he turned them down. The facelift remark is Trump’s allegation about Brzezinski."
+        "Card context": "“She” is Morning Joe co-host Mika Brzezinski. Trump claimed he turned her and Joe Scarborough away at Mar-a-Lago."
       },
       "scores": {
         "Pride": 62,
@@ -1897,10 +2015,11 @@
           "Source links"
         ]
       ],
-      "md": "### Donald #47\n\n**Draft front text:**\n\n> She was bleeding badly from a face-lift. I said no!\n\n**Hidden scores:** Pride 62 · Greed 5 · Lust 38 · Envy 8 · Wrath 90 · Stupidity 30\n\n**Reveal overlaps:**\n\n- Wrath: the dominant reading. The post publicly demeans a named woman’s body and appearance, and mocks her with a claim about cosmetic surgery. It is contemptuous and humiliating, though it contains no threat or revenge.\n- Pride: moderate to strong. “Insisted on joining me … I said no!” casts the speaker as the one in demand, who graciously refuses and holds the power to admit or exclude.\n- Lust: moderate. The gatekeeping (“I said no!”) is an authority and control framing. It is not a desire for office, and it is not a statement of sexual interest; the surgery reference is an insult and not an expression of desire.\n- Stupidity: weak. The anecdote is offered to rebut criticism, and recounting a private visit as a retort is a poor line of argument. Offensiveness alone does not earn this category, and the score is kept low for that reason.\n- Envy: weak only. Nothing in the supplied text shows resentment of her success or status. Greed has no meaningful support.\n\n**Source and context record:**\n\n- **Date / original setting:** Twitter, 29 June 2017.\n- **Attribution:** Donald Trump, in the second of two tweets about MSNBC’s Morning Joe co-hosts.\n- **Card context:** “She” refers to Mika Brzezinski, who co-hosted MSNBC’s Morning Joe with Joe Scarborough. Trump attacked both hosts and claimed that they tried to join him at Mar-a-Lago around New Year’s Eve and he turned them down. The facelift remark is Trump’s allegation about Brzezinski.\n- **Source links:** [ABC News — the tweets and the hosts’ response](https://www.abc.net.au/news/2017-07-01/donald-trump-mika-brzezinski-joe-scarborough-respond-to-tweets/8669328).\n- **Evidence type:** Contemporaneous coverage reproducing the two tweets.\n- **Release status:** Playable as a short excerpt with the preceding context supplied on the card.",
+      "md": "### Donald #47\n\n**Draft front text:**\n\n> She was bleeding badly from a face-lift. I said no!\n\n**Hidden scores:** Pride 62 · Greed 5 · Lust 38 · Envy 8 · Wrath 90 · Stupidity 30\n\n**Reveal overlaps:**\n\n- Wrath: the dominant reading. The post publicly demeans a named woman’s body and appearance, and mocks her with a claim about cosmetic surgery. It is contemptuous and humiliating, though it contains no threat or revenge.\n- Pride: moderate to strong. “Insisted on joining me … I said no!” casts the speaker as the one in demand, who graciously refuses and holds the power to admit or exclude.\n- Lust: moderate. The gatekeeping (“I said no!”) is an authority and control framing. It is not a desire for office, and it is not a statement of sexual interest; the surgery reference is an insult and not an expression of desire.\n- Stupidity: weak. The anecdote is offered to rebut criticism, and recounting a private visit as a retort is a poor line of argument. Offensiveness alone does not earn this category, and the score is kept low for that reason.\n- Envy: weak only. Nothing in the supplied text shows resentment of her success or status. Greed has no meaningful support.\n\n**Source and context record:**\n\n- **Date / original setting:** Twitter, 29 June 2017.\n- **Attribution:** Donald Trump, in the second of two tweets about MSNBC’s Morning Joe co-hosts.\n- **Card context:** “She” is Morning Joe co-host Mika Brzezinski. Trump claimed he turned her and Joe Scarborough away at Mar-a-Lago.\n- **Source links:** [ABC News — the tweets and the hosts’ response](https://www.abc.net.au/news/2017-07-01/donald-trump-mika-brzezinski-joe-scarborough-respond-to-tweets/8669328).\n- **Evidence type:** Contemporaneous coverage reproducing the two tweets.\n- **Release status:** Playable as a short excerpt with the preceding context supplied on the card.",
       "id": "donald-47",
       "speaker": "Donald Trump",
-      "context": "“She” refers to Mika Brzezinski, who co-hosted MSNBC’s Morning Joe with Joe Scarborough. Trump attacked both hosts and claimed that they tried to join him at Mar-a-Lago around New Year’s Eve and he turned them down. The facelift remark is Trump’s allegation about Brzezinski."
+      "context": "“She” is Morning Joe co-host Mika Brzezinski. Trump claimed he turned her and Joe Scarborough away at Mar-a-Lago.",
+      "contextOnFront": true
     }
   ]
 }
