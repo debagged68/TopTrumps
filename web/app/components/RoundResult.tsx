@@ -76,7 +76,17 @@ export default function RoundResult({
           >
             {winner && (
               <div className="winning-sin-overlay" aria-hidden="true">
-                <SinBadge name={result.category} />
+                <div className="winning-sin-reaction">
+                  {result.category === "Stupidity" && (
+                    <img
+                      src="https://media0.giphy.com/media/l2Je66bykb2gkboQw/200w.gif"
+                      alt=""
+                      width={200}
+                      height={150}
+                    />
+                  )}
+                  <SinBadge name={result.category} />
+                </div>
               </div>
             )}
             <div className="result-quote-label">
