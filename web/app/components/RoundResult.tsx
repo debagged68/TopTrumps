@@ -17,6 +17,7 @@ type Props = {
 };
 
 const WINNING_REACTIONS: Record<string, { src: string; width: number; height: number }> = {
+  Pride: { src: "https://www.reactiongifs.com/r/exc.gif", width: 496, height: 360 },
   Lust: { src: "https://memes.memedrop.io/production/Zw05oy9m8XR2/source.gif", width: 350, height: 241 },
   Stupidity: { src: "https://media0.giphy.com/media/l2Je66bykb2gkboQw/200w.gif", width: 200, height: 150 },
 };
