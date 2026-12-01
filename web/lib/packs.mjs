@@ -57,6 +57,18 @@ export function cardPersonName(card) {
 // Older saved rounds stored the card ID but omitted the pack.
 const legacyPresidentCards = new Set(["donald-41", "donald-42", "donald-48", "donald-49", "donald-50", "donald-51"]);
 
+export function isPresidentCard(card) {
+  return card?.packId === "donald-extended" || (!card?.packId && legacyPresidentCards.has(card?.id));
+}
+
+// The Donald Deck is the strongest, so the dealer gets a head start against it: a player's card
+// from that deck loses DEALER_ADVANTAGE points on the sin it plays. President Donald cards and
+// every other deck are unaffected.
+export const DEALER_ADVANTAGE = 5;
+export function hasDealerAdvantage(card) {
+  return /^donald-\d+$/.test(card?.id ?? "") && !isPresidentCard(card);
+}
+
 export function cardArtwork(id, speaker, packId) {
   if (cardPersonName({ speaker, packId }) === "President Donald" ||
       (!packId && legacyPresidentCards.has(id)))

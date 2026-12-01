@@ -154,6 +154,17 @@ export default function HomeGame({
             <h1 className="sr-only">Trump that Quote</h1>
             <p>Draw 2 cards. Commit your worst sin to win.</p>
           </div>
+          <div className="opponent-options" aria-label="Choose opponent">
+            <button type="button" disabled={busy || !ready} onClick={choosePacks}>
+              Challenge The Donald
+            </button>
+            {challenges && (
+              <Link className="button-link secondary" href="/challenges/new">
+                <Send size={18} />
+                Challenge a friend
+              </Link>
+            )}
+          </div>
           <ul className="home-sin-reactions" aria-label="The six sins">
             {Object.entries(SIN_REACTIONS).map(([name, reaction]) => (
               <li key={name}>
@@ -171,17 +182,7 @@ export default function HomeGame({
               </li>
             ))}
           </ul>
-          <div className="opponent-options" aria-label="Choose opponent">
-            <button type="button" disabled={busy || !ready} onClick={choosePacks}>
-              Challenge The Donald
-            </button>
-            {challenges && (
-              <Link className="button-link secondary" href="/challenges/new">
-                <Send size={18} />
-                Challenge a friend
-              </Link>
-            )}
-          </div>
+
           <section className="home-deal home-account-links">
             {challenges && (
               <Link className="text-link" href="/challenges">
@@ -326,7 +327,7 @@ export default function HomeGame({
           onClose={closePackPicker}
         >
           <p>Pick two decks to draw one card from each. The Winner is the one with the most Sinful Quote.</p>
-          <PackPicker value={packs} onChange={setPacks} disabled={busy} />
+          <PackPicker value={packs} onChange={setPacks} disabled={busy} dealerAdvantage />
           <div className="home-deal">
             <button
               className="deal-hand"
@@ -363,6 +364,11 @@ export default function HomeGame({
             The Donald plays one card and chooses a hidden sin. Read his quote
             and choose one of your two cards. The higher score on his chosen sin
             wins. Equal scores draw.
+          </p>
+          <p>
+            The Donald Deck is the strongest, so the dealer gets a 5 point
+            advantage: a card from that deck loses 5 points on the sin it plays.
+            President Trump and the other decks are not affected.
           </p>
           <p>
             Against friends, the first player to take the next deal chooses the

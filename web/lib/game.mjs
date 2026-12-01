@@ -1,7 +1,7 @@
 import { randomInt, randomUUID } from "node:crypto";
-import { PACKS } from "./packs.mjs";
+import { PACKS, DEALER_ADVANTAGE, hasDealerAdvantage } from "./packs.mjs";
 import { isPersonSlot, personOfSlot, cardPerson } from "./people.mjs";
-export const RULES_VERSION = "3.1";
+export const RULES_VERSION = "3.2"; // 3.2: Donald Deck cards lose 5 points on the sin played
 // Player-facing rule violations. Anything else thrown is treated as a server fault.
 export class GameError extends Error {
   constructor(message, status = 400, code = "invalid") {
@@ -194,8 +194,10 @@ export function commit(round, cardId, category) {
   const sin = round.mode === "first" ? category : round.lockedCategory;
   if (!round.categories.includes(sin))
     throw new GameError("Choose a valid sin.");
-  const yours = card.scores[sin],
+  const rawYours = card.scores[sin],
     theirs = round.opponent.scores[sin];
+  const penalty = hasDealerAdvantage(card) ? DEALER_ADVANTAGE : 0;
+  const yours = Math.max(0, rawYours - penalty);
   return {
     ...round,
     stage: round.mode === "donald" ? "revealed" : "committed",
@@ -204,6 +206,7 @@ export function commit(round, cardId, category) {
       category: sin,
       yours,
       theirs,
+      ...(penalty ? { rawYours, penalty } : {}),
       outcome: COMPUTER_OUTCOME[compareScores(yours, theirs)],
     },
   };

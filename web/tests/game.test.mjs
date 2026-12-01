@@ -15,8 +15,8 @@ for(const mode of ['first','second'])for(let i=0;i<100;i++){
  assert.deepEqual(commit(committed,r.cards[0].id,'Wrath'),committed);
 }});
 test('invalid choices and early reveal are rejected',()=>{const r=deal(dataset,'first');assert.throws(()=>commit(r,r.opponent.id,'Pride'));assert.throws(()=>commit(r,r.cards[0].id,'Unknown'));assert.throws(()=>reveal(r));assert.throws(()=>deal(dataset,'bad'));});
-test('equal scores draw, computer chooses canonical first sin on a tie',()=>{const d=structuredClone(dataset);d.cards=d.cards.slice(0,4).map(c=>({...c,status:'candidate',scores:Object.fromEntries(d.categories.map(x=>[x.name,50]))}));const r=deal(d,'second',()=>0);assert.equal(r.lockedCategory,'Pride');assert.equal(commit(r,r.cards[0].id,'Wrath').result.outcome,'Draw');});
-test('snapshot scores survive later editorial mutations',()=>{const d=structuredClone(dataset),r=deal(d,'first',()=>0),score=r.cards[0].scores.Pride;d.cards.forEach(c=>c.scores.Pride=1);assert.equal(commit(r,r.cards[0].id,'Pride').result.yours,score);});
+test('equal scores draw, computer chooses canonical first sin on a tie',()=>{const d=structuredClone(dataset);d.cards=d.cards.slice(0,4).map((c,i)=>({...c,id:'westminster-t'+i,packId:'westminster',status:'candidate',scores:Object.fromEntries(d.categories.map(x=>[x.name,50]))}));const r=deal(d,'second',()=>0,['westminster','westminster']);assert.equal(r.lockedCategory,'Pride');assert.equal(commit(r,r.cards[0].id,'Wrath').result.outcome,'Draw');});
+test('snapshot scores survive later editorial mutations',()=>{const d=structuredClone(dataset),r=deal(d,'first',()=>0),score=r.cards[0].scores.Pride;d.cards.forEach(c=>c.scores.Pride=1);assert.equal(commit(r,r.cards[0].id,'Pride').result.yours,Math.max(0,score-5));});
 test('concurrent initial deals, plays and reveal are idempotent',async()=>{const store=memory(),id='session',now=1000;const deals=await Promise.all(Array.from({length:10},()=>transact(store,dataset,id,{action:'deal',mode:'first'},now)));for(const d of deals)assert.deepEqual(d,deals[0]);const plays=await Promise.all([transact(store,dataset,id,{action:'play',card:deals[0].cards[0].id,category:'Pride'},now),transact(store,dataset,id,{action:'play',card:deals[0].cards[0].id,category:'Wrath'},now)]);assert.deepEqual(plays[0],plays[1]);const revealed=await Promise.all([transact(store,dataset,id,{action:'reveal'},now),transact(store,dataset,id,{action:'reveal'},now)]);assert.deepEqual(revealed[0],revealed[1]);});
 test('expired rounds cannot be committed; new deal replaces expired record',async()=>{const store=memory();const d=await transact(store,dataset,'expiry',{action:'deal',mode:'first'},1000);await assert.rejects(transact(store,dataset,'expiry',{action:'play',card:d.cards[0].id,category:'Pride'},1000+86401),/expired/);const next=await transact(store,dataset,'expiry',{action:'deal',mode:'second'},1000+86401);assert.equal(next.mode,'second');});
 test('unknown actions do not resolve a round',async()=>{await assert.rejects(transact(memory(),dataset,'id',{action:'oops'}),/Unknown/);});
@@ -193,4 +193,67 @@ test('only editorially approved front context is shown before reveal', () => {
       assert(after.cards.every(c => 'context' in c), 'your own cards keep their context');
     }
   }
+});
+
+// ---- Dealer advantage: Donald Deck cards lose 5 points on the sin played ----
+import { DEALER_ADVANTAGE, hasDealerAdvantage, isPresidentCard } from '../lib/packs.mjs';
+const full = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
+
+test('hasDealerAdvantage covers Donald Deck cards only, never President Donald or other decks', () => {
+  assert.equal(DEALER_ADVANTAGE, 5);
+  const playable = full.cards.filter(c => c.status === 'candidate');
+  const donald = playable.filter(c => !c.packId);
+  const president = playable.filter(c => c.packId === 'donald-extended');
+  assert(donald.length > 20 && president.length >= 6);
+  assert(donald.every(c => hasDealerAdvantage(c)), 'every Donald Deck card is handicapped');
+  assert(president.every(c => !hasDealerAdvantage(c) && isPresidentCard(c)), 'President Donald is not');
+  assert(playable.filter(c => c.packId && c.packId !== 'donald-extended').every(c => !hasDealerAdvantage(c)), 'other decks are not');
+  assert(['donald-41', 'donald-42', 'donald-48'].every(id => !hasDealerAdvantage({ id })), 'legacy President ids without a pack are not');
+});
+
+test('a Donald Deck card loses 5 points on the sin played, which can flip the result', () => {
+  const donaldCard = full.cards.find(c => c.status === 'candidate' && !c.packId);
+  const sin = full.categories[0].name;
+  const base = deal(full, 'donald', () => 0, ['donald', 'donald']);
+  const mine = { ...donaldCard, scores: { ...donaldCard.scores, [sin]: 60 } };
+  const round = { ...base, mode: 'second', lockedCategory: sin, cards: [mine, base.cards[1]], opponent: { ...base.opponent, scores: { ...base.opponent.scores, [sin]: 58 } } };
+  const played = commit(round, mine.id);
+  assert.equal(played.result.rawYours, 60);
+  assert.equal(played.result.penalty, 5);
+  assert.equal(played.result.yours, 55);
+  assert.equal(played.result.theirs, 58);
+  assert.equal(played.result.outcome, 'Computer wins', '60 would have beaten 58, but 55 does not');
+});
+
+test('President Donald and other decks keep their full score', () => {
+  const sin = full.categories[0].name;
+  for (const pick of [full.cards.find(c => c.status === 'candidate' && c.packId === 'donald-extended'), full.cards.find(c => c.status === 'candidate' && c.packId === 'westminster')]) {
+    const round = deal(full, 'donald', () => 0, ['donald', pick.packId]);
+    const card = round.cards.find(c => c.packId === pick.packId) ?? round.cards[1];
+    const out = commit({ ...round, mode: 'second', lockedCategory: sin }, card.id);
+    assert(!('penalty' in out.result), `${card.id} has no penalty`);
+    assert.equal(out.result.yours, card.scores[sin]);
+  }
+});
+
+test('the penalty never takes a score below zero and a tie after it is a draw', () => {
+  const donaldCard = full.cards.find(c => c.status === 'candidate' && !c.packId);
+  const sin = full.categories[0].name;
+  const low = { ...deal(full, 'donald', () => 0, ['donald', 'donald']), mode: 'second', lockedCategory: sin };
+  const lowCard = { ...donaldCard, scores: { ...donaldCard.scores, [sin]: 3 } };
+  const r1 = commit({ ...low, cards: [lowCard, low.cards[1]], opponent: { ...low.opponent, scores: { ...low.opponent.scores, [sin]: 0 } } }, lowCard.id);
+  assert.equal(r1.result.yours, 0);
+  const tieCard = { ...donaldCard, scores: { ...donaldCard.scores, [sin]: 55 } };
+  const r2 = commit({ ...low, cards: [tieCard, low.cards[1]], opponent: { ...low.opponent, scores: { ...low.opponent.scores, [sin]: 50 } } }, tieCard.id);
+  assert.equal(r2.result.yours, 50);
+  assert.equal(r2.result.outcome, 'Draw');
+});
+
+test('the handicap shows in the revealed solo result but friend challenges are scored raw', async () => {
+  const { resolve } = await import('../lib/challenge-rules.mjs');
+  const donaldCard = full.cards.find(c => c.status === 'candidate' && !c.packId);
+  const sin = full.categories[0].name;
+  const a = { ...donaldCard, scores: { ...donaldCard.scores, [sin]: 60 } };
+  const b = { ...a, id: 'x', scores: { ...a.scores, [sin]: 58 } };
+  assert.equal(resolve(a, b, sin).senderScore, 60, 'challenges ignore the dealer advantage');
 });

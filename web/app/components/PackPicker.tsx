@@ -44,14 +44,20 @@ const PACK_GROUPS: ChoiceGroup[] = [{ choices: PACK_CHOICES }];
 
 // Two slots, one card from each. A slot is a pack, or (with Person access) a person.
 // Picking the same source twice needs at least four cards, matching the server rule.
+// The Donald Deck (not President Trump) gives the dealer a head start in solo play.
+const DEALER_ADVANTAGE_PACK = "donald";
+
 export default function PackPicker({
   value,
   onChange,
   disabled = false,
+  dealerAdvantage = false,
 }: {
   value: string[];
   onChange: (packs: string[]) => void;
   disabled?: boolean;
+  /** Show the dealer's 5-point advantage note on Donald Deck picks (solo play only). */
+  dealerAdvantage?: boolean;
 }) {
   const access = usePersonAccess();
   const [tab, setTab] = useState<"packs" | "people">("packs");
@@ -81,9 +87,14 @@ export default function PackPicker({
       {value.length > 0 && (
         <ul className="picker-chosen" aria-label="Your choices">
           {value.map((id, index) => (
-            <li key={index}>
-              {[...PACK_CHOICES, ...PEOPLE_CHOICES].find((choice) => choice.id === id)?.name ?? id}
-              <button type="button" aria-label="Remove" disabled={disabled} onClick={() => onChange(value.filter((_, i) => i !== index))}>×</button>
+            <li key={index} className={dealerAdvantage && id === DEALER_ADVANTAGE_PACK ? "has-advantage" : undefined}>
+              <span className="picker-chip">
+                {[...PACK_CHOICES, ...PEOPLE_CHOICES].find((choice) => choice.id === id)?.name ?? id}
+                <button type="button" aria-label="Remove" disabled={disabled} onClick={() => onChange(value.filter((_, i) => i !== index))}>×</button>
+              </span>
+              {dealerAdvantage && id === DEALER_ADVANTAGE_PACK && (
+                <span className="dealer-advantage">Dealer gets 5 points advantage</span>
+              )}
             </li>
           ))}
         </ul>

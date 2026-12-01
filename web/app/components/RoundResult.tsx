@@ -14,6 +14,9 @@ type Props = {
   result: {
     category: string;
     outcome: "win" | "loss" | "draw";
+    /** Score before the Donald Deck handicap, when one applied to your card. */
+    rawYours?: number;
+    penalty?: number;
   };
 };
 
@@ -104,10 +107,24 @@ export default function RoundResult({
                       <SinBadge name={sin} />
                       {sin === result.category && <span className="sr-only"> (deciding sin)</span>}
                     </dt>
-                    <dd>{card.scores?.[sin] ?? "—"}</dd>
+                    <dd>
+                      {owner === "you" && sin === result.category && result.penalty ? (
+                        <>
+                          <s aria-label={`was ${result.rawYours}`}>{result.rawYours}</s>{" "}
+                          {Math.max(0, (result.rawYours ?? 0) - result.penalty)}
+                        </>
+                      ) : (
+                        (card.scores?.[sin] ?? "—")
+                      )}
+                    </dd>
                   </div>
                 ))}
               </dl>
+              {owner === "you" && result.penalty ? (
+                <p className="result-penalty" role="note">
+                  Dealer advantage: −{result.penalty} on {sinLabel(result.category)} for a Donald Deck card
+                </p>
+              ) : null}
               <div className="result-quote-body">
                 <img src={cardArtwork(card.id, card.speaker, card.packId).src} alt="" />
                 <blockquote tabIndex={0} aria-label={`${name}: complete quote`}>
