@@ -138,14 +138,12 @@ export default function HomeGame({
           <span>Trump that Quote</span>
         </Link>
         <div className="header-actions">
-          {game && <AccountMenu />}
-          <button
-            className="help-button"
-            onClick={() => setHelp(true)}
-            aria-label={game ? "How to play the game" : undefined}
-          >
-            {game ? "?" : "How to play the game"}
-          </button>
+          <AccountMenu />
+          {game && (
+            <button type="button" className="help-button" onClick={() => setHelp(true)} aria-label="How to play the game">
+              ?
+            </button>
+          )}
         </div>
       </header>
       {game && !choosingResponse && <CardKey />}
@@ -189,7 +187,9 @@ export default function HomeGame({
                 My challenges
               </Link>
             )}
-            <AccountMenu />
+            <button type="button" className="help-button" onClick={() => setHelp(true)}>
+              How to play the game
+            </button>
           </section>
         </>
       ) : (
