@@ -9,6 +9,7 @@ export type CardData = {
   label: string;
   front: string;
   speaker?: string;
+  packId?: string;
   context?: string;
   scores?: Record<string, number>;
   links?: string[][];
@@ -53,7 +54,7 @@ export default function PlayingCard({
   onActivate,
   owner = "you",
 }: Props) {
-  const artwork = cardArtwork(card.id, card.speaker);
+  const artwork = cardArtwork(card.id, card.speaker, card.packId);
   const hasScores = !!card.scores && !hiddenScores;
   const hasReverse = hasScores || hiddenScores;
   const tappable = hasReverse || !!revealLabel;

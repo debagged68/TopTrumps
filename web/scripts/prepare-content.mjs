@@ -1,5 +1,5 @@
 import { mkdir, copyFile, readFile, readdir, access, writeFile } from "node:fs/promises";
-import { cardArtwork, PACKS, speakerName } from "../lib/packs.mjs";
+import { cardArtwork, cardPersonName, PACKS } from "../lib/packs.mjs";
 const root = new URL("../", import.meta.url);
 await mkdir(new URL("data/", root), { recursive: true });
 await mkdir(new URL("public/", root), { recursive: true });
@@ -80,13 +80,14 @@ await mkdir(new URL("public/portraits/", root), { recursive: true });
 const team = new Map();
 for (const pack of PACKS) {
   for (const card of packContent.get(pack.id).cards) {
-    const name = speakerName(card.speaker);
+    const name = cardPersonName({ ...card, packId: pack.id });
     if (!name) continue;
     if (!team.has(name)) {
-      team.set(name, { name, portrait: cardArtwork(card.id, card.speaker).src, packs: [], quoteCount: 0 });
+      team.set(name, { name, portrait: cardArtwork(card.id, card.speaker, pack.id).src, packs: [], quoteCount: 0, playableCount: 0 });
     }
     const character = team.get(name);
     character.quoteCount += 1;
+    if (card.status === "candidate") character.playableCount += 1;
     if (!character.packs.includes(pack.name)) character.packs.push(pack.name);
   }
 }

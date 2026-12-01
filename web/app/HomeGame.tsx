@@ -136,7 +136,7 @@ export default function HomeGame({
           <span>Trump that Quote</span>
         </Link>
         <div className="header-actions">
-          <AccountMenu />
+          {game && <AccountMenu />}
           <button
             className="help-button"
             onClick={() => setHelp(true)}
@@ -164,12 +164,13 @@ export default function HomeGame({
               </Link>
             )}
           </div>
-          <section className="home-deal">
+          <section className="home-deal home-account-links">
             {challenges && (
               <Link className="text-link" href="/challenges">
                 My challenges
               </Link>
             )}
+            <AccountMenu />
           </section>
         </>
       ) : (

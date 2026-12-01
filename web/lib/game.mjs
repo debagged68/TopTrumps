@@ -17,6 +17,7 @@ export function quoteFront(card) {
     label: card.label,
     front: card.front,
     speaker: card.speaker,
+    ...(card.packId === "donald-extended" ? { packId: card.packId } : {}),
     ...(card.context ? { context: card.context } : {}),
   };
 }
@@ -28,6 +29,7 @@ export function hiddenFront(card) {
     label: card.label,
     front: card.front,
     speaker: card.speaker,
+    ...(card.packId === "donald-extended" ? { packId: card.packId } : {}),
   };
 }
 export function snapshot(card) {

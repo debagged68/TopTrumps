@@ -49,7 +49,19 @@ export function speakerName(speaker) {
   return speaker?.replace(/^Attributed to /i, "").trim();
 }
 
-export function cardArtwork(id, speaker) {
+export function cardPersonName(card) {
+  const name = speakerName(card.speaker);
+  return card.packId === "donald-extended" && name === "Donald Trump" ? "President Donald" : name;
+}
+
+// Older saved rounds stored the card ID but omitted the pack.
+const legacyPresidentCards = new Set(["donald-41", "donald-42", "donald-48", "donald-49", "donald-50", "donald-51"]);
+
+export function cardArtwork(id, speaker, packId) {
+  if (cardPersonName({ speaker, packId }) === "President Donald" ||
+      (!packId && legacyPresidentCards.has(id)))
+    return { src: "/portraits/president-donald.webp", alt: "Caricature of President Donald", type: "image/webp" };
+
   const name = speakerName(speaker);
   const pack = PACKS.find(
     (pack) => pack.id !== "donald" && id?.startsWith(`${pack.id}-`),

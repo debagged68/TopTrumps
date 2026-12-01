@@ -1,6 +1,6 @@
-// A "person" is a speaker across every pack. Their stable key is derived from the display
-// name, so the server and the browser always agree on which cards belong to whom.
-import { speakerName } from "./packs.mjs";
+// Person slots use the same display identity as the picker, including the distinct
+// President Donald entry for the extended deck.
+import { cardPersonName } from "./packs.mjs";
 
 export const PERSON_PREFIX = "person:";
 
@@ -22,4 +22,4 @@ export const isPersonSlot = (value) =>
 
 export const personOfSlot = (slot) => slot.slice(PERSON_PREFIX.length);
 
-export const cardPerson = (card) => personKey(speakerName(card.speaker));
+export const cardPerson = (card) => personKey(cardPersonName(card));

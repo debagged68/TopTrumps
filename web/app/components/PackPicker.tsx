@@ -16,9 +16,9 @@ const PACK_CHOICES: Choice[] = PACKS.filter((pack) => pack.available && pack.own
   art: pack.art,
   size: pack.cards ?? 0,
 }));
-const PEOPLE_CHOICES = [...team]
+const PEOPLE_CHOICES = team.filter((person) => person.playableCount > 0)
   .sort((a, b) => b.quoteCount - a.quoteCount || a.name.localeCompare(b.name))
-  .map((person) => ({ id: personSlot(person.name), name: person.name, art: person.portrait, size: person.quoteCount, packs: person.packs }));
+  .map((person) => ({ id: personSlot(person.name), name: person.name, art: person.portrait, size: person.playableCount, packs: person.packs }));
 const PEOPLE_GROUPS: ChoiceGroup[] = PACKS.map((pack) => ({
   name: pack.name,
   choices: PEOPLE_CHOICES.filter((person) => person.packs.includes(pack.name)),
