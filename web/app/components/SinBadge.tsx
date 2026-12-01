@@ -18,10 +18,15 @@ export function sinLabel(name: string) {
 
 export default function SinBadge({name, hiddenScore = false}:{name:string; hiddenScore?:boolean}){
   const {title,Icon,ink,fill}=SINS[name]||{title:name,Icon:HelpCircle,ink:'#344851',fill:'#dae2e5'};
-  const icon = name === 'Stupidity' ? (
+  const image = name === 'Lust'
+    ? '/reactions/ewww.webp'
+    : name === 'Stupidity'
+      ? 'https://media0.giphy.com/media/l2Je66bykb2gkboQw/200w_s.gif'
+      : undefined;
+  const icon = image ? (
     <img
       className="sin-icon"
-      src="https://media0.giphy.com/media/l2Je66bykb2gkboQw/200w_s.gif"
+      src={image}
       alt=""
       aria-hidden="true"
       referrerPolicy="no-referrer"

@@ -16,6 +16,11 @@ type Props = {
   };
 };
 
+const WINNING_REACTIONS: Record<string, { src: string; width: number; height: number }> = {
+  Lust: { src: "https://memes.memedrop.io/production/Zw05oy9m8XR2/source.gif", width: 350, height: 241 },
+  Stupidity: { src: "https://media0.giphy.com/media/l2Je66bykb2gkboQw/200w.gif", width: 200, height: 150 },
+};
+
 // Both play modes use this single, viewer-relative result. Never recalculate the winner here.
 export default function RoundResult({
   yours,
@@ -25,6 +30,7 @@ export default function RoundResult({
   categories,
   result,
 }: Props) {
+  const reaction = WINNING_REACTIONS[result.category];
   const Icon =
     result.outcome === "win"
       ? Crown
@@ -77,14 +83,7 @@ export default function RoundResult({
             {winner && (
               <div className="winning-sin-overlay" aria-hidden="true">
                 <div className="winning-sin-reaction">
-                  {result.category === "Stupidity" && (
-                    <img
-                      src="https://media0.giphy.com/media/l2Je66bykb2gkboQw/200w.gif"
-                      alt=""
-                      width={200}
-                      height={150}
-                    />
-                  )}
+                  {reaction && <img {...reaction} alt="" referrerPolicy="no-referrer" />}
                   <SinBadge name={result.category} />
                 </div>
               </div>
