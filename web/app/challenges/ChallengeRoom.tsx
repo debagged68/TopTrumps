@@ -22,7 +22,6 @@ import { api, daysLeft, STATUS_TEXT } from "../../lib/challenge-client";
 import {
   inviteText,
   nudgeText,
-  shareText,
   shareCard,
   prepareCardImage,
   copyText,
@@ -43,7 +42,6 @@ export default function ChallengeRoom({ id }: { id: string }) {
     ),
     [shareUrl, setShareUrl] = useState(""),
     [shareFile, setShareFile] = useState<File | null>(null),
-    [imageFailed, setImageFailed] = useState(false),
     [rematch, setRematch] = useState<any>(null);
   useEffect(() => setSoundState(soundOn()), []);
   const pending = useRef(false),
@@ -109,7 +107,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
         const file = await prepareCardImage(view.card);
         if (alive) setShareFile(file);
       } catch {
-        if (alive) setImageFailed(true);
+        // The invitation still has a card preview when file sharing is unavailable.
       }
     });
     return () => {
@@ -162,18 +160,14 @@ export default function ChallengeRoom({ id }: { id: string }) {
   function inviteMessage() {
     return inviteText(shareUrl);
   }
-  async function share(withCard: boolean) {
-    const outcome = withCard
-      ? await shareCard(inviteMessage(), shareFile)
-      : await shareText(inviteMessage());
+  async function share() {
+    const outcome = await shareCard(inviteMessage(), shareFile);
     setNotice(
-      outcome === "copied"
-        ? "Challenge link copied. Paste into your message."
-        : outcome === "failed"
-          ? "Copy the link below."
-          : outcome === "shared"
-            ? "Your challenge is saved. Your friend can respond later."
-            : "",
+      outcome === "shared"
+        ? "Your challenge is saved. Your friend can respond later."
+        : outcome === "whatsapp"
+          ? "Choose a contact in WhatsApp and send your challenge."
+          : "",
     );
   }
   if (!view)
@@ -296,11 +290,11 @@ export default function ChallengeRoom({ id }: { id: string }) {
       {(!showHand || (resultReady && view.role === "recipient")) && <div className="bottom-actions primary-actions">
         {view.status === "awaiting_reply" && (
           <button
-            disabled={busy || !shareUrl || (!shareFile && !imageFailed)}
-            onClick={() => share(!imageFailed)}
+            disabled={busy || !shareUrl}
+            onClick={share}
           >
             <MessageCircle size={18} />
-            {imageFailed ? "Share challenge link" : "Share card"}
+            Share card
           </button>
         )}
         {view.status === "completed" &&

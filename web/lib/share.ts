@@ -1,8 +1,8 @@
-// User-confirmed sharing only: the native share sheet where available, otherwise copy.
+// Use the native share sheet for card attachments, or hand the invitation to WhatsApp.
 // Nothing here sends a message on the user's behalf.
 import { cardArtwork } from "./packs";
 
-export type ShareOutcome = "shared" | "copied" | "cancelled" | "failed";
+export type ShareOutcome = "shared" | "whatsapp" | "cancelled";
 
 // The quote is already on the shared image/preview; keep its caption short.
 export function inviteText(url: string) {
@@ -29,34 +29,21 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-export async function shareText(text: string): Promise<ShareOutcome> {
-  if (
-    typeof navigator !== "undefined" &&
-    typeof navigator.share === "function"
-  ) {
-    try {
-      await navigator.share({ text });
-      return "shared";
-    } catch (e) {
-      if ((e as Error)?.name === "AbortError") return "cancelled";
-      // fall through to copy when the share sheet is unavailable
-    }
-  }
-  return (await copyText(text)) ? "copied" : "failed";
-}
-
 export function whatsappUrl(text: string) {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
 // Opens WhatsApp with the message already written. The user still chooses the
 // contact and taps send: web pages cannot post to WhatsApp on someone's behalf.
-export function openWhatsApp(text: string): boolean {
+export function openWhatsApp(text: string): void {
   const url = whatsappUrl(text);
-  const win = window.open(url, "_blank", "noopener");
-  if (win) return true;
-  window.location.assign(url); // popup blocked after an async step: navigate instead
-  return true;
+  const popup = window.open("", "_blank");
+  if (popup) {
+    popup.opener = null;
+    popup.location.replace(url);
+  } else {
+    window.location.assign(url);
+  }
 }
 
 // Render only the public quote front; no scores, selected sin or private credentials.
@@ -130,7 +117,8 @@ export async function shareCard(
   text: string,
   file: File | null,
 ): Promise<ShareOutcome> {
-  if (file && navigator.canShare?.({ files: [file] })) {
+  const desktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!desktop && file && navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], text });
       return "shared";
@@ -138,5 +126,6 @@ export async function shareCard(
       if ((e as Error).name === "AbortError") return "cancelled";
     }
   }
-  return shareText(text);
+  openWhatsApp(text);
+  return "whatsapp";
 }
