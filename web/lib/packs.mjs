@@ -60,7 +60,7 @@ const legacyPresidentCards = new Set(["donald-41", "donald-42", "donald-48", "do
 export function cardArtwork(id, speaker, packId) {
   if (cardPersonName({ speaker, packId }) === "President Donald" ||
       (!packId && legacyPresidentCards.has(id)))
-    return { src: "/portraits/president-donald.webp", alt: "Caricature of President Donald", type: "image/webp" };
+    return { src: "/portraits/president-donald-megaphone.webp", alt: "Caricature of President Donald", type: "image/webp" };
 
   const name = speakerName(speaker);
   const pack = PACKS.find(
