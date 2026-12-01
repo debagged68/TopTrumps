@@ -1526,3 +1526,49 @@
     max-width: 360px;
   }
 }
+
+.sin-score.sin-score-reaction {
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+  background: #172938;
+}
+
+.sin-score-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sin-score-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sin-score-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #000c, #0005 55%, #000c);
+}
+
+.sin-score-reaction .sin-score-label {
+  font-size: clamp(11px, 2.8vw, 16px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: 0 1px 3px #000, 0 0 5px #000;
+}
+
+.sin-score-reaction strong {
+  background: #101923e8;
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+.sin-score-reaction.winning {
+  border-color: #69e6a8;
+  box-shadow: inset 0 0 0 1px #69e6a8;
+}
