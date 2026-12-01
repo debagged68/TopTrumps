@@ -140,9 +140,9 @@ export default function HomeGame({
           <button
             className="help-button"
             onClick={() => setHelp(true)}
-            aria-label="How to play"
+            aria-label={game ? "How to play the game" : undefined}
           >
-            ?
+            {game ? "?" : "How to play the game"}
           </button>
         </div>
       </header>

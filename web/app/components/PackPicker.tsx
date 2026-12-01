@@ -8,6 +8,7 @@ import { personSlot } from "../../lib/people.mjs";
 import { usePersonAccess } from "../../lib/person-access";
 
 type Choice = { id: string; name: string; art: string; size: number };
+type ChoiceGroup = { name?: string; choices: Choice[] };
 
 const PACK_CHOICES: Choice[] = PACKS.filter((pack) => pack.available && pack.owned).map((pack) => ({
   id: pack.id,
@@ -15,9 +16,14 @@ const PACK_CHOICES: Choice[] = PACKS.filter((pack) => pack.available && pack.own
   art: pack.art,
   size: pack.cards ?? 0,
 }));
-const PEOPLE_CHOICES: Choice[] = [...team]
+const PEOPLE_CHOICES = [...team]
   .sort((a, b) => b.quoteCount - a.quoteCount || a.name.localeCompare(b.name))
-  .map((person) => ({ id: personSlot(person.name), name: person.name, art: person.portrait, size: person.quoteCount }));
+  .map((person) => ({ id: personSlot(person.name), name: person.name, art: person.portrait, size: person.quoteCount, packs: person.packs }));
+const PEOPLE_GROUPS: ChoiceGroup[] = PACKS.map((pack) => ({
+  name: pack.name,
+  choices: PEOPLE_CHOICES.filter((person) => person.packs.includes(pack.name)),
+})).filter((group) => group.choices.length > 0);
+const PACK_GROUPS: ChoiceGroup[] = [{ choices: PACK_CHOICES }];
 
 // Two slots, one card from each. A slot is a pack, or (with Person access) a person.
 // Picking the same source twice needs at least four cards, matching the server rule.
@@ -32,7 +38,7 @@ export default function PackPicker({
 }) {
   const access = usePersonAccess();
   const [tab, setTab] = useState<"packs" | "people">("packs");
-  const choices = tab === "packs" ? PACK_CHOICES : PEOPLE_CHOICES;
+  const groups = tab === "packs" ? PACK_GROUPS : PEOPLE_GROUPS;
   const locked = tab === "people" && !access.person;
 
   return (
@@ -65,34 +71,39 @@ export default function PackPicker({
           ))}
         </ul>
       )}
-      <div className={"pack-grid" + (tab === "people" ? " people-grid" : "")}>
-        {choices.map((choice) => {
-          const count = value.filter((id) => id === choice.id).length;
-          const canRepeat = choice.size >= 4;
-          const full = value.length >= 2;
-          const blocked = locked || full || (count > 0 && !canRepeat);
-          return (
-            <button
-              className={`pack-tile ${locked ? "locked" : "owned"}`}
-              key={choice.id}
-              type="button"
-              disabled={disabled || blocked}
-              aria-label={`${choice.name}${count ? `, chosen ${count === 2 ? "twice" : "once"}` : ""}`}
-              aria-pressed={count > 0}
-              onClick={() => onChange([...value, choice.id])}
-            >
-              <span className="pack-cover">
-                <img src={choice.art} alt="" loading="lazy" decoding="async" />
-                <span>{choice.name}</span>
-                {locked && <Lock className="pack-lock" size={20} />}
-              </span>
-              <span className="pack-selection-status">
-                {count ? <><Check size={14} /> {count === 2 ? "Chosen twice" : "Chosen"}</> : locked ? "Locked" : `${choice.size} ${choice.size === 1 ? "card" : "cards"}`}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      {groups.map(({ name, choices }) => (
+        <div className={name ? "people-deck" : undefined} key={name ?? "packs"}>
+          {name && <h3>{name}</h3>}
+          <div className={"pack-grid" + (tab === "people" ? " people-grid" : "")}>
+            {choices.map((choice) => {
+              const count = value.filter((id) => id === choice.id).length;
+              const canRepeat = choice.size >= 4;
+              const full = value.length >= 2;
+              const blocked = locked || full || (count > 0 && !canRepeat);
+              return (
+                <button
+                  className={`pack-tile ${locked ? "locked" : "owned"}`}
+                  key={choice.id}
+                  type="button"
+                  disabled={disabled || blocked}
+                  aria-label={`${choice.name}${count ? `, chosen ${count === 2 ? "twice" : "once"}` : ""}`}
+                  aria-pressed={count > 0}
+                  onClick={() => onChange([...value, choice.id])}
+                >
+                  <span className="pack-cover">
+                    <img src={choice.art} alt="" loading="lazy" decoding="async" />
+                    <span>{choice.name}</span>
+                    {locked && <Lock className="pack-lock" size={20} />}
+                  </span>
+                  <span className="pack-selection-status">
+                    {count ? <><Check size={14} /> {count === 2 ? "Chosen twice" : "Chosen"}</> : locked ? "Locked" : `${choice.size} ${choice.size === 1 ? "card" : "cards"}`}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
     </section>
   );
 }

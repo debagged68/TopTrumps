@@ -357,7 +357,8 @@ export async function inspectInvitation(ctx, credential, id, input) {
   const role = guest ? S.roleOf(record, guest.guestId) : null;
   const state = S.effectiveState(record, ctx.now);
   let availability = "available";
-  if (role) availability = role === "sender" ? "yours" : "resumable";
+  if (state === "cancelled") availability = state;
+  else if (role) availability = role === "sender" ? "yours" : "resumable";
   else if (state === "accepted" || state === "responded")
     availability = "already_accepted";
   else if (state !== "open") availability = state;
@@ -473,6 +474,39 @@ export async function list(ctx, credential) {
 }
 
 // First request reserves the next deal atomically; no presence or acceptance requirement.
+export async function clearList(ctx, credential) {
+  const guest = await requireGuest(ctx, credential);
+  const pageSize = 25;
+  let before;
+  while (true) {
+    const entries = await ctx.store.query(`GUEST#${guest.guestId}`, "CH#", pageSize, before);
+    if (!entries.length) break;
+
+    // Clear the list entries in the same transaction as any outgoing cancellations.
+    // If a friend plays during the clear, retry against the new state and keep their result.
+    const removals = entries.map(({ pk, sk }) => op.delete({ pk, sk }));
+    const outgoing = entries.filter((entry) => entry.role === "sender");
+    let saved = false;
+    for (let attempt = 0; attempt < 4 && !saved; attempt++) {
+      const items = await Promise.all(
+        outgoing.map((entry) => ctx.store.get(key.challenge(entry.challengeId))),
+      );
+      const cancellations = items.flatMap((item) => {
+        const record = unwrap(item);
+        if (!record || S.roleOf(record, guest.guestId) !== "sender" ||
+            !["draft", "open", "accepted"].includes(S.effectiveState(record, ctx.now))) return [];
+        const cancelled = S.cancel(record, guest.guestId, ctx.now);
+        return [op.replace(challengeItem(ctx, cancelled), record.version)];
+      });
+      saved = await ctx.store.commit([...removals, ...cancellations]);
+    }
+    if (!saved) throw new GameError("Could not finish clearing. Please try again.", 409, "conflict");
+    if (entries.length < pageSize) break;
+    before = entries.at(-1).sk;
+  }
+  return { cleared: true };
+}
+
 export const LIVE = Object.freeze({ presentSeconds: 15, requestSeconds: 60 });
 async function rematchView(ctx, record, guestId) {
   const rematch = await ctx.store.get(key.live(record.id, "rematch"));

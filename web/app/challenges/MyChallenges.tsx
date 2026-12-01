@@ -34,6 +34,7 @@ export default function MyChallenges() {
   const [editing, setEditing] = useState("");
   const [friendName, setFriendName] = useState("");
   const [saving, setSaving] = useState(false);
+  const [clearing, setClearing] = useState(false);
 
   const previous = useRef<Map<string, any>>(new Map());
   const loading = useRef(false);
@@ -140,6 +141,19 @@ export default function MyChallenges() {
     setSaving(false);
   }
 
+  async function clearChallenges() {
+    if (loading.current || clearing) return;
+    if (!window.confirm("Clear your challenge list? Unanswered challenges you sent will be cancelled and their old links will stop working. Your scores will be kept.")) return;
+    loading.current = true;
+    setClearing(true);
+    const r = await api("POST", "/api/challenges", {});
+    loading.current = false;
+    setEditing("");
+    await load();
+    setMessage(r.ok ? "Your challenges were cleared." : r.data.error || "Could not clear your challenges.");
+    setClearing(false);
+  }
+
   const totals = data?.totals;
   return (
     <main className="challenge-page">
@@ -172,6 +186,11 @@ export default function MyChallenges() {
           <Send size={18} />
           New challenge
         </Link>
+        {state === "ready" && data.challenges.length > 0 && (
+          <button className="secondary" type="button" disabled={clearing} onClick={clearChallenges}>
+            {clearing ? "Clearing…" : "Clear my challenges"}
+          </button>
+        )}
       </section>
 
       {recovered && (

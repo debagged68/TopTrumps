@@ -65,9 +65,9 @@ export function memoryStore() {
       const found = items.get(slot(k));
       return found ? structuredClone(found) : null;
     },
-    async query(pk, prefix, limit = 50) {
+    async query(pk, prefix, limit = 50, before) {
       return [...items.values()]
-        .filter(item => item.pk === pk && item.sk.startsWith(prefix))
+        .filter(item => item.pk === pk && item.sk.startsWith(prefix) && (!before || item.sk < before))
         .sort((a, b) => (b.sk < a.sk ? -1 : 1))
         .slice(0, limit)
         .map(item => structuredClone(item));
@@ -135,9 +135,10 @@ export function dynamoStore({ table = process.env.TOPTRUMPS_CHALLENGE_TABLE_NAME
       const r = await doc.send(new GetCommand({ TableName: table, Key: k, ConsistentRead: true }));
       return r.Item ?? null;
     },
-    async query(pk, prefix, limit = 50) {
+    async query(pk, prefix, limit = 50, before) {
       const r = await doc.send(new QueryCommand({
         TableName: table, ConsistentRead: true, Limit: limit, ScanIndexForward: false,
+        ...(before ? { ExclusiveStartKey: { pk, sk: before } } : {}),
         KeyConditionExpression: 'pk = :pk AND begins_with(sk, :p)',
         ExpressionAttributeValues: { ':pk': pk, ':p': prefix },
       }));
