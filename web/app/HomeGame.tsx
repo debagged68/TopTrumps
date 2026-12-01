@@ -165,7 +165,10 @@ export default function HomeGame({
               </Link>
             )}
           </div>
-          <ul className="home-sin-reactions" aria-label="The six sins">
+          <p className="home-sin-title" id="home-sin-title">
+            Will your card win on an Oooh! Ewww! Aargh! Pfft! or Doh! ?
+          </p>
+          <ul className="home-sin-reactions" aria-labelledby="home-sin-title">
             {Object.entries(SIN_REACTIONS).map(([name, reaction]) => (
               <li key={name}>
                 <picture>
