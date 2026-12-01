@@ -18,7 +18,7 @@ export function sinLabel(name: string) {
 
 export const SIN_IMAGES: Partial<Record<string, string>> = {
   Pride: '/reactions/oooh.webp',
-  Greed: '/reactions/losers.webp',
+  Greed: 'https://media0.giphy.com/media/fY56XVMZcVRCtkegup/200w_s.gif',
   Lust: '/reactions/ewww.webp',
   Envy: '/reactions/pfft.webp',
   Wrath: '/reactions/aargh.webp',
