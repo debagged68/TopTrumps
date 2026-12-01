@@ -166,7 +166,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
       outcome === "shared"
         ? "Your challenge is saved. Your friend can respond later."
         : outcome === "whatsapp"
-          ? "Choose a contact in WhatsApp and send your challenge."
+          ? "Choose a contact in WhatsApp. To attach the picture, use Download card and add it to the chat."
           : "",
     );
   }
@@ -287,7 +287,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
           </p>
         </section>
       )}
-      {(!showHand || (resultReady && view.role === "recipient")) && <div className="bottom-actions primary-actions">
+      {!showHand && <div className="bottom-actions primary-actions">
         {view.status === "awaiting_reply" && (
           <button
             disabled={busy || !shareUrl}
@@ -315,7 +315,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
             </button>
           ))}
         {view.role === "recipient" &&
-          ["completed", "result_ready"].includes(view.status) && (
+          view.status === "completed" && (
             <button
               className="secondary"
               onClick={() =>
@@ -368,6 +368,9 @@ export default function ChallengeRoom({ id }: { id: string }) {
             <Copy size={14} />
             Copy link
           </button>
+          <a href={`/api/challenges/${id}/image`} download="toptrumps-challenge.jpg">
+            Download card
+          </a>
           <a href={shareUrl} onClick={(e) => e.preventDefault()}>
             {shareUrl}
           </a>
