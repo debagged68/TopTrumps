@@ -82,7 +82,7 @@ export default function Landing({ id }: { id: string }) {
   const reason = {
     already_accepted: "Someone has already accepted this challenge.",
     expired: "This challenge has expired.",
-    cancelled: "The sender cancelled this challenge.",
+    cancelled: "The sender cancelled this challenge. If they sent you another invitation, open the newer link.",
     declined: "This challenge was declined.",
   } as Record<string, string>;
 
