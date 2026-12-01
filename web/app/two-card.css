@@ -139,7 +139,7 @@
   gap: 12px;
   margin-top: 20px;
 }
-.home-account-links { align-items: flex-start; }
+.home-account-links { align-items: center; }
 .deal-toggle {
   display: flex;
   gap: 10px;
