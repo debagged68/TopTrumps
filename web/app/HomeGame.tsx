@@ -12,6 +12,7 @@ import CardHand, { ReadingDialog } from "./components/CardHand";
 import PlayingCard from "./components/PlayingCard";
 import PackPicker from "./components/PackPicker";
 import AccountMenu from "./components/AccountMenu";
+import CharityLink from "./components/CharityLink";
 const TALLY_KEY = "toptrumps-tally-v1";
 export default function HomeGame({
   challenges = false,
@@ -190,6 +191,10 @@ export default function HomeGame({
             <button type="button" className="help-button" onClick={() => setHelp(true)}>
               How to play the game
             </button>
+          </section>
+          <section className="home-sponsor" aria-label="Sponsoring">
+            <p className="home-sponsor-label">Sponsoring</p>
+            <CharityLink />
           </section>
         </>
       ) : (

@@ -4,6 +4,7 @@ import { Check, Copy, KeyRound, LogOut, UserRound, X } from 'lucide-react';
 import { api } from '../../lib/challenge-client';
 import { copyText } from '../../lib/share';
 import { buyPersonAccess, fetchAccess } from '../../lib/person-access';
+import CharityLink from '../components/CharityLink';
 
 type State = { person: boolean; payments: boolean; username: string | null };
 
@@ -85,15 +86,7 @@ export default function PersonAccess() {
       <p className="muted">Your friends still pick by pack unless they have Person access too.</p>
       <div className="person-price-row">
         <p className="price">£3.50 <small className="muted">one-off</small></p>
-        <a
-          className="person-charity"
-          href="https://friendsoftheearth.uk/climate/resistance-donald-trump-climate-snapshot"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>Resistance to Donald Trump Climate Wrecking Policies</span>
-          <img src="/charities/friends-of-the-earth.svg" alt="" width={86} height={34} />
-        </a>
+        <CharityLink />
       </div>
 
       {signedIn && (

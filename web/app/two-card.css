@@ -139,7 +139,22 @@
   gap: 12px;
   margin-top: 20px;
 }
-.home-account-links { align-items: center; }
+.home-account-links { flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 8px 28px; margin-top: 12px; }
+.home-account-links > * { white-space: nowrap; flex: 0 0 auto; display: inline-flex; align-items: center; margin: 0; line-height: 1.2; vertical-align: middle; }
+.home-account-links .text-link,
+.home-account-links .help-button { background: none; border: 0; border-radius: 0; min-height: 44px; padding: 10px 4px; color: #fff8e9; font: 400 16px Arial, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.home-account-links .text-link:hover,
+.home-account-links .help-button:hover { background: none; text-decoration-thickness: 2px; }
+/* Narrow phones: tighter type and spacing so both links stay on one line. */
+@media (max-width: 360px) {
+  .home-account-links { gap: 8px 22px; }
+  .home-account-links .text-link,
+  .home-account-links .help-button { font-size: 14px; padding: 10px 2px; }
+  .home-account-links > * + *::before { left: -12px; }
+}
+/* A thin divider so the two read as separate links. */
+.home-account-links > * + * { position: relative; }
+.home-account-links > * + *::before { content: ""; position: absolute; left: -15px; top: 50%; width: 1px; height: 18px; background: #617b83; transform: translateY(-50%); }
 .deal-toggle {
   display: flex;
   gap: 10px;
@@ -1570,3 +1585,6 @@
   border-radius: 5px;
   background: #fff;
 }
+.home-sponsor { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 4px auto 18px; text-align: center; }
+.home-sponsor-label { margin: 0; font: 600 12px Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+.home-sponsor .person-charity { flex-direction: column; gap: 8px; text-align: center; }
