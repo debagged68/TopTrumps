@@ -1,4 +1,4 @@
-import {Brain,Coins,Crown,Eye,Flame,Heart,HelpCircle} from 'lucide-react';
+import {Coins,Crown,Eye,Flame,Heart,HelpCircle} from 'lucide-react';
 import type {LucideIcon} from 'lucide-react';
 import type {CSSProperties} from 'react';
 
@@ -8,7 +8,7 @@ const SINS:Record<string,{title:string;Icon:LucideIcon;ink:string;fill:string}>=
   Lust:{title:"Ewww!",Icon:Heart,ink:'#ad2452',fill:'#f5c5d5'},
   Envy:{title:"Pfft!",Icon:Eye,ink:'#216c42',fill:'#bde0c9'},
   Wrath:{title:"Aargh!",Icon:Flame,ink:'#aa3719',fill:'#f7c1a1'},
-  Stupidity:{title:"Doh!",Icon:Brain,ink:'#285a97',fill:'#c6daf1'}
+  Stupidity:{title:"Doh!",Icon:HelpCircle,ink:'#285a97',fill:'#c6daf1'}
 };
 export const SIN_NAMES=Object.keys(SINS);
 
@@ -18,14 +18,24 @@ export function sinLabel(name: string) {
 
 export default function SinBadge({name, hiddenScore = false}:{name:string; hiddenScore?:boolean}){
   const {title,Icon,ink,fill}=SINS[name]||{title:name,Icon:HelpCircle,ink:'#344851',fill:'#dae2e5'};
+  const icon = name === 'Stupidity' ? (
+    <img
+      className="sin-icon"
+      src="https://media0.giphy.com/media/l2Je66bykb2gkboQw/200w_s.gif"
+      alt=""
+      aria-hidden="true"
+      referrerPolicy="no-referrer"
+      style={{ objectFit: 'cover', borderRadius: 3 }}
+    />
+  ) : <Icon className="sin-icon" aria-hidden="true" />;
   return (
     <span className="sin-badge" style={{'--sin-ink':ink,'--sin-fill':fill} as CSSProperties}>
       {hiddenScore ? (
         <span className="hidden-sin-icon" aria-hidden="true">
-          <Icon className="sin-icon" />
+          {icon}
           <span>?</span>
         </span>
-      ) : <Icon className="sin-icon" aria-hidden="true" />}
+      ) : icon}
       <span className="sin-label">{title}{title !== name && <> <small>({name})</small></>}</span>
     </span>
   );
