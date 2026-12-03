@@ -19,7 +19,7 @@ export default async function Page({ searchParams }: {
       <header className="friend-header">
         <Link className="brand" href="/"><Crown /><span>TrumpThatQuote.com</span></Link>
       </header>
-      <SendASin key={selectedSin} sin={selectedSin} />
+      <SendASin key={selectedSin} initialSin={selectedSin} />
     </main>
   );
 }
