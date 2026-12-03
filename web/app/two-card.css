@@ -1682,12 +1682,27 @@
 .send-sin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .send-sin-actions .button-link { margin: 0; }
 
-.send-sin-exit {
-  display: inline-flex;
+.send-sin-heading {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 10px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
 }
+
+.send-sin-heading h1 { margin: 0; }
+.send-sin-heading .send-sin-exit {
+  flex-shrink: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  background: #17323e;
+  border-color: #78929e;
+  color: #fff8e9;
+  font-size: 14px;
+}
+
+.send-sin-heading .send-sin-exit:hover { background: #244858; }
 
 .send-sin-card-preview {
   width: min(100%, 400px);

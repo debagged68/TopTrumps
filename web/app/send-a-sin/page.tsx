@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Crown, X } from "lucide-react";
+import { Crown } from "lucide-react";
 import dataset from "../../data/game.json";
 import { SIN_NAMES } from "../components/SinBadge";
 import SendASin from "./SendASin";
@@ -33,7 +33,6 @@ export default async function Page({ searchParams }: {
     <main className="challenge-page">
       <header className="friend-header">
         <Link className="brand" href="/"><Crown /><span>TrumpThatQuote.com</span></Link>
-        <Link className="header-link send-sin-exit" href="/"><X size={17} aria-hidden="true" />Exit</Link>
       </header>
       <SendASin key={selectedSin} chosen={chosen} sin={selectedSin} />
     </main>

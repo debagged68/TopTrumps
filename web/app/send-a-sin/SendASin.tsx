@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { X } from "lucide-react";
 import { toCanvas } from "html-to-image";
 import PlayingCard, { type CardData } from "../components/PlayingCard";
 import { SIN_NAMES, sinLabel } from "../components/SinBadge";
@@ -64,7 +66,12 @@ export default function SendASin({ chosen, sin }: { chosen: Quote; sin: string }
 
   return (
     <section className="challenge-panel send-sin-panel">
-      <h1>Send a Sin</h1>
+      <div className="send-sin-heading">
+        <h1>Send a Sin</h1>
+        <Link className="button-link secondary send-sin-exit" href="/#home-sin-heading">
+          <X size={17} aria-hidden="true" />Exit
+        </Link>
+      </div>
       <form onSubmit={generate}>
         <label htmlFor="sin-message">Your message</label>
         <textarea id="sin-message" value={message} onChange={(event) => setMessage(event.target.value)}
