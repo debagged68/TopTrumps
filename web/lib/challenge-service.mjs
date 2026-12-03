@@ -328,7 +328,7 @@ export async function cancel(ctx, credential, id) {
 // Generic public metadata. It never touches storage, so it cannot reveal whether an id exists.
 export function preview() {
   return {
-    title: "A Top Trumps challenge",
+    title: "A TrumpThatQuote.com challenge",
     description:
       "Someone sent you a political quote card challenge. Open the link to play.",
   };

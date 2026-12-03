@@ -13,6 +13,7 @@ import RoundHand from "./components/RoundHand";
 import PackPicker from "./components/PackPicker";
 import AccountMenu from "./components/AccountMenu";
 import CharityLink from "./components/CharityLink";
+const HOME_SINS = ["Pride", "Lust", "Wrath", "Greed", "Envy", "Stupidity"];
 const TALLY_KEY = "toptrumps-tally-v1";
 export default function HomeGame({
   challenges = false,
@@ -130,7 +131,7 @@ export default function HomeGame({
       <header>
         <Link className="brand" href="/">
           <Crown />
-          <span>Trump that Quote</span>
+          <span>TrumpThatQuote.com</span>
         </Link>
         <div className="header-actions">
           <AccountMenu />
@@ -145,39 +146,44 @@ export default function HomeGame({
       {!game ? (
         <>
           <div className="home-intro">
-            <h1 className="sr-only">Trump that Quote</h1>
+            <h1 className="sr-only">TrumpThatQuote.com</h1>
             <p>Draw 2 cards. Commit your worst sin to win.</p>
           </div>
           <div className="opponent-options" aria-label="Choose opponent">
             <button type="button" disabled={busy || !ready} onClick={choosePacks}>
               Challenge The Donald
             </button>
-            {challenges && (
-              <Link className="button-link secondary" href="/challenges/new">
-                <Send size={18} />
-                Challenge a friend
-              </Link>
-            )}
           </div>
+          {challenges && (
+            <Link className="button-link secondary send-a-sin" href="/challenges/new">
+              <Send size={22} aria-hidden="true" />
+              Send a Sin
+            </Link>
+          )}
           <p className="home-sin-title" id="home-sin-title">
-            Will your card win on an Oooh! Ewww! Aargh! Pfft! or Doh! ?
+            {challenges
+              ? "Send a Oooh! Ewww! Aargh! Loser! Salty! or Doh!"
+              : "Will your card win on an Oooh! Ewww! Aargh! Loser! Salty! or Doh!?"}
           </p>
           <ul className="home-sin-reactions" aria-labelledby="home-sin-title">
-            {Object.entries(SIN_REACTIONS).map(([name, reaction]) => (
-              <li key={name}>
-                <picture>
-                  <source media="(prefers-reduced-motion: no-preference)" srcSet={reaction.src} />
-                  <img
-                    src={SIN_IMAGES[name]}
-                    alt=""
-                    width={reaction.width}
-                    height={reaction.height}
-                    referrerPolicy="no-referrer"
-                  />
-                </picture>
-                <span>{sinLabel(name)}</span>
-              </li>
-            ))}
+            {HOME_SINS.map((name) => {
+              const reaction = SIN_REACTIONS[name];
+              return (
+                <li key={name}>
+                  <picture>
+                    <source media="(prefers-reduced-motion: no-preference)" srcSet={reaction.src} />
+                    <img
+                      src={SIN_IMAGES[name]}
+                      alt=""
+                      width={reaction.width}
+                      height={reaction.height}
+                      referrerPolicy="no-referrer"
+                    />
+                  </picture>
+                  <span>{sinLabel(name)}</span>
+                </li>
+              );
+            })}
           </ul>
 
           <section className="home-deal home-account-links">

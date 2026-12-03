@@ -29,7 +29,7 @@ export async function generateMetadata({
           type: "image/jpeg",
           width: 1200,
           height: 630,
-          alt: "Top Trumps",
+          alt: "TrumpThatQuote.com",
         },
       ]
     : undefined;
@@ -41,7 +41,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      siteName: "Top Trumps",
+      siteName: "TrumpThatQuote.com",
       type: "website",
       images: image,
     },

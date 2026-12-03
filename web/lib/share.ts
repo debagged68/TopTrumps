@@ -16,8 +16,8 @@ export function nudgeText(
   url: string,
 ) {
   return kind === "your_turn"
-    ? `👑 ${from} here: it's your turn on our Top Trumps challenge.\n${url}`
-    : `👑 ${from} here: I've played my card on our Top Trumps challenge. Come and see who won:\n${url}`;
+    ? `👑 ${from} here: it's your turn on our TrumpThatQuote.com challenge.\n${url}`
+    : `👑 ${from} here: I've played my card on our TrumpThatQuote.com challenge. Come and see who won:\n${url}`;
 }
 
 export async function copyText(text: string): Promise<boolean> {
@@ -79,7 +79,7 @@ export async function prepareCardImage(card: {
   ctx.strokeRect(6, 6, width - 12, canvas.height - 12);
   ctx.fillStyle = "#192b33";
   ctx.font = "bold 28px Arial";
-  ctx.fillText("TOP TRUMPS · YOUR MOVE", padding, 62);
+  ctx.fillText("TrumpThatQuote.com · YOUR MOVE", padding, 62);
   const portrait = new Image();
   portrait.src = cardArtwork(card.id, card.speaker, card.packId).src;
   await portrait.decode();

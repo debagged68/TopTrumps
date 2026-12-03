@@ -396,7 +396,7 @@ export function Header() {
     <header className="friend-header">
       <Link className="brand" href="/">
         <Crown />
-        <span>Trump that Quote</span>
+        <span>TrumpThatQuote.com</span>
       </Link>
       <nav className="header-links">
         <Link className="header-link" href="/challenges">
