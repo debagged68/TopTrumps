@@ -194,7 +194,7 @@ test('only editorially approved front context is shown before reveal', () => {
 });
 
 // ---- Dealer advantage: Donald Deck cards lose 5 points on the sin played ----
-import { DEALER_ADVANTAGE, hasDealerAdvantage, PACKS } from '../lib/packs.mjs';
+import { DEALER_ADVANTAGE, hasDealerAdvantage, PACKS, cardArtwork, PRESIDENT_PORTRAIT } from '../lib/packs.mjs';
 const full = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
 
 test('Donald is one selectable pack and person with 52 playable cards', () => {
@@ -205,6 +205,11 @@ test('Donald is one selectable pack and person with 52 playable cards', () => {
   assert.deepEqual(team.filter(person => /donald/i.test(person.name)).map(({ name, playableCount }) =>
     [name, playableCount]), [['Donald Trump', 52]]);
   assert(donald.every(card => hasDealerAdvantage(card)));
+  assert.equal(team.find(person => person.name === "Donald Trump").portrait, "/portraits/donald-trump.webp");
+  for (const id of ["donald-36", "donald-44", "donald-53"]) {
+    assert.equal(cardArtwork(id, "Donald Trump").src, PRESIDENT_PORTRAIT);
+  }
+  assert.equal(cardArtwork("donald-04", "Donald Trump").src, "/portraits/donald-trump.webp");
   assert(full.cards.filter(card => card.packId).every(card => !hasDealerAdvantage(card)));
   const oldSelection = deal(full, 'donald', () => 0, ['donald-extended', 'donald']);
   assert(oldSelection.cards.every(card => card.id.startsWith('donald-')));

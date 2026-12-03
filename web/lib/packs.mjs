@@ -47,7 +47,19 @@ export function hasDealerAdvantage(card, legacyRules = false) {
   return !legacyRules || !(card.packId === "donald-extended" || (!card.packId && legacyPresidentCards.has(card.id)));
 }
 
+// Quotes dated to either presidential term in the Donald catalogue.
+const presidentialQuoteIds = new Set([
+  "donald-36", "donald-38", "donald-39", "donald-40", "donald-41", "donald-42",
+  "donald-43", "donald-44", "donald-45", "donald-46", "donald-47", "donald-48",
+  "donald-49", "donald-50", "donald-51", "donald-52", "donald-53",
+]);
+export const PRESIDENT_PORTRAIT = "/portraits/president-donald-megaphone.webp";
+
 export function cardArtwork(id, speaker) {
+  if (presidentialQuoteIds.has(id)) {
+    return { src: PRESIDENT_PORTRAIT, alt: "Caricature of Donald Trump as President", type: "image/webp" };
+  }
+
   const name = speakerName(speaker);
   const pack = PACKS.find(
     (pack) => pack.id !== "donald" && id?.startsWith(`${pack.id}-`),

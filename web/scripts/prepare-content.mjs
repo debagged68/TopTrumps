@@ -1,5 +1,5 @@
 import { mkdir, copyFile, readFile, readdir, access, writeFile } from "node:fs/promises";
-import { cardArtwork, speakerName, PACKS } from "../lib/packs.mjs";
+import { cardArtwork, speakerName, PACKS, PRESIDENT_PORTRAIT } from "../lib/packs.mjs";
 const root = new URL("../", import.meta.url);
 await mkdir(new URL("data/", root), { recursive: true });
 await mkdir(new URL("public/", root), { recursive: true });
@@ -70,7 +70,7 @@ for (const pack of PACKS) {
     const name = speakerName(card.speaker);
     if (!name) continue;
     if (!team.has(name)) {
-      team.set(name, { name, portrait: cardArtwork(card.id, card.speaker).src, packs: [], quoteCount: 0, playableCount: 0 });
+      team.set(name, { name, portrait: cardArtwork(name === "Donald Trump" ? undefined : card.id, card.speaker).src, packs: [], quoteCount: 0, playableCount: 0 });
     }
     const character = team.get(name);
     character.quoteCount += 1;
@@ -81,6 +81,7 @@ for (const pack of PACKS) {
 await writeFile(new URL("data/team.json", root), JSON.stringify([...team.values()]));
 const portraitPaths = new Set([...team.values()].map(({ portrait }) => portrait)
   .filter((src) => src.startsWith("/portraits/")));
+portraitPaths.add(PRESIDENT_PORTRAIT);
 for (const src of portraitPaths) {
   await copyFile(
     new URL(`../assets/artwork${src}`, root),
