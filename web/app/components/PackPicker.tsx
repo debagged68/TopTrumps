@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Lock, UserRound, Layers } from "lucide-react";
+import { Check, Lock, UserRound, Layers, Shuffle } from "lucide-react";
 import team from "../../data/team.json";
 import { PACKS } from "../../lib/packs";
 import { personSlot } from "../../lib/people.mjs";
@@ -35,11 +35,13 @@ const DEALER_ADVANTAGE_PACK = "donald";
 export default function PackPicker({
   value,
   onChange,
+  onDeal,
   disabled = false,
   dealerAdvantage = false,
 }: {
   value: string[];
   onChange: (packs: string[]) => void;
+  onDeal: (packs: string[]) => void;
   disabled?: boolean;
   /** Show the dealer's 5-point advantage note on Donald Deck picks (solo play only). */
   dealerAdvantage?: boolean;
@@ -49,18 +51,28 @@ export default function PackPicker({
   const groups = tab === "packs" ? PACK_GROUPS : PEOPLE_GROUPS;
   const showUpsell = tab === "people" && !access.person;
 
+  function dealForMe() {
+    const first = PACK_CHOICES[Math.floor(Math.random() * PACK_CHOICES.length)];
+    const otherPacks = PACK_CHOICES.filter(({ id }) => id !== first.id);
+    const second = otherPacks[Math.floor(Math.random() * otherPacks.length)];
+    onDeal([first.id, second.id]);
+  }
+
   return (
-    <section className="pack-picker" aria-label="Choose two cards by pack or person">
+    <section className="pack-picker" aria-label="Choose two cards">
       <div className="pack-heading">
         <h2>Choose your cards</h2>
         <p>Pick two · one card from each · {value.length} of 2 selected</p>
       </div>
-      <div className="picker-tabs" role="tablist" aria-label="Choose by">
-        <button type="button" role="tab" aria-selected={tab === "packs"} className={tab === "packs" ? "on" : ""} onClick={() => setTab("packs")}>
+      <div className="picker-tabs" role="group" aria-label="Choose how to deal">
+        <button type="button" aria-pressed={tab === "packs"} className={tab === "packs" ? "on" : ""} onClick={() => setTab("packs")}>
           <Layers size={16} />By pack
         </button>
-        <button type="button" role="tab" aria-selected={tab === "people"} className={tab === "people" ? "on" : ""} onClick={() => setTab("people")}>
+        <button type="button" aria-pressed={tab === "people"} className={tab === "people" ? "on" : ""} onClick={() => setTab("people")}>
           <UserRound size={16} />By person{!access.person && <Lock size={13} aria-label="Needs Person access" />}
+        </button>
+        <button type="button" disabled={disabled || PACK_CHOICES.length < 2} onClick={dealForMe}>
+          <Shuffle size={16} aria-hidden="true" />Deal for me
         </button>
       </div>
       {showUpsell && (
@@ -102,7 +114,11 @@ export default function PackPicker({
                   disabled={disabled || blocked}
                   aria-label={`${choice.name}${count ? `, chosen ${count === 2 ? "twice" : "once"}` : ""}`}
                   aria-pressed={count > 0}
-                  onClick={() => onChange([...value, choice.id])}
+                  onClick={() => {
+                    const next = [...value, choice.id];
+                    if (next.length === 2) onDeal(next);
+                    else onChange(next);
+                  }}
                 >
                   <span className="pack-cover">
                     <img src={choice.art} alt="" loading="lazy" decoding="async" />

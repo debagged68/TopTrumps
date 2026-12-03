@@ -97,9 +97,6 @@
   color: #fff8e9;
 }
 
-.pack-subtitle {
-  font-weight: 600;
-}
 
 .pack-cover {
   position: relative;
@@ -183,10 +180,6 @@
   font-size: 11px;
   font-weight: 400;
   margin-top: 5px;
-}
-.deal-hand {
-  width: 100%;
-  min-height: 54px;
 }
 .turn-banner {
   flex-shrink: 0;
@@ -1400,6 +1393,10 @@
 /* Packs / People toggle and Person access */
 .picker-tabs { display: flex; gap: 8px; margin: 4px 0 12px; }
 .picker-tabs button { flex: 1; min-height: 40px; padding: 8px 12px; font-size: 14px; background: #112d39; color: #fff8e9; border-color: #617b83; }
+@media (max-width: 480px) {
+  .picker-tabs button { gap: 4px; padding-inline: 5px; font-size: 12px; }
+  .picker-tabs button svg { display: none; }
+}
 .picker-tabs button.on { background: var(--gold); color: #14242c; border-color: var(--gold); }
 .person-upsell { border: 1px solid var(--gold); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; background: #16323e; }
 .person-upsell p { margin: 0 0 8px; }
