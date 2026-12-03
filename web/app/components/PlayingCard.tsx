@@ -1,5 +1,6 @@
 "use client";
 import { Check, Crown, RotateCcw } from "lucide-react";
+import type { ReactNode } from "react";
 import type { CardOwner } from "./CardKey";
 import { cardArtwork } from "../../lib/packs";
 import { SIN_IMAGES, sinLabel } from "./SinBadge";
@@ -19,6 +20,7 @@ export type CardData = {
 type Props = {
   card: CardData;
   portrait?: string;
+  caption?: ReactNode;
   owner?: CardOwner;
   tag: string; // "YOUR CARD", "ANN'S CARD" …
   categories: string[];
@@ -41,6 +43,7 @@ type Props = {
 export default function PlayingCard({
   card,
   portrait,
+  caption,
   tag,
   categories,
   flipped,
@@ -201,7 +204,7 @@ export default function PlayingCard({
                 tabIndex={showBack ? -1 : 0}
                 aria-label="Complete quote"
               >
-                <p>“{card.front}”</p>
+                {caption ?? <p>“{card.front}”</p>}
                 <cite>{card.speaker || "Donald Trump"}</cite>
                 {card.context && <small>{card.context}</small>}
               </blockquote>

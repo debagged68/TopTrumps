@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { Lock, X } from "lucide-react";
 import { toCanvas } from "html-to-image";
 import PlayingCard from "../components/PlayingCard";
-import { SIN_IMAGES, SIN_NAMES, sinLabel } from "../components/SinBadge";
+import { sinLabel } from "../components/SinBadge";
 import team from "../../data/team.json";
 import { PRESIDENT_PORTRAIT } from "../../lib/packs.mjs";
 import { usePersonAccess } from "../../lib/person-access";
@@ -13,7 +14,7 @@ import { makeSinGif } from "../../lib/send-sin-gif.mjs";
 
 const DONALD = { name: "Donald Trump", portrait: "/portraits/donald-trump.webp" };
 const PRESIDENT = { name: "President Donald", portrait: PRESIDENT_PORTRAIT };
-const DONALD_SINS = SIN_NAMES.map((sin) => ({
+const DONALD_SINS = ["Pride", "Greed", "Lust", "Envy", "Gluttony", "Wrath", "Stupidity"].map((sin) => ({
   name: `Donald · ${sinLabel(sin)}`,
   portrait: `/portraits/send-a-sin/donald-${sin.toLowerCase()}.webp`,
 }));
@@ -22,11 +23,10 @@ const PEOPLE = [...FREE_CHARACTERS, ...team
   .filter((person) => person.name !== DONALD.name && person.playableCount > 0)
   .sort((a, b) => b.quoteCount - a.quoteCount || a.name.localeCompare(b.name))];
 
-export default function SendASin({ sin }: { sin: string }) {
-  const [person, setPerson] = useState<typeof DONALD | null>(null);
+export default function SendASin({ initialSin }: { initialSin: string }) {
+  const [person, setPerson] = useState<typeof DONALD>(() => DONALD_SINS.find((choice) => choice.name === `Donald · ${sinLabel(initialSin)}`) ?? DONALD);
   const [message, setMessage] = useState("");
   const { person: hasPersonAccess } = usePersonAccess();
-  const reactionUrl = `/reactions/share/${sin.toLowerCase()}.gif`;
   const [result, setResult] = useState<{ gif: Blob; url: string; description: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -39,25 +39,49 @@ export default function SendASin({ sin }: { sin: string }) {
 
   async function generate(event: React.FormEvent) {
     event.preventDefault();
-    const cardFace = preview.current?.querySelector<HTMLElement>(".quote-front");
-    if (!person || !message.trim() || !cardFace || pending.current) return;
+    if (!message.trim() || pending.current) return;
     pending.current = true;
-    setBusy(true);
+    flushSync(() => setBusy(true));
     setFeedback("");
     setResult(null);
     try {
+      const cardFace = preview.current?.querySelector<HTMLElement>(".quote-front");
+      const portrait = cardFace?.querySelector<HTMLImageElement>(".portrait img");
+      if (!cardFace || !portrait) throw new Error("Card unavailable");
+      await portrait.decode();
+      const cardBounds = cardFace.getBoundingClientRect();
+      const portraitBounds = portrait.getBoundingClientRect();
       const cardImage = await toCanvas(cardFace, {
         pixelRatio: 2,
         skipFonts: true,
+        filter: (node) => node !== portrait,
         width: cardFace.offsetWidth,
         height: cardFace.offsetHeight,
         style: { position: "relative", inset: "auto", margin: "0", boxSizing: "border-box" },
       });
-      const gif = await makeSinGif(reactionUrl, sinLabel(sin), cardImage);
+      // Draw the decoded portrait directly so export does not depend on SVG image embedding.
+      const context = cardImage.getContext("2d");
+      if (!context) throw new Error("Canvas unavailable");
+      const xRatio = cardImage.width / cardBounds.width;
+      const yRatio = cardImage.height / cardBounds.height;
+      const width = portraitBounds.width * xRatio;
+      const height = portraitBounds.height * yRatio;
+      const x = (portraitBounds.left - cardBounds.left) * xRatio;
+      const y = (portraitBounds.top - cardBounds.top) * yRatio;
+      const scale = Math.max(width / portrait.naturalWidth, height / portrait.naturalHeight);
+      const imageWidth = portrait.naturalWidth * scale;
+      const imageHeight = portrait.naturalHeight * scale;
+      context.save();
+      context.beginPath();
+      context.roundRect(x, y, width, height, 6 * xRatio);
+      context.clip();
+      context.drawImage(portrait, x + (width - imageWidth) / 2, y + (height - imageHeight) * 0.35, imageWidth, imageHeight);
+      context.restore();
+      const gif = makeSinGif(cardImage);
       setResult({
         gif,
         url: URL.createObjectURL(gif),
-        description: `${person.name} card with your message: ${message.trim()}. Reaction: ${sinLabel(sin)}.`,
+        description: `${person.name} card with your message: ${message.trim()}.`,
       });
     } catch {
       setFeedback("The GIF couldn’t be created. Try again.");
@@ -120,31 +144,26 @@ export default function SendASin({ sin }: { sin: string }) {
           </div>
         </fieldset>
         {!hasPersonAccess && <Link className="send-sin-unlock" href="/packs#person-access">Unlock characters with Person access</Link>}
-        <label htmlFor="sin-message">Your message</label>
-        <textarea id="sin-message" value={message} onChange={(event) => { setMessage(event.target.value); setResult(null); setFeedback(""); }}
-          disabled={busy} maxLength={120} required rows={3} aria-describedby="sin-message-limit" />
-        <small id="sin-message-limit" className="muted">{message.length}/120 characters</small>
-        {person && (
-          <div className="send-sin-card-preview">
-            <div className="hand-page response-card" ref={preview}>
-              <PlayingCard
-                card={{ id: "send-a-sin", label: "", front: message.trim() || "Your message goes here.", speaker: person.name }}
-                portrait={person.portrait}
-                owner="computer"
-                tag="Your message"
-                categories={[]}
-                flipped={false}
-                onFlip={() => {}}
-                disabled={busy}
-              />
-            </div>
-            <picture className="response-card send-sin-reaction-preview">
-              {SIN_IMAGES[sin] && <source media="(prefers-reduced-motion: reduce)" srcSet={SIN_IMAGES[sin]} />}
-              <img src={reactionUrl} alt={sinLabel(sin)} />
-            </picture>
+        <div className="send-sin-card-preview">
+          <div className="hand-page response-card" ref={preview}>
+            <PlayingCard
+              card={{ id: "send-a-sin", label: "", front: message.trim(), speaker: person.name }}
+              portrait={person.portrait}
+              caption={busy ? undefined : (
+                <textarea aria-label="Your message" placeholder="Type your message here…" value={message}
+                  onChange={(event) => { setMessage(event.target.value); setResult(null); setFeedback(""); }}
+                  maxLength={120} required rows={3} />
+              )}
+              owner="computer"
+              tag="Your message"
+              categories={[]}
+              flipped={false}
+              onFlip={() => {}}
+              disabled={busy}
+            />
           </div>
-        )}
-        <button disabled={busy || !person || !message.trim()} type="submit">
+        </div>
+        <button disabled={busy || !message.trim()} type="submit">
           {busy ? "Creating GIF…" : "Create GIF"}
         </button>
       </form>
