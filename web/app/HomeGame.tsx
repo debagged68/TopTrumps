@@ -153,17 +153,18 @@ export default function HomeGame({
             <button type="button" disabled={busy || !ready} onClick={choosePacks}>
               Challenge The Donald
             </button>
+            {challenges && (
+              <Link className="button-link secondary" href="/challenges/new">
+                Challenge a friend
+              </Link>
+            )}
           </div>
-          {challenges && (
-            <Link className="button-link secondary send-a-sin" href="/challenges/new">
-              <Send size={22} aria-hidden="true" />
-              Send a Sin
-            </Link>
-          )}
+          <Link className="button-link secondary send-a-sin" href="/send-a-sin">
+            <Send size={22} aria-hidden="true" />
+            Send a Sin
+          </Link>
           <p className="home-sin-title" id="home-sin-title">
-            {challenges
-              ? "Send a Oooh! Ewww! Aargh! Loser! Salty! or Doh!"
-              : "Will your card win on an Oooh! Ewww! Aargh! Loser! Salty! or Doh!?"}
+            Send a Oooh! Ewww! Aargh! Loser! Salty! or Doh!
           </p>
           <ul className="home-sin-reactions" aria-labelledby="home-sin-title">
             {HOME_SINS.map((name) => {

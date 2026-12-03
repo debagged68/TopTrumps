@@ -1651,3 +1651,54 @@
   .friend-header .account-logout { padding: 5px 9px; min-height: 32px; }
   .friend-header .account-logout span { display: none; }
 }
+
+.send-sin-panel textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 12px;
+  resize: vertical;
+  border: 1px solid #78929e;
+  border-radius: 8px;
+  background: #091b23;
+  color: #fff8e9;
+  font: inherit;
+}
+
+.send-sin-panel fieldset {
+  min-width: 0;
+  margin: 18px 0;
+  padding: 0;
+  border: 0;
+}
+
+.send-sin-panel legend { margin-bottom: 8px; }
+
+.send-sin-reactions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.send-sin-panel .send-sin-reactions label {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 6px;
+  border: 2px solid #617b83;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  font-size: 12px;
+}
+
+.send-sin-reactions label:has(input:checked) { border-color: var(--gold); }
+.send-sin-reactions label:focus-within { outline: 2px solid #3788f4; }
+.send-sin-reactions input { position: absolute; top: 10px; left: 10px; accent-color: var(--gold); }
+.send-sin-reactions img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+
+.send-sin-result { margin-top: 18px; }
+.send-sin-result > img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+.send-sin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.send-sin-actions .button-link { margin: 0; }
