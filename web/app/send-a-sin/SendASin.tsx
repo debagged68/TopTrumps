@@ -3,21 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import { toCanvas } from "html-to-image";
 import PlayingCard, { type CardData } from "../components/PlayingCard";
-import { SIN_NAMES, sinLabel, SIN_IMAGES } from "../components/SinBadge";
+import { SIN_NAMES, sinLabel } from "../components/SinBadge";
 import { makeSinGif } from "../../lib/send-sin-gif.mjs";
 
 type Quote = { card: CardData; score: number };
 
-export default function SendASin({ quotes, initialSin }: { quotes: Record<string, Quote>; initialSin: string }) {
+export default function SendASin({ chosen, sin }: { chosen: Quote; sin: string }) {
   const [message, setMessage] = useState("");
-  const [sin, setSin] = useState(initialSin);
   const [result, setResult] = useState<{ gif: Blob; url: string; description: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [flipped, setFlipped] = useState(false);
   const pending = useRef(false);
   const preview = useRef<HTMLDivElement>(null);
-  const chosen = quotes[sin];
 
   useEffect(() => () => {
     if (result) URL.revokeObjectURL(result.url);
@@ -26,7 +24,7 @@ export default function SendASin({ quotes, initialSin }: { quotes: Record<string
   async function generate(event: React.FormEvent) {
     event.preventDefault();
     const cardFace = preview.current?.querySelector<HTMLElement>(".quote-front");
-    if (!message.trim() || !chosen || !cardFace || pending.current) return;
+    if (!message.trim() || !cardFace || pending.current) return;
     pending.current = true;
     setBusy(true);
     setFeedback("");
@@ -72,40 +70,22 @@ export default function SendASin({ quotes, initialSin }: { quotes: Record<string
         <textarea id="sin-message" value={message} onChange={(event) => setMessage(event.target.value)}
           disabled={busy} maxLength={120} required rows={3} aria-describedby="sin-message-limit" />
         <small id="sin-message-limit" className="muted">{message.length}/120 characters</small>
-        <fieldset disabled={busy}>
-          <legend>Choose a reaction GIF</legend>
-          <div className="send-sin-reactions">
-            {SIN_NAMES.map((name) => (
-              <label key={name}>
-                <input type="radio" name="sin" value={name} checked={sin === name}
-                  onChange={() => { setSin(name); setFlipped(false); setResult(null); setFeedback(""); }} required />
-                <picture>
-                  <source media="(prefers-reduced-motion: reduce)" srcSet={SIN_IMAGES[name]} />
-                  <img src={`/reactions/share/${name.toLowerCase()}.gif`} alt="" />
-                </picture>
-                <span>{sinLabel(name)}</span>
-              </label>
-            ))}
+        <div className="send-sin-card-preview">
+          <div className="hand-page response-card" ref={preview}>
+            <PlayingCard
+              key={chosen.card.id}
+              card={chosen.card}
+              owner="computer"
+              tag="The Donald’s card"
+              categories={SIN_NAMES}
+              flipped={flipped}
+              onFlip={() => setFlipped((face) => !face)}
+              disabled={busy}
+            />
           </div>
-        </fieldset>
-        {chosen && (
-          <div className="send-sin-card-preview">
-            <div className="hand-page response-card" ref={preview}>
-              <PlayingCard
-                key={chosen.card.id}
-                card={chosen.card}
-                owner="computer"
-                tag="The Donald’s card"
-                categories={SIN_NAMES}
-                flipped={flipped}
-                onFlip={() => setFlipped((face) => !face)}
-                disabled={busy}
-              />
-            </div>
-            <p className="response-flip-hint">{sinLabel(sin)} · {chosen.score}/100</p>
-          </div>
-        )}
-        <button disabled={busy || !sin || !message.trim()} type="submit">
+          <p className="response-flip-hint">{sinLabel(sin)} · {chosen.score}/100</p>
+        </div>
+        <button disabled={busy || !message.trim()} type="submit">
           {busy ? "Creating GIF…" : "Create GIF"}
         </button>
       </form>
