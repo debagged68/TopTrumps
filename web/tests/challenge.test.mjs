@@ -181,7 +181,10 @@ test('disclosure matrix: after response, before reveal, only the other card fron
   for (const role of ['sender', 'recipient']) {
     const v = projectChallenge(r, role, T0 + 4);
     const other = role === 'sender' ? r.recipientCard : r.senderCard;
-    assert.deepEqual(Object.keys(v.opponentFront).sort(), other.contextOnFront ? ['context', 'front', 'id', 'label', 'speaker'] : ['front', 'id', 'label', 'speaker']);
+    const expectedFields = ['front', 'id', 'label', 'speaker'];
+    if (other.contextOnFront) expectedFields.push('context');
+    if (other.speaker === 'Donald Trump' && other.links.length) expectedFields.push('sourceUrl');
+    assert.deepEqual(Object.keys(v.opponentFront).sort(), expectedFields.sort());
     assert.equal(v.opponentFront.front, other.front);
     assert(!('result' in v) && !('opponent' in v));
     assert(!v.cards.some(c=>c.id===other.id));

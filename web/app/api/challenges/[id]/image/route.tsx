@@ -76,6 +76,11 @@ export async function GET(_req: Request, { params }: IdParams) {
             <div style={{ display: "flex", fontSize: 22, marginTop: 22 }}>
               {card.speaker || "Donald Trump"}
             </div>
+            {card.sourceUrl && (
+              <div style={{ display: "flex", fontSize: 19, marginTop: 8 }}>
+                {`Verified quote · ${new URL(card.sourceUrl).hostname.replace(/^www\./, "")}`}
+              </div>
+            )}
             <div style={{ display: "flex", fontSize: 23, marginTop: 20 }}>
               Which sin have I chosen?
             </div>

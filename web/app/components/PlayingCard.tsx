@@ -13,6 +13,7 @@ export type CardData = {
   speaker?: string;
   packId?: string;
   context?: string;
+  sourceUrl?: string;
   scores?: Record<string, number>;
   links?: string[][];
 };
@@ -209,7 +210,25 @@ export default function PlayingCard({
                 aria-label="Complete quote"
               >
                 {caption ?? <p>“{card.front}”</p>}
-                {showAttribution && <cite>{card.speaker || "Donald Trump"}</cite>}
+                {showAttribution && (
+                  <cite>
+                    {card.speaker || "Donald Trump"}
+                    {card.sourceUrl && (
+                      <>
+                        {" · "}
+                        <a
+                          href={card.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label="Verified quote source (opens in a new tab)"
+                          style={{ color: "inherit", whiteSpace: "nowrap" }}
+                        >
+                          Verified quote ↗
+                        </a>
+                      </>
+                    )}
+                  </cite>
+                )}
                 {card.context && <small>{card.context}</small>}
               </blockquote>
             </div>

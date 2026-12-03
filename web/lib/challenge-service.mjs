@@ -5,7 +5,7 @@
 // ctx = { store, dataset, config, secret: async () => string, now, random? }
 // Functions that may mint a guest return { ..., issuedCredential } for the route to set
 // as the tt_guest cookie; it is undefined when the caller already had a valid guest.
-import { GameError, rememberCards } from "./game.mjs";
+import { GameError, rememberCards, verifiedQuoteSource } from "./game.mjs";
 import { newGuest, hashCredential, validNickname } from "./guest.mjs";
 import { sign, verify, signCompact, verifyCompact } from "./capability.mjs";
 import { key, op, isId, unwrap } from "./challenge-store.mjs";
@@ -677,5 +677,6 @@ export async function publicCard(ctx, id) {
     front: card.front,
     speaker: card.speaker,
     packId: card.packId,
+    ...verifiedQuoteSource(card),
   };
 }
