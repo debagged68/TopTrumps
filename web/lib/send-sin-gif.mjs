@@ -51,6 +51,9 @@ export async function makeSinGif(reactionUrl, label, cardImage) {
   const ratio = Math.min((reactionWidth - 24) / animation.canvas.width, animationHeight / animation.canvas.height);
   const imageWidth = Math.round(animation.canvas.width * ratio);
   const imageHeight = Math.round(animation.canvas.height * ratio);
+  const backdropScale = Math.max(reactionWidth / animation.canvas.width, animationHeight / animation.canvas.height);
+  const backdropWidth = Math.round(animation.canvas.width * backdropScale);
+  const backdropHeight = Math.round(animation.canvas.height * backdropScale);
   const stride = Math.ceil(frames.length / 26);
   let delay = 0;
   let rgba;
@@ -65,6 +68,14 @@ export async function makeSinGif(reactionUrl, label, cardImage) {
     animation.drawImage(patch.canvas, 0, 0, w, h, left, top, w, h);
     if (index % stride === 0) {
       output.drawImage(background.canvas, 0, 0);
+      output.save();
+      output.beginPath();
+      output.rect(reactionX + 1, animationY, reactionWidth - 2, animationHeight);
+      output.clip();
+      output.filter = "blur(16px) brightness(0.38)";
+      output.drawImage(animation.canvas, reactionX + (reactionWidth - backdropWidth) / 2,
+        animationY + (animationHeight - backdropHeight) / 2, backdropWidth, backdropHeight);
+      output.restore();
       output.drawImage(animation.canvas, reactionX + (reactionWidth - imageWidth) / 2,
         animationY + (animationHeight - imageHeight) / 2, imageWidth, imageHeight);
       rgba = output.getImageData(0, 0, width, height).data;
