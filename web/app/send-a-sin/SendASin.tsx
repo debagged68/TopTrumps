@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Lock, X } from "lucide-react";
 import { toCanvas } from "html-to-image";
 import PlayingCard from "../components/PlayingCard";
-import { SIN_IMAGES, sinLabel } from "../components/SinBadge";
+import { SIN_IMAGES, SIN_NAMES, sinLabel } from "../components/SinBadge";
 import team from "../../data/team.json";
 import { PRESIDENT_PORTRAIT } from "../../lib/packs.mjs";
 import { usePersonAccess } from "../../lib/person-access";
@@ -13,7 +13,12 @@ import { makeSinGif } from "../../lib/send-sin-gif.mjs";
 
 const DONALD = { name: "Donald Trump", portrait: "/portraits/donald-trump.webp" };
 const PRESIDENT = { name: "President Donald", portrait: PRESIDENT_PORTRAIT };
-const PEOPLE = [DONALD, PRESIDENT, ...team
+const DONALD_SINS = SIN_NAMES.map((sin) => ({
+  name: `Donald · ${sinLabel(sin)}`,
+  portrait: `/portraits/send-a-sin/donald-${sin.toLowerCase()}.webp`,
+}));
+const FREE_CHARACTERS = [DONALD, PRESIDENT, ...DONALD_SINS];
+const PEOPLE = [...FREE_CHARACTERS, ...team
   .filter((person) => person.name !== DONALD.name && person.playableCount > 0)
   .sort((a, b) => b.quoteCount - a.quoteCount || a.name.localeCompare(b.name))];
 
@@ -101,7 +106,7 @@ export default function SendASin({ sin }: { sin: string }) {
           <legend>Choose a character</legend>
           <div className="send-sin-people-grid">
             {PEOPLE.map((choice) => {
-              const locked = choice !== DONALD && choice !== PRESIDENT && !hasPersonAccess;
+              const locked = !FREE_CHARACTERS.includes(choice) && !hasPersonAccess;
               return (
                 <button type="button" key={choice.name} className="send-sin-person"
                   disabled={locked} aria-label={locked ? `${choice.name}, locked` : choice.name}
