@@ -18,6 +18,7 @@ export type CardData = {
 
 type Props = {
   card: CardData;
+  portrait?: string;
   owner?: CardOwner;
   tag: string; // "YOUR CARD", "ANN'S CARD" …
   categories: string[];
@@ -39,6 +40,7 @@ type Props = {
 // fold-corner and sin-row styling applies unchanged.
 export default function PlayingCard({
   card,
+  portrait,
   tag,
   categories,
   flipped,
@@ -55,7 +57,7 @@ export default function PlayingCard({
   onActivate,
   owner = "you",
 }: Props) {
-  const artwork = cardArtwork(card.id, card.speaker);
+  const artwork = portrait ? { src: portrait, alt: `Caricature of ${card.speaker}` } : cardArtwork(card.id, card.speaker);
   const hasScores = !!card.scores && !hiddenScores;
   const hasReverse = hasScores || hiddenScores;
   const tappable = hasReverse || !!revealLabel;

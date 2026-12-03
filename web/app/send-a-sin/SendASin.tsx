@@ -1,23 +1,32 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { Lock, X } from "lucide-react";
 import { toCanvas } from "html-to-image";
-import PlayingCard, { type CardData } from "../components/PlayingCard";
-import { SIN_NAMES, sinLabel, SIN_IMAGES } from "../components/SinBadge";
+import PlayingCard from "../components/PlayingCard";
+import { SIN_IMAGES, sinLabel } from "../components/SinBadge";
+import team from "../../data/team.json";
+import { PRESIDENT_PORTRAIT } from "../../lib/packs.mjs";
+import { usePersonAccess } from "../../lib/person-access";
 import { makeSinGif } from "../../lib/send-sin-gif.mjs";
 
-type Quote = { card: CardData; score: number };
+const DONALD = { name: "Donald Trump", portrait: "/portraits/donald-trump.webp" };
+const PRESIDENT = { name: "President Donald", portrait: PRESIDENT_PORTRAIT };
+const PEOPLE = [DONALD, PRESIDENT, ...team
+  .filter((person) => person.name !== DONALD.name && person.playableCount > 0)
+  .sort((a, b) => b.quoteCount - a.quoteCount || a.name.localeCompare(b.name))];
 
-export default function SendASin({ quotes, initialSin }: { quotes: Record<string, Quote>; initialSin: string }) {
+export default function SendASin({ sin }: { sin: string }) {
+  const [person, setPerson] = useState<typeof DONALD | null>(null);
   const [message, setMessage] = useState("");
-  const [sin, setSin] = useState(initialSin);
+  const { person: hasPersonAccess } = usePersonAccess();
+  const reactionUrl = `/reactions/share/${sin.toLowerCase()}.gif`;
   const [result, setResult] = useState<{ gif: Blob; url: string; description: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState("");
-  const [flipped, setFlipped] = useState(false);
   const pending = useRef(false);
   const preview = useRef<HTMLDivElement>(null);
-  const chosen = quotes[sin];
 
   useEffect(() => () => {
     if (result) URL.revokeObjectURL(result.url);
@@ -26,7 +35,7 @@ export default function SendASin({ quotes, initialSin }: { quotes: Record<string
   async function generate(event: React.FormEvent) {
     event.preventDefault();
     const cardFace = preview.current?.querySelector<HTMLElement>(".quote-front");
-    if (!message.trim() || !chosen || !cardFace || pending.current) return;
+    if (!person || !message.trim() || !cardFace || pending.current) return;
     pending.current = true;
     setBusy(true);
     setFeedback("");
@@ -35,16 +44,15 @@ export default function SendASin({ quotes, initialSin }: { quotes: Record<string
       const cardImage = await toCanvas(cardFace, {
         pixelRatio: 2,
         skipFonts: true,
-        filter: (node) => !(node instanceof Element && node.classList.contains("quote-face-scores")),
         width: cardFace.offsetWidth,
         height: cardFace.offsetHeight,
         style: { position: "relative", inset: "auto", margin: "0", boxSizing: "border-box" },
       });
-      const gif = await makeSinGif(message.trim(), sin, sinLabel(sin), chosen.score, cardImage);
+      const gif = await makeSinGif(reactionUrl, sinLabel(sin), cardImage);
       setResult({
         gif,
         url: URL.createObjectURL(gif),
-        description: `${message.trim()}. Donald Trump: “${chosen.card.front}” ${chosen.score}/100 for ${sinLabel(sin)}.`,
+        description: `${person.name} card with your message: ${message.trim()}. Reaction: ${sinLabel(sin)}.`,
       });
     } catch {
       setFeedback("The GIF couldn’t be created. Try again.");
@@ -64,48 +72,74 @@ export default function SendASin({ quotes, initialSin }: { quotes: Record<string
     }
   }
 
+  async function shareGif() {
+    if (!result) return;
+    const file = new File([result.gif], "TrumpThatQuote-Send-a-Sin.gif", { type: "image/gif" });
+    if (!navigator.canShare?.({ files: [file] })) {
+      setFeedback("Download the GIF, then attach it in Messages or WhatsApp.");
+      return;
+    }
+    try {
+      await navigator.share({ files: [file] });
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === "AbortError")) {
+        setFeedback("Download the GIF, then attach it in Messages or WhatsApp.");
+      }
+    }
+  }
+
   return (
     <section className="challenge-panel send-sin-panel">
-      <h1>Send a Sin</h1>
+      <div className="send-sin-heading">
+        <h1>Send a Sin</h1>
+        <Link className="button-link secondary send-sin-exit" href="/#home-sin-heading">
+          <X size={17} aria-hidden="true" />Exit
+        </Link>
+      </div>
       <form onSubmit={generate}>
-        <label htmlFor="sin-message">Your message</label>
-        <textarea id="sin-message" value={message} onChange={(event) => setMessage(event.target.value)}
-          disabled={busy} maxLength={120} required rows={3} aria-describedby="sin-message-limit" />
-        <small id="sin-message-limit" className="muted">{message.length}/120 characters</small>
-        <fieldset disabled={busy}>
-          <legend>Choose a reaction GIF</legend>
-          <div className="send-sin-reactions">
-            {SIN_NAMES.map((name) => (
-              <label key={name}>
-                <input type="radio" name="sin" value={name} checked={sin === name}
-                  onChange={() => { setSin(name); setFlipped(false); setResult(null); setFeedback(""); }} required />
-                <picture>
-                  <source media="(prefers-reduced-motion: reduce)" srcSet={SIN_IMAGES[name]} />
-                  <img src={`/reactions/share/${name.toLowerCase()}.gif`} alt="" />
-                </picture>
-                <span>{sinLabel(name)}</span>
-              </label>
-            ))}
+        <fieldset className="send-sin-people" disabled={busy}>
+          <legend>Choose a character</legend>
+          <div className="send-sin-people-grid">
+            {PEOPLE.map((choice) => {
+              const locked = choice !== DONALD && choice !== PRESIDENT && !hasPersonAccess;
+              return (
+                <button type="button" key={choice.name} className="send-sin-person"
+                  disabled={locked} aria-label={locked ? `${choice.name}, locked` : choice.name}
+                  aria-pressed={person?.name === choice.name} onClick={() => { setPerson(choice); setResult(null); setFeedback(""); }}>
+                  <img src={choice.portrait} alt="" loading="lazy" />
+                  <span>{choice.name}</span>
+                  {locked && <Lock size={15} aria-hidden="true" />}
+                </button>
+              );
+            })}
           </div>
         </fieldset>
-        {chosen && (
+        {!hasPersonAccess && <Link className="send-sin-unlock" href="/packs#person-access">Unlock characters with Person access</Link>}
+        <label htmlFor="sin-message">Your message</label>
+        <textarea id="sin-message" value={message} onChange={(event) => { setMessage(event.target.value); setResult(null); setFeedback(""); }}
+          disabled={busy} maxLength={120} required rows={3} aria-describedby="sin-message-limit" />
+        <small id="sin-message-limit" className="muted">{message.length}/120 characters</small>
+        {person && (
           <div className="send-sin-card-preview">
             <div className="hand-page response-card" ref={preview}>
               <PlayingCard
-                key={chosen.card.id}
-                card={chosen.card}
+                card={{ id: "send-a-sin", label: "", front: message.trim() || "Your message goes here.", speaker: person.name }}
+                portrait={person.portrait}
                 owner="computer"
-                tag="The Donald’s card"
-                categories={SIN_NAMES}
-                flipped={flipped}
-                onFlip={() => setFlipped((face) => !face)}
+                tag="Your message"
+                categories={[]}
+                flipped={false}
+                onFlip={() => {}}
                 disabled={busy}
               />
             </div>
-            <p className="response-flip-hint">{sinLabel(sin)} · {chosen.score}/100</p>
+            <picture className="response-card send-sin-reaction-preview">
+              {SIN_IMAGES[sin] && <source media="(prefers-reduced-motion: reduce)" srcSet={SIN_IMAGES[sin]} />}
+              <img src={reactionUrl} alt={sinLabel(sin)} />
+            </picture>
           </div>
         )}
-        <button disabled={busy || !sin || !message.trim()} type="submit">
+        <button disabled={busy || !person || !message.trim()} type="submit">
           {busy ? "Creating GIF…" : "Create GIF"}
         </button>
       </form>
@@ -113,6 +147,7 @@ export default function SendASin({ quotes, initialSin }: { quotes: Record<string
         <div className="send-sin-result">
           <img src={result.url} alt={result.description} />
           <div className="send-sin-actions">
+            <button type="button" onClick={shareGif}>Share GIF</button>
             <button type="button" onClick={copyGif}>Copy GIF</button>
             <a className="button-link" href={result.url} download="TrumpThatQuote-Send-a-Sin.gif">Download GIF</a>
           </div>

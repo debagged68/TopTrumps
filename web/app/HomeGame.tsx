@@ -180,7 +180,7 @@ export default function HomeGame({
                           referrerPolicy="no-referrer"
                         />
                       </picture>
-                      <span>{sinLabel(name)}</span>
+                      <span className="home-sin-button-label">{sinLabel(name)} <ArrowRight size={14} aria-hidden="true" /></span>
                     </Link>
                   </li>
                 );

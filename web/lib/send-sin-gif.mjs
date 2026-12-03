@@ -1,40 +1,6 @@
 import { decompressFrames, parseGIF } from "gifuct-js";
 import { GIFEncoder, applyPalette, quantize } from "gifenc";
 
-function wrap(ctx, text, width) {
-  const lines = [];
-  let line = "";
-  for (const word of text.split(/\s+/)) {
-    const next = line ? `${line} ${word}` : word;
-    if (ctx.measureText(next).width <= width) {
-      line = next;
-      continue;
-    }
-    if (line) lines.push(line);
-    line = "";
-    for (const letter of word) {
-      if (ctx.measureText(line + letter).width > width && line) {
-        lines.push(line);
-        line = "";
-      }
-      line += letter;
-    }
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-
-function drawText(ctx, text, x, y, width, maxHeight, size) {
-  let lines;
-  do {
-    ctx.font = `bold ${size}px Georgia, serif`;
-    lines = wrap(ctx, text, width);
-    if (lines.length * (size + 4) <= maxHeight) break;
-    size--;
-  } while (size > 12);
-  lines.forEach((line, index) => ctx.fillText(line, x, y + index * (size + 4)));
-}
-
 function surface(width, height) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -44,44 +10,50 @@ function surface(width, height) {
   return ctx;
 }
 
-export async function makeSinGif(message, sin, label, score, cardImage) {
-  const reactionUrl = `/reactions/share/${sin.toLowerCase()}.gif`;
+export async function makeSinGif(reactionUrl, label, cardImage) {
   const response = await fetch(reactionUrl);
   if (!response.ok) throw new Error("Reaction unavailable");
   const reaction = parseGIF(await response.arrayBuffer());
   const frames = decompressFrames(reaction, true);
   if (!frames.length) throw new Error("Reaction is empty");
 
-  const width = 640, height = 640;
-  const cardScale = Math.min(350 / cardImage.width, 466 / cardImage.height);
+  const cardScale = Math.min(404 / cardImage.width, 520 / cardImage.height);
   const cardWidth = Math.round(cardImage.width * cardScale);
   const cardHeight = Math.round(cardImage.height * cardScale);
-  const reactionX = 394, reactionY = 255, reactionWidth = 226, reactionHeight = 205;
+  const inset = 16;
+  const cardY = 48;
+  const reactionX = inset, reactionY = cardY + cardHeight + 10;
+  const reactionWidth = cardWidth, reactionHeight = cardHeight;
+  const width = cardWidth + 2 * inset;
+  const height = reactionY + reactionHeight + inset;
   const background = surface(width, height);
   background.textBaseline = "top";
   background.fillStyle = "#102935";
   background.fillRect(0, 0, width, height);
   background.fillStyle = "#f4c66d";
-  background.font = "bold 19px Arial";
-  background.fillText("TrumpThatQuote.com", 22, 18);
-  background.fillStyle = "#fff2d7";
-  drawText(background, message, 22, 53, 596, 73, 25);
-  background.drawImage(cardImage, 20 + (350 - cardWidth) / 2, 136 + (466 - cardHeight) / 2, cardWidth, cardHeight);
+  background.font = "bold 17px Arial";
+  background.fillText("TrumpThatQuote.com", inset, 16);
+  background.drawImage(cardImage, inset, cardY, cardWidth, cardHeight);
   background.fillStyle = "#203c49";
-  background.fillRect(reactionX, reactionY, reactionWidth, reactionHeight);
+  background.beginPath();
+  background.roundRect(reactionX, reactionY, reactionWidth, reactionHeight, 13);
+  background.fill();
   background.fillStyle = "#f4c66d";
   background.font = "bold 18px Arial";
-  background.fillText(label, reactionX, 481);
-  background.fillStyle = "#fff2d7";
-  background.fillText(`${score}/100`, reactionX, 510);
+  background.fillText(label, reactionX + 14, reactionY + 15);
+  const animationY = reactionY + 47;
+  const animationHeight = reactionHeight - 61;
 
   const output = surface(width, height);
   const animation = surface(reaction.lsd.width, reaction.lsd.height);
   const patch = surface(animation.canvas.width, animation.canvas.height);
   const encoder = GIFEncoder();
-  const ratio = Math.min(reactionWidth / animation.canvas.width, reactionHeight / animation.canvas.height);
+  const ratio = Math.min((reactionWidth - 24) / animation.canvas.width, animationHeight / animation.canvas.height);
   const imageWidth = Math.round(animation.canvas.width * ratio);
   const imageHeight = Math.round(animation.canvas.height * ratio);
+  const backdropScale = Math.max(reactionWidth / animation.canvas.width, animationHeight / animation.canvas.height);
+  const backdropWidth = Math.round(animation.canvas.width * backdropScale);
+  const backdropHeight = Math.round(animation.canvas.height * backdropScale);
   const stride = Math.ceil(frames.length / 26);
   let delay = 0;
   let rgba;
@@ -96,8 +68,16 @@ export async function makeSinGif(message, sin, label, score, cardImage) {
     animation.drawImage(patch.canvas, 0, 0, w, h, left, top, w, h);
     if (index % stride === 0) {
       output.drawImage(background.canvas, 0, 0);
+      output.save();
+      output.beginPath();
+      output.rect(reactionX + 1, animationY, reactionWidth - 2, animationHeight);
+      output.clip();
+      output.filter = "blur(16px) brightness(0.38)";
+      output.drawImage(animation.canvas, reactionX + (reactionWidth - backdropWidth) / 2,
+        animationY + (animationHeight - backdropHeight) / 2, backdropWidth, backdropHeight);
+      output.restore();
       output.drawImage(animation.canvas, reactionX + (reactionWidth - imageWidth) / 2,
-        reactionY + (reactionHeight - imageHeight) / 2, imageWidth, imageHeight);
+        animationY + (animationHeight - imageHeight) / 2, imageWidth, imageHeight);
       rgba = output.getImageData(0, 0, width, height).data;
     }
     delay += Math.max(frame.delay || 100, 30);
