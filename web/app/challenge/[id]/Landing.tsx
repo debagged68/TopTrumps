@@ -129,7 +129,7 @@ export default function Landing({ id }: { id: string }) {
         )}
         {stage === "ready" && (
           <form onSubmit={accept}>
-            <p className="eyebrow">TOP TRUMPS CHALLENGE</p>
+            <p className="eyebrow">TrumpThatQuote.com CHALLENGE</p>
             <h1>{info.senderName} challenged you</h1>
             <p>
               Read their card, choose your packs, then draw two cards and pick
@@ -168,7 +168,7 @@ export default function Landing({ id }: { id: string }) {
       </section>
       <p className="landing-home">
         <Link className="text-link" href="/">
-          Explore the Top Trumps front page
+          Explore the TrumpThatQuote.com front page
         </Link>
         <Link className="text-link" href="/packs">
           Card packs

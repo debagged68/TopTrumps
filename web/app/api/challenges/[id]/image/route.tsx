@@ -60,7 +60,7 @@ export async function GET(_req: Request, { params }: IdParams) {
             }}
           >
             <div style={{ display: "flex", fontSize: 24, marginBottom: 20 }}>
-              TOP TRUMPS · YOUR MOVE
+              TrumpThatQuote.com · YOUR MOVE
             </div>
             <div
               style={{
