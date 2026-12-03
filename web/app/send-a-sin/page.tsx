@@ -7,7 +7,11 @@ import SendASin from "./SendASin";
 
 export const metadata: Metadata = { title: "Send a Sin | TrumpThatQuote.com" };
 
-export default function Page() {
+export default async function Page({ searchParams }: {
+  searchParams: Promise<{ sin?: string | string[] }>;
+}) {
+  const { sin } = await searchParams;
+  const initialSin = SIN_NAMES.find((name) => name.toLowerCase() === sin) ?? "";
   const donald = dataset.cards.filter((card) => card.status === "candidate" && card.id.startsWith("donald-"));
   const quotes = Object.fromEntries(SIN_NAMES.map((sin) => {
     const score = (card: (typeof donald)[number]) => card.scores[sin as keyof typeof card.scores] ?? 0;
@@ -21,7 +25,7 @@ export default function Page() {
       <header className="friend-header">
         <Link className="brand" href="/"><Crown /><span>TrumpThatQuote.com</span></Link>
       </header>
-      <SendASin quotes={quotes} />
+      <SendASin key={initialSin} quotes={quotes} initialSin={initialSin} />
     </main>
   );
 }

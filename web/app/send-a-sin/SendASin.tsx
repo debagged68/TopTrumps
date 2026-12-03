@@ -6,10 +6,10 @@ import { makeSinGif } from "../../lib/send-sin-gif.mjs";
 
 type Quote = { quote: string; score: number };
 
-export default function SendASin({ quotes }: { quotes: Record<string, Quote> }) {
+export default function SendASin({ quotes, initialSin }: { quotes: Record<string, Quote>; initialSin: string }) {
   const [message, setMessage] = useState("");
-  const [sin, setSin] = useState("");
-  const [result, setResult] = useState<{ gif: Blob; url: string } | null>(null);
+  const [sin, setSin] = useState(initialSin);
+  const [result, setResult] = useState<{ gif: Blob; url: string; description: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState("");
   const pending = useRef(false);
@@ -27,7 +27,11 @@ export default function SendASin({ quotes }: { quotes: Record<string, Quote> }) 
     setResult(null);
     try {
       const gif = await makeSinGif(message.trim(), sin, sinLabel(sin), quotes[sin]);
-      setResult({ gif, url: URL.createObjectURL(gif) });
+      setResult({
+        gif,
+        url: URL.createObjectURL(gif),
+        description: `${message.trim()}. Donald Trump: “${quotes[sin].quote}” ${quotes[sin].score}/100 for ${sinLabel(sin)}.`,
+      });
     } catch {
       setFeedback("The GIF couldn’t be created. Try again.");
     } finally {
@@ -76,7 +80,7 @@ export default function SendASin({ quotes }: { quotes: Record<string, Quote> }) 
       </form>
       {result && (
         <div className="send-sin-result">
-          <img src={result.url} alt="Animated Donald quote card with your message" />
+          <img src={result.url} alt={result.description} />
           <div className="send-sin-actions">
             <button type="button" onClick={copyGif}>Copy GIF</button>
             <a className="button-link" href={result.url} download="TrumpThatQuote-Send-a-Sin.gif">Download GIF</a>
