@@ -1,5 +1,5 @@
 import { mkdir, copyFile, readFile, readdir, access, writeFile } from "node:fs/promises";
-import { cardArtwork, cardPersonName, PACKS } from "../lib/packs.mjs";
+import { cardArtwork, speakerName, PACKS, PRESIDENT_PORTRAIT } from "../lib/packs.mjs";
 const root = new URL("../", import.meta.url);
 await mkdir(new URL("data/", root), { recursive: true });
 await mkdir(new URL("public/", root), { recursive: true });
@@ -21,22 +21,9 @@ for (const pack of PACKS.filter(({ id, available }) => id !== "donald" && availa
   const playable = content.cards.filter((card) => card.status === "candidate");
   const ids = new Set(content.cards.map(({ id }) => id));
   if (content.deck.slug !== pack.id || playable.length !== pack.cards ||
-      playable.length < (pack.id === "donald-extended" ? 2 : 4) || ids.size !== content.cards.length)
+      playable.length < 4 || ids.size !== content.cards.length)
     throw Error(`${pack.name} card IDs or playable card count are invalid.`);
   for (const card of playable) {
-    if (pack.id === "donald-extended") {
-      // This deck uses the same editorial export schema as the main Donald deck.
-      if (!card.id.startsWith("donald-") || !card.front || !card.speaker ||
-          !card.attribution || !card.verif ||
-          !dataset.categories.every(({ name }) =>
-            Number.isInteger(card.scores?.[name]) &&
-            card.scores[name] >= 1 && card.scores[name] <= 100
-          ))
-        throw Error(`${card.id} needs a quote, speaker, attribution, verification note, and six scores.`);
-      const context = card.context ?? `Attributed to Donald Trump. Exact wording unverified.${card.n === 42 ? " The supplied quote is an incomplete excerpt." : ""}`;
-      cards.push({ ...card, packId: pack.id, context });
-      continue;
-    }
     const hasSource = Array.isArray(card.sources) &&
       (card.sources.length > 0 ||
         (card.attributionUnverified === true && card.description &&
@@ -80,10 +67,10 @@ await mkdir(new URL("public/portraits/", root), { recursive: true });
 const team = new Map();
 for (const pack of PACKS) {
   for (const card of packContent.get(pack.id).cards) {
-    const name = cardPersonName({ ...card, packId: pack.id });
+    const name = speakerName(card.speaker);
     if (!name) continue;
     if (!team.has(name)) {
-      team.set(name, { name, portrait: cardArtwork(card.id, card.speaker, pack.id).src, packs: [], quoteCount: 0, playableCount: 0 });
+      team.set(name, { name, portrait: cardArtwork(name === "Donald Trump" ? undefined : card.id, card.speaker).src, packs: [], quoteCount: 0, playableCount: 0 });
     }
     const character = team.get(name);
     character.quoteCount += 1;
@@ -94,6 +81,7 @@ for (const pack of PACKS) {
 await writeFile(new URL("data/team.json", root), JSON.stringify([...team.values()]));
 const portraitPaths = new Set([...team.values()].map(({ portrait }) => portrait)
   .filter((src) => src.startsWith("/portraits/")));
+portraitPaths.add(PRESIDENT_PORTRAIT);
 for (const src of portraitPaths) {
   await copyFile(
     new URL(`../assets/artwork${src}`, root),

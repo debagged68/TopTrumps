@@ -66,7 +66,7 @@ test('the dealer keeps their score and both players see the responder’s Donald
   });
 
   const president = { ...responder, packId: 'donald-extended' };
-  assert.deepEqual(resolve(dealer, president, 'Wrath'), {
+  assert.deepEqual(resolve(dealer, president, 'Wrath', '3.3'), {
     category: 'Wrath', senderScore: 1, recipientScore: 3, winnerRole: 'recipient',
   });
 });

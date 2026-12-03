@@ -132,7 +132,7 @@ export default function RoundResult({
                 </p>
               ) : null}
               <div className="result-quote-body">
-                <img src={cardArtwork(card.id, card.speaker, card.packId).src} alt="" />
+                <img src={cardArtwork(card.id, card.speaker).src} alt="" />
                 <blockquote tabIndex={0} aria-label={`${name}: complete quote`}>
                   “{card.front}”<cite>{card.speaker || "Donald Trump"}</cite>
                 </blockquote>

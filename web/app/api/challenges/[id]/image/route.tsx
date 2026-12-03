@@ -16,7 +16,7 @@ export async function GET(_req: Request, { params }: IdParams) {
       status: 404,
       headers: PRIVATE_HEADERS,
     });
-  const artwork = cardArtwork(card.id, card.speaker, card.packId);
+  const artwork = cardArtwork(card.id, card.speaker);
   const art = await sharp(join(process.cwd(), "public", artwork.src))
     .resize({ width: 330, height: 500, fit: "inside" })
     .png()

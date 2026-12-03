@@ -43,6 +43,10 @@ export async function transact(
     if (input.action !== "deal" && !active)
       throw new GameError("This round has expired. Start a new deal.");
     const drawnByPack = { ...current?.drawnByPack };
+    if (drawnByPack["donald-extended"]) {
+      drawnByPack.donald = [...new Set([...(drawnByPack.donald ?? []), ...drawnByPack["donald-extended"]])];
+      delete drawnByPack["donald-extended"];
+    }
     let round;
     if (input.action === "deal") {
       if (active && active.round.stage !== "revealed")

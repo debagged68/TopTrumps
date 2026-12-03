@@ -55,7 +55,7 @@ export default function PlayingCard({
   onActivate,
   owner = "you",
 }: Props) {
-  const artwork = cardArtwork(card.id, card.speaker, card.packId);
+  const artwork = cardArtwork(card.id, card.speaker);
   const hasScores = !!card.scores && !hiddenScores;
   const hasReverse = hasScores || hiddenScores;
   const tappable = hasReverse || !!revealLabel;

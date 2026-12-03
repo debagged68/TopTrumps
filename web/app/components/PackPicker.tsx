@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Lock, UserRound, Layers } from "lucide-react";
+import { Check, Lock, UserRound, Layers, Shuffle } from "lucide-react";
 import team from "../../data/team.json";
 import { PACKS } from "../../lib/packs";
 import { personSlot } from "../../lib/people.mjs";
@@ -19,42 +19,29 @@ const PACK_CHOICES: Choice[] = PACKS.filter((pack) => pack.available && pack.own
 const PEOPLE_CHOICES = team.filter((person) => person.playableCount > 0)
   .sort((a, b) => b.quoteCount - a.quoteCount || a.name.localeCompare(b.name))
   .map((person) => ({ id: personSlot(person.name), name: person.name, art: person.portrait, size: person.playableCount, packs: person.packs }));
-// The Donald Deck and President Trump are both "The Donald", so they share one heading.
-const DONALD_PACK_IDS = ["donald", "donald-extended"];
-const PEOPLE_SECTIONS = [
-  { name: "The Donald", packNames: PACKS.filter((pack) => DONALD_PACK_IDS.includes(pack.id)).map((pack) => pack.name) },
-  ...PACKS.filter((pack) => !DONALD_PACK_IDS.includes(pack.id)).map((pack) => ({ name: pack.name, packNames: [pack.name] })),
-];
-// Both Donald decks are free, so on By person their tiles select the pack itself. They keep
-// their portraits but follow the same rules as choosing the pack directly (PR #22).
-const FREE_PERSON_PACKS: Record<string, string> = {
-  [personSlot("Donald Trump")]: "donald",
-  [personSlot("President Donald")]: "donald-extended",
-};
-const asFreePack = (person: (typeof PEOPLE_CHOICES)[number]) => {
-  const pack = PACK_CHOICES.find((choice) => choice.id === FREE_PERSON_PACKS[person.id]);
-  return pack ? { ...person, id: pack.id, size: pack.size } : person;
-};
-const PEOPLE_GROUPS: ChoiceGroup[] = PEOPLE_SECTIONS.map(({ name, packNames }) => ({
-  name,
-  choices: PEOPLE_CHOICES.filter((person) => packNames.some((packName) => person.packs.includes(packName))).map(asFreePack),
+const PEOPLE_GROUPS: ChoiceGroup[] = PACKS.map((pack) => ({
+  name: pack.id === "donald" ? "The Donald" : pack.name,
+  choices: PEOPLE_CHOICES.filter((person) => person.packs.includes(pack.name)).map((person) =>
+    person.id === personSlot("Donald Trump") ? { ...person, id: "donald" } : person),
 })).filter((group) => group.choices.length > 0);
 const isFreeChoice = (id: string) => PACK_CHOICES.some((pack) => pack.id === id);
 const PACK_GROUPS: ChoiceGroup[] = [{ choices: PACK_CHOICES }];
 
 // Two slots, one card from each. A slot is a pack, or (with Person access) a person.
 // Picking the same source twice needs at least four cards, matching the server rule.
-// The Donald Deck (not President Trump) gives the dealer a head start in solo play.
+// The Donald Deck gives the dealer a head start in solo play.
 const DEALER_ADVANTAGE_PACK = "donald";
 
 export default function PackPicker({
   value,
   onChange,
+  onDeal,
   disabled = false,
   dealerAdvantage = false,
 }: {
   value: string[];
   onChange: (packs: string[]) => void;
+  onDeal: (packs: string[]) => void;
   disabled?: boolean;
   /** Show the dealer's 5-point advantage note on Donald Deck picks (solo play only). */
   dealerAdvantage?: boolean;
@@ -64,18 +51,28 @@ export default function PackPicker({
   const groups = tab === "packs" ? PACK_GROUPS : PEOPLE_GROUPS;
   const showUpsell = tab === "people" && !access.person;
 
+  function dealForMe() {
+    const first = PACK_CHOICES[Math.floor(Math.random() * PACK_CHOICES.length)];
+    const otherPacks = PACK_CHOICES.filter(({ id }) => id !== first.id);
+    const second = otherPacks[Math.floor(Math.random() * otherPacks.length)];
+    onDeal([first.id, second.id]);
+  }
+
   return (
-    <section className="pack-picker" aria-label="Choose two cards by pack or person">
+    <section className="pack-picker" aria-label="Choose two cards">
       <div className="pack-heading">
         <h2>Choose your cards</h2>
         <p>Pick two · one card from each · {value.length} of 2 selected</p>
       </div>
-      <div className="picker-tabs" role="tablist" aria-label="Choose by">
-        <button type="button" role="tab" aria-selected={tab === "packs"} className={tab === "packs" ? "on" : ""} onClick={() => setTab("packs")}>
+      <div className="picker-tabs" role="group" aria-label="Choose how to deal">
+        <button type="button" aria-pressed={tab === "packs"} className={tab === "packs" ? "on" : ""} onClick={() => setTab("packs")}>
           <Layers size={16} />By pack
         </button>
-        <button type="button" role="tab" aria-selected={tab === "people"} className={tab === "people" ? "on" : ""} onClick={() => setTab("people")}>
+        <button type="button" aria-pressed={tab === "people"} className={tab === "people" ? "on" : ""} onClick={() => setTab("people")}>
           <UserRound size={16} />By person{!access.person && <Lock size={13} aria-label="Needs Person access" />}
+        </button>
+        <button type="button" disabled={disabled || PACK_CHOICES.length < 2} onClick={dealForMe}>
+          <Shuffle size={16} aria-hidden="true" />Deal for me
         </button>
       </div>
       {showUpsell && (
@@ -117,7 +114,11 @@ export default function PackPicker({
                   disabled={disabled || blocked}
                   aria-label={`${choice.name}${count ? `, chosen ${count === 2 ? "twice" : "once"}` : ""}`}
                   aria-pressed={count > 0}
-                  onClick={() => onChange([...value, choice.id])}
+                  onClick={() => {
+                    const next = [...value, choice.id];
+                    if (next.length === 2) onDeal(next);
+                    else onChange(next);
+                  }}
                 >
                   <span className="pack-cover">
                     <img src={choice.art} alt="" loading="lazy" decoding="async" />

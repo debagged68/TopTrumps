@@ -7,12 +7,6 @@ from card_content import CATS, INTERP, parse
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "content" / "server"
-DECKS = {
-    "donald": "The Donald Deck",
-    "donald-extended": "President Trump",
-}
-
-
 def main():
     version, cards = parse((ROOT / "docs/DONALD_DECK_CANDIDATES.md").read_text())
     numbers = [c["n"] for c in cards]
@@ -27,22 +21,17 @@ def main():
             card["context"] = context
             card["contextOnFront"] = True
     OUT.mkdir(parents=True, exist_ok=True)
-    for slug, name in DECKS.items():
-        deck_cards = [
-            {key: value for key, value in card.items() if key != "pack_id"}
-            for card in cards if card["pack_id"] == slug
-        ]
-        payload = {
-            "schema_version": 1,
-            "deck": {"slug": slug, "name": name, "document_version": version},
-            "publication_status": "draft",
-            "categories": [{"slug": c.lower(), "name": c, "interpretation": INTERP[c]} for c in CATS],
-            "cards": deck_cards,
-        }
-        path = OUT / f"{slug}.json"
-        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
-        print(f"Built {path.relative_to(ROOT)}: {len(deck_cards)} cards, "
-              f"{sum(c['status'] == 'hold' for c in deck_cards)} on hold")
+    payload = {
+        "schema_version": 1,
+        "deck": {"slug": "donald", "name": "The Donald Deck", "document_version": version},
+        "publication_status": "draft",
+        "categories": [{"slug": c.lower(), "name": c, "interpretation": INTERP[c]} for c in CATS],
+        "cards": cards,
+    }
+    path = OUT / "donald.json"
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+    print(f"Built {path.relative_to(ROOT)}: {len(cards)} cards, "
+          f"{sum(c['status'] == 'hold' for c in cards)} on hold")
 
 
 if __name__ == "__main__":

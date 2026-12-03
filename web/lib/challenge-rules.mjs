@@ -2,9 +2,9 @@
 import { compareScores, scoreAgainstDealer } from './game.mjs';
 
 // Canonical, viewer-neutral result. Wording such as "You win" is never stored.
-export function resolve(senderCard, recipientCard, category) {
+export function resolve(senderCard, recipientCard, category, rulesVersion) {
   const senderScore = senderCard.scores[category];
-  const { rawScore, penalty, score: recipientScore } = scoreAgainstDealer(recipientCard, category);
+  const { rawScore, penalty, score: recipientScore } = scoreAgainstDealer(recipientCard, category, rulesVersion);
   const comparison = compareScores(senderScore, recipientScore);
   const winnerRole = comparison === 'win' ? 'sender' : comparison === 'loss' ? 'recipient' : null;
   return {

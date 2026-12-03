@@ -256,11 +256,13 @@ export default function ChallengeRoom({ id }: { id: string }) {
         />
       ) : needsHand ? (
         <section className="challenge-panel">
-          <PackPicker value={packs} onChange={setPacks} disabled={busy} dealerAdvantage={view.role === "recipient"} />
-          <button disabled={busy || packs.length !== 2} onClick={() => act("hand", { packs })}>
-            Deal my 2 Cards
-            <ArrowRight size={18} />
-          </button>
+          <PackPicker
+            value={packs}
+            onChange={setPacks}
+            onDeal={(choices) => act("hand", { packs: choices })}
+            disabled={busy}
+            dealerAdvantage={view.role === "recipient"}
+          />
         </section>
       ) : showHand ? (
         <RoundHand

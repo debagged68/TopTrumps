@@ -280,18 +280,15 @@ export default function HomeGame({
           onClose={closePackPicker}
         >
           <p>Pick two decks to draw one card from each. The Winner is the one with the most Sinful Quote.</p>
-          <PackPicker value={packs} onChange={setPacks} disabled={busy} dealerAdvantage />
-          <div className="home-deal">
-            <button
-              className="deal-hand"
-              disabled={busy || packs.length !== 2}
-              onClick={() => act({ action: "deal", mode: "donald", packs })}
-            >
-              {busy ? "Dealing…" : "Deal my 2 Cards"}
-              <ArrowRight size={18} />
-            </button>
-            {error && <div className="notice error" role="alert">{error}</div>}
-          </div>
+          <PackPicker
+            value={packs}
+            onChange={setPacks}
+            onDeal={(choices) => act({ action: "deal", mode: "donald", packs: choices })}
+            disabled={busy}
+            dealerAdvantage
+          />
+          {busy && <p className="home-deal" role="status">Dealing…</p>}
+          {error && <div className="notice error" role="alert">{error}</div>}
         </ReadingDialog>
       )}
       {!choosingPacks && (busy || error) && (

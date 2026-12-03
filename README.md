@@ -2,7 +2,7 @@
 
 A political quote card game for mobile browsers. Choose packs, draw two cards, and play one card with a hidden sin against the computer or a friend. Swipe between readable cards, flip to inspect scores, enlarge to read, or compare both cards.
 
-**Status:** computer play and asynchronous friend challenges are implemented under `web/` for AWS Amplify. Friend play requires `TOPTRUMPS_CHALLENGES=1` and the existing challenge storage/signing configuration. The Donald Deck, Westminster and Un-Reality TV are included. President Trump is marked Coming soon.
+**Status:** computer play and asynchronous friend challenges are implemented under `web/` for AWS Amplify. Friend play requires `TOPTRUMPS_CHALLENGES=1` and the existing challenge storage/signing configuration. The Donald Deck, Westminster and Un-Reality TV are included.
 
 Start with [TWO_CARD_EXPERIENCE.md](docs/TWO_CARD_EXPERIENCE.md) for the current flow, storage compatibility, sharing and verification. [ASYNC_CHALLENGES.md](docs/ASYNC_CHALLENGES.md) remains a historical architecture handoff; its one-card, two-hint and live-only rematch rules are superseded.
 
@@ -17,7 +17,7 @@ Edit `docs/DONALD_DECK_CANDIDATES.md`, then run:
 
     python3 scripts/build_content.py
 
-Commit the Markdown and both generated Donald deck JSON files under `content/server/` together.
+Commit the Markdown and the generated `content/server/donald.json` together.
 The JSON includes card text, attribution, context, source links, editorial notes,
 six scores and available rationales. Stable IDs use the deck slug and card number;
 do not renumber existing cards. Both JSON and optional SQL exports use

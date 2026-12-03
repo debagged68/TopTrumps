@@ -81,7 +81,7 @@ export async function prepareCardImage(card: {
   ctx.font = "bold 28px Arial";
   ctx.fillText("TOP TRUMPS · YOUR MOVE", padding, 62);
   const portrait = new Image();
-  portrait.src = cardArtwork(card.id, card.speaker, card.packId).src;
+  portrait.src = cardArtwork(card.id, card.speaker).src;
   await portrait.decode();
   ctx.fillStyle = "#132a34";
   ctx.fillRect(padding, 90, width - padding * 2, 400);

@@ -1,7 +1,6 @@
 "use client";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import {
   api,
   newRequestKey,
@@ -22,31 +21,38 @@ function Form() {
   const [key] = useState(newRequestKey); // one key per form, so a double tap cannot create two drafts
   useEffect(() => setName(rememberedNickname()), []);
 
-  async function start(event: React.FormEvent) {
-    event.preventDefault();
-    if (busy || packs.length !== 2 || !name.trim()) return;
+  const pending = useRef(false);
+
+  async function start(choices: string[]) {
+    if (pending.current || !name.trim()) return;
+    pending.current = true;
     setBusy(true);
     setError("");
-    const r = await api("POST", "/api/challenges/draft", {
-      nickname: name,
-      friendName,
-      packs,
-      idempotencyKey: key,
-      ...(back ? { parentId: back } : {}),
-    });
-    if (!r.ok) {
+    try {
+      const r = await api("POST", "/api/challenges/draft", {
+        nickname: name,
+        friendName,
+        packs: choices,
+        idempotencyKey: key,
+        ...(back ? { parentId: back } : {}),
+      });
+      if (r.ok) {
+        rememberNickname(name.trim());
+        router.push(`/challenges/${r.data.id}`);
+        return;
+      }
       setError(r.data.error ?? "Could not start a challenge.");
-      setBusy(false);
-      return;
+    } catch {
+      setError("Connection lost. Try dealing your cards again.");
     }
-    rememberNickname(name.trim());
-    router.push(`/challenges/${r.data.id}`);
+    pending.current = false;
+    setBusy(false);
   }
 
   return (
     <main className="challenge-page">
       <Header />
-      <form className="challenge-panel" onSubmit={start}>
+      <form className="challenge-panel" onSubmit={(event) => event.preventDefault()}>
         <p className="eyebrow">CHALLENGE A FRIEND</p>
         <h1>{back ? "Challenge back" : "Send a card"}</h1>
         <p>
@@ -64,7 +70,7 @@ function Form() {
           aria-describedby="nick-help"
         />
         <small id="nick-help" className="muted">
-          Shown to your friend. Up to 24 letters or numbers.
+          Enter your nickname first, then choose your cards. Your friend will see this name.
         </small>
         <label htmlFor="friend-name">Friend’s name (optional)</label>
         <input
@@ -84,11 +90,8 @@ function Form() {
             {error}
           </p>
         )}
-        <PackPicker value={packs} onChange={setPacks} disabled={busy} />
-        <button disabled={busy || packs.length !== 2 || !name.trim()}>
-          Deal my 2 Cards
-          <ArrowRight size={18} />
-        </button>
+        <PackPicker value={packs} onChange={setPacks} onDeal={start} disabled={busy || !name.trim()} />
+        {busy && <p role="status">Dealing…</p>}
       </form>
     </main>
   );
