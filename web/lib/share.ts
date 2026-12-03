@@ -51,6 +51,7 @@ export async function prepareCardImage(card: {
   id?: string;
   front: string;
   speaker?: string;
+  sourceUrl?: string;
   packId?: string;
 }): Promise<File> {
   const canvas = document.createElement("canvas"),
@@ -71,7 +72,7 @@ export async function prepareCardImage(card: {
     } else line = candidate;
   }
   if (line) lines.push(line);
-  canvas.height = 620 + lines.length * lineHeight;
+  canvas.height = 620 + lines.length * lineHeight + (card.sourceUrl ? 28 : 0);
   ctx.fillStyle = "#fff5df";
   ctx.fillRect(0, 0, width, canvas.height);
   ctx.strokeStyle = "#cca453";
@@ -105,6 +106,15 @@ export async function prepareCardImage(card: {
     padding,
     570 + lines.length * lineHeight,
   );
+  if (card.sourceUrl) {
+    ctx.font = "20px Arial";
+    ctx.fillText(
+      `Verified quote · ${new URL(card.sourceUrl).hostname.replace(/^www\./, "")}`,
+      padding,
+      600 + lines.length * lineHeight,
+      width - padding * 2,
+    );
+  }
   const blob = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob(
       (b) => (b ? resolve(b) : reject(Error("Image unavailable"))),
