@@ -1699,3 +1699,17 @@
 .send-sin-result > img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
 .send-sin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .send-sin-actions .button-link { margin: 0; }
+
+.send-sin-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.send-sin-card-preview {
+  width: min(100%, 400px);
+  margin: 16px auto;
+}
+
+.send-sin-card-preview .quote p { color: var(--ink); }
