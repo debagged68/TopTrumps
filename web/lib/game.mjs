@@ -11,12 +11,22 @@ export class GameError extends Error {
     this.code = code;
   }
 }
+export function verifiedQuoteSource(card) {
+  if (card.speaker !== "Donald Trump") return {};
+  // Prefer the source for the quote over a separate link for its context.
+  const sources = card.links ?? [];
+  const source = sources.find((link) => link[2] === "Source links")
+    ?? sources.find((link) => link[2] !== "Context source");
+  const url = source?.[1];
+  return /^https?:\/\//i.test(url ?? "") ? { sourceUrl: url } : {};
+}
 export function quoteFront(card) {
   return {
     id: card.id,
     label: card.label,
     front: card.front,
     speaker: card.speaker,
+    ...verifiedQuoteSource(card),
     ...(card.packId === "donald-extended" ? { packId: card.packId } : {}),
     ...(card.context ? { context: card.context } : {}),
   };
@@ -28,6 +38,7 @@ export function hiddenFront(card) {
     label: card.label,
     front: card.front,
     speaker: card.speaker,
+    ...verifiedQuoteSource(card),
     ...(card.contextOnFront && card.context ? { context: card.context } : {}),
     ...(card.packId === "donald-extended" ? { packId: card.packId } : {}),
   };
