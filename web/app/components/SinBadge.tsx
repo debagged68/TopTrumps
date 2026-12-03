@@ -12,6 +12,10 @@ const SINS:Record<string,{title:string;Icon:LucideIcon;ink:string;fill:string}>=
 };
 export const SIN_NAMES=Object.keys(SINS);
 
+export function sinTitle(name: string) {
+  return Object.hasOwn(SINS, name) ? SINS[name].title : name;
+}
+
 export function sinLabel(name: string) {
   return Object.hasOwn(SINS, name) ? `${SINS[name].title} (${name})` : name;
 }

@@ -3,20 +3,23 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
-import { Lock, X } from "lucide-react";
+import { Crown, Lock, X } from "lucide-react";
 import { toCanvas } from "html-to-image";
 import PlayingCard from "../components/PlayingCard";
-import { sinLabel } from "../components/SinBadge";
+import { sinLabel, sinTitle } from "../components/SinBadge";
 import team from "../../data/team.json";
 import { PRESIDENT_PORTRAIT } from "../../lib/packs.mjs";
 import { usePersonAccess } from "../../lib/person-access";
 import { makeSinCardFiles } from "../../lib/send-sin-gif.mjs";
 
+type Character = { name: string; portrait: string; headline?: string };
+
 const DONALD = { name: "Donald Trump", portrait: "/portraits/donald-trump.webp" };
 const PRESIDENT = { name: "President Donald", portrait: PRESIDENT_PORTRAIT };
-const LOSERS = { name: "Donald · Losers!", portrait: "/portraits/send-a-sin/donald-losers.webp" };
+const LOSERS = { name: "Donald · Losers!", headline: "Losers!", portrait: "/portraits/send-a-sin/donald-losers.webp" };
 const DONALD_SINS = ["Pride", "Greed", "Lust", "Envy", "Gluttony", "Wrath", "Stupidity"].map((sin) => ({
   name: `Donald · ${sin === "Greed" ? sin : sinLabel(sin)}`,
+  headline: sin === "Greed" ? sin : sinTitle(sin),
   portrait: `/portraits/send-a-sin/donald-${sin.toLowerCase()}.webp`,
 }));
 const FREE_CHARACTERS = [DONALD, PRESIDENT, LOSERS, ...DONALD_SINS];
@@ -25,11 +28,12 @@ const PEOPLE = [...FREE_CHARACTERS, ...team
   .sort((a, b) => b.quoteCount - a.quoteCount || a.name.localeCompare(b.name))];
 
 export default function SendASin({ initialSin }: { initialSin: string }) {
-  const [person, setPerson] = useState<typeof DONALD>(() =>
+  const [person, setPerson] = useState<Character>(() =>
     initialSin === "Greed"
       ? LOSERS
       : DONALD_SINS.find((choice) => choice.name === `Donald · ${sinLabel(initialSin)}`) ?? DONALD,
   );
+  const headline = person.headline ?? sinTitle(initialSin);
   const [message, setMessage] = useState("");
   const { person: hasPersonAccess } = usePersonAccess();
   const [result, setResult] = useState<{ gif: Blob; png: Blob; url: string; description: string } | null>(null);
@@ -161,7 +165,14 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
                   maxLength={120} required rows={3} />
               )}
               owner="computer"
-              tag="Your message"
+              showAttribution={false}
+              frontHeader={(
+                <header className="send-sin-card-header">
+                  <Link href="/"><Crown size={18} aria-hidden="true" />TrumpThatQuote.com</Link>
+                  <strong>{headline}</strong>
+                </header>
+              )}
+              tag={headline}
               categories={[]}
               flipped={false}
               onFlip={() => {}}
