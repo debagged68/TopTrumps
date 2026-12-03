@@ -1,6 +1,6 @@
 import { GIFEncoder, applyPalette, quantize } from "gifenc";
 
-export function makeSinGif(cardImage) {
+export async function makeSinCardFiles(cardImage) {
   const scale = Math.min(404 / cardImage.width, 520 / cardImage.height);
   const width = Math.round(cardImage.width * scale);
   const height = Math.round(cardImage.height * scale);
@@ -22,5 +22,12 @@ export function makeSinGif(cardImage) {
     transparentIndex: Math.max(0, transparentIndex),
   });
   encoder.finish();
-  return new Blob([new Uint8Array(encoder.bytes())], { type: "image/gif" });
+  const gif = new Blob([new Uint8Array(encoder.bytes())], { type: "image/gif" });
+  const png = await new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error("Could not encode the card image"));
+    }, "image/png");
+  });
+  return { gif, png };
 }
