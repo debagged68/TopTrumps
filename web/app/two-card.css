@@ -1756,3 +1756,31 @@
 .send-sin-card-preview .quote { overflow-wrap: anywhere; white-space: pre-line; }
 .send-sin-card-preview .response-card { height: auto; aspect-ratio: 4 / 5; }
 .send-sin-card-preview .portrait img { object-fit: cover; }
+
+
+.send-sin-card-header {
+  grid-column: 1 / -1;
+  width: 100%;
+  text-align: center;
+  color: var(--ink);
+  line-height: 1.08;
+}
+
+.send-sin-card-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.send-sin-card-header a:hover { text-decoration: underline; }
+
+.send-sin-card-header strong {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(24px, 7vw, 32px);
+  font-weight: 900;
+}

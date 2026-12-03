@@ -21,6 +21,8 @@ type Props = {
   card: CardData;
   portrait?: string;
   caption?: ReactNode;
+  frontHeader?: ReactNode;
+  showAttribution?: boolean;
   owner?: CardOwner;
   tag: string; // "YOUR CARD", "ANN'S CARD" …
   categories: string[];
@@ -44,6 +46,8 @@ export default function PlayingCard({
   card,
   portrait,
   caption,
+  frontHeader,
+  showAttribution = true,
   tag,
   categories,
   flipped,
@@ -186,11 +190,11 @@ export default function PlayingCard({
             aria-hidden={showBack}
             inert={showBack}
           >
-            <div className="card-top">
+            {frontHeader ?? <div className="card-top">
               <span>{tag}</span>
               <Crown size={17} />
               <span>{card.label.replace("Donald ", "")}</span>
-            </div>
+            </div>}
             <div className="portrait">
               <img
                 src={artwork.src}
@@ -205,7 +209,7 @@ export default function PlayingCard({
                 aria-label="Complete quote"
               >
                 {caption ?? <p>“{card.front}”</p>}
-                <cite>{card.speaker || "Donald Trump"}</cite>
+                {showAttribution && <cite>{card.speaker || "Donald Trump"}</cite>}
                 {card.context && <small>{card.context}</small>}
               </blockquote>
             </div>
