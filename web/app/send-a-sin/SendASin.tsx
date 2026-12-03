@@ -10,7 +10,7 @@ import { sinLabel } from "../components/SinBadge";
 import team from "../../data/team.json";
 import { PRESIDENT_PORTRAIT } from "../../lib/packs.mjs";
 import { usePersonAccess } from "../../lib/person-access";
-import { makeSinGif } from "../../lib/send-sin-gif.mjs";
+import { makeSinCardFiles } from "../../lib/send-sin-gif.mjs";
 
 const DONALD = { name: "Donald Trump", portrait: "/portraits/donald-trump.webp" };
 const PRESIDENT = { name: "President Donald", portrait: PRESIDENT_PORTRAIT };
@@ -32,7 +32,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
   );
   const [message, setMessage] = useState("");
   const { person: hasPersonAccess } = usePersonAccess();
-  const [result, setResult] = useState<{ gif: Blob; url: string; description: string } | null>(null);
+  const [result, setResult] = useState<{ gif: Blob; png: Blob; url: string; description: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState("");
   const pending = useRef(false);
@@ -82,9 +82,10 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
       context.clip();
       context.drawImage(portrait, x + (width - imageWidth) / 2, y + (height - imageHeight) * 0.35, imageWidth, imageHeight);
       context.restore();
-      const gif = makeSinGif(cardImage);
+      const { gif, png } = await makeSinCardFiles(cardImage);
       setResult({
         gif,
+        png,
         url: URL.createObjectURL(gif),
         description: `${person.name} card with your message: ${message.trim()}.`,
       });
@@ -96,13 +97,13 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
     }
   }
 
-  async function copyGif() {
+  async function copyImage() {
     if (!result) return;
     try {
-      await navigator.clipboard.write([new ClipboardItem({ "image/gif": result.gif })]);
-      setFeedback("GIF copied. Paste it into your chat.");
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": result.png })]);
+      setFeedback("Card image copied. Paste it into your chat.");
     } catch {
-      setFeedback("This browser can’t copy animated GIFs. Tap Download GIF to save and attach it.");
+      setFeedback("Couldn’t copy the card image. Tap Download GIF to save and attach it.");
     }
   }
 
@@ -177,7 +178,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
           <img src={result.url} alt={result.description} />
           <div className="send-sin-actions">
             <button type="button" onClick={shareGif}>Share GIF</button>
-            <button type="button" onClick={copyGif}>Copy GIF</button>
+            <button type="button" onClick={copyImage}>Copy image</button>
             <a className="button-link" href={result.url} download="TrumpThatQuote-Send-a-Sin.gif">Download GIF</a>
           </div>
         </div>
