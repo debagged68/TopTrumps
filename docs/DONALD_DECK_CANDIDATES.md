@@ -1,6 +1,6 @@
 # The Donald Deck — Six-Category Candidate Cards
 
-Version 0.30 · 2 November 2026 · Editorial working draft, not publication-ready.
+Version 0.31 · 2 November 2026 · Editorial working draft, not publication-ready.
 
 ## Current category decision
 
@@ -8,7 +8,7 @@ Use **Pride, Greed, Lust, Envy, Wrath and Stupidity**. Greed absorbs Gluttony (e
 
 All 25 spreadsheet rows are retained in original order, followed by the additional user-supplied quote as Donald #26 and a paired statement card as Donald #27, followed by the ego quote as Donald #28 and the campaign-profit quote as Donald #29 and the retaliation quote as Donald #30 and the marriage quote as Donald #31 and the Access Hollywood recording excerpt as Donald #32 and the Diana courtship quote as Donald #33 and the Japan bow quote as Donald #34 and the I.Q. quote as Donald #35 and the drones quote as Donald #36 and the wind turbine quote as Donald #37 and the Biden retaliation quote as Donald #38 and the Texas lawsuit quote as Donald #39 and the election quote as Donald #40 and the Strait quote as Donald #41 and the civilization quote as Donald #42 and the face mask quote as Donald #43 and the immigration meeting remark as Donald #44 and the Tillerson negotiation post as Donald #45 and the polls post as Donald #46 and the Mar-a-Lago post as Donald #47 and the Nobel Prize remark as Donald #48. The fingers quote supplied in the same batch was already present as Donald #10 and was not duplicated. Incorrect quiz alternatives are removed. Correct-answer bold formatting did not survive the pasted table, so completions are provisional where not independently established. Quotation marks do not imply every draft has been verified.
 
-Cards marked **[President Trump]** belong to the President Trump deck (The Donald Deck Extended). Their original card numbers and editorial statuses are retained.
+All Donald cards, including the presidential quotes, belong to The Donald Deck. Their original card numbers and editorial statuses are retained.
 
 ## Source update — 2 November 2026
 
@@ -1043,7 +1043,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** Sky News reproduces the wording and gives the month. The precise day of the quoted post has not been established from this source.
 - **Release status:** Playable with the certified result shown on the card.
 
-### Donald #41 [President Trump]
+### Donald #41
 
 **Draft front text:**
 
@@ -1072,7 +1072,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** Reuters reproduces the post. The card masks the first profanity.
 - **Release status:** Playable with the context shown on the card.
 
-### Donald #42 [President Trump]
+### Donald #42
 
 **Draft front text:**
 
@@ -1238,7 +1238,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Evidence type:** Contemporaneous coverage reproducing the two tweets.
 - **Release status:** Playable as a short excerpt with the preceding context supplied on the card.
 
-### Donald #48 [President Trump]
+### Donald #48
 
 **Draft front text:**
 
@@ -1267,7 +1267,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** The New York Times report reproduced by GV Wire identifies the event and quotes the remarks.
 - **Release status:** Playable with the context shown on the card.
 
-### Donald #49 [President Trump]
+### Donald #49
 
 **Draft front text:**
 
@@ -1289,7 +1289,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** Axios quotes this wording directly from the interview.
 - **Release status:** Playable.
 
-### Donald #50 [President Trump]
+### Donald #50
 
 **Draft front text:**
 
@@ -1311,7 +1311,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** The excerpt starts mid-sentence. Initial capitalisation and final punctuation are normalised.
 - **Release status:** Playable.
 
-### Donald #51 [President Trump]
+### Donald #51
 
 **Draft front text:**
 
@@ -1333,7 +1333,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** The transcript includes the qualification “I think.”
 - **Release status:** Playable.
 
-### Donald #52 [President Trump]
+### Donald #52
 
 **Draft front text:**
 
@@ -1355,7 +1355,7 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Verification / wording notes:** The transcript gives this wording in the paragraph immediately after Trump said Kirk did not hate his opponents.
 - **Release status:** Playable.
 
-### Donald #53 [President Trump]
+### Donald #53
 
 **Draft front text:**
 

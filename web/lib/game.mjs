@@ -1,7 +1,7 @@
 import { randomInt, randomUUID } from "node:crypto";
 import { PACKS, DEALER_ADVANTAGE, hasDealerAdvantage } from "./packs.mjs";
 import { isPersonSlot, personOfSlot, cardPerson } from "./people.mjs";
-export const RULES_VERSION = "3.3"; // The Donald Deck penalty also applies to friend responses.
+export const RULES_VERSION = "3.4"; // Unified Donald Deck.
 // Player-facing rule violations. Anything else thrown is treated as a server fault.
 export class GameError extends Error {
   constructor(message, status = 400, code = "invalid") {
@@ -78,6 +78,7 @@ export function validatePacks(packs = ["donald", "donald"], dataset) {
     packs.some((id) => typeof id !== "string" || id.length > 80)
   )
     throw new GameError("Choose two available packs.");
+  packs = packs.map((id) => id === "donald-extended" ? "donald" : id);
   for (const id of packs) {
     if (isPersonSlot(id)) {
       if (!dataset || !slotCards(dataset, id).length)
@@ -187,9 +188,9 @@ export function deal(dataset, mode, random = randomInt, packs, drawnByPack = {})
     result: null,
   };
 }
-export function scoreAgainstDealer(card, category) {
+export function scoreAgainstDealer(card, category, rulesVersion = RULES_VERSION) {
   const rawScore = card.scores[category];
-  const penalty = hasDealerAdvantage(card) ? DEALER_ADVANTAGE : 0;
+  const penalty = hasDealerAdvantage(card, rulesVersion < "3.4") ? DEALER_ADVANTAGE : 0;
   return { rawScore, penalty, score: Math.max(0, rawScore - penalty) };
 }
 
@@ -200,7 +201,7 @@ export function commit(round, cardId, category) {
   const sin = round.mode === "first" ? category : round.lockedCategory;
   if (!round.categories.includes(sin))
     throw new GameError("Choose a valid sin.");
-  const { rawScore: rawYours, penalty, score: yours } = scoreAgainstDealer(card, sin);
+  const { rawScore: rawYours, penalty, score: yours } = scoreAgainstDealer(card, sin, round.rulesVersion ?? "3.3");
   const theirs = round.opponent.scores[sin];
   return {
     ...round,
