@@ -21,7 +21,7 @@
 }
 /* The headline of the page: the invitation to play. */
 .home-intro p:not(.sr-only),
-.new-home .send-a-sin {
+.home-sin-heading {
   color: #fff8e9;
   font: 700 clamp(26px, 6.4vw, 40px) / 1.15 Georgia, "Times New Roman", serif;
   letter-spacing: 0.2px;
@@ -29,17 +29,6 @@
   margin: 6px 0 4px;
 }
 .home-intro p:not(.sr-only) em { font-style: normal; color: var(--gold); }
-.new-home .send-a-sin {
-  align-self: center;
-  width: min(100%, 680px);
-  margin: 0 auto 10px;
-  padding: 10px 14px;
-  color: var(--ink);
-  background: var(--gold);
-}
-.new-home .send-a-sin:hover {
-  background: #ffe1a6;
-}
 .opponent-options {
   display: flex;
   gap: 10px;
@@ -1494,6 +1483,17 @@
   line-height: 1.2;
 }
 
+.home-sin-reactions a {
+  display: block;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.home-sin-reactions a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
 .home-sin-reactions picture {
   display: block;
   margin-bottom: 5px;
@@ -1699,3 +1699,17 @@
 .send-sin-result > img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
 .send-sin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 .send-sin-actions .button-link { margin: 0; }
+
+.send-sin-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+}
+
+.send-sin-card-preview {
+  width: min(100%, 400px);
+  margin: 16px auto;
+}
+
+.send-sin-card-preview .quote p { color: var(--ink); }

@@ -44,7 +44,7 @@ function surface(width, height) {
   return ctx;
 }
 
-export async function makeSinGif(message, sin, label, card) {
+export async function makeSinGif(message, sin, label, score, cardImage) {
   const reactionUrl = `/reactions/share/${sin.toLowerCase()}.gif`;
   const response = await fetch(reactionUrl);
   if (!response.ok) throw new Error("Reaction unavailable");
@@ -52,7 +52,11 @@ export async function makeSinGif(message, sin, label, card) {
   const frames = decompressFrames(reaction, true);
   if (!frames.length) throw new Error("Reaction is empty");
 
-  const width = 560, height = 440;
+  const width = 640, height = 640;
+  const cardScale = Math.min(350 / cardImage.width, 466 / cardImage.height);
+  const cardWidth = Math.round(cardImage.width * cardScale);
+  const cardHeight = Math.round(cardImage.height * cardScale);
+  const reactionX = 394, reactionY = 255, reactionWidth = 226, reactionHeight = 205;
   const background = surface(width, height);
   background.textBaseline = "top";
   background.fillStyle = "#102935";
@@ -61,25 +65,21 @@ export async function makeSinGif(message, sin, label, card) {
   background.font = "bold 19px Arial";
   background.fillText("TrumpThatQuote.com", 22, 18);
   background.fillStyle = "#fff2d7";
-  drawText(background, message, 22, 53, 516, 91, 25);
-  background.fillRect(20, 156, 279, 228);
-  background.fillStyle = "#102935";
-  background.font = "bold 15px Arial";
-  background.fillText("DONALD TRUMP", 34, 171);
-  drawText(background, `“${card.quote}”`, 34, 199, 250, 145, 22);
-  background.font = "bold 15px Arial";
-  background.fillText(`${card.score}/100`, 34, 356);
+  drawText(background, message, 22, 53, 596, 73, 25);
+  background.drawImage(cardImage, 20 + (350 - cardWidth) / 2, 136 + (466 - cardHeight) / 2, cardWidth, cardHeight);
   background.fillStyle = "#203c49";
-  background.fillRect(311, 156, 229, 228);
+  background.fillRect(reactionX, reactionY, reactionWidth, reactionHeight);
   background.fillStyle = "#f4c66d";
   background.font = "bold 18px Arial";
-  background.fillText(label, 22, 403);
+  background.fillText(label, reactionX, 481);
+  background.fillStyle = "#fff2d7";
+  background.fillText(`${score}/100`, reactionX, 510);
 
   const output = surface(width, height);
   const animation = surface(reaction.lsd.width, reaction.lsd.height);
   const patch = surface(animation.canvas.width, animation.canvas.height);
   const encoder = GIFEncoder();
-  const ratio = Math.min(229 / animation.canvas.width, 228 / animation.canvas.height);
+  const ratio = Math.min(reactionWidth / animation.canvas.width, reactionHeight / animation.canvas.height);
   const imageWidth = Math.round(animation.canvas.width * ratio);
   const imageHeight = Math.round(animation.canvas.height * ratio);
   const stride = Math.ceil(frames.length / 26);
@@ -96,8 +96,8 @@ export async function makeSinGif(message, sin, label, card) {
     animation.drawImage(patch.canvas, 0, 0, w, h, left, top, w, h);
     if (index % stride === 0) {
       output.drawImage(background.canvas, 0, 0);
-      output.drawImage(animation.canvas, 311 + (229 - imageWidth) / 2,
-        156 + (228 - imageHeight) / 2, imageWidth, imageHeight);
+      output.drawImage(animation.canvas, reactionX + (reactionWidth - imageWidth) / 2,
+        reactionY + (reactionHeight - imageHeight) / 2, imageWidth, imageHeight);
       rgba = output.getImageData(0, 0, width, height).data;
     }
     delay += Math.max(frame.delay || 100, 30);

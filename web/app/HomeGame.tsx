@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Crown, RotateCcw, Send, X } from "lucide-react";
+import { ArrowRight, Crown, RotateCcw, X } from "lucide-react";
 import { emptyTally, parseTally, recordResult } from "../lib/tally.mjs";
 import { SIN_REACTIONS } from "../lib/sin-reactions";
 import CardKey from "./components/CardKey";
@@ -159,33 +159,34 @@ export default function HomeGame({
               </Link>
             )}
           </div>
-          <Link className="button-link secondary send-a-sin" href="/send-a-sin">
-            <Send size={22} aria-hidden="true" />
-            Send a Sin
-          </Link>
-          <p className="home-sin-title" id="home-sin-title">
-            Send a Oooh! Ewww! Aargh! Loser! Salty! or Doh!
-          </p>
-          <ul className="home-sin-reactions" aria-labelledby="home-sin-title">
-            {HOME_SINS.map((name) => {
-              const reaction = SIN_REACTIONS[name];
-              return (
-                <li key={name}>
-                  <picture>
-                    <source media="(prefers-reduced-motion: no-preference)" srcSet={reaction.src} />
-                    <img
-                      src={SIN_IMAGES[name]}
-                      alt=""
-                      width={reaction.width}
-                      height={reaction.height}
-                      referrerPolicy="no-referrer"
-                    />
-                  </picture>
-                  <span>{sinLabel(name)}</span>
-                </li>
-              );
-            })}
-          </ul>
+          <section aria-labelledby="home-sin-heading">
+            <h2 className="home-sin-heading" id="home-sin-heading">Or Send a Sin</h2>
+            <p className="home-sin-title">
+              Send a Oooh! Ewww! Aargh! Loser! Salty! or Doh!
+            </p>
+            <ul className="home-sin-reactions">
+              {HOME_SINS.map((name) => {
+                const reaction = SIN_REACTIONS[name];
+                return (
+                  <li key={name}>
+                    <Link href={`/send-a-sin?sin=${name.toLowerCase()}`}>
+                      <picture>
+                        <source media="(prefers-reduced-motion: no-preference)" srcSet={`/reactions/share/${name.toLowerCase()}.gif`} />
+                        <img
+                          src={SIN_IMAGES[name]}
+                          alt=""
+                          width={reaction.width}
+                          height={reaction.height}
+                          referrerPolicy="no-referrer"
+                        />
+                      </picture>
+                      <span>{sinLabel(name)}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
 
           <section className="home-deal home-account-links">
             {challenges && (
