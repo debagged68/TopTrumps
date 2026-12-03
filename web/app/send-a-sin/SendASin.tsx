@@ -14,17 +14,22 @@ import { makeSinGif } from "../../lib/send-sin-gif.mjs";
 
 const DONALD = { name: "Donald Trump", portrait: "/portraits/donald-trump.webp" };
 const PRESIDENT = { name: "President Donald", portrait: PRESIDENT_PORTRAIT };
+const LOSERS = { name: "Donald · Losers!", portrait: "/portraits/send-a-sin/donald-losers.webp" };
 const DONALD_SINS = ["Pride", "Greed", "Lust", "Envy", "Gluttony", "Wrath", "Stupidity"].map((sin) => ({
-  name: `Donald · ${sinLabel(sin)}`,
+  name: `Donald · ${sin === "Greed" ? sin : sinLabel(sin)}`,
   portrait: `/portraits/send-a-sin/donald-${sin.toLowerCase()}.webp`,
 }));
-const FREE_CHARACTERS = [DONALD, PRESIDENT, ...DONALD_SINS];
+const FREE_CHARACTERS = [DONALD, PRESIDENT, LOSERS, ...DONALD_SINS];
 const PEOPLE = [...FREE_CHARACTERS, ...team
   .filter((person) => person.name !== DONALD.name && person.playableCount > 0)
   .sort((a, b) => b.quoteCount - a.quoteCount || a.name.localeCompare(b.name))];
 
 export default function SendASin({ initialSin }: { initialSin: string }) {
-  const [person, setPerson] = useState<typeof DONALD>(() => DONALD_SINS.find((choice) => choice.name === `Donald · ${sinLabel(initialSin)}`) ?? DONALD);
+  const [person, setPerson] = useState<typeof DONALD>(() =>
+    initialSin === "Greed"
+      ? LOSERS
+      : DONALD_SINS.find((choice) => choice.name === `Donald · ${sinLabel(initialSin)}`) ?? DONALD,
+  );
   const [message, setMessage] = useState("");
   const { person: hasPersonAccess } = usePersonAccess();
   const [result, setResult] = useState<{ gif: Blob; url: string; description: string } | null>(null);
