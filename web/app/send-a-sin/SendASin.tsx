@@ -36,7 +36,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
   const headline = person.headline ?? sinTitle(initialSin);
   const [message, setMessage] = useState("");
   const { person: hasPersonAccess } = usePersonAccess();
-  const [result, setResult] = useState<{ gif: Blob; png: Blob; url: string; description: string } | null>(null);
+  const [result, setResult] = useState<{ png: Blob; url: string; description: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState("");
   const pending = useRef(false);
@@ -88,7 +88,6 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
       context.restore();
       const { gif, png } = await makeSinCardFiles(cardImage);
       setResult({
-        gif,
         png,
         url: URL.createObjectURL(gif),
         description: `${person.name} card with your message: ${message.trim()}.`,
@@ -108,22 +107,6 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
       setFeedback("Card image copied. Paste it into your chat.");
     } catch {
       setFeedback("Couldn’t copy the card image. Tap Download GIF to save and attach it.");
-    }
-  }
-
-  async function shareGif() {
-    if (!result) return;
-    const file = new File([result.gif], "TrumpThatQuote-Send-a-Sin.gif", { type: "image/gif" });
-    if (!navigator.canShare?.({ files: [file] })) {
-      setFeedback("Download the GIF, then attach it in Messages or WhatsApp.");
-      return;
-    }
-    try {
-      await navigator.share({ files: [file] });
-    } catch (error) {
-      if (!(error instanceof DOMException && error.name === "AbortError")) {
-        setFeedback("Download the GIF, then attach it in Messages or WhatsApp.");
-      }
     }
   }
 
@@ -188,7 +171,6 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
         <div className="send-sin-result">
           <img src={result.url} alt={result.description} />
           <div className="send-sin-actions">
-            <button type="button" onClick={shareGif}>Share GIF</button>
             <button type="button" onClick={copyImage}>Copy image</button>
             <a className="button-link" href={result.url} download="TrumpThatQuote-Send-a-Sin.gif">Download GIF</a>
           </div>
