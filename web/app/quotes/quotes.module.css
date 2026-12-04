@@ -1,0 +1,63 @@
+.page {
+  width: min(100% - 32px, 900px);
+  margin: 0 auto;
+  padding: 16px 0 40px;
+}
+
+.header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 24px;
+}
+
+.header nav, .topics, .actions, .sources {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.page p { line-height: 1.55; }
+.page a { text-underline-offset: 3px; }
+.topics { margin-top: 16px; }
+.group { margin-top: 30px; scroll-margin-top: 14px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+
+.card, .featuredQuote {
+  background: #102935;
+  border: 1px solid #416372;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.card { scroll-margin-top: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 1rem; }
+.card blockquote, .featuredQuote {
+  font: 1.16rem/1.45 Georgia, serif;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.card p { margin: 8px 0; }
+.setting, .sources { color: #c1d4df; font-size: 0.9rem; line-height: 1.4; }
+.sources { margin-top: 8px; }
+.detail { max-width: 680px; }
+
+.scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  gap: 8px;
+}
+
+.scores div { background: #102935; border-radius: 8px; padding: 9px; }
+.scores dt { font-size: 0.9rem; }
+.scores dd { margin: 2px 0 0; font-weight: 700; }
