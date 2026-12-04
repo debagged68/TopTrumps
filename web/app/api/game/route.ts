@@ -5,7 +5,8 @@ import * as store from "../../../lib/store.mjs";
 import { transact, hasActiveRound } from "../../../lib/service.mjs";
 import { view, GameError } from "../../../lib/game.mjs";
 import { hasPersonSlot } from "../../../lib/entitlements.mjs";
-import { guestHasPersonAccess } from "../../../lib/challenge-http";
+import { authenticatedGuest, challengeStore, guestHasPersonAccess } from "../../../lib/challenge-http";
+import { recordPlayers, statsOwner } from "../../../lib/player-stats.mjs";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "no-store, private" };
@@ -81,6 +82,14 @@ export async function POST(req: NextRequest) {
     if (hasPersonSlot(input?.packs) && !(await guestHasPersonAccess(req.headers.get("cookie"))))
       return respond(req, id, { error: "Choose by person needs Person access.", code: "entitlement" }, 403);
     const value = await transact(store, dataset, id, input);
+    if (value?.done && (input.action === "play" || input.action === "reveal") && statsOwner()) {
+      try {
+        const guest = await authenticatedGuest(req.headers.get("cookie"));
+        await recordPlayers(challengeStore(), [guest ? `guest:${guest.guestId}` : `session:${id}`]);
+      } catch (error) {
+        console.error("Unable to record player stats", error instanceof Error ? error.name : "error");
+      }
+    }
     return respond(req, id, value);
   } catch (e) {
     if (e instanceof GameError)

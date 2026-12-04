@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { GameError, drawHand } from '../lib/game.mjs';
+import { GameError, drawHand, verifiedQuoteSource } from '../lib/game.mjs';
 import { CHALLENGE_DEFAULTS, challengeConfig } from '../lib/challenge-config.mjs';
 import { resolve, outcomeFor } from '../lib/challenge-rules.mjs';
 import * as S from '../lib/challenge-state.mjs';
@@ -183,7 +183,7 @@ test('disclosure matrix: after response, before reveal, only the other card fron
     const other = role === 'sender' ? r.recipientCard : r.senderCard;
     const expectedFields = ['front', 'id', 'label', 'speaker'];
     if (other.contextOnFront) expectedFields.push('context');
-    if (other.speaker === 'Donald Trump' && other.links.length) expectedFields.push('sourceUrl');
+    if (verifiedQuoteSource(other).sourceUrl) expectedFields.push('sourceUrl');
     assert.deepEqual(Object.keys(v.opponentFront).sort(), expectedFields.sort());
     assert.equal(v.opponentFront.front, other.front);
     assert(!('result' in v) && !('opponent' in v));

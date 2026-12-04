@@ -14,6 +14,8 @@ import { projectChallenge, summarizeChallenge } from "./challenge-view.mjs";
 import { outcomeFor } from "./challenge-rules.mjs";
 import { requirePersonAccess } from "./entitlements.mjs";
 
+import { recordPlayers, statsOwner } from "./player-stats.mjs";
+
 const unavailable = S.unavailable;
 const STAT_FIELD = { win: "wins", loss: "losses", draw: "draws" };
 const LIST_LIMIT = 50;
@@ -402,6 +404,13 @@ export async function respond(ctx, credential, id, input) {
   const record = await mutate(ctx, id, (r) => ({
     record: S.respond(r, guest.guestId, input?.card, ctx.now),
   }));
+  if (statsOwner() && record.result) {
+    try {
+      await recordPlayers(ctx.store, [`guest:${record.senderId}`, `guest:${record.recipientId}`]);
+    } catch (error) {
+      console.error("Unable to record player stats", error instanceof Error ? error.name : "error");
+    }
+  }
   return viewFor(ctx, record, guest.guestId);
 }
 

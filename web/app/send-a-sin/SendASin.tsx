@@ -92,6 +92,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
         url: URL.createObjectURL(gif),
         description: `${person.name} card with your message: ${message.trim()}.`,
       });
+      void fetch("/api/player-stats/card-created", { method: "POST", keepalive: true }).catch(() => {});
     } catch {
       setFeedback("The GIF couldn’t be created. Try again.");
     } finally {
