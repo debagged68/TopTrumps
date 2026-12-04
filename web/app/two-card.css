@@ -150,7 +150,7 @@
   gap: 12px;
   margin-top: 20px;
 }
-.home-account-links { flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 8px 28px; margin-top: 12px; }
+.home-account-links { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 28px; margin-top: 12px; }
 .home-account-links > * { white-space: nowrap; flex: 0 0 auto; display: inline-flex; align-items: center; margin: 0; line-height: 1.2; vertical-align: middle; }
 .home-account-links .text-link,
 .home-account-links .help-button { background: none; border: 0; border-radius: 0; min-height: 44px; padding: 10px 4px; color: #fff8e9; font: 400 16px Arial, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -158,10 +158,10 @@
 .home-account-links .help-button:hover { background: none; text-decoration-thickness: 2px; }
 /* Narrow phones: tighter type and spacing so both links stay on one line. */
 @media (max-width: 360px) {
-  .home-account-links { gap: 8px 22px; }
+  .home-account-links { gap: 0 14px; }
   .home-account-links .text-link,
   .home-account-links .help-button { font-size: 14px; padding: 10px 2px; }
-  .home-account-links > * + *::before { left: -12px; }
+  .home-account-links > * + *::before { display: none; }
 }
 /* A thin divider so the two read as separate links. */
 .home-account-links > * + * { position: relative; }

@@ -198,6 +198,7 @@ export default function HomeGame({
               How to play
             </button>
             <Link className="text-link" href="/videos">Videos</Link>
+            <Link className="text-link" href="/quotes">Quotes</Link>
           </section>
           <section className="home-sponsor" aria-label="Sponsoring">
             <p className="home-sponsor-label">Sponsoring</p>
