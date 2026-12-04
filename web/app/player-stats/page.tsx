@@ -39,7 +39,7 @@ export default async function PlayerStats() {
         <p>Counts players who finished a computer round or took part in a completed friend challenge. Repeat play with the same account, guest identity or game session counts once.</p>
         <p>Players without a persistent account or guest identity can count again in a new game session.</p>
         <p>The Send a Sin count measures successful exports, including repeat exports by one person.</p>
-        <p><Link href="/quotes">Browse all Donald Trump quotes</Link></p>
+        <p><Link href="/quotes">Browse the quote archive</Link></p>
         <Link href="/">Back to the game</Link>
       </section>
     </main>

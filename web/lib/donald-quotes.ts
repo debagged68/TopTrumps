@@ -1,9 +1,12 @@
-import dataset from '../data/donald.json';
+import dataset from '../data/game.json';
+import { speakerName } from './packs.mjs';
 
 type Card = {
   id: string;
   status: string;
   front: string;
+  speaker?: string | null;
+  attributionUnverified?: boolean;
   setting?: string | null;
   extra?: { 'Card context'?: string };
   links?: string[][];
@@ -95,13 +98,17 @@ export const playableQuotes = catalog
   .map(card => ({
     id: card.id,
     text: card.front,
+    speaker: speakerName(card.speaker) || 'Unattributed',
+    attributionUnverified: card.attributionUnverified === true || /^Attributed to /i.test(card.speaker ?? ''),
     setting: publicSettings[card.id] ?? card.setting,
     context: archiveNotes[card.id] ?? card.extra?.['Card context'],
     sources: publicSources(card),
     scores: Object.entries(card.scores ?? {})
       .filter((entry): entry is [string, number] => typeof entry[1] === 'number')
       .sort((a, b) => b[1] - a[1]),
-    topic: topics.find(topic => topic.cards.includes(Number(card.id.split('-').at(-1))))?.id ?? 'other',
+    topic: card.id.startsWith('donald-')
+      ? topics.find(topic => topic.cards.includes(Number(card.id.split('-').at(-1))))?.id ?? 'other'
+      : null,
   }));
 
 export const featuredQuotes = details.flatMap(detail => {
@@ -110,6 +117,25 @@ export const featuredQuotes = details.flatMap(detail => {
   return quote && source ? [{ ...detail, quote, source }] : [];
 });
 
-export const quoteGroups = [...topics.map(({ id, name }) => ({ id, name })), { id: 'other', name: 'More Trump quotes' }]
-  .map(topic => ({ ...topic, quotes: playableQuotes.filter(quote => quote.topic === topic.id) }))
-  .filter(topic => topic.quotes.length);
+const quotesBySpeaker = new Map<string, typeof playableQuotes>();
+for (const quote of playableQuotes) {
+  const quotes = quotesBySpeaker.get(quote.speaker) ?? [];
+  quotes.push(quote);
+  quotesBySpeaker.set(quote.speaker, quotes);
+}
+
+export const quoteSpeakers = [...quotesBySpeaker.entries()]
+  .sort(([a], [b]) => {
+    if (a === 'Donald Trump') return -1;
+    if (b === 'Donald Trump') return 1;
+    return a.localeCompare(b, 'en');
+  })
+  .map(([name, quotes]) => ({
+    name,
+    id: `speaker-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')}`,
+    sections: name === 'Donald Trump'
+      ? [...topics, { id: 'other', name: 'More Trump quotes' }]
+          .map(topic => ({ id: topic.id, heading: topic.name, quotes: quotes.filter(quote => quote.topic === topic.id) }))
+          .filter(section => section.quotes.length)
+      : [{ id: 'all', heading: null, quotes }],
+  }));

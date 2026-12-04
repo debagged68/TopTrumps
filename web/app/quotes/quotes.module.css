@@ -48,7 +48,7 @@
 }
 
 .card { scroll-margin-top: 14px; }
-.card h3 { margin: 0 0 8px; font-size: 1rem; }
+.card h4 { margin: 0 0 8px; font-size: 1rem; }
 .card blockquote, .featuredQuote {
   font: 1.16rem/1.45 Georgia, serif;
   white-space: pre-line;
