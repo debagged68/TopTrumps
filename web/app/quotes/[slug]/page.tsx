@@ -1,7 +1,8 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { featuredQuotes, quoteArchivePath } from '../../../lib/donald-quotes';
-import { requireSiteOwner } from '../../../lib/owner-access';
+import { featuredQuotes, quoteArchivePath, quotePath } from '../../../lib/donald-quotes';
+import { SITE_NAME } from '../../../lib/site';
 import styles from '../quotes.module.css';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -12,8 +13,22 @@ async function findQuote({ params }: Props) {
   return featuredQuotes.find(detail => detail.slug === slug) ?? notFound();
 }
 
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return featuredQuotes.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const { title, description, slug } = await findQuote(props);
+  return {
+    title: `${title} | Trump That Quote`,
+    description,
+    alternates: { canonical: quotePath(slug) },
+    openGraph: { type: 'article', title, description, siteName: SITE_NAME, url: quotePath(slug), images: ['/og.jpg'] },
+  };
+}
+
 export default async function QuotePage(props: Props) {
-  await requireSiteOwner();
   const detail = await findQuote(props);
   return (
     <article className={styles.detail}>
