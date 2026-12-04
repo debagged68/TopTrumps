@@ -11,7 +11,6 @@ export default function VideosLayout({ children }: { children: React.ReactNode }
         <nav aria-label="Main navigation">
           <Link href="/">Play</Link>
           <Link href="/videos">Videos</Link>
-          <Link href="/quotes">Quotes</Link>
         </nav>
       </header>
       {children}
