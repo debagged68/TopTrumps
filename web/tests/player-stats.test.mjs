@@ -1,18 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { memoryStore, dynamoStore } from '../lib/challenge-store.mjs';
-import { playerCount, recordPlayers, statsOwner } from '../lib/player-stats.mjs';
+import { playerStats, recordCardCreated, recordPlayers, statsOwner } from '../lib/player-stats.mjs';
 
 test('repeat and concurrent completions count each identity once', async () => {
   const store = memoryStore();
-  assert.equal(await playerCount(store), 0);
+  assert.deepEqual(await playerStats(store), { players: 0, cardsCreated: 0 });
   await Promise.all([
     recordPlayers(store, ['guest:alice', 'guest:bob']),
     recordPlayers(store, ['guest:bob', 'session:browser']),
     recordPlayers(store, ['guest:alice', 'guest:alice']),
   ]);
   await recordPlayers(store, ['guest:alice', 'session:browser']);
-  assert.equal(await playerCount(store), 3);
+  assert.deepEqual(await playerStats(store), { players: 3, cardsCreated: 0 });
 });
 
 test('DynamoDB writes the hashed identity and increments the total in one transaction', async () => {
@@ -33,4 +33,11 @@ test('a stats owner must be a valid configured account username', () => {
   assert.equal(statsOwner({}), null);
   assert.equal(statsOwner({ TOPTRUMPS_STATS_OWNER: 'Game.Owner' }), 'game.owner');
   assert.equal(statsOwner({ TOPTRUMPS_STATS_OWNER: '*' }), null);
+});
+
+test('card exports increment their own counter without changing the player total', async () => {
+  const store = memoryStore();
+  await recordPlayers(store, ['guest:alice']);
+  await Promise.all([recordCardCreated(store), recordCardCreated(store)]);
+  assert.deepEqual(await playerStats(store), { players: 1, cardsCreated: 2 });
 });

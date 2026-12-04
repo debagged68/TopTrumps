@@ -26,6 +26,14 @@ export async function recordPlayers(store, identities) {
   throw new Error('Player count update conflicted.');
 }
 
-export async function playerCount(store) {
-  return (await store.get(total))?.players ?? 0;
+export async function recordCardCreated(store) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    if (await store.commit([op.add(total, 'cardsCreated', 1)])) return;
+  }
+  throw new Error('Card count update conflicted.');
+}
+
+export async function playerStats(store) {
+  const record = await store.get(total);
+  return { players: record?.players ?? 0, cardsCreated: record?.cardsCreated ?? 0 };
 }
