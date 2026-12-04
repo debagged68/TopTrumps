@@ -91,3 +91,5 @@ Set `TOPTRUMPS_STATS_OWNER` to the username of an existing Top Trumps account in
 The count deduplicates completed games using the existing guest/account identity or, for computer players without one, the existing game session. A browser-only player may be counted again after a session expires or if they later acquire a guest identity. The analytics records store one hashed identity marker per player and an aggregate count in the existing challenge table. No new browser cookie or AWS resource is required.
 
 The dashboard also shows successful Send a Sin exports separately. It records one event per export, including guests who never play a round. The event contains no caption or card image.
+
+The signed-in stats owner can also open the private quote archive from `/player-stats`. The archive and its detail pages use the same account check.

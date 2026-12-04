@@ -1,19 +1,10 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
-import { featuredQuotes, playableQuotes, preferredQuoteSource, quoteArchivePath, quoteGroups, quotePath } from '../../lib/donald-quotes';
+import { featuredQuotes, playableQuotes, preferredQuoteSource, quoteGroups, quotePath } from '../../lib/donald-quotes';
+import { requireSiteOwner } from '../../lib/owner-access';
 import styles from './quotes.module.css';
 
-const title = 'Donald Trump Quotes | Trump That Quote';
-const description = `Browse ${playableQuotes.length} playable Donald Trump quotes by topic, with source links and context from the Trump That Quote card game.`;
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: quoteArchivePath },
-  openGraph: { title, description, type: 'website', url: quoteArchivePath, images: ['/og.jpg'] },
-};
-
-export default function QuoteArchive() {
+export default async function QuoteArchive() {
+  await requireSiteOwner();
   return (
     <>
       <h1>Donald Trump Quotes</h1>

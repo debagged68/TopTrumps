@@ -1,5 +1,4 @@
 import type { MetadataRoute } from 'next';
-import { featuredQuotes, quoteArchivePath, quotePath } from '../lib/donald-quotes';
 import { SITE_URL } from '../lib/site';
 import { videoAssets, videos } from '../lib/videos';
 
@@ -8,8 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL + '/' },
     { url: SITE_URL + '/packs' },
     { url: SITE_URL + '/videos' },
-    { url: SITE_URL + quoteArchivePath },
-    ...featuredQuotes.map(({ slug }) => ({ url: SITE_URL + quotePath(slug) })),
     ...videos.map(video => {
       const assets = videoAssets(video);
       return {

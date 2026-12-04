@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
-import { authenticatedGuest, challengeStore } from '../../lib/challenge-http';
-import { playerStats, statsOwner } from '../../lib/player-stats.mjs';
+import { challengeStore } from '../../lib/challenge-http';
+import { requireSiteOwner } from '../../lib/owner-access';
+import { playerStats } from '../../lib/player-stats.mjs';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -12,10 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PlayerStats() {
-  const owner = statsOwner();
-  if (!owner) notFound();
-  const guest = await authenticatedGuest((await headers()).get('cookie'));
-  if (guest?.accountId !== owner) notFound();
+  await requireSiteOwner();
 
   let stats: Awaited<ReturnType<typeof playerStats>> | null = null;
   try {
@@ -39,6 +35,7 @@ export default async function PlayerStats() {
         <p>Counts players who finished a computer round or took part in a completed friend challenge. Repeat play with the same account, guest identity or game session counts once.</p>
         <p>Players without a persistent account or guest identity can count again in a new game session.</p>
         <p>The Send a Sin count measures successful exports, including repeat exports by one person.</p>
+        <p><Link href="/quotes">Browse the private quote archive</Link></p>
         <Link href="/">Back to the game</Link>
       </section>
     </main>
