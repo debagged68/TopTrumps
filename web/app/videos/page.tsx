@@ -6,7 +6,7 @@ import { videoAssets, videos } from '../../lib/videos';
 import styles from './videos.module.css';
 
 const title = 'Trump That Quote Videos';
-const description = 'Watch short political satire videos from Trump That Quote, with original Donald Trump quotes, context and source links.';
+const description = 'Watch Trump That Quote videos, from Donald Trump quote cards and celebrity matchups to quick quizzes. Read the quotes and check their sources.';
 
 export const metadata: Metadata = {
   title,
@@ -29,7 +29,7 @@ export default function VideosPage() {
                 <Image src={assets.shareImage} alt="" width={1200} height={630} sizes="(max-width: 580px) 92vw, 500px" />
                 <div>
                   <h2>{video.title}</h2>
-                  <p>Windmills, grass and drones · {video.duration} seconds</p>
+                  <p>{video.summary} · {video.duration} seconds</p>
                 </div>
               </Link>
             </li>
