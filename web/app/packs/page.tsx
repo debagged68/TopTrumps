@@ -6,6 +6,7 @@ import PersonAccess from "./PersonAccess";
 
 export const metadata = {
   title: "Card packs — TrumpThatQuote.com",
+  alternates: { canonical: "/packs" },
   description: "Extend your TrumpThatQuote.com deck with more cards.",
 };
 

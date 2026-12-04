@@ -146,7 +146,7 @@ export default function HomeGame({
       {!game ? (
         <>
           <div className="home-intro">
-            <h1 className="sr-only">TrumpThatQuote.com</h1>
+            <h1 className="sr-only">Trump That Quote, the Donald Trump quote card game</h1>
             <p>Draw 2 cards. Commit your worst sin to win.</p>
           </div>
           <div className="opponent-options" aria-label="Choose opponent">
@@ -195,8 +195,9 @@ export default function HomeGame({
               </Link>
             )}
             <button type="button" className="help-button" onClick={() => setHelp(true)}>
-              How to play the game
+              How to play
             </button>
+            <Link className="text-link" href="/videos">Videos</Link>
           </section>
           <section className="home-sponsor" aria-label="Sponsoring">
             <p className="home-sponsor-label">Sponsoring</p>
