@@ -23,7 +23,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const video = await findVideo(props);
   const assets = videoAssets(video);
   const { title, description } = video;
-  const image = { url: assets.shareImage, width: 1200, height: 630, alt: 'Donald Trump beside a wind turbine' };
+  const image = { url: assets.shareImage, width: 1200, height: 630, alt: video.previewAlt };
   return {
     title: `${title} | Trump That Quote`,
     description,
@@ -56,23 +56,23 @@ export default async function WatchPage(props: Props) {
         <track kind="captions" src={assets.captions} srcLang="en" label="English" />
         <a href={assets.file}>Download the video</a>
       </video>
-      <p>Three subjects. One expert. Can you Trump the Trump?</p>
+      <p>{video.tagline}</p>
       <Link href="/" className="button-link">Play Trump That Quote</Link>
       <section aria-labelledby="share-video" className={styles.section}>
         <h2 id="share-video">Share this video</h2>
         <CopyVideoActions url={assets.url} post={video.post} file={assets.file} filename={`${video.slug}.mp4`} />
       </section>
       <section aria-labelledby="quotes-in-video" className={styles.section}>
-        <h2 id="quotes-in-video">Donald Trump’s quotes in the video</h2>
-        <p>The quotes are Donald Trump’s original words. The cards present them as political satire.</p>
+        <h2 id="quotes-in-video">Quotes in the video</h2>
         {video.quotes.map(quote => (
           <section key={quote.subject} className={styles.quote}>
             <h3>{quote.subject}</h3>
             <blockquote>“{quote.text}”</blockquote>
-            <p>{quote.occasion}, <time dateTime={quote.date}>{formatDate.format(new Date(quote.date))}</time>. <a href={quote.url}>{quote.source}</a></p>
+            <p>{quote.occasion}{quote.date && <>, <time dateTime={quote.date}>{formatDate.format(new Date(quote.date))}</time></>}. <a href={quote.url}>{quote.source}</a></p>
+            {quote.note && <p>{quote.note}</p>}
           </section>
         ))}
-        <p>Photo credit <a href={video.photoCredit.url}>{video.photoCredit.name}</a>.</p>
+        {video.photoCredit && <p>Photo credit <a href={video.photoCredit.url}>{video.photoCredit.name}</a>.</p>}
       </section>
     </article>
   );
