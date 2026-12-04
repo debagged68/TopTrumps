@@ -29,6 +29,15 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
+export async function copyCardImage(file: File): Promise<boolean> {
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ [file.type]: file })]);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function whatsappUrl(text: string) {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
@@ -127,8 +136,7 @@ export async function shareCard(
   text: string,
   file: File | null,
 ): Promise<ShareOutcome> {
-  const desktop = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (!desktop && file && navigator.canShare?.({ files: [file] })) {
+  if (file && navigator.canShare?.({ files: [file], text })) {
     try {
       await navigator.share({ files: [file], text });
       return "shared";
