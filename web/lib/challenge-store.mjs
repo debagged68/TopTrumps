@@ -43,12 +43,14 @@ export const key = {
 //   { type: 'create',    item }                        fails if the key exists
 //   { type: 'replace',   item, expectedVersion }       fails unless stored version matches
 //   { type: 'delete',    key }
+//   { type: 'add',       key, field, amount }          atomic top-level numeric increment
 //   { type: 'increment', key, field }                  stats.<field> += 1 on an existing item
 export const op = {
   put: item => ({ type: 'put', item }),
   create: item => ({ type: 'create', item }),
   replace: (item, expectedVersion) => ({ type: 'replace', item, expectedVersion }),
   delete: key => ({ type: 'delete', key }),
+  add: (key, field, amount) => ({ type: 'add', key, field, amount }),
   increment: (key, field) => ({ type: 'increment', key, field }),
 };
 
@@ -86,6 +88,11 @@ export function memoryStore() {
       for (const o of ops) {
         if (o.type === 'delete') items.delete(slot(o.key));
         else if (o.type === 'increment') items.get(slot(o.key)).stats[o.field] += 1;
+        else if (o.type === 'add') {
+          const item = items.get(slot(o.key)) ?? { ...o.key };
+          item[o.field] = (item[o.field] ?? 0) + o.amount;
+          items.set(slot(o.key), item);
+        }
         else items.set(slot(o.item), structuredClone(o.item));
       }
       return true;
@@ -116,6 +123,16 @@ export function dynamoStore({ table = process.env.TOPTRUMPS_CHALLENGE_TABLE_NAME
       };
     }
     if (o.type === 'delete') return { Delete: { TableName: table, Key: o.key } };
+    if (o.type === 'add') {
+      return {
+        Update: {
+          TableName: table, Key: o.key,
+          UpdateExpression: 'ADD #field :amount',
+          ExpressionAttributeNames: { '#field': o.field },
+          ExpressionAttributeValues: { ':amount': o.amount },
+        },
+      };
+    }
     if (o.type === 'increment') {
       return {
         Update: {
