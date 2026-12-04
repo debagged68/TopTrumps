@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { GameError, drawHand } from '../lib/game.mjs';
+import { GameError, drawHand, verifiedQuoteSource } from '../lib/game.mjs';
 import { CHALLENGE_DEFAULTS, challengeConfig } from '../lib/challenge-config.mjs';
 import { resolve, outcomeFor } from '../lib/challenge-rules.mjs';
 import * as S from '../lib/challenge-state.mjs';
@@ -66,7 +66,7 @@ test('the dealer keeps their score and both players see the responder’s Donald
   });
 
   const president = { ...responder, packId: 'donald-extended' };
-  assert.deepEqual(resolve(dealer, president, 'Wrath'), {
+  assert.deepEqual(resolve(dealer, president, 'Wrath', '3.3'), {
     category: 'Wrath', senderScore: 1, recipientScore: 3, winnerRole: 'recipient',
   });
 });
@@ -181,7 +181,10 @@ test('disclosure matrix: after response, before reveal, only the other card fron
   for (const role of ['sender', 'recipient']) {
     const v = projectChallenge(r, role, T0 + 4);
     const other = role === 'sender' ? r.recipientCard : r.senderCard;
-    assert.deepEqual(Object.keys(v.opponentFront).sort(), other.contextOnFront ? ['context', 'front', 'id', 'label', 'speaker'] : ['front', 'id', 'label', 'speaker']);
+    const expectedFields = ['front', 'id', 'label', 'speaker'];
+    if (other.contextOnFront) expectedFields.push('context');
+    if (verifiedQuoteSource(other).sourceUrl) expectedFields.push('sourceUrl');
+    assert.deepEqual(Object.keys(v.opponentFront).sort(), expectedFields.sort());
     assert.equal(v.opponentFront.front, other.front);
     assert(!('result' in v) && !('opponent' in v));
     assert(!v.cards.some(c=>c.id===other.id));

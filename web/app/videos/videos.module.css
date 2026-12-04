@@ -1,0 +1,65 @@
+.page {
+  width: min(100% - 32px, 800px);
+  margin: 0 auto;
+  padding: 16px 0 36px;
+  color: #fff8e9;
+}
+
+.header {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 24px;
+}
+
+.header nav {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.page p { line-height: 1.55; }
+.page a { text-underline-offset: 3px; }
+
+.library {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 16px;
+}
+
+.tile {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #607d8d;
+  border-radius: 14px;
+  background: #102935;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tile:hover h2 { text-decoration: underline; }
+.tile img { width: 100%; height: auto; display: block; }
+.tile div { padding: 14px; }
+.tile h2, .tile p { margin: 0 0 4px; }
+
+.watch { max-width: 660px; }
+.watch h1 { margin: 0 0 12px; }
+.player {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 12px;
+  background: #081925;
+}
+
+.section { margin-top: 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions > * { margin: 0; }
+.fallback { width: 100%; margin-top: 8px; }
+.quote { margin: 16px 0; padding: 14px 16px; background: #102935; border-radius: 10px; }
+.quote h3, .quote p { margin: 0; }
+.quote blockquote { margin: 9px 0; font-family: Georgia, serif; font-size: 1.14rem; }

@@ -13,7 +13,6 @@ ROOT = Path(__file__).resolve().parent.parent
 DOC = ROOT / "docs" / "DONALD_DECK_CANDIDATES.md"
 OUT = ROOT / "supabase" / "seed.sql"
 
-from build_content import DECKS
 from card_content import CATS, INTERP, parse
 
 
@@ -39,24 +38,22 @@ def main():
         "-- Idempotent: safe to re-run; cards are upserted on (deck, card_number).",
         "begin;",
     ]
-    for slug, name in DECKS.items():
-        out.append(
-            "insert into public.decks (slug, name, description, document_version) values "
-            f"({q(slug)}, {q(name)}, 'Six-category candidate cards. Editorial working draft, not publication-ready.', {q(version)}) "
-            "on conflict (slug) do update set name = excluded.name, document_version = excluded.document_version;")
-    moved = ", ".join(str(c["n"]) for c in cards if c["pack_id"] == "donald-extended")
-    if moved:
-        out.append(
-            "update public.cards set deck_id = (select id from public.decks where slug = 'donald-extended') "
-            "where deck_id = (select id from public.decks where slug = 'donald') "
-            f"and card_number in ({moved});")
+    out.append(
+        "insert into public.decks (slug, name, description, document_version) values "
+        f"('donald', 'The Donald Deck', 'Six-category candidate cards. Editorial working draft, not publication-ready.', {q(version)}) "
+        "on conflict (slug) do update set name = excluded.name, document_version = excluded.document_version;")
+    out.append(
+        "update public.cards as legacy set deck_id = (select id from public.decks where slug = 'donald') "
+        "where legacy.deck_id = (select id from public.decks where slug = 'donald-extended') "
+        "and not exists (select 1 from public.cards as existing_card join public.decks as deck on deck.id = existing_card.deck_id "
+        "where deck.slug = 'donald' and existing_card.card_number = legacy.card_number);")
     for i, c in enumerate(CATS, 1):
         out.append(
             f"insert into public.categories (slug, name, sort_order, interpretation) values "
             f"({q(c.lower())}, {q(c)}, {i}, {q(INTERP[c])}) "
             f"on conflict (slug) do update set interpretation = excluded.interpretation;")
     for c in cards:
-        deck = f"(select id from public.decks where slug = '{c['pack_id']}')"
+        deck = "(select id from public.decks where slug = 'donald')"
         out.append(
             "insert into public.cards (deck_id, card_number, label, status, front_text, attribution, description, "
             "reveal_notes, setting, evidence_type, verification_notes, release_status, extra_source_fields, source_markdown) values ("

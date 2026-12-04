@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Crown, RotateCcw, Send, X } from "lucide-react";
+import { ArrowRight, Crown, RotateCcw, X } from "lucide-react";
 import { emptyTally, parseTally, recordResult } from "../lib/tally.mjs";
 import { SIN_REACTIONS } from "../lib/sin-reactions";
 import CardKey from "./components/CardKey";
@@ -13,6 +13,7 @@ import RoundHand from "./components/RoundHand";
 import PackPicker from "./components/PackPicker";
 import AccountMenu from "./components/AccountMenu";
 import CharityLink from "./components/CharityLink";
+const HOME_SINS = ["Pride", "Lust", "Wrath", "Greed", "Envy", "Stupidity"];
 const TALLY_KEY = "toptrumps-tally-v1";
 export default function HomeGame({
   challenges = false,
@@ -130,7 +131,7 @@ export default function HomeGame({
       <header>
         <Link className="brand" href="/">
           <Crown />
-          <span>Trump that Quote</span>
+          <span>TrumpThatQuote.com</span>
         </Link>
         <div className="header-actions">
           <AccountMenu />
@@ -145,7 +146,7 @@ export default function HomeGame({
       {!game ? (
         <>
           <div className="home-intro">
-            <h1 className="sr-only">Trump that Quote</h1>
+            <h1 className="sr-only">Trump That Quote, the Donald Trump quote card game</h1>
             <p>Draw 2 cards. Commit your worst sin to win.</p>
           </div>
           <div className="opponent-options" aria-label="Choose opponent">
@@ -154,31 +155,38 @@ export default function HomeGame({
             </button>
             {challenges && (
               <Link className="button-link secondary" href="/challenges/new">
-                <Send size={18} />
                 Challenge a friend
               </Link>
             )}
           </div>
-          <p className="home-sin-title" id="home-sin-title">
-            Will your card win on an Oooh! Ewww! Aargh! Pfft! or Doh! ?
-          </p>
-          <ul className="home-sin-reactions" aria-labelledby="home-sin-title">
-            {Object.entries(SIN_REACTIONS).map(([name, reaction]) => (
-              <li key={name}>
-                <picture>
-                  <source media="(prefers-reduced-motion: no-preference)" srcSet={reaction.src} />
-                  <img
-                    src={SIN_IMAGES[name]}
-                    alt=""
-                    width={reaction.width}
-                    height={reaction.height}
-                    referrerPolicy="no-referrer"
-                  />
-                </picture>
-                <span>{sinLabel(name)}</span>
-              </li>
-            ))}
-          </ul>
+          <section aria-labelledby="home-sin-heading">
+            <h2 className="home-sin-heading" id="home-sin-heading">Or Send a Sin</h2>
+            <p className="home-sin-title">
+              Send a Oooh! Ewww! Aargh! Loser! Salty! or Doh!
+            </p>
+            <ul className="home-sin-reactions">
+              {HOME_SINS.map((name) => {
+                const reaction = SIN_REACTIONS[name];
+                return (
+                  <li key={name}>
+                    <Link href={`/send-a-sin?sin=${name.toLowerCase()}`}>
+                      <picture>
+                        <source media="(prefers-reduced-motion: no-preference)" srcSet={`/reactions/share/${name.toLowerCase()}.gif`} />
+                        <img
+                          src={SIN_IMAGES[name]}
+                          alt=""
+                          width={reaction.width}
+                          height={reaction.height}
+                          referrerPolicy="no-referrer"
+                        />
+                      </picture>
+                      <span className="home-sin-button-label">{sinLabel(name)} <ArrowRight size={14} aria-hidden="true" /></span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
 
           <section className="home-deal home-account-links">
             {challenges && (
@@ -187,8 +195,10 @@ export default function HomeGame({
               </Link>
             )}
             <button type="button" className="help-button" onClick={() => setHelp(true)}>
-              How to play the game
+              How to play
             </button>
+            <Link className="text-link" href="/videos">Videos</Link>
+            <Link className="text-link" href="/quotes">Quotes</Link>
           </section>
           <section className="home-sponsor" aria-label="Sponsoring">
             <p className="home-sponsor-label">Sponsoring</p>
@@ -280,18 +290,15 @@ export default function HomeGame({
           onClose={closePackPicker}
         >
           <p>Pick two decks to draw one card from each. The Winner is the one with the most Sinful Quote.</p>
-          <PackPicker value={packs} onChange={setPacks} disabled={busy} dealerAdvantage />
-          <div className="home-deal">
-            <button
-              className="deal-hand"
-              disabled={busy || packs.length !== 2}
-              onClick={() => act({ action: "deal", mode: "donald", packs })}
-            >
-              {busy ? "Dealing…" : "Deal my 2 Cards"}
-              <ArrowRight size={18} />
-            </button>
-            {error && <div className="notice error" role="alert">{error}</div>}
-          </div>
+          <PackPicker
+            value={packs}
+            onChange={setPacks}
+            onDeal={(choices) => act({ action: "deal", mode: "donald", packs: choices })}
+            disabled={busy}
+            dealerAdvantage
+          />
+          {busy && <p className="home-deal" role="status">Dealing…</p>}
+          {error && <div className="notice error" role="alert">{error}</div>}
         </ReadingDialog>
       )}
       {!choosingPacks && (busy || error) && (

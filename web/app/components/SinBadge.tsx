@@ -6,11 +6,15 @@ const SINS:Record<string,{title:string;Icon:LucideIcon;ink:string;fill:string}>=
   Pride:{title:"Oooh!",Icon:Crown,ink:'#753d96',fill:'#dec7ec'},
   Greed:{title:"Losers!",Icon:Coins,ink:'#845500',fill:'#f2d184'},
   Lust:{title:"Ewww!",Icon:Heart,ink:'#ad2452',fill:'#f5c5d5'},
-  Envy:{title:"Pfft!",Icon:Eye,ink:'#216c42',fill:'#bde0c9'},
+  Envy:{title:"Salty!",Icon:Eye,ink:'#216c42',fill:'#bde0c9'},
   Wrath:{title:"Aargh!",Icon:Flame,ink:'#aa3719',fill:'#f7c1a1'},
   Stupidity:{title:"Doh!",Icon:HelpCircle,ink:'#285a97',fill:'#c6daf1'}
 };
 export const SIN_NAMES=Object.keys(SINS);
+
+export function sinTitle(name: string) {
+  return Object.hasOwn(SINS, name) ? SINS[name].title : name;
+}
 
 export function sinLabel(name: string) {
   return Object.hasOwn(SINS, name) ? `${SINS[name].title} (${name})` : name;
@@ -20,7 +24,7 @@ export const SIN_IMAGES: Partial<Record<string, string>> = {
   Pride: '/reactions/oooh.webp',
   Greed: 'https://media0.giphy.com/media/fY56XVMZcVRCtkegup/200w_s.gif',
   Lust: '/reactions/ewww.webp',
-  Envy: '/reactions/pfft.webp',
+  Envy: '/reactions/salty.webp',
   Wrath: '/reactions/aargh.webp',
   Stupidity: 'https://media0.giphy.com/media/xT5LMzIK1AdZJ4cYW4/200w_s.gif',
 };

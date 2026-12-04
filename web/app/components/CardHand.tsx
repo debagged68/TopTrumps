@@ -70,7 +70,7 @@ export function OpponentCard({
         data-card-owner={owner}
         onClick={() => setOpen(true)}
       >
-        <img src={cardArtwork(card.id, card.speaker, card.packId).src} alt="" />
+        <img src={cardArtwork(card.id, card.speaker).src} alt="" />
         <span>
           <strong>{name}’s card</strong>
           <small>“{card.front}”</small>
@@ -89,7 +89,7 @@ export function OpponentCard({
           title={`${name}’s card`}
           onClose={() => setOpen(false)}
         >
-          <img className="reading-portrait" src={cardArtwork(card.id, card.speaker, card.packId).src} alt="" />
+          <img className="reading-portrait" src={cardArtwork(card.id, card.speaker).src} alt="" />
           <blockquote>“{card.front}”</blockquote>
           <p>{card.speaker || "Donald Trump"}</p>
           {card.context && <p>{card.context}</p>}
@@ -350,7 +350,7 @@ export default function CardHand({
           title={tags?.[index] || `Card ${index + 1}`}
           onClose={() => setEnlarged(false)}
         >
-          <img className="reading-portrait" src={cardArtwork(current.id, current.speaker, current.packId).src} alt="" />
+          <img className="reading-portrait" src={cardArtwork(current.id, current.speaker).src} alt="" />
           <blockquote>“{current.front}”</blockquote>
           <p>{current.speaker || "Donald Trump"}</p>
           {current.context && <p>{current.context}</p>}

@@ -103,9 +103,7 @@ def parse(text):
         fields.pop("Source links", None)
 
         status = "hold" if (n in HOLDS or "(HOLD)" in h.group(2)) else "candidate"
-        pack_id = "donald-extended" if "[President Trump]" in h.group(2) else "donald"
         cards.append(dict(
-            pack_id=pack_id,
             n=n, label=f"Donald #{n:02d}", status=status, front=front, attribution=attribution,
             description="\n".join(desc) or None, reveal_notes="\n".join(other) or None,
             setting=setting, evidence=evidence, verif=verif, release=release, extra=fields,

@@ -182,12 +182,13 @@ export function respond(record, guestId, cardId, now) {
     (c) => c?.id === cardId,
   );
   if (!recipientCard) throw new GameError("Choose your dealt card.");
-  const result = resolve(record.senderCard, recipientCard, record.chosen);
+  const rulesVersion = record.rulesVersion ?? "3.3";
+  const result = resolve(record.senderCard, recipientCard, record.chosen, rulesVersion);
   return next(record, {
     state: "responded",
     recipientCard,
     respondedAt: now,
-    rulesVersion: RULES_VERSION,
+    rulesVersion,
     result,
   });
 }

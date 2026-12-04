@@ -83,3 +83,11 @@ Run `npm test`, `npm run typecheck` and `npm run build` in `web/`. The first tes
 Open the returned HTTPS URL on iPhone Safari and Android Chrome. Deal first, inspect both reverses, select a sin and verify that the house stays face down until clicked. Repeat Deal second using the two hints. Refresh before and after commitment; repeat action requests and confirm the first result is preserved. Inspect pre-reveal responses: they must contain no opponent/result. Check the long-quote scroll area and equal card dimensions at narrow widths.
 
 AWS references: [Next.js hosting](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-nextjs-app.html), [SSR compute role](https://docs.aws.amazon.com/amplify/latest/userguide/amplify-SSR-compute-role.html), [SSR environment variables](https://docs.aws.amazon.com/amplify/latest/userguide/ssr-environment-variables.html).
+
+## Private player count
+
+Set `TOPTRUMPS_STATS_OWNER` to the username of an existing Top Trumps account in the Amplify branch environment, with friend challenges enabled, then redeploy. Sign in to that account and open `/player-stats`. Other visitors receive a 404. The count starts when this setting is deployed and does not backfill historical rounds.
+
+The count deduplicates completed games using the existing guest/account identity or, for computer players without one, the existing game session. A browser-only player may be counted again after a session expires or if they later acquire a guest identity. The analytics records store one hashed identity marker per player and an aggregate count in the existing challenge table. No new browser cookie or AWS resource is required.
+
+The dashboard also shows successful Send a Sin exports separately. It records one event per export, including guests who never play a round. The event contains no caption or card image.

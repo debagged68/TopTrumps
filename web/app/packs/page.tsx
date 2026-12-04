@@ -5,8 +5,9 @@ import BuyButton from "./BuyButton";
 import PersonAccess from "./PersonAccess";
 
 export const metadata = {
-  title: "Card packs — Trump that Quote",
-  description: "Extend your Trump that Quote deck with more cards.",
+  title: "Card packs — TrumpThatQuote.com",
+  alternates: { canonical: "/packs" },
+  description: "Extend your TrumpThatQuote.com deck with more cards.",
 };
 
 export default function Page() {
@@ -14,9 +15,9 @@ export default function Page() {
     <main className="challenge-page">
       <header>
         <div className="brand-group">
-          <Link className="brand" href="/" aria-label="Trump that Quote home">
+          <Link className="brand" href="/" aria-label="TrumpThatQuote.com home">
             <Crown />
-            <span>Trump that Quote</span>
+            <span>TrumpThatQuote.com</span>
           </Link>
         </div>
         <Link className="header-link" href="/">
@@ -41,7 +42,6 @@ export default function Page() {
             loading="lazy"
           />
           <h2>{p.name}</h2>
-          {p.subtitle && <p className="pack-subtitle">{p.subtitle}</p>}
           <p>{p.blurb}</p>
           <p className="muted">
             {p.cards ? `${p.cards} playable ${p.cards === 1 ? "card" : "cards"}` : "Card count to be announced"}

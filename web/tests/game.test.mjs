@@ -138,9 +138,7 @@ test('Challenge The Donald deals one Donald opponent and returns both score sets
   const packChoices = [
     ['donald', 'donald'],
     ['donald', 'unreality-tv'],
-    ['donald-extended', 'westminster'],
-    ['donald-extended', 'donald-extended'],
-    ['donald', 'donald-extended'],
+    ['donald', 'westminster'],
     ['unreality-tv', 'unreality-tv'],
     ['westminster', 'unreality-tv'],
     ['westminster', 'westminster'],
@@ -150,7 +148,7 @@ test('Challenge The Donald deals one Donald opponent and returns both score sets
     [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
   );
   assert.deepEqual(
-    game.cards.filter(card => card.packId === 'donald-extended').map(card => card.n),
+    game.cards.filter(card => !card.packId && [41, 42, 48, 49, 50, 51, 52, 53].includes(card.n)).map(card => card.n),
     [41, 42, 48, 49, 50, 51, 52, 53],
   );
   for (const packs of packChoices) {
@@ -196,19 +194,26 @@ test('only editorially approved front context is shown before reveal', () => {
 });
 
 // ---- Dealer advantage: Donald Deck cards lose 5 points on the sin played ----
-import { DEALER_ADVANTAGE, hasDealerAdvantage, isPresidentCard } from '../lib/packs.mjs';
+import { DEALER_ADVANTAGE, hasDealerAdvantage, PACKS, cardArtwork, PRESIDENT_PORTRAIT } from '../lib/packs.mjs';
 const full = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
 
-test('hasDealerAdvantage covers Donald Deck cards only, never President Donald or other decks', () => {
-  assert.equal(DEALER_ADVANTAGE, 5);
-  const playable = full.cards.filter(c => c.status === 'candidate');
-  const donald = playable.filter(c => !c.packId);
-  const president = playable.filter(c => c.packId === 'donald-extended');
-  assert(donald.length > 20 && president.length >= 6);
-  assert(donald.every(c => hasDealerAdvantage(c)), 'every Donald Deck card is handicapped');
-  assert(president.every(c => !hasDealerAdvantage(c) && isPresidentCard(c)), 'President Donald is not');
-  assert(playable.filter(c => c.packId && c.packId !== 'donald-extended').every(c => !hasDealerAdvantage(c)), 'other decks are not');
-  assert(['donald-41', 'donald-42', 'donald-48'].every(id => !hasDealerAdvantage({ id })), 'legacy President ids without a pack are not');
+test('Donald is one selectable pack and person with 52 playable cards', () => {
+  const team = JSON.parse(readFileSync(new URL('../data/team.json', import.meta.url)));
+  const donald = full.cards.filter(c => c.status === 'candidate' && !c.packId);
+  assert.equal(PACKS.filter(pack => pack.id.startsWith('donald')).length, 1);
+  assert.equal(donald.length, 52);
+  assert.deepEqual(team.filter(person => /donald/i.test(person.name)).map(({ name, playableCount }) =>
+    [name, playableCount]), [['Donald Trump', 52]]);
+  assert(donald.every(card => hasDealerAdvantage(card)));
+  assert.equal(team.find(person => person.name === "Donald Trump").portrait, "/portraits/donald-trump.webp");
+  for (const id of ["donald-36", "donald-44", "donald-53"]) {
+    assert.equal(cardArtwork(id, "Donald Trump").src, PRESIDENT_PORTRAIT);
+  }
+  assert.equal(cardArtwork("donald-04", "Donald Trump").src, "/portraits/donald-trump.webp");
+  assert(full.cards.filter(card => card.packId).every(card => !hasDealerAdvantage(card)));
+  const oldSelection = deal(full, 'donald', () => 0, ['donald-extended', 'donald']);
+  assert(oldSelection.cards.every(card => card.id.startsWith('donald-')));
+  assert.equal(new Set(oldSelection.cards.map(card => card.id)).size, 2);
 });
 
 test('a Donald Deck card loses 5 points on the sin played, which can flip the result', () => {
@@ -225,15 +230,19 @@ test('a Donald Deck card loses 5 points on the sin played, which can flip the re
   assert.equal(played.result.outcome, 'Computer wins', '60 would have beaten 58, but 55 does not');
 });
 
-test('President Donald and other decks keep their full score', () => {
+test('new Donald rounds apply the handicap to former President cards and existing deals keep their rules', () => {
+  const base = deal(full, 'donald', () => 0, ['donald', 'donald']);
   const sin = full.categories[0].name;
-  for (const pick of [full.cards.find(c => c.status === 'candidate' && c.packId === 'donald-extended'), full.cards.find(c => c.status === 'candidate' && c.packId === 'westminster')]) {
-    const round = deal(full, 'donald', () => 0, ['donald', pick.packId]);
-    const card = round.cards.find(c => c.packId === pick.packId) ?? round.cards[1];
-    const out = commit({ ...round, mode: 'second', lockedCategory: sin }, card.id);
-    assert(!('penalty' in out.result), `${card.id} has no penalty`);
-    assert.equal(out.result.yours, card.scores[sin]);
-  }
+  const card = full.cards.find(card => card.id === 'donald-41');
+  const round = { ...base, mode: 'second', lockedCategory: sin, cards: [card, base.cards[1]] };
+  assert.equal(commit(round, card.id).result.yours, Math.max(0, card.scores[sin] - DEALER_ADVANTAGE));
+  assert.equal(commit({ ...round, rulesVersion: '3.3' }, card.id).result.yours, card.scores[sin]);
+
+  const mixed = deal(full, 'donald', () => 0, ['donald', 'westminster']);
+  const other = mixed.cards[1];
+  const result = commit({ ...mixed, mode: 'second', lockedCategory: sin }, other.id).result;
+  assert.equal(result.yours, other.scores[sin]);
+  assert(!('penalty' in result));
 });
 
 test('the penalty never takes a score below zero and a tie after it is a draw', () => {

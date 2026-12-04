@@ -259,7 +259,11 @@ test('public card preview contains only the locked quote front and cannot claim 
  await svc.lock(w.ctx,d.sender,d.id,{card:d.view.cards[1].id,category:'Pride'});
  const front=await svc.publicCard(w.ctx,d.id);
  assert.equal(front.id,d.view.cards[1].id);
- assert.deepEqual(Object.keys(front).sort(),['front','id','label','packId','speaker']);
+ const expectedFields = ['front','id','label','packId','speaker'];
+ const sourceUrl = d.view.cards[1].sourceUrl;
+ if (sourceUrl) expectedFields.push('sourceUrl');
+ assert.deepEqual(Object.keys(front).sort(), expectedFields.sort());
+ assert.equal(front.sourceUrl, sourceUrl);
  assert.equal((await svc.getChallenge(w.ctx,d.sender,d.id)).status,'awaiting_reply');
  await svc.cancel(w.ctx,d.sender,d.id);
  assert.equal(await reason(()=>svc.publicCard(w.ctx,d.id)),'unavailable');
@@ -334,7 +338,7 @@ test('friend label edits reject invalid values and non-participants',async()=>{
 });
 
 test('either friend can select and play cards from the additional packs', async (t) => {
-  for (const pack of ['unreality-tv', 'westminster', 'donald-extended']) await t.test(pack, async () => {
+  for (const pack of ['unreality-tv', 'westminster']) await t.test(pack, async () => {
     const w = world();
     w.ctx.dataset = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
     const { view, issuedCredential } = await svc.createDraft(w.ctx, null, {
@@ -350,7 +354,7 @@ test('either friend can select and play cards from the additional packs', async 
     assert(!('scores' in preview));
     const friend = await svc.accept(w.ctx, null, view.id, { invite: tokenOf(path), nickname: 'Bob' });
     const hand = await svc.dealHand(w.ctx, friend.issuedCredential, view.id, {
-      packs: [pack, pack === 'donald-extended' ? 'donald' : pack],
+      packs: [pack, pack],
     });
     assert(belongsToPack(hand.cards[0]));
     assert(hand.cards.every(card => card.id !== opening.id));

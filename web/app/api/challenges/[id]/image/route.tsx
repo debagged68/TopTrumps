@@ -16,7 +16,7 @@ export async function GET(_req: Request, { params }: IdParams) {
       status: 404,
       headers: PRIVATE_HEADERS,
     });
-  const artwork = cardArtwork(card.id, card.speaker, card.packId);
+  const artwork = cardArtwork(card.id, card.speaker);
   const art = await sharp(join(process.cwd(), "public", artwork.src))
     .resize({ width: 330, height: 500, fit: "inside" })
     .png()
@@ -60,7 +60,7 @@ export async function GET(_req: Request, { params }: IdParams) {
             }}
           >
             <div style={{ display: "flex", fontSize: 24, marginBottom: 20 }}>
-              TOP TRUMPS · YOUR MOVE
+              TrumpThatQuote.com · YOUR MOVE
             </div>
             <div
               style={{
@@ -76,6 +76,11 @@ export async function GET(_req: Request, { params }: IdParams) {
             <div style={{ display: "flex", fontSize: 22, marginTop: 22 }}>
               {card.speaker || "Donald Trump"}
             </div>
+            {card.sourceUrl && (
+              <div style={{ display: "flex", fontSize: 19, marginTop: 8 }}>
+                {`Verified quote · ${new URL(card.sourceUrl).hostname.replace(/^www\./, "")}`}
+              </div>
+            )}
             <div style={{ display: "flex", fontSize: 23, marginTop: 20 }}>
               Which sin have I chosen?
             </div>

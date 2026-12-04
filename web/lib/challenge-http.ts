@@ -45,6 +45,7 @@ const limits = (shared.limiters ??= {
   accept: rateLimiter({ limit: 30, windowSeconds: 600 }),
   recover: rateLimiter({ limit: 10, windowSeconds: 600 }),
   login: rateLimiter({ limit: 10, windowSeconds: 600 }),
+  'card-created': rateLimiter({ limit: 60, windowSeconds: 60 }),
 });
 
 export type Ctx = {
@@ -96,7 +97,7 @@ async function readBody(req: NextRequest): Promise<Record<string, unknown>> {
   return value as Record<string, unknown>;
 }
 
-export function handle(handler: Handler, options: { mutate?: boolean; limit?: 'create' | 'accept' | 'recover' | 'login' } = {}) {
+export function handle(handler: Handler, options: { mutate?: boolean; limit?: 'create' | 'accept' | 'recover' | 'login' | 'card-created' } = {}) {
   return async function route(req: NextRequest) {
     if (!challengesEnabled()) return json({ error: 'Not found.', code: 'disabled' }, 404);
     try {
@@ -129,21 +130,27 @@ export function withId(make: (id: string) => Handler, options?: Parameters<typeo
   return async (req: NextRequest, { params }: IdParams) => handle(make((await params).id), options)(req);
 }
 
+export { store as challengeStore };
+
 // The payment webhook writes entitlements beside the guest records.
 export function paymentStore() {
   return store();
 }
 
-// Whether the browser's guest cookie holds Person access. Never creates a guest.
-export async function guestHasPersonAccess(cookieHeader: string | null) {
+// Resolves a valid guest or account cookie without creating a guest.
+export async function authenticatedGuest(cookieHeader: string | null) {
   const credential = readCredential(cookieHeader);
-  if (!credential) return false;
+  if (!credential) return null;
   const svc = await import('./challenge-service.mjs');
   const ctx = { store: store(), dataset, config: challengeConfig(), secret: loadSecret, now: Math.floor(Date.now() / 1000) };
-  const guest = await svc.authenticate(ctx, credential);
+  return svc.authenticate(ctx, credential);
+}
+
+export async function guestHasPersonAccess(cookieHeader: string | null) {
+  const guest = await authenticatedGuest(cookieHeader);
   if (!guest) return false;
   const { hasPersonAccess } = await import('./entitlements.mjs');
-  return hasPersonAccess(ctx.store, guest.guestId);
+  return hasPersonAccess(store(), guest.guestId);
 }
 
 // Crawler reads do not consume an invitation or create a guest.

@@ -5,7 +5,7 @@
 // ctx = { store, dataset, config, secret: async () => string, now, random? }
 // Functions that may mint a guest return { ..., issuedCredential } for the route to set
 // as the tt_guest cookie; it is undefined when the caller already had a valid guest.
-import { GameError, rememberCards } from "./game.mjs";
+import { GameError, rememberCards, verifiedQuoteSource } from "./game.mjs";
 import { newGuest, hashCredential, validNickname } from "./guest.mjs";
 import { sign, verify, signCompact, verifyCompact } from "./capability.mjs";
 import { key, op, isId, unwrap } from "./challenge-store.mjs";
@@ -13,6 +13,8 @@ import * as S from "./challenge-state.mjs";
 import { projectChallenge, summarizeChallenge } from "./challenge-view.mjs";
 import { outcomeFor } from "./challenge-rules.mjs";
 import { requirePersonAccess } from "./entitlements.mjs";
+
+import { recordPlayers, statsOwner } from "./player-stats.mjs";
 
 const unavailable = S.unavailable;
 const STAT_FIELD = { win: "wins", loss: "losses", draw: "draws" };
@@ -328,7 +330,7 @@ export async function cancel(ctx, credential, id) {
 // Generic public metadata. It never touches storage, so it cannot reveal whether an id exists.
 export function preview() {
   return {
-    title: "A Top Trumps challenge",
+    title: "A TrumpThatQuote.com challenge",
     description:
       "Someone sent you a political quote card challenge. Open the link to play.",
   };
@@ -402,6 +404,13 @@ export async function respond(ctx, credential, id, input) {
   const record = await mutate(ctx, id, (r) => ({
     record: S.respond(r, guest.guestId, input?.card, ctx.now),
   }));
+  if (statsOwner() && record.result) {
+    try {
+      await recordPlayers(ctx.store, [`guest:${record.senderId}`, `guest:${record.recipientId}`]);
+    } catch (error) {
+      console.error("Unable to record player stats", error instanceof Error ? error.name : "error");
+    }
+  }
   return viewFor(ctx, record, guest.guestId);
 }
 
@@ -677,5 +686,6 @@ export async function publicCard(ctx, id) {
     front: card.front,
     speaker: card.speaker,
     packId: card.packId,
+    ...verifiedQuoteSource(card),
   };
 }

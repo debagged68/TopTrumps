@@ -1,5 +1,6 @@
 "use client";
 import { Check, Crown, RotateCcw } from "lucide-react";
+import type { ReactNode } from "react";
 import type { CardOwner } from "./CardKey";
 import { cardArtwork } from "../../lib/packs";
 import { SIN_IMAGES, sinLabel } from "./SinBadge";
@@ -12,12 +13,17 @@ export type CardData = {
   speaker?: string;
   packId?: string;
   context?: string;
+  sourceUrl?: string;
   scores?: Record<string, number>;
   links?: string[][];
 };
 
 type Props = {
   card: CardData;
+  portrait?: string;
+  caption?: ReactNode;
+  frontHeader?: ReactNode;
+  showAttribution?: boolean;
   owner?: CardOwner;
   tag: string; // "YOUR CARD", "ANN'S CARD" …
   categories: string[];
@@ -39,6 +45,10 @@ type Props = {
 // fold-corner and sin-row styling applies unchanged.
 export default function PlayingCard({
   card,
+  portrait,
+  caption,
+  frontHeader,
+  showAttribution = true,
   tag,
   categories,
   flipped,
@@ -55,7 +65,7 @@ export default function PlayingCard({
   onActivate,
   owner = "you",
 }: Props) {
-  const artwork = cardArtwork(card.id, card.speaker, card.packId);
+  const artwork = portrait ? { src: portrait, alt: `Caricature of ${card.speaker}` } : cardArtwork(card.id, card.speaker);
   const hasScores = !!card.scores && !hiddenScores;
   const hasReverse = hasScores || hiddenScores;
   const tappable = hasReverse || !!revealLabel;
@@ -181,11 +191,11 @@ export default function PlayingCard({
             aria-hidden={showBack}
             inert={showBack}
           >
-            <div className="card-top">
+            {frontHeader ?? <div className="card-top">
               <span>{tag}</span>
               <Crown size={17} />
               <span>{card.label.replace("Donald ", "")}</span>
-            </div>
+            </div>}
             <div className="portrait">
               <img
                 src={artwork.src}
@@ -199,8 +209,26 @@ export default function PlayingCard({
                 tabIndex={showBack ? -1 : 0}
                 aria-label="Complete quote"
               >
-                <p>“{card.front}”</p>
-                <cite>{card.speaker || "Donald Trump"}</cite>
+                {caption ?? <p>“{card.front}”</p>}
+                {showAttribution && (
+                  <cite>
+                    {card.speaker || "Donald Trump"}
+                    {card.sourceUrl && (
+                      <>
+                        {" · "}
+                        <a
+                          href={card.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label="Verified quote source (opens in a new tab)"
+                          style={{ color: "inherit", whiteSpace: "nowrap" }}
+                        >
+                          Verified quote ↗
+                        </a>
+                      </>
+                    )}
+                  </cite>
+                )}
                 {card.context && <small>{card.context}</small>}
               </blockquote>
             </div>

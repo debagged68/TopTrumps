@@ -2,7 +2,7 @@
 
 Run `python3 scripts/build_content.py` after editing
 `docs/DONALD_DECK_CANDIDATES.md`. No packages, credentials or database are needed.
-Commit the Markdown and both generated Donald deck JSON files together. The President Trump cards are in `server/donald-extended.json`.
+Commit the Markdown and the generated `server/donald.json` together. It contains all Donald quotes, including presidential quotes.
 Generation cross-checks six scores against the matrix and rejects duplicate card
 numbers, empty quotes and scores outside 1–100.
 

@@ -16,8 +16,8 @@ export function nudgeText(
   url: string,
 ) {
   return kind === "your_turn"
-    ? `👑 ${from} here: it's your turn on our Top Trumps challenge.\n${url}`
-    : `👑 ${from} here: I've played my card on our Top Trumps challenge. Come and see who won:\n${url}`;
+    ? `👑 ${from} here: it's your turn on our TrumpThatQuote.com challenge.\n${url}`
+    : `👑 ${from} here: I've played my card on our TrumpThatQuote.com challenge. Come and see who won:\n${url}`;
 }
 
 export async function copyText(text: string): Promise<boolean> {
@@ -60,6 +60,7 @@ export async function prepareCardImage(card: {
   id?: string;
   front: string;
   speaker?: string;
+  sourceUrl?: string;
   packId?: string;
 }): Promise<File> {
   const canvas = document.createElement("canvas"),
@@ -80,7 +81,7 @@ export async function prepareCardImage(card: {
     } else line = candidate;
   }
   if (line) lines.push(line);
-  canvas.height = 620 + lines.length * lineHeight;
+  canvas.height = 620 + lines.length * lineHeight + (card.sourceUrl ? 28 : 0);
   ctx.fillStyle = "#fff5df";
   ctx.fillRect(0, 0, width, canvas.height);
   ctx.strokeStyle = "#cca453";
@@ -88,9 +89,9 @@ export async function prepareCardImage(card: {
   ctx.strokeRect(6, 6, width - 12, canvas.height - 12);
   ctx.fillStyle = "#192b33";
   ctx.font = "bold 28px Arial";
-  ctx.fillText("TOP TRUMPS · YOUR MOVE", padding, 62);
+  ctx.fillText("TrumpThatQuote.com · YOUR MOVE", padding, 62);
   const portrait = new Image();
-  portrait.src = cardArtwork(card.id, card.speaker, card.packId).src;
+  portrait.src = cardArtwork(card.id, card.speaker).src;
   await portrait.decode();
   ctx.fillStyle = "#132a34";
   ctx.fillRect(padding, 90, width - padding * 2, 400);
@@ -114,6 +115,15 @@ export async function prepareCardImage(card: {
     padding,
     570 + lines.length * lineHeight,
   );
+  if (card.sourceUrl) {
+    ctx.font = "20px Arial";
+    ctx.fillText(
+      `Verified quote · ${new URL(card.sourceUrl).hostname.replace(/^www\./, "")}`,
+      padding,
+      600 + lines.length * lineHeight,
+      width - padding * 2,
+    );
+  }
   const blob = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob(
       (b) => (b ? resolve(b) : reject(Error("Image unavailable"))),
