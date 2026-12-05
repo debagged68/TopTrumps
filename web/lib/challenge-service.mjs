@@ -285,6 +285,7 @@ export async function lock(ctx, credential, id, input) {
       input?.card,
     ),
   }));
+  await recordChallengePlayers(ctx, [guest.guestId]);
   return viewFor(ctx, record, guest.guestId);
 }
 
@@ -399,18 +400,21 @@ export async function accept(ctx, credential, id, input) {
   };
 }
 
+async function recordChallengePlayers(ctx, guestIds) {
+  if (!statsOwner()) return;
+  try {
+    await recordPlayers(ctx.store, guestIds.map(id => `guest:${id}`));
+  } catch (error) {
+    console.error("Unable to record player stats", error instanceof Error ? error.name : "error");
+  }
+}
+
 export async function respond(ctx, credential, id, input) {
   const guest = await requireGuest(ctx, credential);
   const record = await mutate(ctx, id, (r) => ({
     record: S.respond(r, guest.guestId, input?.card, ctx.now),
   }));
-  if (statsOwner() && record.result) {
-    try {
-      await recordPlayers(ctx.store, [`guest:${record.senderId}`, `guest:${record.recipientId}`]);
-    } catch (error) {
-      console.error("Unable to record player stats", error instanceof Error ? error.name : "error");
-    }
-  }
+  if (record.result) await recordChallengePlayers(ctx, [record.senderId, record.recipientId]);
   return viewFor(ctx, record, guest.guestId);
 }
 

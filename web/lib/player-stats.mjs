@@ -26,14 +26,28 @@ export async function recordPlayers(store, identities) {
   throw new Error('Player count update conflicted.');
 }
 
-export async function recordCardCreated(store) {
+export const funnelStep = (field) => op.add(total, field, 1);
+
+export async function recordFunnelStep(store, field) {
   for (let attempt = 0; attempt < 4; attempt++) {
-    if (await store.commit([op.add(total, 'cardsCreated', 1)])) return;
+    if (await store.commit([funnelStep(field)])) return;
   }
-  throw new Error('Card count update conflicted.');
+  throw new Error('Funnel count update conflicted.');
 }
+
+export const recordCardCreated = store => recordFunnelStep(store, 'cardsCreated');
 
 export async function playerStats(store) {
   const record = await store.get(total);
-  return { players: record?.players ?? 0, cardsCreated: record?.cardsCreated ?? 0 };
+  return {
+    players: record?.players ?? 0,
+    cardsCreated: record?.cardsCreated ?? 0,
+    siteOpens: record?.siteOpens ?? 0,
+    computerSelected: record?.computerSelected ?? 0,
+    friendSelected: record?.friendSelected ?? 0,
+    sendSinSelected: record?.sendSinSelected ?? 0,
+    purchaseScreenViews: record?.purchaseScreenViews ?? 0,
+    checkoutsStarted: record?.checkoutsStarted ?? 0,
+    purchases: record?.purchases ?? 0,
+  };
 }

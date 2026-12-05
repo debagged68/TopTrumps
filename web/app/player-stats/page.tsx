@@ -27,18 +27,29 @@ export default async function PlayerStats() {
   return (
     <main className="challenge-page">
       <section className="challenge-panel">
-        <h1>Player stats</h1>
+        <h1>Player Stats</h1>
         {stats === null ? (
           <p role="status">Player stats are temporarily unavailable.</p>
         ) : (
-          <>
-            <p><strong>{stats.players.toLocaleString('en-GB')}</strong> {stats.players === 1 ? 'player' : 'players'} since tracking started</p>
-            <p><strong>{stats.cardsCreated.toLocaleString('en-GB')}</strong> Send a Sin {stats.cardsCreated === 1 ? 'card' : 'cards'} created</p>
-          </>
+          <ol>
+            <li><strong>{stats.siteOpens.toLocaleString('en-GB')}</strong> site opens</li>
+            <li>
+              Selections
+              <ul>
+                <li><strong>{stats.computerSelected.toLocaleString('en-GB')}</strong> Challenge The Donald</li>
+                <li><strong>{stats.friendSelected.toLocaleString('en-GB')}</strong> Challenge a friend</li>
+                <li><strong>{stats.sendSinSelected.toLocaleString('en-GB')}</strong> Send a Sin</li>
+              </ul>
+            </li>
+            <li><strong>{stats.players.toLocaleString('en-GB')}</strong> players who played a card</li>
+            <li><strong>{stats.purchaseScreenViews.toLocaleString('en-GB')}</strong> Person access offer views</li>
+            <li><strong>{stats.checkoutsStarted.toLocaleString('en-GB')}</strong> Stripe checkouts started</li>
+            <li><strong>{stats.purchases.toLocaleString('en-GB')}</strong> confirmed purchases</li>
+          </ol>
         )}
-        <p>Counts players who finished a computer round or took part in a completed friend challenge. Repeat play with the same account, guest identity or game session counts once.</p>
-        <p>Players without a persistent account or guest identity can count again in a new game session.</p>
-        <p>The Send a Sin count measures successful exports, including repeat exports by one person.</p>
+        {stats && <p><strong>{stats.cardsCreated.toLocaleString('en-GB')}</strong> Send a Sin {stats.cardsCreated === 1 ? 'card' : 'cards'} created</p>}
+        <p>Site opens include repeat loads. Selections and offer views count each occurrence. Players are counted once per account, guest identity or game session when they play a card.</p>
+        <p>These are totals since tracking for each step began.</p>
         <p><Link href="/quotes">Browse the quote archive</Link></p>
         <Link href="/">Back to the game</Link>
       </section>

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { trackFunnel } from "../lib/funnel-events";
 import { ArrowRight, Crown, RotateCcw, X } from "lucide-react";
 import { emptyTally, parseTally, recordResult } from "../lib/tally.mjs";
 import { SIN_REACTIONS } from "../lib/sin-reactions";
@@ -68,6 +69,7 @@ export default function HomeGame({
       );
   }, [game?.done, game?.roundId]);
   function choosePacks() {
+    trackFunnel("computerSelected");
     setError("");
     setPacks([]);
     setChoosingPacks(true);
@@ -134,7 +136,7 @@ export default function HomeGame({
           <span>TrumpThatQuote.com</span>
         </Link>
         <div className="header-actions">
-          <AccountMenu />
+          <AccountMenu showPlayerStats={!game} />
           {game && (
             <button type="button" className="help-button" onClick={() => setHelp(true)} aria-label="How to play the game">
               ?
