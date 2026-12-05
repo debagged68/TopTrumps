@@ -1,4 +1,4 @@
-import { playerStats } from '../lib/player-stats.mjs';
+import { attributionStats, playerStats } from '../lib/player-stats.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -89,13 +89,16 @@ test('webhook grants access and records a purchase once per Stripe session', asy
     else process.env.TOPTRUMPS_STATS_OWNER = oldOwner;
   });
   const w = world();
-  const body = event();
+  const body = event({}, { metadata: { product: 'person', guestId: 'g1', tt_source: 'facebook', tt_campaign: 'wind-turbine' } });
   const first = await pay.handleWebhook(w.ctx, body, sign(body, T0), WHSEC);
   const again = await pay.handleWebhook(w.ctx, body, sign(body, T0), WHSEC);
   assert.equal(first.granted, true);
   assert.equal(again.granted, false);
   assert(await w.store.get(key.entitlement('g1', 'person')));
   assert.equal((await playerStats(w.store)).purchases, 1);
+  assert.deepEqual(await attributionStats(w.store), [
+    { source: 'facebook', campaign: 'wind-turbine', type: 'signed-in', siteOpens: 0, players: 0, purchases: 1 },
+  ]);
 });
 
 test('webhook rejects bad signatures, stale timestamps and wrong amounts', async () => {

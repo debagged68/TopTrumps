@@ -9,6 +9,7 @@ import { memoryStore, dynamoStore } from './challenge-store.mjs';
 import { signingSecret, redact } from './capability.mjs';
 import { secretsManagerLoader } from './challenge-secret.mjs';
 import { readCredential, guestCookie, clearGuestCookie } from './guest.mjs';
+import { requestAttribution } from './attribution.mjs';
 import { rateLimiter } from './rate-limit.mjs';
 import { challengesEnabled } from './challenge-flag';
 
@@ -55,6 +56,7 @@ export type Ctx = {
   config: ReturnType<typeof challengeConfig>;
   secret: () => Promise<string>;
   now: number;
+  attribution?: ReturnType<typeof requestAttribution>;
 };
 
 export type Handled = { body: unknown; status?: number; issuedCredential?: string; clearCredential?: boolean };
@@ -109,7 +111,7 @@ export function handle(handler: Handler, options: { mutate?: boolean; limit?: 'c
       }
       const input = options.mutate ? await readBody(req) : {};
       const config = challengeConfig();
-      const ctx: Ctx = { store: store(), dataset, config, secret: loadSecret, now };
+      const ctx: Ctx = { store: store(), dataset, config, secret: loadSecret, now, attribution: requestAttribution(req.headers) };
       const result = await handler({ ctx, credential: readCredential(req.headers.get('cookie')), input });
       const res = json(result.body, result.status ?? 200);
       if (result.issuedCredential) {

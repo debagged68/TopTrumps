@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { attributionHeaders } from "../lib/browser-attribution";
 import { trackFunnel } from "../lib/funnel-events";
 import { ArrowRight, Crown, RotateCcw, X } from "lucide-react";
 import { emptyTally, parseTally, recordResult } from "../lib/tally.mjs";
@@ -87,7 +88,7 @@ export default function HomeGame({
     try {
       const r = await fetch("/api/game", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...attributionHeaders() },
         body: JSON.stringify(input),
       });
       const d = await r.json();

@@ -6,7 +6,8 @@ import { transact, hasActiveRound } from "../../../lib/service.mjs";
 import { view, GameError } from "../../../lib/game.mjs";
 import { hasPersonSlot } from "../../../lib/entitlements.mjs";
 import { authenticatedGuest, challengeStore, guestHasPersonAccess } from "../../../lib/challenge-http";
-import { recordPlayers, statsOwner } from "../../../lib/player-stats.mjs";
+import { requestAttribution } from "../../../lib/attribution.mjs";
+import { playerAttribution, recordPlayers, statsOwner } from "../../../lib/player-stats.mjs";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "no-store, private" };
@@ -85,7 +86,8 @@ export async function POST(req: NextRequest) {
     if (value?.committed && (input.action === "play" || input.action === "reveal") && statsOwner()) {
       try {
         const guest = await authenticatedGuest(req.headers.get("cookie"));
-        await recordPlayers(challengeStore(), [guest ? `guest:${guest.guestId}` : `session:${id}`]);
+        await recordPlayers(challengeStore(), [guest ? `guest:${guest.guestId}` : `session:${id}`],
+          playerAttribution(requestAttribution(req.headers), guest));
       } catch (error) {
         console.error("Unable to record player stats", error instanceof Error ? error.name : "error");
       }

@@ -1796,3 +1796,9 @@
   align-self: center;
   margin: 8px auto;
 }
+
+
+.stats-breakdown { width: 100%; border-collapse: collapse; }
+.stats-breakdown th, .stats-breakdown td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #416372; }
+.stats-breakdown th[scope="row"] { overflow-wrap: anywhere; }
+.stats-breakdown td { font-variant-numeric: tabular-nums; }
