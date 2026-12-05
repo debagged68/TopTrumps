@@ -93,3 +93,8 @@ The player count deduplicates players once they play a card using the existing g
 The dashboard also shows successful Send a Sin exports separately. It records one event per export, including guests who never play a round. The event contains no caption or card image.
 
 The private dashboard also shows site opens, computer, friend and Send a Sin selections, views of the Person access offer, Stripe checkouts started and verified purchases. Site opens and selections are activity totals, not unique visitors or a cohort conversion rate. New funnel stages start at deployment.
+
+
+The owner dashboard breaks down opens, first tracked card plays and confirmed purchases by traffic source, campaign and signed-in, guest or owner activity. It excludes owner activity from these tables by default. Existing funnel totals include every tracked event. The breakdown starts with the deployment that adds source tracking and does not backfill older events.
+
+Use share links such as `https://trumpthatquote.com/videos/trump-vs-wind-turbine?utm_source=x&utm_campaign=wind-turbine`. Campaign tags use up to 40 letters, numbers, hyphens and underscores. The site retains the source and campaign in the current browser tab and records aggregate counts. The dashboard does not display usernames or referrer URLs.

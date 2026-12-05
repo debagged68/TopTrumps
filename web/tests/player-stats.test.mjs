@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { memoryStore, dynamoStore } from '../lib/challenge-store.mjs';
-import { playerStats, recordCardCreated, recordFunnelStep, recordPlayers, statsOwner } from '../lib/player-stats.mjs';
+import { attributionStats, playerAttribution, playerStats, recordCardCreated, recordFunnelStep, recordPlayers, statsOwner } from '../lib/player-stats.mjs';
 
 test('repeat and concurrent completions count each identity once', async () => {
   const store = memoryStore();
@@ -47,4 +47,30 @@ test('card exports increment their own counter without changing the player total
   assert.equal(stats.siteOpens, 1);
   assert.equal(stats.sendSinSelected, 1);
   assert.equal(stats.purchases, 0);
+});
+
+
+test('source breakdown counts opens and first tracked plays separately from historical totals', async () => {
+  const store = memoryStore();
+  await recordPlayers(store, ['guest:existing']);
+  const x = playerAttribution({ source: 'twitter', campaign: 'Wind-Turbine' }, { accountId: 'regular' });
+  const facebook = playerAttribution({ source: 'facebook' }, null);
+  await recordFunnelStep(store, 'siteOpens', x);
+  await recordPlayers(store, ['guest:existing'], x);
+  await recordPlayers(store, ['guest:existing'], facebook);
+  assert.equal((await playerStats(store)).players, 1);
+  assert.deepEqual(await attributionStats(store), [
+    { source: 'x', campaign: 'wind-turbine', type: 'signed-in', siteOpens: 1, players: 1, purchases: 0 },
+  ]);
+});
+
+test('referrers are reduced to known sources and campaign tags reject URLs', async () => {
+  const { referralSource, campaignKey } = await import('../lib/attribution.mjs');
+  assert.equal(referralSource('https://l.facebook.com/l.php?name=someone'), 'facebook');
+  assert.equal(referralSource('https://www.google.co.uk/search?q=foo'), 'google');
+  assert.equal(referralSource('https://t.co/example'), 'x');
+  assert.equal(referralSource('https://www.trumpthatquote.com/videos'), null);
+  assert.equal(referralSource('https://checkout.stripe.com/c/pay'), null);
+  assert.equal(referralSource('https://other.example/private/path'), 'other');
+  assert.equal(campaignKey('https://example.com/name'), '');
 });

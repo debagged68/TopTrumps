@@ -1,3 +1,5 @@
+import { attributionHeaders } from './browser-attribution';
+
 // Browser-side helpers for the challenge pages.
 export type ApiResult = { ok: boolean; status: number; data: any };
 
@@ -5,7 +7,7 @@ export async function api(method: 'GET' | 'POST', path: string, body?: unknown):
   try {
     const res = await fetch(path, {
       method,
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      headers: method === 'POST' ? { ...attributionHeaders(), ...(body ? { 'Content-Type': 'application/json' } : {}) } : undefined,
       body: body ? JSON.stringify(body) : undefined,
       credentials: 'same-origin',
       cache: 'no-store',

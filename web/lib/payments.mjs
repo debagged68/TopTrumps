@@ -8,7 +8,7 @@ import { GameError } from "./game.mjs";
 import { key, op, isId } from "./challenge-store.mjs";
 import { authenticate } from "./challenge-service.mjs";
 import { hasPersonAccess, PERSON_ACCESS } from "./entitlements.mjs";
-import { funnelStep, recordFunnelStep, statsOwner } from "./player-stats.mjs";
+import { attributionStep, funnelStep, playerAttribution, recordFunnelStep, statsOwner } from "./player-stats.mjs";
 
 export const PRODUCT = Object.freeze({
   id: PERSON_ACCESS,
@@ -56,13 +56,19 @@ export async function startCheckout(ctx, credential, { origin, secretKey, consen
   const who = { guestId: guest.guestId, issuedCredential: undefined };
   if (await hasPersonAccess(ctx.store, who.guestId))
     throw new GameError("You already have Person access.", 409, "already_entitled");
+  const body = checkoutBody({ guestId: who.guestId, origin });
+  if (statsOwner()) {
+    const attribution = playerAttribution(ctx.attribution, guest);
+    body.set('metadata[tt_source]', attribution.source);
+    if (attribution.campaign) body.set('metadata[tt_campaign]', attribution.campaign);
+  }
   const res = await fetchImpl(`${STRIPE_API}/checkout/sessions`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${secretKey}`,
       "Content-Type": "application/x-www-form-urlencoded",
     },
-    body: checkoutBody({ guestId: who.guestId, origin }).toString(),
+    body: body.toString(),
     cache: "no-store",
   });
   const data = await res.json().catch(() => ({}));
@@ -117,6 +123,11 @@ export async function handleWebhook(ctx, rawBody, signature, webhookSecret) {
   )
     throw new GameError("Unexpected payment details.", 400, "invalid");
   const guestId = session.metadata.guestId;
+  const tracking = statsOwner();
+  const purchaseAttribution = tracking ? {
+    ...playerAttribution({ source: session.metadata.tt_source, campaign: session.metadata.tt_campaign }),
+    type: 'signed-in',
+  } : null;
   // One commit: the payment record fails on a repeated event, so access is granted exactly once.
   const granted = await ctx.store.commit([
     op.create({
@@ -131,7 +142,7 @@ export async function handleWebhook(ctx, rawBody, signature, webhookSecret) {
       sessionId: session.id,
       grantedAt: ctx.now,
     }),
-    ...(statsOwner() ? [funnelStep("purchases")] : []),
+    ...(purchaseAttribution ? [funnelStep("purchases"), attributionStep(purchaseAttribution, "purchases")] : []),
   ]);
   if (!granted && !(await ctx.store.get(key.payment(session.id)))) {
     throw new Error("Payment transaction conflicted; retry webhook.");

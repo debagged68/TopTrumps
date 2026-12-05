@@ -14,7 +14,7 @@ import { projectChallenge, summarizeChallenge } from "./challenge-view.mjs";
 import { outcomeFor } from "./challenge-rules.mjs";
 import { requirePersonAccess } from "./entitlements.mjs";
 
-import { recordPlayers, statsOwner } from "./player-stats.mjs";
+import { playerAttribution, recordPlayers, statsOwner } from "./player-stats.mjs";
 
 const unavailable = S.unavailable;
 const STAT_FIELD = { win: "wins", loss: "losses", draw: "draws" };
@@ -285,7 +285,7 @@ export async function lock(ctx, credential, id, input) {
       input?.card,
     ),
   }));
-  await recordChallengePlayers(ctx, [guest.guestId]);
+  await recordChallengePlayer(ctx, guest);
   return viewFor(ctx, record, guest.guestId);
 }
 
@@ -400,10 +400,11 @@ export async function accept(ctx, credential, id, input) {
   };
 }
 
-async function recordChallengePlayers(ctx, guestIds) {
+async function recordChallengePlayer(ctx, guest, senderId) {
   if (!statsOwner()) return;
   try {
-    await recordPlayers(ctx.store, guestIds.map(id => `guest:${id}`));
+    await recordPlayers(ctx.store, [`guest:${guest.guestId}`], playerAttribution(ctx.attribution, guest));
+    if (senderId) await recordPlayers(ctx.store, [`guest:${senderId}`]);
   } catch (error) {
     console.error("Unable to record player stats", error instanceof Error ? error.name : "error");
   }
@@ -414,7 +415,7 @@ export async function respond(ctx, credential, id, input) {
   const record = await mutate(ctx, id, (r) => ({
     record: S.respond(r, guest.guestId, input?.card, ctx.now),
   }));
-  if (record.result) await recordChallengePlayers(ctx, [record.senderId, record.recipientId]);
+  if (record.result) await recordChallengePlayer(ctx, guest, record.senderId);
   return viewFor(ctx, record, guest.guestId);
 }
 
