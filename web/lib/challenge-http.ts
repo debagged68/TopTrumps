@@ -46,6 +46,7 @@ const limits = (shared.limiters ??= {
   recover: rateLimiter({ limit: 10, windowSeconds: 600 }),
   login: rateLimiter({ limit: 10, windowSeconds: 600 }),
   'card-created': rateLimiter({ limit: 60, windowSeconds: 60 }),
+  funnel: rateLimiter({ limit: 120, windowSeconds: 60 }),
 });
 
 export type Ctx = {
@@ -97,7 +98,7 @@ async function readBody(req: NextRequest): Promise<Record<string, unknown>> {
   return value as Record<string, unknown>;
 }
 
-export function handle(handler: Handler, options: { mutate?: boolean; limit?: 'create' | 'accept' | 'recover' | 'login' | 'card-created' } = {}) {
+export function handle(handler: Handler, options: { mutate?: boolean; limit?: 'create' | 'accept' | 'recover' | 'login' | 'card-created' | 'funnel' } = {}) {
   return async function route(req: NextRequest) {
     if (!challengesEnabled()) return json({ error: 'Not found.', code: 'disabled' }, 404);
     try {

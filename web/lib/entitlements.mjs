@@ -1,8 +1,9 @@
 // Paid access to features. Entitlements live on the guest (GUEST#<id> | ENT#<name>) and are
-// written only by a verified payment webhook, never by the browser.
+// written by a verified payment webhook. The configured owner also has access.
 import { key } from "./challenge-store.mjs";
 import { GameError } from "./game.mjs";
 import { isPersonSlot } from "./people.mjs";
+import { statsOwner } from "./player-stats.mjs";
 
 export const PERSON_ACCESS = "person";
 
@@ -10,7 +11,9 @@ export const hasPersonSlot = (packs) => Array.isArray(packs) && packs.some(isPer
 
 export async function hasPersonAccess(store, guestId) {
   if (!guestId) return false;
-  return !!(await store.get(key.entitlement(guestId, PERSON_ACCESS)));
+  if (await store.get(key.entitlement(guestId, PERSON_ACCESS))) return true;
+  const owner = statsOwner();
+  return !!owner && (await store.get(key.guestAccount(guestId)))?.username === owner;
 }
 
 // Choosing by person is paid. Packs stay free and need no entitlement.

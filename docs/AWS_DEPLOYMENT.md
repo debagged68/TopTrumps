@@ -86,8 +86,10 @@ AWS references: [Next.js hosting](https://docs.aws.amazon.com/amplify/latest/use
 
 ## Private player count
 
-Set `TOPTRUMPS_STATS_OWNER` to the username of an existing Top Trumps account in the Amplify branch environment, with friend challenges enabled, then redeploy. Sign in to that account and open `/player-stats`. Other visitors receive a 404. The count starts when this setting is deployed and does not backfill historical rounds.
+Set `TOPTRUMPS_STATS_OWNER` to the username of an existing Top Trumps account in the Amplify branch environment, with friend challenges enabled, then redeploy. Sign in to that account and select **Player Stats** on the homepage, or open `/player-stats` directly. The same account has Person access. Other visitors receive a 404. The count starts when this setting is deployed and does not backfill historical rounds.
 
-The count deduplicates completed games using the existing guest/account identity or, for computer players without one, the existing game session. A browser-only player may be counted again after a session expires or if they later acquire a guest identity. The analytics records store one hashed identity marker per player and an aggregate count in the existing challenge table. No new browser cookie or AWS resource is required.
+The player count deduplicates players once they play a card using the existing guest/account identity or, for computer players without one, the existing game session. A browser-only player may be counted again after a session expires or if they later acquire a guest identity. The analytics records store one hashed identity marker per player and an aggregate count in the existing challenge table. No new browser cookie or AWS resource is required.
 
 The dashboard also shows successful Send a Sin exports separately. It records one event per export, including guests who never play a round. The event contains no caption or card image.
+
+The private dashboard also shows site opens, computer, friend and Send a Sin selections, views of the Person access offer, Stripe checkouts started and verified purchases. Site opens and selections are activity totals, not unique visitors or a cohort conversion rate. New funnel stages start at deployment.

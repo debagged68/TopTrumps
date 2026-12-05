@@ -11,6 +11,7 @@ import { newGuest, hashCredential } from "./guest.mjs";
 import { key, op } from "./challenge-store.mjs";
 import { authenticate, ensureGuest, ACCOUNT_RETAIN_SECONDS } from "./challenge-service.mjs";
 import { hasPersonAccess } from "./entitlements.mjs";
+import { statsOwner } from "./player-stats.mjs";
 import { paymentsEnabled } from "./payments.mjs";
 
 const scryptAsync = promisify(scrypt);
@@ -204,7 +205,7 @@ export async function logOut(ctx, credential) {
   return {};
 }
 
-// What this browser may do. Packs are always yes; Person is yes only once bought.
+// What this browser may do after account and entitlement checks.
 export async function me(ctx, credential) {
   const guest = await authenticate(ctx, credential);
   const link = guest ? await ctx.store.get(key.guestAccount(guest.guestId)) : null;
@@ -213,5 +214,6 @@ export async function me(ctx, credential) {
     account: account ? { username: account.username } : null,
     access: { packs: true, person: await hasPersonAccess(ctx.store, guest?.guestId) },
     payments: paymentsEnabled(),
+    ...(account && link?.username === statsOwner() ? { owner: true } : {}),
   };
 }

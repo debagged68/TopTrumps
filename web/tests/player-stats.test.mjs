@@ -1,18 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { memoryStore, dynamoStore } from '../lib/challenge-store.mjs';
-import { playerStats, recordCardCreated, recordPlayers, statsOwner } from '../lib/player-stats.mjs';
+import { playerStats, recordCardCreated, recordFunnelStep, recordPlayers, statsOwner } from '../lib/player-stats.mjs';
 
 test('repeat and concurrent completions count each identity once', async () => {
   const store = memoryStore();
-  assert.deepEqual(await playerStats(store), { players: 0, cardsCreated: 0 });
+  assert.equal((await playerStats(store)).players, 0);
   await Promise.all([
     recordPlayers(store, ['guest:alice', 'guest:bob']),
     recordPlayers(store, ['guest:bob', 'session:browser']),
     recordPlayers(store, ['guest:alice', 'guest:alice']),
   ]);
   await recordPlayers(store, ['guest:alice', 'session:browser']);
-  assert.deepEqual(await playerStats(store), { players: 3, cardsCreated: 0 });
+  assert.equal((await playerStats(store)).players, 3);
 });
 
 test('DynamoDB writes the hashed identity and increments the total in one transaction', async () => {
@@ -39,5 +39,12 @@ test('card exports increment their own counter without changing the player total
   const store = memoryStore();
   await recordPlayers(store, ['guest:alice']);
   await Promise.all([recordCardCreated(store), recordCardCreated(store)]);
-  assert.deepEqual(await playerStats(store), { players: 1, cardsCreated: 2 });
+  await recordFunnelStep(store, 'siteOpens');
+  await recordFunnelStep(store, 'sendSinSelected');
+  const stats = await playerStats(store);
+  assert.equal(stats.players, 1);
+  assert.equal(stats.cardsCreated, 2);
+  assert.equal(stats.siteOpens, 1);
+  assert.equal(stats.sendSinSelected, 1);
+  assert.equal(stats.purchases, 0);
 });

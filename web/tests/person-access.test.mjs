@@ -1,3 +1,4 @@
+import { playerStats } from '../lib/player-stats.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -80,7 +81,13 @@ const event = (over = {}, session = {}) => JSON.stringify({
 });
 const sign = (body, t, secret = WHSEC) => `t=${t},v1=${createHmac('sha256', secret).update(`${t}.${body}`).digest('hex')}`;
 
-test('webhook grants access once, even if Stripe repeats the event', async () => {
+test('webhook grants access and records a purchase once per Stripe session', async (t) => {
+  const oldOwner = process.env.TOPTRUMPS_STATS_OWNER;
+  process.env.TOPTRUMPS_STATS_OWNER = 'stats-owner';
+  t.after(() => {
+    if (oldOwner === undefined) delete process.env.TOPTRUMPS_STATS_OWNER;
+    else process.env.TOPTRUMPS_STATS_OWNER = oldOwner;
+  });
   const w = world();
   const body = event();
   const first = await pay.handleWebhook(w.ctx, body, sign(body, T0), WHSEC);
@@ -88,6 +95,7 @@ test('webhook grants access once, even if Stripe repeats the event', async () =>
   assert.equal(first.granted, true);
   assert.equal(again.granted, false);
   assert(await w.store.get(key.entitlement('g1', 'person')));
+  assert.equal((await playerStats(w.store)).purchases, 1);
 });
 
 test('webhook rejects bad signatures, stale timestamps and wrong amounts', async () => {
@@ -285,4 +293,23 @@ test('a signed-in user can make a new recovery code after confirming their passw
   assert.notEqual(fresh.recoveryCode, signed.recoveryCode);
   assert.equal(await reason(() => acct.resetPassword(w.ctx, { username: 'nia', recoveryCode: signed.recoveryCode, newPassword: 'x' })), 'reset');
   assert((await acct.resetPassword(w.ctx, { username: 'nia', recoveryCode: fresh.recoveryCode, newPassword: 'x' })).issuedCredential);
+});
+
+
+test('the configured owner can select people without a purchase', async (t) => {
+  const oldOwner = process.env.TOPTRUMPS_STATS_OWNER;
+  process.env.TOPTRUMPS_STATS_OWNER = 'stats-owner';
+  t.after(() => {
+    if (oldOwner === undefined) delete process.env.TOPTRUMPS_STATS_OWNER;
+    else process.env.TOPTRUMPS_STATS_OWNER = oldOwner;
+  });
+  const w = world();
+  const owner = await acct.signUp(w.ctx, null, { username: 'Stats-Owner', password: 'x' });
+  const other = await acct.signUp(w.ctx, null, { username: 'visitor', password: 'x' });
+  const ownerAccess = await acct.me(w.ctx, owner.issuedCredential);
+  const otherAccess = await acct.me(w.ctx, other.issuedCredential);
+  assert.equal(ownerAccess.owner, true);
+  assert.equal(ownerAccess.access.person, true);
+  assert.equal(otherAccess.owner, undefined);
+  assert.equal(otherAccess.access.person, false);
 });

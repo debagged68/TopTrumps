@@ -8,6 +8,7 @@ import { GameError } from "./game.mjs";
 import { key, op, isId } from "./challenge-store.mjs";
 import { authenticate } from "./challenge-service.mjs";
 import { hasPersonAccess, PERSON_ACCESS } from "./entitlements.mjs";
+import { funnelStep, recordFunnelStep, statsOwner } from "./player-stats.mjs";
 
 export const PRODUCT = Object.freeze({
   id: PERSON_ACCESS,
@@ -67,6 +68,13 @@ export async function startCheckout(ctx, credential, { origin, secretKey, consen
   const data = await res.json().catch(() => ({}));
   if (!res.ok || typeof data.url !== "string")
     throw Error(`Stripe checkout failed with status ${res.status}`);
+  if (statsOwner()) {
+    try {
+      await recordFunnelStep(ctx.store, "checkoutsStarted");
+    } catch (error) {
+      console.error("Unable to record checkout start", error instanceof Error ? error.name : "error");
+    }
+  }
   return { body: { url: data.url }, issuedCredential: who.issuedCredential };
 }
 
@@ -123,7 +131,11 @@ export async function handleWebhook(ctx, rawBody, signature, webhookSecret) {
       sessionId: session.id,
       grantedAt: ctx.now,
     }),
+    ...(statsOwner() ? [funnelStep("purchases")] : []),
   ]);
+  if (!granted && !(await ctx.store.get(key.payment(session.id)))) {
+    throw new Error("Payment transaction conflicted; retry webhook.");
+  }
   return { received: true, granted };
 }
 

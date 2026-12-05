@@ -1,0 +1,14 @@
+export const browserFunnelEvents = [
+  'siteOpens', 'computerSelected', 'friendSelected', 'sendSinSelected', 'purchaseScreenViews',
+] as const;
+
+export type BrowserFunnelEvent = (typeof browserFunnelEvents)[number];
+
+export function trackFunnel(event: BrowserFunnelEvent) {
+  void fetch('/api/player-stats/event', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event }),
+    keepalive: true,
+  }).catch(() => {});
+}

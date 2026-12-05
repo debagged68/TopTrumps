@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
     if (hasPersonSlot(input?.packs) && !(await guestHasPersonAccess(req.headers.get("cookie"))))
       return respond(req, id, { error: "Choose by person needs Person access.", code: "entitlement" }, 403);
     const value = await transact(store, dataset, id, input);
-    if (value?.done && (input.action === "play" || input.action === "reveal") && statsOwner()) {
+    if (value?.committed && (input.action === "play" || input.action === "reveal") && statsOwner()) {
       try {
         const guest = await authenticatedGuest(req.headers.get("cookie"));
         await recordPlayers(challengeStore(), [guest ? `guest:${guest.guestId}` : `session:${id}`]);

@@ -1,9 +1,10 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, KeyRound, LogOut, UserRound, X } from 'lucide-react';
 import { api } from '../../lib/challenge-client';
 import { copyText } from '../../lib/share';
 import { buyPersonAccess, fetchAccess } from '../../lib/person-access';
+import { trackFunnel } from '../../lib/funnel-events';
 import CharityLink from '../components/CharityLink';
 
 type State = { person: boolean; payments: boolean; username: string | null };
@@ -12,6 +13,20 @@ type State = { person: boolean; payments: boolean; username: string | null };
 // user, not one browser. After Stripe returns we wait for the webhook: coming back to this page
 // is not proof of payment, only the server's record is.
 export default function PersonAccess() {
+  const offer = useRef<HTMLDivElement>(null);
+  const offerCounted = useRef(false);
+  useEffect(() => {
+    if (!offer.current || offerCounted.current) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || offerCounted.current) return;
+      offerCounted.current = true;
+      trackFunnel('purchaseScreenViews');
+      observer.disconnect();
+    });
+    observer.observe(offer.current);
+    return () => observer.disconnect();
+  }, []);
+
   const [state, setState] = useState<State | null>(null);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -84,7 +99,7 @@ export default function PersonAccess() {
       <h2><UserRound size={22} /> Person access</h2>
       <p>Choose your cards by who said them, not only by pack. Pick any two people from any pack, or mix a person with a pack. The two-card rule stays the same.</p>
       <p className="muted">Your friends still pick by pack unless they have Person access too.</p>
-      <div className="person-price-row">
+      <div className="person-price-row" ref={offer}>
         <p className="price">£3.50 <small className="muted">one-off</small></p>
         <CharityLink />
       </div>
