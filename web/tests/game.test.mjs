@@ -289,3 +289,14 @@ test('a named rival is the opponent and a free matchup is used only after a vali
   await transact(store, game, 'trial', move, 1003, options);
   assert.deepEqual(used, [['guest-id', dealt.roundId]]);
 });
+
+
+test('a new deal from home replaces only the parked round it saw', async () => {
+  const store = memory();
+  const input = { action: 'deal', mode: 'first' };
+  const original = await transact(store, dataset, 'home', input, 1000);
+  const replacement = await transact(store, dataset, 'home', { ...input, replaceRoundId: original.roundId }, 1001);
+  assert.notEqual(replacement.roundId, original.roundId);
+  const repeated = await transact(store, dataset, 'home', { ...input, replaceRoundId: original.roundId }, 1002);
+  assert.equal(repeated.roundId, replacement.roundId);
+});

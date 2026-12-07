@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-export default function Page() {
-  return <HomeGame challenges={challengesEnabled()} />;
+export default async function Page({ searchParams }: { searchParams: Promise<{ home?: string }> }) {
+  const showHome = (await searchParams).home === "1";
+  return <HomeGame challenges={challengesEnabled()} showHome={showHome} />;
 }

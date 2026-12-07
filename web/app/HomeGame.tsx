@@ -19,8 +19,10 @@ const HOME_SINS = ["Pride", "Lust", "Wrath", "Greed", "Envy", "Stupidity"];
 const TALLY_KEY = "toptrumps-tally-v1";
 export default function HomeGame({
   challenges = false,
+  showHome = false,
 }: {
   challenges?: boolean;
+  showHome?: boolean;
 }) {
   const [game, setGame] = useState<any>(null),
     [ready, setReady] = useState(false),
@@ -35,21 +37,23 @@ export default function HomeGame({
     [help, setHelp] = useState(false);
   const [celebration, setCelebration] = useState<"win" | "loss" | "draw" | null>(null);
   const pending = useRef(false);
+  const parkedRound = useRef<string | null>(null);
   useEffect(() => {
     fetch("/api/game")
       .then(async (r) => {
         const d = await r.json();
-        if (!r.ok) {
-        setUpgrade(d.code === "free_used");
-        throw Error(d.error);
-      }
+        if (!r.ok) throw Error(d.error);
+        if (showHome) {
+          parkedRound.current = d?.roundId ?? null;
+          return;
+        }
         setGame(d);
         setSelected(d?.cards?.[0] ?? null);
         if (d?.committed && !d.done) await act({ action: "reveal" });
       })
       .catch((e) => setError(e.message))
       .finally(() => setReady(true));
-  }, []);
+  }, [showHome]);
   useEffect(() => {
     if (!celebration) return;
     const timer = setTimeout(() => setCelebration(null), 2200);
@@ -103,7 +107,9 @@ export default function HomeGame({
       const r = await fetch("/api/game", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...attributionHeaders() },
-        body: JSON.stringify(input),
+        body: JSON.stringify(input.action === "deal" && parkedRound.current
+          ? { ...input, replaceRoundId: parkedRound.current }
+          : input),
       });
       const d = await r.json();
       if (!r.ok) {
@@ -113,7 +119,12 @@ export default function HomeGame({
       setGame(d);
       setSelected(d?.cards?.[0] ?? null);
       setPicked("");
-      if (input.action === "deal") { setChoosingPacks(false); setChoosingRival(false); }
+      if (input.action === "deal") {
+        parkedRound.current = null;
+        setChoosingPacks(false);
+        setChoosingRival(false);
+        if (showHome) window.history.replaceState(null, "", "/");
+      }
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -150,10 +161,10 @@ export default function HomeGame({
       }
     >
       <header>
-        <Link className="brand" href="/">
+        <a className="brand" href="/?home=1">
           <Crown />
           <span>TrumpThatQuote.com</span>
-        </Link>
+        </a>
         <div className="header-actions">
           <AccountMenu showPlayerStats={!game} />
           {game && (

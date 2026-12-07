@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Crown } from "lucide-react";
 import { SIN_NAMES } from "../components/SinBadge";
@@ -17,7 +16,7 @@ export default async function Page({ searchParams }: {
   return (
     <main className="challenge-page">
       <header className="friend-header">
-        <Link className="brand" href="/"><Crown /><span>TrumpThatQuote.com</span></Link>
+        <a className="brand" href="/?home=1"><Crown /><span>TrumpThatQuote.com</span></a>
       </header>
       <SendASin key={selectedSin} initialSin={selectedSin} />
     </main>

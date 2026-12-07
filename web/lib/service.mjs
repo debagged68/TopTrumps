@@ -51,7 +51,8 @@ export async function transact(
     }
     let round;
     if (input.action === "deal") {
-      if (active && active.round.stage !== "revealed")
+      if (active && active.round.stage !== "revealed" &&
+        (!active.round.roundId || input.replaceRoundId !== active.round.roundId))
         return view(active.round);
       // Retries/double taps after replay return the already-created active round.
       round = deal(

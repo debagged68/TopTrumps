@@ -15,10 +15,10 @@ export default function Page() {
     <main className="challenge-page">
       <header>
         <div className="brand-group">
-          <Link className="brand" href="/" aria-label="TrumpThatQuote.com home">
+          <a className="brand" href="/?home=1" aria-label="TrumpThatQuote.com home">
             <Crown />
             <span>TrumpThatQuote.com</span>
-          </Link>
+          </a>
         </div>
         <Link className="header-link" href="/">
           Home
