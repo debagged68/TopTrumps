@@ -106,6 +106,22 @@
           "url": "https://quotegeek.com/people/jay-leno/the-reason-there-are-two-senators-for-each/"
         }
       ]
+    },
+    {
+      "id": "us-senate-07",
+      "n": 7,
+      "label": "US Senate #07",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "I don’t know whether it’s the finest public housing in America or the crown jewel of the prison system.",
+      "speaker": "Bill Clinton",
+      "setting": "Interview with Tim Russert, 8 November 1993",
+      "description": "Clinton jokes about how confining life in the White House felt.",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/WCPD-1993-11-15/pdf/WCPD-1993-11-15-Pg2287.pdf#page=13"
+        }
+      ]
     }
   ]
 }
