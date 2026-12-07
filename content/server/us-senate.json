@@ -25,6 +25,38 @@
           "url": "https://www.westernjournal.com/sen-john-kennedy-offers-washington-elite-bed-wetters-free-advice-latest-video/"
         }
       ]
+    },
+    {
+      "id": "us-senate-02",
+      "n": 2,
+      "label": "US Senate #02",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "The brain is an amazing organ. It starts working in a mother’s womb, and it doesn’t stop working until you get elected to Congress.",
+      "speaker": "John Kennedy",
+      "setting": "U.S. Senate floor, 23 March 2020",
+      "description": "Kennedy quipped about Congress during debate on COVID-19 relief.",
+      "sources": [
+        {
+          "url": "https://www.congress.gov/116/crec/2020/03/23/CREC-2020-03-23.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "id": "us-senate-03",
+      "n": 3,
+      "label": "US Senate #03",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "Ask Americans how many senators it takes to solve a problem, and they’ll say, “We don’t know. It’s never happened.”",
+      "speaker": "John Kennedy",
+      "setting": "Attributed to How to Test Negative for Stupid: And Why Washington Never Will",
+      "description": "A joke about Senate gridlock. The wording is listed by Goodreads users and awaits verification against the book.",
+      "sources": [
+        {
+          "url": "https://www.goodreads.com/author/quotes/20786825.John_Kennedy"
+        }
+      ]
     }
   ]
 }
