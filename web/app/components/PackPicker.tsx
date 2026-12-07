@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import PaymentMethods from "./PaymentMethods";
 import { Check, Lock, UserRound, Layers, Shuffle } from "lucide-react";
 import team from "../../data/team.json";
 import { PACKS } from "../../lib/packs";
@@ -39,6 +40,7 @@ export function RivalPicker({ onPick, disabled }: { onPick: (id: string) => void
     <div className="person-upsell">
       <p>You’ve played your free matchup.</p>
       <Link className="button-link" href="/packs#person-access">Unlock unlimited matchups for £3.50</Link>
+      <PaymentMethods />
     </div>
   );
   return (
@@ -105,6 +107,7 @@ export default function PackPicker({
       {showUpsell && (
         <div className="person-upsell">
           <p><strong>Person access</strong> unlocks the other people for a one-off £3.50. The Donald is always free.</p>
+          <PaymentMethods />
           <Link className="button-link" href="/packs#person-access">Get Person access</Link>
         </div>
       )}
