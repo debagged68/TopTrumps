@@ -22,20 +22,18 @@ const DONALD_SINS = ["Pride", "Greed", "Lust", "Envy", "Gluttony", "Wrath", "Stu
   headline: sin === "Greed" ? sin : sinTitle(sin),
   portrait: `/portraits/send-a-sin/donald-${sin.toLowerCase()}.webp`,
 }));
-const FREE_CHARACTERS = [DONALD, PRESIDENT, LOSERS, ...DONALD_SINS];
-const PEOPLE = [...FREE_CHARACTERS, ...team
+const PEOPLE = [DONALD, PRESIDENT, LOSERS, ...DONALD_SINS, ...team
   .filter((person) => person.name !== DONALD.name && person.playableCount > 0)
   .sort((a, b) => b.quoteCount - a.quoteCount || a.name.localeCompare(b.name))];
 
 export default function SendASin({ initialSin }: { initialSin: string }) {
-  const [person, setPerson] = useState<Character>(() =>
-    initialSin === "Greed"
-      ? LOSERS
-      : DONALD_SINS.find((choice) => choice.name === `Donald · ${sinLabel(initialSin)}`) ?? DONALD,
-  );
+  const [selected, setPerson] = useState<Character | null>(null);
+  const access = usePersonAccess();
+  const hasPersonAccess = access.person;
+  const reaction = initialSin === "Greed" ? LOSERS : DONALD_SINS.find((choice) => choice.name === `Donald · ${sinLabel(initialSin)}`);
+  const person: Character = hasPersonAccess ? selected ?? reaction ?? DONALD : DONALD;
   const headline = person.headline ?? sinTitle(initialSin);
   const [message, setMessage] = useState("");
-  const { person: hasPersonAccess } = usePersonAccess();
   const [result, setResult] = useState<{ png: Blob; url: string; description: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -48,7 +46,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
 
   async function generate(event: React.FormEvent) {
     event.preventDefault();
-    if (!message.trim() || pending.current) return;
+    if (!message.trim() || pending.current || access.loading) return;
     pending.current = true;
     flushSync(() => setBusy(true));
     setFeedback("");
@@ -124,7 +122,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
           <legend>Choose a character</legend>
           <div className="send-sin-people-grid">
             {PEOPLE.map((choice) => {
-              const locked = !FREE_CHARACTERS.includes(choice) && !hasPersonAccess;
+              const locked = choice !== DONALD && !hasPersonAccess;
               return (
                 <button type="button" key={choice.name} className="send-sin-person"
                   disabled={locked} aria-label={locked ? `${choice.name}, locked` : choice.name}
@@ -164,7 +162,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
             />
           </div>
         </div>
-        <button disabled={busy || !message.trim()} type="submit">
+        <button disabled={busy || access.loading || !message.trim()} type="submit">
           {busy ? "Creating GIF…" : "Create GIF"}
         </button>
       </form>

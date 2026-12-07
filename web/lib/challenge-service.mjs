@@ -12,7 +12,7 @@ import { key, op, isId, unwrap } from "./challenge-store.mjs";
 import * as S from "./challenge-state.mjs";
 import { projectChallenge, summarizeChallenge } from "./challenge-view.mjs";
 import { outcomeFor } from "./challenge-rules.mjs";
-import { requirePersonAccess } from "./entitlements.mjs";
+import { freeFeatureOps, requireFreeFeature, requirePersonAccess } from "./entitlements.mjs";
 
 import { playerAttribution, recordPlayers, statsOwner } from "./player-stats.mjs";
 
@@ -222,6 +222,7 @@ export async function createDraft(ctx, credential, input) {
     };
   if (input.parentId !== undefined)
     await requireParticipant(ctx, input.parentId, who.guestId);
+  await requireFreeFeature(ctx.store, who.guestId, "friend");
   await requirePersonAccess(ctx.store, who.guestId, input.packs);
   const history = await recentHistory(ctx, who.guestId);
   const record = S.createDraft({
@@ -275,16 +276,13 @@ async function requireParticipant(ctx, id, guestId) {
 
 export async function lock(ctx, credential, id, input) {
   const guest = await requireGuest(ctx, credential);
-  const record = await mutate(ctx, id, (r) => ({
-    record: S.lock(
-      r,
-      guest.guestId,
-      input?.category,
-      ctx.now,
-      ctx.config,
-      input?.card,
-    ),
-  }));
+  const record = await mutate(ctx, id, async (r) => {
+    const updated = S.lock(r, guest.guestId, input?.category, ctx.now, ctx.config, input?.card);
+    return {
+      record: updated,
+      extra: updated === r ? [] : await freeFeatureOps(ctx.store, guest.guestId, "friend", id),
+    };
+  });
   await recordChallengePlayer(ctx, guest);
   return viewFor(ctx, record, guest.guestId);
 }
@@ -381,8 +379,9 @@ export async function accept(ctx, credential, id, input) {
   if (!(await inviteIsValid(ctx, probe, input?.invite))) throw unavailable();
   const name = cleanName(input?.nickname);
   const who = await guestOrNew(ctx, credential);
-  const record = await mutate(ctx, id, (r) => {
+  const record = await mutate(ctx, id, async (r) => {
     const updated = S.accept(r, who.guestId, name, ctx.now);
+    if (updated !== r) await requireFreeFeature(ctx.store, who.guestId, "friend", id);
     return {
       record: updated,
       extra:
@@ -412,9 +411,13 @@ async function recordChallengePlayer(ctx, guest, senderId) {
 
 export async function respond(ctx, credential, id, input) {
   const guest = await requireGuest(ctx, credential);
-  const record = await mutate(ctx, id, (r) => ({
-    record: S.respond(r, guest.guestId, input?.card, ctx.now),
-  }));
+  const record = await mutate(ctx, id, async (r) => {
+    const updated = S.respond(r, guest.guestId, input?.card, ctx.now);
+    return {
+      record: updated,
+      extra: updated === r ? [] : await freeFeatureOps(ctx.store, guest.guestId, "friend", id),
+    };
+  });
   if (record.result) await recordChallengePlayer(ctx, guest, record.senderId);
   return viewFor(ctx, record, guest.guestId);
 }
@@ -549,6 +552,7 @@ export async function requestRematch(ctx, credential, id) {
   if (!role || record.state !== "responded") throw unavailable();
   const existing = await rematchView(ctx, record, guest.guestId);
   if (existing.rematch) return existing;
+  await requireFreeFeature(ctx.store, guest.guestId, "friend");
   const sender =
     role === "sender"
       ? { id: record.senderId, name: record.senderName }

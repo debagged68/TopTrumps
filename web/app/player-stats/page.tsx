@@ -35,6 +35,7 @@ export default async function PlayerStats() {
               Selections
               <ul>
                 <li><strong>{stats.value.computerSelected.toLocaleString('en-GB')}</strong> Challenge The Donald</li>
+                <li><strong>{stats.value.rivalSelected.toLocaleString('en-GB')}</strong> Pick Your Rival</li>
                 <li><strong>{stats.value.friendSelected.toLocaleString('en-GB')}</strong> Challenge a friend</li>
                 <li><strong>{stats.value.sendSinSelected.toLocaleString('en-GB')}</strong> Send a Sin</li>
               </ul>

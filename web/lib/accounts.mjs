@@ -10,7 +10,7 @@ import { GameError } from "./game.mjs";
 import { newGuest, hashCredential } from "./guest.mjs";
 import { key, op } from "./challenge-store.mjs";
 import { authenticate, ensureGuest, ACCOUNT_RETAIN_SECONDS } from "./challenge-service.mjs";
-import { hasPersonAccess } from "./entitlements.mjs";
+import { freeFeatureLocked, hasPersonAccess } from "./entitlements.mjs";
 import { statsOwner } from "./player-stats.mjs";
 import { paymentsEnabled } from "./payments.mjs";
 
@@ -210,10 +210,16 @@ export async function me(ctx, credential) {
   const guest = await authenticate(ctx, credential);
   const link = guest ? await ctx.store.get(key.guestAccount(guest.guestId)) : null;
   const account = link ? await ctx.store.get(key.account(link.username)) : null;
+  const person = await hasPersonAccess(ctx.store, guest?.guestId);
+  const [friendLocked, rivalLocked] = person ? [false, false] : await Promise.all([
+    freeFeatureLocked(ctx.store, guest?.guestId, "friend"),
+    freeFeatureLocked(ctx.store, guest?.guestId, "rival"),
+  ]);
   return {
     account: account ? { username: account.username } : null,
-    access: { packs: true, person: await hasPersonAccess(ctx.store, guest?.guestId) },
+    access: { packs: true, person },
     payments: paymentsEnabled(),
+    ...((friendLocked || rivalLocked) ? { freeUses: { friendLocked, rivalLocked } } : {}),
     ...(account && link?.username === statsOwner() ? { owner: true } : {}),
   };
 }

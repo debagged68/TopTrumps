@@ -32,6 +32,33 @@ const PACK_GROUPS: ChoiceGroup[] = [{ choices: PACK_CHOICES }];
 // The Donald Deck gives the dealer a head start in solo play.
 const DEALER_ADVANTAGE_PACK = "donald";
 
+export function RivalPicker({ onPick, disabled }: { onPick: (id: string) => void; disabled: boolean }) {
+  const access = usePersonAccess();
+  if (access.loading) return <p role="status">Checking access…</p>;
+  if (access.rivalLocked && !access.person) return (
+    <div className="person-upsell">
+      <p>You’ve played your free matchup.</p>
+      <Link className="button-link" href="/packs#person-access">Unlock unlimited matchups for £3.50</Link>
+    </div>
+  );
+  return (
+    <section className="pack-picker" aria-label="Pick a rival">
+      <p>Play as The Donald against a rival you choose. {access.person ? "" : "Your first matchup is free."}</p>
+      <div className="pack-grid people-grid">
+        {PEOPLE_CHOICES.filter(choice => choice.id !== personSlot("Donald Trump")).map(choice => (
+          <button key={choice.id} type="button" className="pack-tile owned" disabled={disabled}
+            onClick={() => onPick(choice.id)}>
+            <span className="pack-cover">
+              <img src={choice.art} alt="" loading="lazy" decoding="async" />
+              <span>{choice.name}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function PackPicker({
   value,
   onChange,

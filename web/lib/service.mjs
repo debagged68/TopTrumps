@@ -9,12 +9,14 @@ const DAY = 86400;
 export function hasActiveRound(record, now) {
   return !!record && (record.roundExpiresAt ?? record.expiresAt) > now;
 }
+/** @param {{ rival?: string, prepareRival?: () => Promise<string>, authorizeRivalPlay?: (guestId: string, roundId: string) => Promise<void> }} options */
 export async function transact(
   store,
   dataset,
   id,
   input,
   now = Math.floor(Date.now() / 1000),
+  options = {},
 ) {
   if (!input || typeof input !== "object" || Array.isArray(input))
     throw new GameError("Invalid request.");
@@ -58,9 +60,15 @@ export async function transact(
         undefined,
         input.packs,
         drawnByPack,
+        options.rival,
       );
+      if (options.prepareRival) round.rivalGuestId = await options.prepareRival();
     } else if (input.action === "play") {
       round = commit(active.round, input.card, input.category);
+      if (active.round.stage === "dealt" && round !== active.round && active.round.rivalGuestId) {
+        if (!options.authorizeRivalPlay) throw new GameError("Sign in again to play this matchup.", 403, "rival_identity");
+        await options.authorizeRivalPlay(active.round.rivalGuestId, active.round.roundId);
+      }
       if (input.showResult === true && round.stage === "committed")
         round = reveal(round);
     } else round = reveal(active.round);

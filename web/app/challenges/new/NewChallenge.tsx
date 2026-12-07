@@ -1,5 +1,7 @@
 "use client";
 import { Suspense, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePersonAccess } from "../../../lib/person-access";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   api,
@@ -18,6 +20,9 @@ function Form() {
   const [packs, setPacks] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const access = usePersonAccess();
+  const [used, setUsed] = useState(false);
+  const locked = !access.person && (access.friendLocked || used);
   const [key] = useState(newRequestKey); // one key per form, so a double tap cannot create two drafts
   useEffect(() => setName(rememberedNickname()), []);
 
@@ -41,6 +46,7 @@ function Form() {
         router.push(`/challenges/${r.data.id}`);
         return;
       }
+      if (r.data.code === "free_used") setUsed(true);
       setError(r.data.error ?? "Could not start a challenge.");
     } catch {
       setError("Connection lost. Try dealing your cards again.");
@@ -59,6 +65,11 @@ function Form() {
           Choose your packs and draw two cards. Play one card and a hidden sin.
           Your friend sees the quote and responds whenever they like.
         </p>
+        {!access.loading && !access.person && (
+          <p>{locked ? "You’ve used your free friend challenge. " : "Your first friend challenge is free. "}
+            <Link href="/packs#person-access">Unlock unlimited friend challenges and rival matchups</Link>
+          </p>
+        )}
         <label htmlFor="nick">Your nickname</label>
         <input
           id="nick"
@@ -90,7 +101,7 @@ function Form() {
             {error}
           </p>
         )}
-        <PackPicker value={packs} onChange={setPacks} onDeal={start} disabled={busy || !name.trim()} />
+        <PackPicker value={packs} onChange={setPacks} onDeal={start} disabled={busy || access.loading || locked || !name.trim()} />
         {busy && <p role="status">Dealing…</p>}
       </form>
     </main>

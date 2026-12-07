@@ -23,6 +23,7 @@ export default function Landing({ id }: { id: string }) {
   const inviteProof = useRef("");
   const [name, setName] = useState("");
   const [error, setError] = useState("");
+  const [upgrade, setUpgrade] = useState(false);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -72,6 +73,7 @@ export default function Landing({ id }: { id: string }) {
         setStage("terminal");
         return;
       }
+      setUpgrade(r.data.code === "free_used");
       setError(r.data.error ?? "Could not accept this challenge.");
       return;
     }
@@ -159,6 +161,7 @@ export default function Landing({ id }: { id: string }) {
                 {error}
               </p>
             )}
+            {upgrade && <p><Link href="/packs#person-access">Unlock Person access</Link></p>}
             <button disabled={busy || !name.trim()}>
               Accept challenge
               <ArrowRight size={18} />

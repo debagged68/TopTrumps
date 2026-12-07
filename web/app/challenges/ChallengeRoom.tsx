@@ -115,6 +115,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
       alive = false;
     };
   }, [id, view?.status]);
+  const [upgrade, setUpgrade] = useState(false);
   async function act(path: string, body: unknown = {}) {
     if (pending.current) return null;
     pending.current = true;
@@ -124,6 +125,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
     try {
       const r = await api("POST", `/api/challenges/${id}/${path}`, body);
       if (!r.ok) {
+        setUpgrade(r.data.code === "free_used");
         setError(r.data.error || "Please try again.");
         if (r.status === 409 || r.status === 410) void load();
         return null;
@@ -148,7 +150,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
         action: "request",
       });
       if (r.ok) setRematch(r.data.rematch);
-      else setError(r.data.error);
+      else { setUpgrade(r.data.code === "free_used"); setError(r.data.error); }
     } finally {
       pending.current = false;
       setBusy(false);
@@ -394,6 +396,7 @@ export default function ChallengeRoom({ id }: { id: string }) {
           role={error ? "alert" : "status"}
         >
           {error || (busy ? "Saving your move…" : notice)}
+          {error && upgrade && <p><Link href="/packs#person-access">Unlock Person access</Link></p>}
         </div>
       )}
       {celebrate && (

@@ -3,8 +3,13 @@ import { NextRequest, NextResponse } from "next/server";
 import dataset from "../../../data/game.json";
 import * as store from "../../../lib/store.mjs";
 import { transact, hasActiveRound } from "../../../lib/service.mjs";
-import { view, GameError } from "../../../lib/game.mjs";
-import { hasPersonSlot } from "../../../lib/entitlements.mjs";
+import { view, GameError, validatePacks } from "../../../lib/game.mjs";
+import { challengeConfig } from "../../../lib/challenge-config.mjs";
+import { challengesEnabled } from "../../../lib/challenge-flag";
+import { ensureGuest } from "../../../lib/challenge-service.mjs";
+import { guestCookie, readCredential } from "../../../lib/guest.mjs";
+import { isPersonSlot, personSlot } from "../../../lib/people.mjs";
+import { hasPersonSlot, recordFreeFeatureUse, requireFreeFeature } from "../../../lib/entitlements.mjs";
 import { authenticatedGuest, challengeStore, guestHasPersonAccess } from "../../../lib/challenge-http";
 import { requestAttribution } from "../../../lib/attribution.mjs";
 import { playerAttribution, recordPlayers, statsOwner } from "../../../lib/player-stats.mjs";
@@ -79,10 +84,43 @@ export async function POST(req: NextRequest) {
     } catch {
       return respond(req, id, { error: "Invalid request." }, 400);
     }
-    // Choosing by person is a paid feature, tied to the browser's guest identity.
-    if (hasPersonSlot(input?.packs) && !(await guestHasPersonAccess(req.headers.get("cookie"))))
+    const cookieHeader = req.headers.get("cookie");
+    const now = Math.floor(Date.now() / 1000);
+    const rival = input?.action === "deal" ? input.rival : undefined;
+    const config = rival !== undefined ? challengeConfig() : null;
+    let rivalSlot: string | undefined;
+    let issuedCredential: string | undefined;
+    let rivalGuestId: string | undefined;
+    if (rival !== undefined) {
+      if (!challengesEnabled()) throw new GameError("Pick Your Rival is unavailable.", 404);
+      if (!isPersonSlot(input.rival) || input.rival === personSlot("Donald Trump")) {
+        throw new GameError("Choose a rival to take on The Donald.");
+      }
+      validatePacks(["donald", input.rival], dataset);
+      rivalSlot = input.rival;
+      input = { action: "deal", mode: "donald", packs: ["donald", "donald"] };
+    } else if (hasPersonSlot(input?.packs) && !(await guestHasPersonAccess(req.headers.get("cookie"))))
       return respond(req, id, { error: "Choose by person needs Person access.", code: "entitlement" }, 403);
-    const value = await transact(store, dataset, id, input);
+    const value = await transact(store, dataset, id, input, now, {
+      rival: rivalSlot,
+      prepareRival: config ? async () => {
+        if (rivalGuestId) return rivalGuestId;
+        const state = challengeStore();
+        const who = await ensureGuest({ store: state, now, config }, readCredential(cookieHeader));
+        await requireFreeFeature(state, who.guestId, "rival");
+        if (who.ops.length && !(await state.commit(who.ops))) {
+          throw new GameError("Please try again.", 409, "conflict");
+        }
+        issuedCredential = who.issuedCredential;
+        rivalGuestId = who.guestId;
+        return who.guestId;
+      } : undefined,
+      authorizeRivalPlay: async (guestId, roundId) => {
+        const guest = await authenticatedGuest(cookieHeader);
+        if (guest?.guestId !== guestId) throw new GameError("Sign in again to play this matchup.", 403, "rival_identity");
+        await recordFreeFeatureUse(challengeStore(), guestId, "rival", roundId);
+      },
+    });
     if (value?.committed && (input.action === "play" || input.action === "reveal") && statsOwner()) {
       try {
         const guest = await authenticatedGuest(req.headers.get("cookie"));
@@ -92,10 +130,17 @@ export async function POST(req: NextRequest) {
         console.error("Unable to record player stats", error instanceof Error ? error.name : "error");
       }
     }
-    return respond(req, id, value);
+    const response = respond(req, id, value);
+    if (issuedCredential && config) {
+      response.headers.append("Set-Cookie", guestCookie(issuedCredential, {
+        secure: req.nextUrl.protocol === "https:" || req.headers.get("x-forwarded-proto") === "https",
+        maxAgeSeconds: config.guestInactivitySeconds,
+      }));
+    }
+    return response;
   } catch (e) {
     if (e instanceof GameError)
-      return respond(req, id, { error: e.message }, e.status);
+      return respond(req, id, { error: e.message, code: e.code }, e.status);
     console.error("Game request failed", e instanceof Error ? e.name : "error");
     return respond(
       req,

@@ -98,7 +98,7 @@ export default function PersonAccess() {
       <p className="eyebrow">UPGRADE</p>
       <h2><UserRound size={22} /> Person access</h2>
       <p>Choose your cards by who said them, not only by pack. Pick any two people from any pack, or mix a person with a pack. The two-card rule stays the same.</p>
-      <p className="muted">Your friends still pick by pack unless they have Person access too.</p>
+      <p className="muted">Person access unlocks every Send a Sin portrait and unlimited friend challenges and Pick Your Rival matchups. Each player gets one free friend challenge and one free rival matchup.</p>
       <div className="person-price-row" ref={offer}>
         <p className="price">£3.50 <small className="muted">one-off</small></p>
         <CharityLink />
