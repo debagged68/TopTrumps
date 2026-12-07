@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "deck": {
+    "slug": "us-senate",
+    "name": "US Senate",
+    "document_version": "0.1"
+  },
+  "publication_status": "draft",
+  "cards": [
+    {
+      "id": "us-senate-01",
+      "n": 1,
+      "label": "US Senate #01",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "I have the right to remain silent. I just don’t have the ability.",
+      "speaker": "John Kennedy",
+      "setting": "Video posted by Kennedy, 3 August 2022",
+      "description": "The Louisiana senator jokes about his reputation for being outspoken.",
+      "sources": [
+        {
+          "url": "https://x.com/JohnKennedyLA/status/1554902655524290561"
+        },
+        {
+          "url": "https://www.westernjournal.com/sen-john-kennedy-offers-washington-elite-bed-wetters-free-advice-latest-video/"
+        }
+      ]
+    }
+  ]
+}
