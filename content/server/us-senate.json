@@ -89,6 +89,23 @@
           "url": "https://magazine.nd.edu/stories/a-will-rogers-political-sampler/"
         }
       ]
+    },
+    {
+      "id": "us-senate-06",
+      "n": 6,
+      "label": "US Senate #06",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "The reason there are two senators for each state is so that one can be the designated driver.",
+      "speaker": "Attributed to Jay Leno",
+      "setting": null,
+      "description": "A joke about the two senators per state. Quote collections credit Leno, but the original performance is unconfirmed.",
+      "attributionUnverified": true,
+      "sources": [
+        {
+          "url": "https://quotegeek.com/people/jay-leno/the-reason-there-are-two-senators-for-each/"
+        }
+      ]
     }
   ]
 }
