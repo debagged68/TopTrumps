@@ -90,6 +90,7 @@ export async function playerStats(store) {
     cardsCreated: record?.cardsCreated ?? 0,
     siteOpens: record?.siteOpens ?? 0,
     computerSelected: record?.computerSelected ?? 0,
+    rivalSelected: record?.rivalSelected ?? 0,
     friendSelected: record?.friendSelected ?? 0,
     sendSinSelected: record?.sendSinSelected ?? 0,
     purchaseScreenViews: record?.purchaseScreenViews ?? 0,

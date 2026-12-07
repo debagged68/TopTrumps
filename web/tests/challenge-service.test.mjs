@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CHALLENGE_DEFAULTS } from '../lib/challenge-config.mjs';
-import { memoryStore, key } from '../lib/challenge-store.mjs';
+import { memoryStore, key, op } from '../lib/challenge-store.mjs';
 import * as svc from '../lib/challenge-service.mjs';
 import { sign, signCompact } from '../lib/capability.mjs';
 import { hashCredential } from '../lib/guest.mjs';
@@ -182,8 +182,16 @@ async function finished(w) {
   return { id: d.id, ann: d.sender, bob: acc.issuedCredential };
 }
 
+async function grantPerson(w, ...credentials) {
+  for (const credential of credentials) {
+    const guest = await svc.authenticate(w.ctx, credential);
+    await w.store.commit([op.put(key.entitlement(guest.guestId, 'person'))]);
+  }
+}
+
 test('first request reserves next deal with the opponent offline; both can resume it later',async()=>{
  const w=world(),f=await finished(w);
+ await grantPerson(w, f.ann, f.bob);
  const asked=await svc.requestRematch(w.ctx,f.ann,f.id);
  assert.equal(asked.rematch.state,'accepted');
  const id=asked.rematch.challengeId;
@@ -202,6 +210,7 @@ test('first request reserves next deal with the opponent offline; both can resum
 });
 test('simultaneous Take the deal requests create one rematch, with one dealer',async()=>{
  const w=world(),f=await finished(w);
+ await grantPerson(w, f.ann, f.bob);
  const [a,b]=await Promise.all([svc.requestRematch(w.ctx,f.ann,f.id),svc.requestRematch(w.ctx,f.bob,f.id)]);
  assert.equal(a.rematch.challengeId,b.rematch.challengeId);
  assert.notEqual(a.rematch.from,b.rematch.from);
@@ -379,6 +388,7 @@ test('clearing challenges withdraws old invites and allows a new invite to the s
   assert.equal((await svc.inspectInvitation(w.ctx, friend.sender, old.id, oldInvite)).availability, 'cancelled');
   assert.equal(await reason(() => svc.accept(w.ctx, friend.sender, old.id, oldInvite)), 'cancelled');
 
+  await grantPerson(w, old.sender);
   const { view } = await svc.createDraft(w.ctx, old.sender, {
     nickname: 'Ann', friendName: 'Bob', idempotencyKey: 'replacement',
   });
@@ -387,4 +397,30 @@ test('clearing challenges withdraws old invites and allows a new invite to the s
   const accepted = await svc.accept(w.ctx, friend.sender, view.id, { invite: tokenOf(path), nickname: 'Bob' });
   assert.equal(accepted.view.id, view.id);
   assert.equal(accepted.view.role, 'recipient');
+});
+
+
+test('only one unpaid friend card can be played, including concurrent drafts', async () => {
+  const w = world();
+  const first = await startDraft(w);
+  const second = await svc.createDraft(w.ctx, first.sender, { nickname: 'Ann', idempotencyKey: 'another' });
+  const results = await Promise.allSettled([first.id, second.view.id].map(id =>
+    svc.lock(w.ctx, first.sender, id, { category: 'Wrath' })));
+  assert.equal(results.filter(result => result.status === 'fulfilled').length, 1);
+  assert.equal(results.find(result => result.status === 'rejected').reason.code, 'free_used');
+  assert.equal(await reason(() => svc.createDraft(w.ctx, first.sender, { nickname: 'Ann', idempotencyKey: 'third' })), 'free_used');
+  await grantPerson(w, first.sender);
+  assert(await svc.createDraft(w.ctx, first.sender, { nickname: 'Ann', idempotencyKey: 'third' }));
+});
+
+test('a free participant can finish their first reply and reveal but cannot accept a second invite', async () => {
+  const w = world();
+  const played = await finished(w);
+  await svc.reveal(w.ctx, played.bob, played.id);
+  const other = await startDraft(w, 'Cy');
+  const path = await sendInvite(w, other.sender, other.id);
+  assert.equal(await reason(() => svc.accept(w.ctx, played.bob, other.id, { invite: tokenOf(path), nickname: 'Bob' })), 'free_used');
+  assert.equal(await reason(() => svc.requestRematch(w.ctx, played.bob, played.id)), 'free_used');
+  await grantPerson(w, played.bob);
+  assert((await svc.accept(w.ctx, played.bob, other.id, { invite: tokenOf(path), nickname: 'Bob' })).view);
 });

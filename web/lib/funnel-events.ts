@@ -1,7 +1,7 @@
 import { attributionHeaders } from './browser-attribution';
 
 export const browserFunnelEvents = [
-  'siteOpens', 'computerSelected', 'friendSelected', 'sendSinSelected', 'purchaseScreenViews',
+  'siteOpens', 'computerSelected', 'rivalSelected', 'friendSelected', 'sendSinSelected', 'purchaseScreenViews',
 ] as const;
 
 export type BrowserFunnelEvent = (typeof browserFunnelEvents)[number];

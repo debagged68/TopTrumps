@@ -266,3 +266,26 @@ test('the handicap shows in the revealed solo result but friend challenges are s
   const b = { ...a, id: 'x', scores: { ...a.scores, [sin]: 58 } };
   assert.equal(resolve(a, b, sin).senderScore, 60, 'challenges ignore the dealer advantage');
 });
+
+
+test('a named rival is the opponent and a free matchup is used only after a valid play', async () => {
+  const game = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
+  const store = memory();
+  const used = [];
+  const options = {
+    rival: 'person:boris-johnson',
+    prepareRival: async () => 'guest-id',
+    authorizeRivalPlay: async (guestId, roundId) => used.push([guestId, roundId]),
+  };
+  const dealt = await transact(store, game, 'trial', { action: 'deal', mode: 'donald' }, 1000, options);
+  assert.equal(dealt.rival, true);
+  assert.equal(dealt.opponentFront.speaker, 'Boris Johnson');
+  assert(dealt.cards.every(card => card.speaker === 'Donald Trump'));
+  assert.equal(dealt.rivalGuestId, undefined);
+  assert.deepEqual(used, []);
+  await assert.rejects(transact(store, game, 'trial', { action: 'play', card: 'invalid' }, 1001, options));
+  const move = { action: 'play', card: dealt.cards[0].id, showResult: true };
+  assert.equal((await transact(store, game, 'trial', move, 1002, options)).done, true);
+  await transact(store, game, 'trial', move, 1003, options);
+  assert.deepEqual(used, [['guest-id', dealt.roundId]]);
+});

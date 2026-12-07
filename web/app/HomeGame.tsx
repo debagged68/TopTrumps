@@ -12,7 +12,7 @@ import RoundResult from "./components/RoundResult";
 import RoundCelebration from "./components/RoundCelebration";
 import CardHand, { ReadingDialog } from "./components/CardHand";
 import RoundHand from "./components/RoundHand";
-import PackPicker from "./components/PackPicker";
+import PackPicker, { RivalPicker } from "./components/PackPicker";
 import AccountMenu from "./components/AccountMenu";
 import CharityLink from "./components/CharityLink";
 const HOME_SINS = ["Pride", "Lust", "Wrath", "Greed", "Envy", "Stupidity"];
@@ -28,6 +28,8 @@ export default function HomeGame({
     [error, setError] = useState("");
   const [packs, setPacks] = useState<string[]>([]),
     [choosingPacks, setChoosingPacks] = useState(false),
+    [choosingRival, setChoosingRival] = useState(false),
+    [upgrade, setUpgrade] = useState(false),
     [selected, setSelected] = useState<any>(null),
     [picked, setPicked] = useState(""),
     [help, setHelp] = useState(false);
@@ -37,7 +39,10 @@ export default function HomeGame({
     fetch("/api/game")
       .then(async (r) => {
         const d = await r.json();
-        if (!r.ok) throw Error(d.error);
+        if (!r.ok) {
+        setUpgrade(d.code === "free_used");
+        throw Error(d.error);
+      }
         setGame(d);
         setSelected(d?.cards?.[0] ?? null);
         if (d?.committed && !d.done) await act({ action: "reveal" });
@@ -75,16 +80,25 @@ export default function HomeGame({
     setPacks([]);
     setChoosingPacks(true);
   }
+  function chooseRival() {
+    trackFunnel("rivalSelected");
+    setError("");
+    setUpgrade(false);
+    setChoosingRival(true);
+  }
   function closePackPicker() {
     if (pending.current) return;
     setChoosingPacks(false);
+    setChoosingRival(false);
     setError("");
+    setUpgrade(false);
   }
   async function act(input: any) {
     if (pending.current) return;
     pending.current = true;
     setBusy(true);
     setError("");
+    setUpgrade(false);
     try {
       const r = await fetch("/api/game", {
         method: "POST",
@@ -92,11 +106,14 @@ export default function HomeGame({
         body: JSON.stringify(input),
       });
       const d = await r.json();
-      if (!r.ok) throw Error(d.error);
+      if (!r.ok) {
+        setUpgrade(d.code === "free_used");
+        throw Error(d.error);
+      }
       setGame(d);
       setSelected(d?.cards?.[0] ?? null);
       setPicked("");
-      if (input.action === "deal") setChoosingPacks(false);
+      if (input.action === "deal") { setChoosingPacks(false); setChoosingRival(false); }
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -105,6 +122,7 @@ export default function HomeGame({
     }
   }
   const current = selected || game?.cards?.[0];
+  const opponentName = game?.rival ? (game.opponentFront?.speaker ?? "Your rival").replace(/^Attributed to /i, "") : "The Donald";
   const choosingResponse = Boolean(game?.opponentFront && !game.committed && !game.done);
   const cancelButton = (
     <button className="secondary compact-cancel" disabled={busy}
@@ -156,6 +174,11 @@ export default function HomeGame({
             <button type="button" disabled={busy || !ready} onClick={choosePacks}>
               Challenge The Donald
             </button>
+            {challenges && (
+              <button type="button" className="secondary" disabled={busy || !ready} onClick={chooseRival}>
+                Pick Your Rival
+              </button>
+            )}
             {challenges && (
               <Link className="button-link secondary" href="/challenges/new">
                 Challenge a friend
@@ -216,14 +239,14 @@ export default function HomeGame({
               ) : (
                 <h1>Will your card Trump this Sin?</h1>
               )}
-              {game.mode !== "first" && <span>The Donald’s chosen sin decides the winner.</span>}
+              {game.mode !== "first" && <span>{opponentName}’s chosen sin decides the winner.</span>}
             </div>
           )}
           {game.done ? (
             <RoundResult
               yours={game.played}
               theirs={game.opponent}
-              opponent="The Donald"
+              opponent={opponentName}
               categories={game.categories}
               opponentOwner="computer"
               result={result!}
@@ -233,7 +256,7 @@ export default function HomeGame({
               key={game.roundId}
               cards={game.cards}
               categories={game.categories}
-              opponent={{ card: game.opponentFront, name: "The Donald", owner: "computer" }}
+              opponent={{ card: game.opponentFront, name: opponentName, owner: "computer" }}
               mode="respond"
               busy={busy}
               onPlay={(card) => act({ action: "play", card: card.id, showResult: true })}
@@ -257,7 +280,7 @@ export default function HomeGame({
           )}
           {!choosingResponse && <div className="bottom-actions primary-actions">
             {game.done ? (
-              <button onClick={choosePacks} disabled={busy}>
+              <button onClick={game.rival ? chooseRival : choosePacks} disabled={busy}>
                 <RotateCcw size={18} />
                 Play again
               </button>
@@ -286,6 +309,13 @@ export default function HomeGame({
           </div>}
         </>
       )}
+      {choosingRival && (
+        <ReadingDialog title="Pick Your Rival" onClose={closePackPicker}>
+          <RivalPicker onPick={(rival) => act({ action: "deal", rival })} disabled={busy} />
+          {busy && <p role="status">Dealing…</p>}
+          {error && <p role="alert">{error} {upgrade && <Link href="/packs#person-access">Unlock Person access</Link>}</p>}
+        </ReadingDialog>
+      )}
       {choosingPacks && (
         <ReadingDialog
           title="Can you beat the Donald?"
@@ -303,12 +333,13 @@ export default function HomeGame({
           {error && <div className="notice error" role="alert">{error}</div>}
         </ReadingDialog>
       )}
-      {!choosingPacks && (busy || error) && (
+      {!choosingPacks && !choosingRival && (busy || error) && (
         <div
           className={"notice " + (error ? "error" : "")}
           role={error ? "alert" : "status"}
         >
-          {error || "Loading…" }
+          {error || "Loading…"}
+          {error && upgrade && <p><Link href="/packs#person-access">Unlock Person access</Link></p>}
         </div>
       )}
       {celebration && <RoundCelebration outcome={celebration} />}

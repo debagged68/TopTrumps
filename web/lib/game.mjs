@@ -161,7 +161,7 @@ const COMPUTER_OUTCOME = {
   loss: "Computer wins",
   draw: "Draw",
 };
-export function deal(dataset, mode, random = randomInt, packs, drawnByPack = {}) {
+export function deal(dataset, mode, random = randomInt, packs, drawnByPack = {}, rival) {
   if (!["first", "second", "donald"].includes(mode))
     throw new GameError("Choose who takes the deal.");
   const nominated = validatePacks(packs, dataset);
@@ -176,7 +176,7 @@ export function deal(dataset, mode, random = randomInt, packs, drawnByPack = {})
     return card;
   }
   const cards = drawCards(dataset, nominated, [], select);
-  const opponentPack = mode === "donald" ? "donald" : nominated[random(nominated.length)];
+  const opponentPack = rival ?? (mode === "donald" ? "donald" : nominated[random(nominated.length)]);
   const [opponent] = drawCards(dataset, [opponentPack], cards.map((card) => card.id), select);
   const categories = dataset.categories.map((c) => c.name);
   const ordered = categories
@@ -242,6 +242,7 @@ export function view(round) {
   const committed = round.stage !== "dealt";
   const response = {
     roundId: round.roundId || null,
+    ...(round.rivalGuestId ? { rival: true } : {}),
     mode: round.mode,
     cards: round.cards.map(playerView),
     categories: round.categories,
