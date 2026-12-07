@@ -73,6 +73,22 @@
           "url": "https://www.breitbart.com/clips/2022/10/20/kennedy-if-you-want-something-screwed-up-president-biden-is-your-man/"
         }
       ]
+    },
+    {
+      "id": "us-senate-05",
+      "n": 5,
+      "label": "US Senate #05",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "Our constitution protects aliens, drunks and U.S. Senators.",
+      "speaker": "Will Rogers",
+      "setting": null,
+      "description": "A political quip credited to American humorist Will Rogers by Notre Dame Magazine. The original occasion is unconfirmed.",
+      "sources": [
+        {
+          "url": "https://magazine.nd.edu/stories/a-will-rogers-political-sampler/"
+        }
+      ]
     }
   ]
 }
