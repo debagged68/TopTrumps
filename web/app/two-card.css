@@ -1807,3 +1807,15 @@
 }
 .friend-upgrade strong { color: var(--gold); }
 .friend-upgrade .button-link { display: inline-flex; justify-content: center; text-align: center; }
+
+.payment-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+
+.payment-methods img {
+  display: block;
+  object-fit: contain;
+}
