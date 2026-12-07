@@ -57,6 +57,22 @@
           "url": "https://www.goodreads.com/author/quotes/20786825.John_Kennedy"
         }
       ]
+    },
+    {
+      "id": "us-senate-04",
+      "n": 4,
+      "label": "US Senate #04",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "My mother did not raise a fool. And if she did, it was one of my brothers.",
+      "speaker": "John Kennedy",
+      "setting": "Jesse Watters Primetime, Fox News, 19 October 2022",
+      "description": "The Louisiana senator quipped while explaining his vote against the infrastructure bill.",
+      "sources": [
+        {
+          "url": "https://www.breitbart.com/clips/2022/10/20/kennedy-if-you-want-something-screwed-up-president-biden-is-your-man/"
+        }
+      ]
     }
   ]
 }
