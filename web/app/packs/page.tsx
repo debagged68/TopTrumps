@@ -46,13 +46,7 @@ export default function Page() {
           <p className="muted">
             {p.cards ? `${p.cards} playable ${p.cards === 1 ? "card" : "cards"}` : "Card count to be announced"}
           </p>
-          {p.owned ? (
-            <p className="pack-owned">
-              Included, you already have this
-            </p>
-          ) : (
-            <BuyButton name={p.name} available={p.available} />
-          )}
+          {!p.owned && <BuyButton name={p.name} available={p.available} />}
         </section>
       ))}
       <section className="challenge-panel">
