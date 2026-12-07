@@ -10,17 +10,18 @@ import { sinLabel, sinTitle } from "../components/SinBadge";
 import team from "../../data/team.json";
 import { PRESIDENT_PORTRAIT } from "../../lib/packs.mjs";
 import { usePersonAccess } from "../../lib/person-access";
+import { donaldSinPortrait } from "../../lib/donald-sin-portrait";
 import { makeSinCardFiles } from "../../lib/send-sin-gif.mjs";
 
 type Character = { name: string; portrait: string; headline?: string };
 
 const DONALD = { name: "Donald Trump", portrait: "/portraits/donald-trump.webp" };
 const PRESIDENT = { name: "President Donald", portrait: PRESIDENT_PORTRAIT };
-const LOSERS = { name: "Donald · Losers!", headline: "Losers!", portrait: "/portraits/send-a-sin/donald-losers.webp" };
+const LOSERS = { name: "Donald · Losers!", headline: "Losers!", portrait: donaldSinPortrait("Losers") };
 const DONALD_SINS = ["Pride", "Greed", "Lust", "Envy", "Gluttony", "Wrath", "Stupidity"].map((sin) => ({
   name: `Donald · ${sin === "Greed" ? sin : sinLabel(sin)}`,
   headline: sin === "Greed" ? sin : sinTitle(sin),
-  portrait: `/portraits/send-a-sin/donald-${sin.toLowerCase()}.webp`,
+  portrait: donaldSinPortrait(sin),
 }));
 const PEOPLE = [DONALD, PRESIDENT, LOSERS, ...DONALD_SINS, ...team
   .filter((person) => person.name !== DONALD.name && person.playableCount > 0)

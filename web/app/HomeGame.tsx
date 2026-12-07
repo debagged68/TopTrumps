@@ -5,9 +5,9 @@ import { attributionHeaders } from "../lib/browser-attribution";
 import { trackFunnel } from "../lib/funnel-events";
 import { ArrowRight, Crown, RotateCcw, X } from "lucide-react";
 import { emptyTally, parseTally, recordResult } from "../lib/tally.mjs";
-import { SIN_REACTIONS } from "../lib/sin-reactions";
+import { donaldSinPortrait } from "../lib/donald-sin-portrait";
 import CardKey from "./components/CardKey";
-import { sinLabel, SIN_IMAGES } from "./components/SinBadge";
+import { sinLabel } from "./components/SinBadge";
 import RoundResult from "./components/RoundResult";
 import RoundCelebration from "./components/RoundCelebration";
 import CardHand, { ReadingDialog } from "./components/CardHand";
@@ -191,26 +191,14 @@ export default function HomeGame({
               Send a Oooh! Ewww! Aargh! Loser! Salty! or Doh!
             </p>
             <ul className="home-sin-reactions">
-              {HOME_SINS.map((name) => {
-                const reaction = SIN_REACTIONS[name];
-                return (
-                  <li key={name}>
-                    <Link href={`/send-a-sin?sin=${name.toLowerCase()}`}>
-                      <picture>
-                        <source media="(prefers-reduced-motion: no-preference)" srcSet={`/reactions/share/${name.toLowerCase()}.gif`} />
-                        <img
-                          src={SIN_IMAGES[name]}
-                          alt=""
-                          width={reaction.width}
-                          height={reaction.height}
-                          referrerPolicy="no-referrer"
-                        />
-                      </picture>
-                      <span className="home-sin-button-label">{sinLabel(name)} <ArrowRight size={14} aria-hidden="true" /></span>
-                    </Link>
-                  </li>
-                );
-              })}
+              {HOME_SINS.map((name) => (
+                <li key={name}>
+                  <Link href={`/send-a-sin?sin=${name.toLowerCase()}`}>
+                    <img src={donaldSinPortrait(name === "Greed" ? "Losers" : name)} alt="" width={512} height={512} />
+                    <span className="home-sin-button-label">{sinLabel(name)} <ArrowRight size={14} aria-hidden="true" /></span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </section>
 
