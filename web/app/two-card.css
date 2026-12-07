@@ -1502,8 +1502,6 @@
   color: var(--gold);
 }
 
-.home-sin-reactions picture { display: block; }
-
 .home-sin-button-label {
   display: flex;
   align-items: center;
@@ -1517,9 +1515,8 @@
 .home-sin-reactions img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   height: auto;
-  object-fit: contain;
   background: #112d39;
   border-radius: 8px;
 }
