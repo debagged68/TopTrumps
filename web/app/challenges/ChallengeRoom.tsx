@@ -1,4 +1,5 @@
 "use client";
+import FriendUpgrade from "./FriendUpgrade";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -390,13 +391,12 @@ export default function ChallengeRoom({ id }: { id: string }) {
           </a>
         </div>
       )}
-      {(busy || error || (view.status === "awaiting_reply" && notice)) && (
+      {error && upgrade ? <FriendUpgrade /> : (busy || error || (view.status === "awaiting_reply" && notice)) && (
         <div
           className={"notice challenge-notice " + (error ? "error" : "")}
           role={error ? "alert" : "status"}
         >
           {error || (busy ? "Saving your move…" : notice)}
-          {error && upgrade && <p><Link href="/packs#person-access">Unlock Person access</Link></p>}
         </div>
       )}
       {celebrate && (
@@ -408,10 +408,10 @@ export default function ChallengeRoom({ id }: { id: string }) {
 export function Header() {
   return (
     <header className="friend-header">
-      <Link className="brand" href="/">
+      <a className="brand" href="/?home=1">
         <Crown />
         <span>TrumpThatQuote.com</span>
-      </Link>
+      </a>
       <nav className="header-links">
         <Link className="header-link" href="/challenges">
           My challenges

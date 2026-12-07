@@ -7,7 +7,7 @@ export default function QuotesLayout({ children }: { children: React.ReactNode }
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link className="brand" href="/" aria-label="TrumpThatQuote.com home"><Crown aria-hidden="true" />{SITE_NAME}</Link>
+        <a className="brand" href="/?home=1" aria-label="TrumpThatQuote.com home"><Crown aria-hidden="true" />{SITE_NAME}</a>
         <nav aria-label="Main navigation">
           <Link href="/">Play</Link>
           <Link href="/videos">Videos</Link>

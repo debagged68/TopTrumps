@@ -151,7 +151,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
               showAttribution={false}
               frontHeader={(
                 <header className="send-sin-card-header">
-                  <Link href="/"><Crown size={18} aria-hidden="true" />TrumpThatQuote.com</Link>
+                  <a href="/?home=1"><Crown size={18} aria-hidden="true" />TrumpThatQuote.com</a>
                   <strong>{headline}</strong>
                 </header>
               )}

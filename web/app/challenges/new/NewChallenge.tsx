@@ -1,6 +1,5 @@
 "use client";
 import { Suspense, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { usePersonAccess } from "../../../lib/person-access";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -11,6 +10,7 @@ import {
 } from "../../../lib/challenge-client";
 import PackPicker from "../../components/PackPicker";
 import { Header } from "../ChallengeRoom";
+import FriendUpgrade from "../FriendUpgrade";
 
 function Form() {
   const router = useRouter();
@@ -65,10 +65,8 @@ function Form() {
           Choose your packs and draw two cards. Play one card and a hidden sin.
           Your friend sees the quote and responds whenever they like.
         </p>
-        {!access.loading && !access.person && (
-          <p>{locked ? "You’ve used your free friend challenge. " : "Your first friend challenge is free. "}
-            <Link href="/packs#person-access">Unlock unlimited friend challenges and rival matchups</Link>
-          </p>
+        {locked ? <FriendUpgrade /> : !access.loading && !access.person && (
+          <p>Your first friend challenge is free.</p>
         )}
         <label htmlFor="nick">Your nickname</label>
         <input
@@ -96,7 +94,7 @@ function Form() {
           A private label for My challenges. You choose the recipient when
           sharing.
         </small>
-        {error && (
+        {error && !locked && (
           <p role="alert" className="form-error">
             {error}
           </p>

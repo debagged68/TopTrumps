@@ -1,4 +1,5 @@
 "use client";
+import FriendUpgrade from "../../challenges/FriendUpgrade";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -156,13 +157,13 @@ export default function Landing({ id }: { id: string }) {
               Only one person can accept this challenge. If you forward the link
               before accepting, whoever accepts first takes the seat.
             </p>
-            {error && (
+            {error && !upgrade && (
               <p role="alert" className="form-error">
                 {error}
               </p>
             )}
-            {upgrade && <p><Link href="/packs#person-access">Unlock Person access</Link></p>}
-            <button disabled={busy || !name.trim()}>
+            {upgrade && <FriendUpgrade />}
+            <button disabled={busy || upgrade || !name.trim()}>
               Accept challenge
               <ArrowRight size={18} />
             </button>
