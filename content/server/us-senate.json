@@ -122,6 +122,33 @@
           "url": "https://www.govinfo.gov/content/pkg/WCPD-1993-11-15/pdf/WCPD-1993-11-15-Pg2287.pdf#page=13"
         }
       ]
+    },
+    {
+      "id": "us-senate-08",
+      "n": 8,
+      "label": "US Senate #08",
+      "packId": "us-senate",
+      "status": "candidate",
+      "front": "If she wins the election, the chances are 100 percent I’ll move back … if I’m asked.",
+      "speaker": "Bill Clinton",
+      "setting": "Late Show with David Letterman, 12 May 2015",
+      "description": "Letterman asked if Clinton would return to the White House if Hillary won the 2016 election.",
+      "sources": [
+        {
+          "url": "https://www.cbsnews.com/news/bill-clinton-i-hope-ill-be-invited-to-live-in-the-white-house-if-hillary-wins/"
+        },
+        {
+          "url": "https://www.nbcnews.com/news/us-news/bill-clinton-ill-live-white-house-if-hillary-wins-if-n358091"
+        }
+      ],
+      "scores": {
+        "Pride": 65,
+        "Greed": 15,
+        "Lust": 5,
+        "Envy": 10,
+        "Wrath": 5,
+        "Stupidity": 12
+      }
     }
   ]
 }
