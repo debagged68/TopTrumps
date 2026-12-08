@@ -35,8 +35,8 @@ export const PACKS = [
   {
     id: "washington-roast",
     art: "/packs/washington-roast.webp",
-    name: "Washington Roast",
-    short: "Washington Roast",
+    name: "The Washington Roast",
+    short: "The Washington Roast",
     blurb: "Presidential punchlines and political gaffes from across the Atlantic.",
     cards: 25,
     owned: true,

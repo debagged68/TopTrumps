@@ -46,17 +46,26 @@ export function RivalPicker({ onPick, disabled }: { onPick: (id: string) => void
   return (
     <section className="pack-picker" aria-label="Pick a rival">
       <p>Play as The Donald against a rival you choose. {access.person ? "" : "Your first matchup is free."}</p>
-      <div className="pack-grid people-grid">
-        {PEOPLE_CHOICES.filter(choice => choice.id !== personSlot("Donald Trump")).map(choice => (
-          <button key={choice.id} type="button" className="pack-tile owned" disabled={disabled}
-            onClick={() => onPick(choice.id)}>
-            <span className="pack-cover">
-              <img src={choice.art} alt="" loading="lazy" decoding="async" />
-              <span>{choice.name}</span>
-            </span>
-          </button>
-        ))}
-      </div>
+      {PEOPLE_GROUPS.map(({ name, choices }) => {
+        const rivals = choices.filter((choice) => !isFreeChoice(choice.id));
+        if (!rivals.length) return null;
+        return (
+          <div className="people-deck" key={name}>
+            <h3 className="pack-title">{name}</h3>
+            <div className="pack-grid people-grid">
+              {rivals.map((choice) => (
+                <button key={choice.id} type="button" className="pack-tile owned" disabled={disabled}
+                  onClick={() => onPick(choice.id)}>
+                  <span className="pack-cover">
+                    <img src={choice.art} alt="" loading="lazy" decoding="async" />
+                    <span>{choice.name}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      })}
     </section>
   );
 }
@@ -128,7 +137,7 @@ export default function PackPicker({
       )}
       {groups.map(({ name, choices }) => (
         <div className={name ? "people-deck" : undefined} key={name ?? "packs"}>
-          {name && <h3>{name}</h3>}
+          {name && <h3 className="pack-title">{name}</h3>}
           <div className={"pack-grid" + (tab === "people" ? " people-grid" : "")}>
             {choices.map((choice) => {
               const locked = showUpsell && !isFreeChoice(choice.id);
@@ -138,7 +147,7 @@ export default function PackPicker({
               const blocked = locked || full || (count > 0 && !canRepeat);
               return (
                 <button
-                  className={`pack-tile ${locked ? "locked" : "owned"}`}
+                  className={`pack-tile ${locked ? "locked" : "owned"}${tab === "packs" ? " deck-tile" : ""}`}
                   key={choice.id}
                   type="button"
                   disabled={disabled || blocked}
