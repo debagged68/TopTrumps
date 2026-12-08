@@ -242,6 +242,22 @@
           "url": "https://catalogimages.wiley.com/images/db/pdf/9781118783726.excerpt.pdf#page=1"
         }
       ]
+    },
+    {
+      "id": "us-senate-14",
+      "n": 14,
+      "label": "US Senate #14",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "My esteem in the country has gone up substantially. It is very nice now that when people wave at me, they use all their fingers.",
+      "speaker": "Jimmy Carter",
+      "setting": "Democratic fundraising dinner, Baltimore, October 1978",
+      "description": "The 39th U.S. president joked about his improving public standing while campaigning for Maryland gubernatorial candidate Harry Hughes.",
+      "sources": [
+        {
+          "url": "https://content.time.com/time/subscriber/article/0,33009,912203,00.html"
+        }
+      ]
     }
   ]
 }
