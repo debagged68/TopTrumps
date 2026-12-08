@@ -399,6 +399,25 @@
           "url": "https://www.washingtonpost.com/archive/politics/1982/12/06/latin-trip-an-eye-opener-for-reagan/8d880053-3bc6-49e3-af74-18f5b23c8ddd/"
         }
       ]
+    },
+    {
+      "id": "us-senate-23",
+      "n": 23,
+      "label": "US Senate #23",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "This is an impressive crowd: the haves and the have-mores. Some people call you the elite. I call you my base.",
+      "speaker": "George W. Bush",
+      "setting": "Al Smith Dinner, New York City, 19 October 2000",
+      "description": "The Texas governor and Republican presidential nominee joked about his wealthy audience at the annual charity dinner.",
+      "sources": [
+        {
+          "url": "https://www.washingtonpost.com/archive/politics/2000/10/20/presidential-rivals-feast-on-jokes-jabs/aab5a86a-28f2-4ab7-b1db-85716c55fe68/"
+        },
+        {
+          "url": "https://texasweekly.texastribune.org/texas-weekly/vol-17/no-18/fighting-over-steering-wheels-part-ii/"
+        }
+      ]
     }
   ]
 }
