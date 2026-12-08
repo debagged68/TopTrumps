@@ -692,6 +692,33 @@
         "Wrath": 30,
         "Stupidity": 28
       }
+    },
+    {
+      "id": "washington-roast-27",
+      "n": 27,
+      "label": "Washington Roast #27",
+      "packId": "washington-roast",
+      "status": "candidate",
+      "front": "I love it. I love it. Those messages disappear all by themselves.",
+      "speaker": "Hillary Clinton",
+      "setting": "Iowa Democratic Wing Ding dinner, Clear Lake, 14 August 2015",
+      "description": "Clinton joked about her campaign’s new Snapchat account amid scrutiny of her use of a private email server as secretary of state.",
+      "sources": [
+        {
+          "url": "https://abcnews.com/Politics/hillary-clinton-pokes-fun-email-scandal-wing-ding/story?id=33101350"
+        },
+        {
+          "url": "https://transcripts.cnn.com/show/cnr/date/2015-08-15/segment/08"
+        }
+      ],
+      "scores": {
+        "Pride": 72,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 8,
+        "Wrath": 24,
+        "Stupidity": 59
+      }
     }
   ]
 }
