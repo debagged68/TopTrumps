@@ -7,6 +7,7 @@ type Card = {
   front: string;
   speaker?: string | null;
   attributionUnverified?: boolean;
+  description?: string;
   setting?: string | null;
   extra?: { 'Card context'?: string };
   links?: string[][];
@@ -101,7 +102,7 @@ export const playableQuotes = catalog
     speaker: speakerName(card.speaker) || 'Unattributed',
     attributionUnverified: card.attributionUnverified === true || /^Attributed to /i.test(card.speaker ?? ''),
     setting: publicSettings[card.id] ?? card.setting,
-    context: archiveNotes[card.id] ?? card.extra?.['Card context'],
+    context: archiveNotes[card.id] ?? card.extra?.['Card context'] ?? card.description,
     sources: publicSources(card),
     scores: Object.entries(card.scores ?? {})
       .filter((entry): entry is [string, number] => typeof entry[1] === 'number')

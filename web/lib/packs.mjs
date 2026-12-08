@@ -32,6 +32,16 @@ export const PACKS = [
     owned: true,
     available: true,
   },
+  {
+    id: "washington-roast",
+    art: "/packs/washington-roast.webp",
+    name: "Washington Roast",
+    short: "Washington Roast",
+    blurb: "Presidential punchlines and political gaffes from across the Atlantic.",
+    cards: 25,
+    owned: true,
+    available: true,
+  },
 ];
 
 export function speakerName(speaker) {
