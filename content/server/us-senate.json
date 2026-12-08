@@ -258,6 +258,25 @@
           "url": "https://content.time.com/time/subscriber/article/0,33009,912203,00.html"
         }
       ]
+    },
+    {
+      "id": "us-senate-15",
+      "n": 15,
+      "label": "US Senate #15",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "Politics is supposed to be the second-oldest profession. I have come to realize that it bears a very close resemblance to the first.",
+      "speaker": "Ronald Reagan",
+      "setting": null,
+      "description": "This wording is recorded in a quote collection. Reagan’s gubernatorial press office released a version of the same joke for the Sacramento Host Breakfast on 6 September 1974.",
+      "sources": [
+        {
+          "url": "https://www.escritas.org/en/t/63533/politics-is-supposed-to-be-the-second-oldest-profe"
+        },
+        {
+          "url": "https://www.reaganlibrary.gov/public/digitallibrary/gubernatorial/pressunit/p19/40-840-7408624-p19-005-2017.pdf#page=48"
+        }
+      ]
     }
   ]
 }
