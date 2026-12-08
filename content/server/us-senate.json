@@ -344,6 +344,42 @@
           "url": "https://www.washingtonpost.com/archive/politics/1977/05/20/the-real-nixon-doctrine/b3ad87ad-059e-4eb3-bf4d-96b5cc0bc57c/"
         }
       ]
+    },
+    {
+      "id": "us-senate-20",
+      "n": 20,
+      "label": "US Senate #20",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "I wish very much that the wrong people could be prevented entirely from breeding.",
+      "speaker": "Theodore Roosevelt",
+      "setting": "“Twisted Eugenics,” The Outlook, 1914, p. 32",
+      "description": "Roosevelt argued for coercive eugenics in a published article. This excerpt ends before the rest of the original sentence.",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ca6-18-03329/pdf/USCOURTS-ca6-18-03329-1.pdf#page=105"
+        }
+      ]
+    },
+    {
+      "id": "us-senate-21",
+      "n": 21,
+      "label": "US Senate #21",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "I know I will go to hell, because I pardoned Richard Nixon.",
+      "speaker": "Attributed to Gerald Ford",
+      "setting": "Private remarks to golf partners, as reported by Hunter S. Thompson",
+      "description": "Thompson attributed this remark to Ford in his 1994 eulogy for Nixon. The date and exact wording of the private remarks are unconfirmed. Ford granted the pardon in 1974.",
+      "attributionUnverified": true,
+      "sources": [
+        {
+          "url": "https://60sand70samerica.voices.wooster.edu/wp-content/uploads/sites/101/2024/03/thompson-he-was-a-crook.pdf#page=2"
+        },
+        {
+          "url": "https://www.history.com/articles/historical-presidential-insults"
+        }
+      ]
     }
   ]
 }
