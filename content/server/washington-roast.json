@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "deck": {
+    "slug": "washington-roast",
+    "name": "Washington Roast",
+    "document_version": "0.1",
+    "art": "/packs/washington-roast.webp"
+  },
+  "publication_status": "draft",
+  "cards": [
+    {
+      "id": "washington-roast-01",
+      "n": 1,
+      "label": "Washington Roast #01",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "I have the right to remain silent. I just don’t have the ability.",
+      "speaker": "John Kennedy",
+      "setting": "Video posted by Kennedy, 3 August 2022",
+      "description": "The Louisiana senator jokes about his reputation for being outspoken.",
+      "sources": [
+        {
+          "url": "https://x.com/JohnKennedyLA/status/1554902655524290561"
+        },
+        {
+          "url": "https://www.westernjournal.com/sen-john-kennedy-offers-washington-elite-bed-wetters-free-advice-latest-video/"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-02",
+      "n": 2,
+      "label": "Washington Roast #02",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "The brain is an amazing organ. It starts working in a mother’s womb, and it doesn’t stop working until you get elected to Congress.",
+      "speaker": "John Kennedy",
+      "setting": "U.S. Senate floor, 23 March 2020",
+      "description": "Kennedy quipped about Congress during debate on COVID-19 relief.",
+      "sources": [
+        {
+          "url": "https://www.congress.gov/116/crec/2020/03/23/CREC-2020-03-23.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-03",
+      "n": 3,
+      "label": "Washington Roast #03",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "Ask Americans how many senators it takes to solve a problem, and they’ll say, “We don’t know. It’s never happened.”",
+      "speaker": "John Kennedy",
+      "setting": "Attributed to How to Test Negative for Stupid: And Why Washington Never Will",
+      "description": "A joke about Senate gridlock. The wording is listed by Goodreads users and awaits verification against the book.",
+      "sources": [
+        {
+          "url": "https://www.goodreads.com/author/quotes/20786825.John_Kennedy"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-04",
+      "n": 4,
+      "label": "Washington Roast #04",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "My mother did not raise a fool. And if she did, it was one of my brothers.",
+      "speaker": "John Kennedy",
+      "setting": "Jesse Watters Primetime, Fox News, 19 October 2022",
+      "description": "The Louisiana senator quipped while explaining his vote against the infrastructure bill.",
+      "sources": [
+        {
+          "url": "https://www.breitbart.com/clips/2022/10/20/kennedy-if-you-want-something-screwed-up-president-biden-is-your-man/"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-05",
+      "n": 5,
+      "label": "Washington Roast #05",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "Our constitution protects aliens, drunks and U.S. Senators.",
+      "speaker": "Will Rogers",
+      "setting": null,
+      "description": "A political quip credited to American humorist Will Rogers by Notre Dame Magazine. The original occasion is unconfirmed.",
+      "sources": [
+        {
+          "url": "https://magazine.nd.edu/stories/a-will-rogers-political-sampler/"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-06",
+      "n": 6,
+      "label": "Washington Roast #06",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "The reason there are two senators for each state is so that one can be the designated driver.",
+      "speaker": "Attributed to Jay Leno",
+      "setting": null,
+      "description": "A joke about the two senators per state. Quote collections credit Leno, but the original performance is unconfirmed.",
+      "attributionUnverified": true,
+      "sources": [
+        {
+          "url": "https://quotegeek.com/people/jay-leno/the-reason-there-are-two-senators-for-each/"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-07",
+      "n": 7,
+      "label": "Washington Roast #07",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "I don’t know whether it’s the finest public housing in America or the crown jewel of the prison system.",
+      "speaker": "Bill Clinton",
+      "setting": "Interview with Tim Russert, 8 November 1993",
+      "description": "Clinton jokes about how confining life in the White House felt.",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/WCPD-1993-11-15/pdf/WCPD-1993-11-15-Pg2287.pdf#page=13"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-08",
+      "n": 8,
+      "label": "Washington Roast #08",
+      "packId": "washington-roast",
+      "status": "candidate",
+      "front": "If she wins the election, the chances are 100 percent I’ll move back … if I’m asked.",
+      "speaker": "Bill Clinton",
+      "setting": "Late Show with David Letterman, 12 May 2015",
+      "description": "Letterman asked if Clinton would return to the White House if Hillary won the 2016 election.",
+      "sources": [
+        {
+          "url": "https://www.cbsnews.com/news/bill-clinton-i-hope-ill-be-invited-to-live-in-the-white-house-if-hillary-wins/"
+        },
+        {
+          "url": "https://www.nbcnews.com/news/us-news/bill-clinton-ill-live-white-house-if-hillary-wins-if-n358091"
+        }
+      ],
+      "scores": {
+        "Pride": 65,
+        "Greed": 15,
+        "Lust": 5,
+        "Envy": 10,
+        "Wrath": 5,
+        "Stupidity": 12
+      }
+    },
+    {
+      "id": "washington-roast-09",
+      "n": 9,
+      "label": "Washington Roast #09",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "People say I’m indecisive. Well, I don’t know about that.",
+      "speaker": "Attributed to George H. W. Bush",
+      "setting": null,
+      "description": "Quote collections credit a variant to the 41st U.S. president. The original occasion and exact wording are unconfirmed.",
+      "attributionUnverified": true,
+      "sources": [
+        {
+          "url": "https://www.azquotes.com/author/2245-George_H_W_Bush?p=2"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-10",
+      "n": 10,
+      "label": "Washington Roast #10",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "Blessed are the young, for they shall inherit the national debt.",
+      "speaker": "Herbert Hoover",
+      "setting": "Nebraska Republican Conference, Lincoln, 16 January 1936",
+      "description": "The former president criticised New Deal borrowing and the burden it would leave future generations.",
+      "sources": [
+        {
+          "url": "https://hoover.archives.gov/sites/default/files/research/ebooks/b3v1_full.pdf#page=111"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/GPO-CRECB-1936-pt1-v80/pdf/GPO-CRECB-1936-pt1-v80-12.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-11",
+      "n": 11,
+      "label": "Washington Roast #11",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "I am not worried about the deficit. It is big enough to take care of itself.",
+      "speaker": "Ronald Reagan",
+      "setting": "Gridiron Club dinner, March 1984",
+      "description": "The card uses the circulated wording. Reagan’s prepared remarks phrase the joke differently, and he later retold it and said he did worry about the deficit.",
+      "sources": [
+        {
+          "url": "https://www.azquotes.com/quote/241243"
+        },
+        {
+          "url": "https://www.reaganlibrary.gov/sites/default/files/2026-01/40-744-5752775-014-017-2025.pdf#page=5"
+        },
+        {
+          "url": "https://www.reaganlibrary.gov/archives/speech/remarks-national-legislative-conference-independent-insurance-agents-america"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-12",
+      "n": 12,
+      "label": "Washington Roast #12",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "I’ve laid down the law, though, to everyone there from now on about anything that happens, that no matter what time it is, wake me, even if it’s in the middle of a Cabinet meeting.",
+      "speaker": "Ronald Reagan",
+      "setting": "White House Correspondents’ Association dinner, 13 April 1984",
+      "description": "Reagan poked fun at himself while addressing reports of a breakdown in White House communications.",
+      "sources": [
+        {
+          "url": "https://www.reaganlibrary.gov/archives/speech/remarks-annual-dinner-white-house-correspondents-association"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-13",
+      "n": 13,
+      "label": "Washington Roast #13",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "Did you ever think that making a speech on economics is a lot like pissing down your leg?",
+      "speaker": "Lyndon B. Johnson",
+      "setting": "Conversation with John Kenneth Galbraith, c. 1965, as later recalled by Galbraith",
+      "description": "Galbraith recounts the quip in chapter 11 of his 1999 memoir, Name-Dropping. Johnson’s point was that an economics speech can excite the speaker while leaving everyone else cold.",
+      "sources": [
+        {
+          "url": "https://wist.info/author/johnson-lyndon/"
+        },
+        {
+          "url": "https://catalogimages.wiley.com/images/db/pdf/9781118783726.excerpt.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-14",
+      "n": 14,
+      "label": "Washington Roast #14",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "My esteem in the country has gone up substantially. It is very nice now that when people wave at me, they use all their fingers.",
+      "speaker": "Jimmy Carter",
+      "setting": "Democratic fundraising dinner, Baltimore, October 1978",
+      "description": "The 39th U.S. president joked about his improving public standing while campaigning for Maryland gubernatorial candidate Harry Hughes.",
+      "sources": [
+        {
+          "url": "https://content.time.com/time/subscriber/article/0,33009,912203,00.html"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-15",
+      "n": 15,
+      "label": "Washington Roast #15",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "Politics is supposed to be the second-oldest profession. I have come to realize that it bears a very close resemblance to the first.",
+      "speaker": "Ronald Reagan",
+      "setting": null,
+      "description": "This wording is recorded in a quote collection. Reagan’s gubernatorial press office released a version of the same joke for the Sacramento Host Breakfast on 6 September 1974.",
+      "sources": [
+        {
+          "url": "https://www.escritas.org/en/t/63533/politics-is-supposed-to-be-the-second-oldest-profe"
+        },
+        {
+          "url": "https://www.reaganlibrary.gov/public/digitallibrary/gubernatorial/pressunit/p19/40-840-7408624-p19-005-2017.pdf#page=48"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-16",
+      "n": 16,
+      "label": "Washington Roast #16",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "Being president is just like running a cemetery. There’s a lot of people under you, but nobody’s listening.",
+      "speaker": "Bill Clinton",
+      "setting": "Democratic Governors Association dinner, 1995",
+      "description": "Clinton told the audience he had heard the joke from a college president.",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/PPP-1995-book1/html/PPP-1995-book1-doc-pg120-3.htm"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-17",
+      "n": 17,
+      "label": "Washington Roast #17",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "I had a lot more material prepared, but I have to get the Secret Service home in time for their new curfew.",
+      "speaker": "Barack Obama",
+      "setting": "White House Correspondents’ Association dinner, 28 April 2012",
+      "description": "Obama closed his remarks with a joke about the Secret Service’s new curfew.",
+      "sources": [
+        {
+          "url": "https://obamawhitehouse.archives.gov/the-press-office/2012/04/29/remarks-president-white-house-correspondents-dinner"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-18",
+      "n": 18,
+      "label": "Washington Roast #18",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "A recession is when your neighbor loses his job. A depression is when you lose yours. Recovery is when Jimmy Carter loses his.",
+      "speaker": "Ronald Reagan",
+      "setting": "Labor Day campaign speech, Liberty State Park, Jersey City, 1980",
+      "description": "Reagan used the punchline to criticise Carter’s handling of the economy during the 1980 presidential campaign.",
+      "sources": [
+        {
+          "url": "https://www.reaganlibrary.gov/archives/speech/labor-day-speech-liberty-state-park-jersey-city-new-jersey"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-19",
+      "n": 19,
+      "label": "Washington Roast #19",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "When the president does it, that means that it is not illegal.",
+      "speaker": "Richard Nixon",
+      "setting": "Televised interview with David Frost, May 1977",
+      "description": "Frost asked Nixon about presidential authority in the context of the Huston Plan for domestic surveillance.",
+      "sources": [
+        {
+          "url": "https://teachingamericanhistory.org/library/document/transcript-of-david-frosts-interview-with-richard-nixon/"
+        },
+        {
+          "url": "https://www.washingtonpost.com/archive/politics/1977/05/20/the-real-nixon-doctrine/b3ad87ad-059e-4eb3-bf4d-96b5cc0bc57c/"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-20",
+      "n": 20,
+      "label": "Washington Roast #20",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "I wish very much that the wrong people could be prevented entirely from breeding.",
+      "speaker": "Theodore Roosevelt",
+      "setting": "“Twisted Eugenics,” The Outlook, 1914, p. 32",
+      "description": "Roosevelt argued for coercive eugenics in a published article. This excerpt ends before the rest of the original sentence.",
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ca6-18-03329/pdf/USCOURTS-ca6-18-03329-1.pdf#page=105"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-21",
+      "n": 21,
+      "label": "Washington Roast #21",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "I know I will go to hell, because I pardoned Richard Nixon.",
+      "speaker": "Attributed to Gerald Ford",
+      "setting": "Private remarks to golf partners, as reported by Hunter S. Thompson",
+      "description": "Thompson attributed this remark to Ford in his 1994 eulogy for Nixon. The date and exact wording of the private remarks are unconfirmed. Ford granted the pardon in 1974.",
+      "attributionUnverified": true,
+      "sources": [
+        {
+          "url": "https://60sand70samerica.voices.wooster.edu/wp-content/uploads/sites/101/2024/03/thompson-he-was-a-crook.pdf#page=2"
+        },
+        {
+          "url": "https://www.history.com/articles/historical-presidential-insults"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-22",
+      "n": 22,
+      "label": "Washington Roast #22",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "Well, I learned a lot … I went down to find out from them and their views. And you’d be surprised, yes, because, you know, they’re all individual countries.",
+      "speaker": "Ronald Reagan",
+      "setting": "Q&A with reporters aboard Air Force One, 4 December 1982",
+      "description": "Returning from Latin America, Reagan argued that U.S. policy should recognise differences among countries in the region. The Washington Post reported his comments on 6 December.",
+      "sources": [
+        {
+          "url": "https://www.reaganlibrary.gov/archives/speech/question-and-answer-session-reporters-presidents-trip-latin-america"
+        },
+        {
+          "url": "https://www.washingtonpost.com/archive/politics/1982/12/06/latin-trip-an-eye-opener-for-reagan/8d880053-3bc6-49e3-af74-18f5b23c8ddd/"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-23",
+      "n": 23,
+      "label": "Washington Roast #23",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "This is an impressive crowd: the haves and the have-mores. Some people call you the elite. I call you my base.",
+      "speaker": "George W. Bush",
+      "setting": "Al Smith Dinner, New York City, 19 October 2000",
+      "description": "The Texas governor and Republican presidential nominee joked about his wealthy audience at the annual charity dinner.",
+      "sources": [
+        {
+          "url": "https://www.washingtonpost.com/archive/politics/2000/10/20/presidential-rivals-feast-on-jokes-jabs/aab5a86a-28f2-4ab7-b1db-85716c55fe68/"
+        },
+        {
+          "url": "https://texasweekly.texastribune.org/texas-weekly/vol-17/no-18/fighting-over-steering-wheels-part-ii/"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-24",
+      "n": 24,
+      "label": "Washington Roast #24",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "Literally, if we took away the minimum wage — if conceivably it was gone — we could potentially virtually wipe out unemployment completely because we would be able to offer jobs at whatever level.",
+      "speaker": "Michele Bachmann",
+      "setting": "2005, while serving in the Minnesota Senate",
+      "description": "Bachmann argued that ending the minimum wage would let employers offer jobs at any wage. ABC News revisited the claim in 2011, during her campaign for the Republican presidential nomination. The exact date of the original remark is unconfirmed.",
+      "sources": [
+        {
+          "url": "https://www.gearlive.com/comics/article/q308-michele-bachmann-false-witness-comic-book"
+        },
+        {
+          "url": "https://abcnews.com/Politics/eliminating-minimum-wage-slash-unemployment/story?id=13951494"
+        },
+        {
+          "url": "https://www.lrl.mn.gov/legdb/fulldetail?ID=10026"
+        }
+      ]
+    },
+    {
+      "id": "washington-roast-25",
+      "n": 25,
+      "label": "Washington Roast #25",
+      "packId": "washington-roast",
+      "status": "hold",
+      "front": "“I was panicked a bit because I really don’t know about … the Cuban Missile Crisis. It had to do with Cuba and missiles, I’m pretty sure.”\n\n“I mean, you can’t expect her to know ALL the histories.”",
+      "speaker": "Dana Perino",
+      "setting": "NPR’s Wait Wait… Don’t Tell Me!, December 2007",
+      "description": "The White House press secretary recalled being asked about the Cuban Missile Crisis at a press briefing. Perino said the first quoted passage. The second is an editorial aside.",
+      "sources": [
+        {
+          "url": "https://www.cbsnews.com/news/dont-know-nothin/"
+        },
+        {
+          "url": "https://newrepublic.com/article/38507/white-house-press-secretary-what-cuban-missile-crisis"
+        }
+      ]
+    }
+  ]
+}
