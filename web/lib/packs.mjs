@@ -38,7 +38,7 @@ export const PACKS = [
     name: "The Washington Roast",
     short: "The Washington Roast",
     blurb: "Presidential punchlines and political gaffes from across the Atlantic.",
-    cards: 25,
+    cards: 26,
     owned: true,
     available: true,
   },
