@@ -325,6 +325,25 @@
           "url": "https://www.reaganlibrary.gov/archives/speech/labor-day-speech-liberty-state-park-jersey-city-new-jersey"
         }
       ]
+    },
+    {
+      "id": "us-senate-19",
+      "n": 19,
+      "label": "US Senate #19",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "When the president does it, that means that it is not illegal.",
+      "speaker": "Richard Nixon",
+      "setting": "Televised interview with David Frost, May 1977",
+      "description": "Frost asked Nixon about presidential authority in the context of the Huston Plan for domestic surveillance.",
+      "sources": [
+        {
+          "url": "https://teachingamericanhistory.org/library/document/transcript-of-david-frosts-interview-with-richard-nixon/"
+        },
+        {
+          "url": "https://www.washingtonpost.com/archive/politics/1977/05/20/the-real-nixon-doctrine/b3ad87ad-059e-4eb3-bf4d-96b5cc0bc57c/"
+        }
+      ]
     }
   ]
 }
