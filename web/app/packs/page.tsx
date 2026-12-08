@@ -41,7 +41,7 @@ export default function Page() {
             alt=""
             loading="lazy"
           />
-          <h2>{p.name}</h2>
+          <h2 className="pack-title">{p.name}</h2>
           <p>{p.blurb}</p>
           <p className="muted">
             {p.cards ? `${p.cards} playable ${p.cards === 1 ? "card" : "cards"}` : "Card count to be announced"}

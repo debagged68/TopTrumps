@@ -1819,3 +1819,11 @@
   display: block;
   object-fit: contain;
 }
+
+.pack-title { white-space: nowrap; }
+.deck-tile .pack-cover { container-type: inline-size; }
+.deck-tile .pack-cover > span {
+  padding-inline: 3px;
+  font-size: clamp(9px, 8.6cqi, 18px);
+  white-space: nowrap;
+}
