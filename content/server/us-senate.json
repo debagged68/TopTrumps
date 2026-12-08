@@ -380,6 +380,25 @@
           "url": "https://www.history.com/articles/historical-presidential-insults"
         }
       ]
+    },
+    {
+      "id": "us-senate-22",
+      "n": 22,
+      "label": "US Senate #22",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "Well, I learned a lot … I went down to find out from them and their views. And you’d be surprised, yes, because, you know, they’re all individual countries.",
+      "speaker": "Ronald Reagan",
+      "setting": "Q&A with reporters aboard Air Force One, 4 December 1982",
+      "description": "Returning from Latin America, Reagan argued that U.S. policy should recognise differences among countries in the region. The Washington Post reported his comments on 6 December.",
+      "sources": [
+        {
+          "url": "https://www.reaganlibrary.gov/archives/speech/question-and-answer-session-reporters-presidents-trip-latin-america"
+        },
+        {
+          "url": "https://www.washingtonpost.com/archive/politics/1982/12/06/latin-trip-an-eye-opener-for-reagan/8d880053-3bc6-49e3-af74-18f5b23c8ddd/"
+        }
+      ]
     }
   ]
 }
