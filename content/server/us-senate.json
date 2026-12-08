@@ -207,6 +207,41 @@
           "url": "https://www.reaganlibrary.gov/archives/speech/remarks-national-legislative-conference-independent-insurance-agents-america"
         }
       ]
+    },
+    {
+      "id": "us-senate-12",
+      "n": 12,
+      "label": "US Senate #12",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "I’ve laid down the law, though, to everyone there from now on about anything that happens, that no matter what time it is, wake me, even if it’s in the middle of a Cabinet meeting.",
+      "speaker": "Ronald Reagan",
+      "setting": "White House Correspondents’ Association dinner, 13 April 1984",
+      "description": "Reagan poked fun at himself while addressing reports of a breakdown in White House communications.",
+      "sources": [
+        {
+          "url": "https://www.reaganlibrary.gov/archives/speech/remarks-annual-dinner-white-house-correspondents-association"
+        }
+      ]
+    },
+    {
+      "id": "us-senate-13",
+      "n": 13,
+      "label": "US Senate #13",
+      "packId": "us-senate",
+      "status": "hold",
+      "front": "Did you ever think that making a speech on economics is a lot like pissing down your leg?",
+      "speaker": "Lyndon B. Johnson",
+      "setting": "Conversation with John Kenneth Galbraith, c. 1965, as later recalled by Galbraith",
+      "description": "Galbraith recounts the quip in chapter 11 of his 1999 memoir, Name-Dropping. Johnson’s point was that an economics speech can excite the speaker while leaving everyone else cold.",
+      "sources": [
+        {
+          "url": "https://wist.info/author/johnson-lyndon/"
+        },
+        {
+          "url": "https://catalogimages.wiley.com/images/db/pdf/9781118783726.excerpt.pdf#page=1"
+        }
+      ]
     }
   ]
 }
