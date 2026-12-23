@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
       rivalSlot = input.rival;
       input = { action: "deal", mode: "donald", packs: ["donald", "donald"], replaceRoundId: input.replaceRoundId };
     } else if (hasPersonSlot(input?.packs) && !(await guestHasPersonAccess(req.headers.get("cookie"))))
-      return respond(req, id, { error: "Choose by person needs Person access.", code: "entitlement" }, 403);
+      return respond(req, id, { error: "Unlock every character to choose by person.", code: "entitlement" }, 403);
     const value = await transact(store, dataset, id, input, now, {
       rival: rivalSlot,
       prepareRival: config ? async () => {

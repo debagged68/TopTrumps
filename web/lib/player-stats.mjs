@@ -94,6 +94,9 @@ export async function playerStats(store) {
     friendSelected: record?.friendSelected ?? 0,
     sendSinSelected: record?.sendSinSelected ?? 0,
     purchaseScreenViews: record?.purchaseScreenViews ?? 0,
+    coffeeOfferViews: record?.coffeeOfferViews ?? 0,
+    purchaseButtonClicks: record?.purchaseButtonClicks ?? 0,
+    checkoutButtonClicks: record?.checkoutButtonClicks ?? 0,
     checkoutsStarted: record?.checkoutsStarted ?? 0,
     purchases: record?.purchases ?? 0,
   };

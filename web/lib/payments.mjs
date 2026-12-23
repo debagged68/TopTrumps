@@ -12,7 +12,7 @@ import { attributionStep, funnelStep, playerAttribution, recordFunnelStep, stats
 
 export const PRODUCT = Object.freeze({
   id: PERSON_ACCESS,
-  name: "Person access",
+  name: "Unlock Every Character",
   amount: 350, // pence
   currency: "gbp",
 });
@@ -44,7 +44,7 @@ export function checkoutBody({ guestId, origin }) {
 
 // Wording the buyer agrees to before paying (UK Consumer Contracts Regulations, digital content).
 export const CONSENT_TEXT =
-  "I want Person access to start straight away, and I understand I lose my 14-day right to cancel once it starts.";
+  "I want access to all characters to start straight away, and I understand I lose my 14-day right to cancel once it starts.";
 
 export async function startCheckout(ctx, credential, { origin, secretKey, consent, fetchImpl = fetch }) {
   if (consent !== true)
@@ -55,7 +55,7 @@ export async function startCheckout(ctx, credential, { origin, secretKey, consen
   if (!linked) throw new GameError("Create an account or log in before buying.", 401, "account_required");
   const who = { guestId: guest.guestId, issuedCredential: undefined };
   if (await hasPersonAccess(ctx.store, who.guestId))
-    throw new GameError("You already have Person access.", 409, "already_entitled");
+    throw new GameError("You have already unlocked every character.", 409, "already_entitled");
   const body = checkoutBody({ guestId: who.guestId, origin });
   if (statsOwner()) {
     const attribution = playerAttribution(ctx.attribution, guest);

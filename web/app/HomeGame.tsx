@@ -312,7 +312,7 @@ export default function HomeGame({
         <ReadingDialog title="Pick Your Rival" onClose={closePackPicker}>
           <RivalPicker onPick={(rival) => act({ action: "deal", rival })} disabled={busy} />
           {busy && <p role="status">Dealing…</p>}
-          {error && <p role="alert">{error} {upgrade && <Link href="/packs#person-access">Unlock Person access</Link>}</p>}
+          {error && <p role="alert">{error} {upgrade && <Link href="/packs#person-access">Unlock every character · £3.50</Link>}</p>}
         </ReadingDialog>
       )}
       {choosingPacks && (
@@ -338,7 +338,7 @@ export default function HomeGame({
           role={error ? "alert" : "status"}
         >
           {error || "Loading…"}
-          {error && upgrade && <p><Link href="/packs#person-access">Unlock Person access</Link></p>}
+          {error && upgrade && <p><Link href="/packs#person-access">Unlock every character · £3.50</Link></p>}
         </div>
       )}
       {celebration && <RoundCelebration outcome={celebration} />}

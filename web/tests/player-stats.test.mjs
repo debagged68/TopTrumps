@@ -74,3 +74,23 @@ test('referrers are reduced to known sources and campaign tags reject URLs', asy
   assert.equal(referralSource('https://other.example/private/path'), 'other');
   assert.equal(campaignKey('https://example.com/name'), '');
 });
+
+test('the coffee funnel measures offer visibility, purchase intent and payment attempts independently', async () => {
+  const store = memoryStore();
+  const initial = await playerStats(store);
+  assert.equal(initial.coffeeOfferViews, 0);
+  assert.equal(initial.purchaseButtonClicks, 0);
+  assert.equal(initial.checkoutButtonClicks, 0);
+  await recordFunnelStep(store, 'purchaseScreenViews');
+  await recordFunnelStep(store, 'coffeeOfferViews');
+  await recordFunnelStep(store, 'purchaseButtonClicks');
+  await recordFunnelStep(store, 'purchaseButtonClicks');
+  await recordFunnelStep(store, 'checkoutButtonClicks');
+  const result = await playerStats(store);
+  assert.equal(result.purchaseScreenViews, 1);
+  assert.equal(result.coffeeOfferViews, 1);
+  assert.equal(result.purchaseButtonClicks, 2);
+  assert.equal(result.checkoutButtonClicks, 1);
+  assert.equal(result.checkoutsStarted, 0);
+  assert.equal(result.purchases, 0);
+});

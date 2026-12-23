@@ -1,6 +1,6 @@
-# Person access (paid) and accounts
+# Unlock Every Character (paid) and accounts
 
-Person access is a one-off £3.50 purchase. It lets a player fill either of their two card slots with a person (a speaker, from any pack) as well as a pack. The rules stay the same: two slots, one card from each, and the same source twice needs at least four cards.
+Unlock Every Character is a one-off £3.50 purchase (internal entitlement remains `person`). It lets a player fill either of their two card slots with a person (a speaker, from any pack) as well as a pack. The rules stay the same: two slots, one card from each, and the same source twice needs at least four cards.
 
 Further paid options can be added later as new entitlements beside `person`.
 
@@ -40,8 +40,8 @@ Further paid options can be added later as new entitlements beside `person`.
 
 ## Payment flow
 
-1. The signed-in player presses **Buy Person access · £3.50** on `/packs`.
-2. `POST /api/payments/checkout` creates a Stripe Checkout session for £3.50, named "Person access", tagged with the player's guest id. The player pays on Stripe's page.
+1. The player sees **Buy me a coffee — £3.50**, then signs in or creates an account, consents to immediate access and presses **Pay £3.50 securely**.
+2. `POST /api/payments/checkout` creates a Stripe Checkout session for £3.50, named "Unlock Every Character", tagged with the player's guest id. The player pays on Stripe's page.
 3. Stripe calls `POST /api/payments/webhook`. The server checks Stripe's signature, the amount (350 pence, GBP) and that the payment is paid, then writes `ENT#person`.
 4. Stripe sends the player back to `/packs`, which waits until the server confirms access. Returning to the page is never treated as proof of payment.
 
@@ -60,5 +60,8 @@ Local testing: run with `TOPTRUMPS_LOCAL_STATE=1 TOPTRUMPS_CHALLENGES=1 TOPTRUMP
 
 ## Before going live
 
-- UK consumer rules for digital content: the buyer must tick "I want Person access to start straight away, and I understand I lose my 14-day right to cancel once it starts." before Buy works. The server also refuses checkout without it, and the agreement is recorded on the Stripe payment as `metadata.consent`.
+- UK consumer rules for digital content: the buyer must tick "I want access to all characters to start straight away, and I understand I lose my 14-day right to cancel once it starts." before Buy works. The server also refuses checkout without it, and the agreement is recorded on the Stripe payment as `metadata.consent`.
 - Refunds are handled in the Stripe dashboard. A refund does not yet remove access automatically.
+
+## Purchase funnel
+The existing total purchase-offer counter is retained. Starting with the coffee offer, `coffeeOfferViews` records the eligible offer being shown (once per visit to the offer panel), `purchaseButtonClicks` records clicks on the coffee CTA, and `checkoutButtonClicks` records an enabled Pay securely click. Stripe checkout starts and confirmed purchases remain measured server-side. The coffee counters begin at this release, not at the start of historic tracking.

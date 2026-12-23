@@ -136,7 +136,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
             })}
           </div>
         </fieldset>
-        {!hasPersonAccess && <Link className="send-sin-unlock" href="/packs#person-access">Unlock characters with Person access</Link>}
+        {!access.loading && !hasPersonAccess && access.payments && <Link className="send-sin-unlock" href="/packs#person-access">Unlock every character · £3.50</Link>}
         <div className="send-sin-card-preview">
           <div className="hand-page response-card" ref={preview}>
             <PlayingCard
@@ -174,6 +174,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
             <button type="button" onClick={copyImage}>Copy image</button>
             <a className="button-link" href={result.url} download="TrumpThatQuote-Send-a-Sin.gif">Download GIF</a>
           </div>
+          {!hasPersonAccess && !access.loading && access.payments && <div className="coffee-result-prompt"><p>Love your card? Personalise it with any celebrity.</p><Link className="coffee-result-link" href="/packs#person-access">☕ Unlock every character · £3.50</Link></div>}
         </div>
       )}
       {feedback && <p role="status">{feedback}</p>}

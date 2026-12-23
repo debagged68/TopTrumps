@@ -14,7 +14,7 @@ export default function AccountMenu({ showPlayerStats = false }: { showPlayerSta
   useEffect(() => { void fetchAccess().then(setAccess); }, []);
   if (!access) return null;
   const { username, owner } = access;
-  if (!username) return <Link className="header-link account-link" href="/packs#person-access">Log in</Link>;
+  if (!username) return <Link className="header-link account-link" href="/packs?account=login#person-access">Log in</Link>;
   async function logOut() {
     setBusy(true);
     await api('POST', '/api/account/logout', {});

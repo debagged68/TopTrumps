@@ -41,14 +41,17 @@ export default async function PlayerStats() {
               </ul>
             </li>
             <li><strong>{stats.value.players.toLocaleString('en-GB')}</strong> players who played a card</li>
-            <li><strong>{stats.value.purchaseScreenViews.toLocaleString('en-GB')}</strong> Person access offer views</li>
+            <li><strong>{stats.value.purchaseScreenViews.toLocaleString('en-GB')}</strong> total purchase offer views (includes earlier offer)</li>
+            <li><strong>{stats.value.coffeeOfferViews.toLocaleString('en-GB')}</strong> new coffee offer views</li>
+            <li><strong>{stats.value.purchaseButtonClicks.toLocaleString('en-GB')}</strong> Buy me a coffee button clicks</li>
+            <li><strong>{stats.value.checkoutButtonClicks.toLocaleString('en-GB')}</strong> Pay securely button clicks</li>
             <li><strong>{stats.value.checkoutsStarted.toLocaleString('en-GB')}</strong> Stripe checkouts started</li>
             <li><strong>{stats.value.purchases.toLocaleString('en-GB')}</strong> confirmed purchases</li>
           </ol>
         )}
         {stats.status === 'fulfilled' && <p><strong>{stats.value.cardsCreated.toLocaleString('en-GB')}</strong> Send a Sin {stats.value.cardsCreated === 1 ? 'card' : 'cards'} created</p>}
         <p>Site opens include repeat loads. Selections and offer views count each occurrence. Players are counted once per account, guest identity or game session when they play a card.</p>
-        <p>These are totals since tracking for each step began.</p>
+        <p>These are totals since tracking for each step began. Coffee offer views and both click counters start with the new offer; the total purchase offer views and checkout totals also include earlier activity.</p>
         {attribution.status === 'fulfilled' ? <AttributionBreakdown rows={attribution.value} />
           : <p role="status">The traffic breakdown is temporarily unavailable.</p>}
         <p><Link href="/quotes">Browse the quote archive</Link></p>
