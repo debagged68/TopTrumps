@@ -121,7 +121,7 @@ test('webhook ignores unpaid sessions and other events', async () => {
   assert.equal(await w.store.get(key.entitlement('g1', 'person')), null);
 });
 
-test('checkout asks Stripe for exactly £3.50 named Person access, bound to the account', async () => {
+test('checkout asks Stripe for exactly £3.50 named Unlock Every Character, bound to the account', async () => {
   const w = world();
   const signed = await acct.signUp(w.ctx, null, { username: 'ann', password: 'x' });
   let sent;
@@ -130,7 +130,7 @@ test('checkout asks Stripe for exactly £3.50 named Person access, bound to the 
   const form = new URLSearchParams(sent.init.body);
   assert.equal(form.get('line_items[0][price_data][unit_amount]'), '350');
   assert.equal(form.get('line_items[0][price_data][currency]'), 'gbp');
-  assert.equal(form.get('line_items[0][price_data][product_data][name]'), 'Person access');
+  assert.equal(form.get('line_items[0][price_data][product_data][name]'), 'Unlock Every Character');
   assert.equal(form.get('mode'), 'payment');
   assert.equal(form.get('metadata[guestId]'), form.get('client_reference_id'));
   assert.equal(out.body.url, 'https://checkout.stripe.test/x');

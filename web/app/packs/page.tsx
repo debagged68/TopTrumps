@@ -24,15 +24,11 @@ export default function Page() {
           Home
         </Link>
       </header>
-      <section className="challenge-panel">
-        <p className="eyebrow">CARD PACKS</p>
-        <h1>Extend your deck</h1>
-        <p>
-          More cards mean more rounds and harder choices. Packs you own are used
-          in the computer game and in friend challenges.
-        </p>
-      </section>
       <PersonAccess />
+      <section className="challenge-panel">
+        <h2>Free card packs</h2>
+        <p>All four packs are free to play. Unlock every character to select a person directly.</p>
+      </section>
       {PACKS.map((p) => (
         <section key={p.id} className="challenge-panel pack">
           <img

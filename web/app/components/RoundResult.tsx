@@ -1,4 +1,5 @@
 import { Crown, ShieldX, Equal } from "lucide-react";
+import CoffeeAfterPlay from "./CoffeeAfterPlay";
 import { cardArtwork } from "../../lib/packs";
 import { SIN_REACTIONS } from "../../lib/sin-reactions";
 import SinBadge, { SIN_IMAGES, sinLabel } from "./SinBadge";
@@ -141,6 +142,7 @@ export default function RoundResult({
           </div>
         ))}
       </div>
+      <CoffeeAfterPlay />
     </section>
   );
 }

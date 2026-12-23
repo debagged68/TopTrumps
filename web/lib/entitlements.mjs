@@ -19,7 +19,7 @@ export async function hasPersonAccess(store, guestId) {
 // Choosing by person is paid. Packs stay free and need no entitlement.
 export async function requirePersonAccess(store, guestId, packs) {
   if (hasPersonSlot(packs) && !(await hasPersonAccess(store, guestId)))
-    throw new GameError("Choose by person needs Person access.", 403, "entitlement");
+    throw new GameError("Unlock every character to choose by person.", 403, "entitlement");
 }
 
 // Separate receipts for the two free features. The guest ID survives account creation.
@@ -33,7 +33,7 @@ export async function freeFeatureLocked(store, guestId, feature, useId) {
 
 function freeUseError(feature) {
   const name = feature === "friend" ? "friend challenge" : "Pick Your Rival matchup";
-  return new GameError(`You’ve used your free ${name}. Unlock Person access to use it again.`, 403, "free_used");
+  return new GameError(`You’ve used your free ${name}. Unlock every character to use it again.`, 403, "free_used");
 }
 
 export async function requireFreeFeature(store, guestId, feature, useId) {

@@ -38,8 +38,8 @@ export function RivalPicker({ onPick, disabled }: { onPick: (id: string) => void
   if (access.loading) return <p role="status">Checking access…</p>;
   if (access.rivalLocked && !access.person) return (
     <div className="person-upsell">
-      <p>You’ve played your free matchup.</p>
-      <Link className="button-link" href="/packs#person-access">Unlock unlimited matchups for £3.50</Link>
+      <p>You’ve played your free matchup. Unlock unlimited rival matchups and choose your favourite celebrity.</p>
+      <Link className="button-link" href="/packs#person-access">Unlock every character · £3.50</Link>
       <PaymentMethods />
     </div>
   );
@@ -107,7 +107,7 @@ export default function PackPicker({
           <Layers size={16} />By pack
         </button>
         <button type="button" aria-pressed={tab === "people"} className={tab === "people" ? "on" : ""} onClick={() => setTab("people")}>
-          <UserRound size={16} />By person{!access.person && <Lock size={13} aria-label="Needs Person access" />}
+          <UserRound size={16} />By person{!access.person && <Lock size={13} aria-label="Unlock every character to choose by person" />}
         </button>
         <button type="button" disabled={disabled || PACK_CHOICES.length < 2} onClick={dealForMe}>
           <Shuffle size={16} aria-hidden="true" />Deal for me
@@ -115,9 +115,9 @@ export default function PackPicker({
       </div>
       {showUpsell && (
         <div className="person-upsell">
-          <p><strong>Person access</strong> unlocks the other people for a one-off £3.50. The Donald is always free.</p>
+          <p>Unlock every character for the price of a coffee. The Donald and the packs are always free.</p>
           <PaymentMethods />
-          <Link className="button-link" href="/packs#person-access">Get Person access</Link>
+          <Link className="button-link" href="/packs#person-access">Unlock every character · £3.50</Link>
         </div>
       )}
       {value.length > 0 && (
