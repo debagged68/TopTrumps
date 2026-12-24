@@ -159,7 +159,7 @@ export default function PersonAccess() {
         <h1>{state?.person ? 'Every character unlocked!' : 'Enjoying the game?'}</h1>
         {state?.person ? <p>Pick any character, personalise your Send a Sin cards and enjoy unlimited matchups and friend challenges.</p> : <>
           <h2>Buy me a coffee and unlock every character!</h2>
-          <p>Help keep the quotes coming and choose your favourite celebrity instead of a random pack.</p>
+          <p>Choose your favourite celebrity instead of a random pack.</p>
           <div className="coffee-cast" aria-label="Examples of characters you can unlock">
             {featured.map(person => <div className="coffee-cast-card" key={person.name}>
               <img src={person.portrait} alt={person.name + ' caricature'} loading="eager" />
@@ -169,6 +169,7 @@ export default function PersonAccess() {
           <div className="coffee-purchase-action">
             {eligible && !purchaseIntent ? <div ref={offer}><button className="buy-pack coffee-cta" type="button" onClick={startPurchase}><Coffee size={20} aria-hidden="true" /> Buy me a coffee — £3.50</button></div> : <p className="coffee-price">£3.50</p>}
             <p className="coffee-price-detail">One-off payment · No subscription</p>
+            <p>Every contribution helps keep the game growing, with fresh quotes, new characters and plenty more laughs. Thanks for your support!</p>
             {!state && <p className="muted" role="status">Checking availability…</p>}
             {state && !state.payments && <p className="muted">Character unlock purchases are not available right now.</p>}
             <PaymentMethods />
