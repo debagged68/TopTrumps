@@ -3,7 +3,7 @@
   "deck": {
     "slug": "donald",
     "name": "The Donald Deck",
-    "document_version": "0.31"
+    "document_version": "0.32"
   },
   "publication_status": "draft",
   "categories": [
@@ -2354,6 +2354,88 @@
       "id": "donald-53",
       "speaker": "Donald Trump",
       "context": "Trump was joking about press coverage at Davos. The transcript records laughter.",
+      "contextOnFront": true
+    },
+    {
+      "n": 54,
+      "label": "Donald #54",
+      "status": "candidate",
+      "front": "Nobody appreciates how great a president I am.",
+      "attribution": "Donald Trump. Campaign rally for Kansas Republican candidates in Park City, Kansas, 19 October 2026.",
+      "description": "Pride: explicitly presents himself as a great president who deserves recognition.\nLust: weak overlap from the emphasis on holding the presidency.\nStupidity: weak overlap from the sweeping claim that nobody appreciates him; the deliberately comic delivery tempers the score.",
+      "reveal_notes": null,
+      "setting": "Campaign rally for Kansas Republican candidates in Park City, Kansas, 19 October 2026.",
+      "evidence": "Official transcript.",
+      "verif": "Verbatim excerpt from a humorous routine. Trump went on to acknowledge that being President suggested people did appreciate him.",
+      "release": "Playable.",
+      "extra": {
+        "Card context": "At a Kansas rally, Trump joked about feeling unappreciated in the Oval Office, then remembered he was President."
+      },
+      "scores": {
+        "Pride": 97,
+        "Greed": 5,
+        "Lust": 21,
+        "Envy": 12,
+        "Wrath": 8,
+        "Stupidity": 26
+      },
+      "rationale": {
+        "Pride": "explicitly presents himself as a great president who deserves recognition.",
+        "Lust": "weak overlap from the emphasis on holding the presidency.",
+        "Stupidity": "weak overlap from the sweeping claim that nobody appreciates him; the deliberately comic delivery tempers the score."
+      },
+      "links": [
+        [
+          "GovInfo — official rally transcript",
+          "https://www.govinfo.gov/content/pkg/DCPD-202600729/html/DCPD-202600729.htm",
+          "Source links"
+        ]
+      ],
+      "md": "### Donald #54\n\n**Draft front text:**\n\n> Nobody appreciates how great a president I am.\n\n**Hidden scores:** Pride 97 · Greed 5 · Lust 21 · Envy 12 · Wrath 8 · Stupidity 26\n\n**Reveal overlaps:**\n\n- Pride: explicitly presents himself as a great president who deserves recognition.\n- Lust: weak overlap from the emphasis on holding the presidency.\n- Stupidity: weak overlap from the sweeping claim that nobody appreciates him; the deliberately comic delivery tempers the score.\n\n**Source and context record:**\n\n- **Date / original setting:** Campaign rally for Kansas Republican candidates in Park City, Kansas, 19 October 2026.\n- **Card context:** At a Kansas rally, Trump joked about feeling unappreciated in the Oval Office, then remembered he was President.\n- **Source links:** [GovInfo — official rally transcript](https://www.govinfo.gov/content/pkg/DCPD-202600729/html/DCPD-202600729.htm).\n- **Evidence type:** Official transcript.\n- **Verification / wording notes:** Verbatim excerpt from a humorous routine. Trump went on to acknowledge that being President suggested people did appreciate him.\n- **Release status:** Playable.",
+      "id": "donald-54",
+      "speaker": "Donald Trump",
+      "context": "At a Kansas rally, Trump joked about feeling unappreciated in the Oval Office, then remembered he was President.",
+      "contextOnFront": true
+    },
+    {
+      "n": 55,
+      "label": "Donald #55",
+      "status": "candidate",
+      "front": "I think I know more about deductions than any human being on Earth.",
+      "attribution": "Donald Trump. Alina Habba swearing-in ceremony and exchange with reporters, Oval Office, 28 March 2025.",
+      "description": "Pride: claims knowledge of tax deductions greater than anyone else's.\nGreed: tax deductions are about retaining money, but the wider remarks proposed extending a deduction to middle-income borrowers.\nStupidity: weak overlap from the unsupported superlative.",
+      "reveal_notes": null,
+      "setting": "Alina Habba swearing-in ceremony and exchange with reporters, Oval Office, 28 March 2025.",
+      "evidence": "Official transcript.",
+      "verif": "Verbatim excerpt, preserving “I think”; the transcript records laughter.",
+      "release": "Playable.",
+      "extra": {
+        "Card context": "While proposing a tax break on loans for US-made cars, Trump joked about his own expertise in tax deductions."
+      },
+      "scores": {
+        "Pride": 95,
+        "Greed": 60,
+        "Lust": 8,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 30
+      },
+      "rationale": {
+        "Pride": "claims knowledge of tax deductions greater than anyone else's.",
+        "Greed": "tax deductions are about retaining money, but the wider remarks proposed extending a deduction to middle-income borrowers.",
+        "Stupidity": "weak overlap from the unsupported superlative."
+      },
+      "links": [
+        [
+          "GovInfo — official ceremony and reporter exchange transcript",
+          "https://www.govinfo.gov/content/pkg/DCPD-202500414/html/DCPD-202500414.htm",
+          "Source links"
+        ]
+      ],
+      "md": "### Donald #55\n\n**Draft front text:**\n\n> I think I know more about deductions than any human being on Earth.\n\n**Hidden scores:** Pride 95 · Greed 60 · Lust 8 · Envy 5 · Wrath 5 · Stupidity 30\n\n**Reveal overlaps:**\n\n- Pride: claims knowledge of tax deductions greater than anyone else's.\n- Greed: tax deductions are about retaining money, but the wider remarks proposed extending a deduction to middle-income borrowers.\n- Stupidity: weak overlap from the unsupported superlative.\n\n**Source and context record:**\n\n- **Date / original setting:** Alina Habba swearing-in ceremony and exchange with reporters, Oval Office, 28 March 2025.\n- **Card context:** While proposing a tax break on loans for US-made cars, Trump joked about his own expertise in tax deductions.\n- **Source links:** [GovInfo — official ceremony and reporter exchange transcript](https://www.govinfo.gov/content/pkg/DCPD-202500414/html/DCPD-202500414.htm).\n- **Evidence type:** Official transcript.\n- **Verification / wording notes:** Verbatim excerpt, preserving “I think”; the transcript records laughter.\n- **Release status:** Playable.",
+      "id": "donald-55",
+      "speaker": "Donald Trump",
+      "context": "While proposing a tax break on loans for US-made cars, Trump joked about his own expertise in tax deductions.",
       "contextOnFront": true
     }
   ]

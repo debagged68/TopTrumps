@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { deal,commit,reveal,view,GameError,selectWeighted,drawHand } from '../lib/game.mjs';
+import { deal,commit,reveal,view,GameError,selectWeighted,drawHand,hiddenFront } from '../lib/game.mjs';
 import { transact } from '../lib/service.mjs';
 const dataset=JSON.parse(readFileSync(new URL('../data/donald.json',import.meta.url)));
 function memory(){const records=new Map();return {async read(id){return structuredClone(records.get(id)||null)},async compareAndSet(record,version){if((records.get(record.id)?.version??null)!==version)return false;records.set(record.id,structuredClone(record));return true;}}}
@@ -145,7 +145,7 @@ test('Challenge The Donald deals one Donald opponent and returns both score sets
   ];
   assert.deepEqual(
     game.cards.filter(card => card.packId === 'westminster').map(card => card.n),
-    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23],
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
   );
   assert.deepEqual(
     game.cards.filter(card => !card.packId && [41, 42, 48, 49, 50, 51, 52, 53].includes(card.n)).map(card => card.n),
@@ -197,16 +197,16 @@ test('only editorially approved front context is shown before reveal', () => {
 import { DEALER_ADVANTAGE, hasDealerAdvantage, PACKS, cardArtwork, PRESIDENT_PORTRAIT } from '../lib/packs.mjs';
 const full = JSON.parse(readFileSync(new URL('../data/game.json', import.meta.url)));
 
-test('Donald is one selectable pack and person with 52 playable cards', () => {
+test('Donald is one selectable pack and person with 54 playable cards', () => {
   const team = JSON.parse(readFileSync(new URL('../data/team.json', import.meta.url)));
   const donald = full.cards.filter(c => c.status === 'candidate' && !c.packId);
   assert.equal(PACKS.filter(pack => pack.id.startsWith('donald')).length, 1);
-  assert.equal(donald.length, 52);
+  assert.equal(donald.length, 54);
   assert.deepEqual(team.filter(person => /donald/i.test(person.name)).map(({ name, playableCount }) =>
-    [name, playableCount]), [['Donald Trump', 52]]);
+    [name, playableCount]), [['Donald Trump', 54]]);
   assert(donald.every(card => hasDealerAdvantage(card)));
   assert.equal(team.find(person => person.name === "Donald Trump").portrait, "/portraits/donald-trump.webp");
-  for (const id of ["donald-36", "donald-44", "donald-53"]) {
+  for (const id of ["donald-36", "donald-44", "donald-53", "donald-54", "donald-55"]) {
     assert.equal(cardArtwork(id, "Donald Trump").src, PRESIDENT_PORTRAIT);
   }
   assert.equal(cardArtwork("donald-04", "Donald Trump").src, "/portraits/donald-trump.webp");
@@ -299,4 +299,23 @@ test('a new deal from home replaces only the parked round it saw', async () => {
   assert.notEqual(replacement.roundId, original.roundId);
   const repeated = await transact(store, dataset, 'home', { ...input, replaceRoundId: original.roundId }, 1002);
   assert.equal(repeated.roundId, replacement.roundId);
+});
+
+test('all five weekly quotes are playable with editorial context on both player and opponent fronts', () => {
+  const ids = ['donald-54', 'donald-55', 'westminster-24', 'westminster-25', 'washington-roast-28'];
+  for (const id of ids) {
+    const card = full.cards.find(c => c.id === id);
+    assert.equal(card.status, 'candidate');
+    assert(card.contextOnFront);
+    assert(card.context && card.context.length <= 160);
+    assert(card.links.length > 0);
+    assert.equal(Object.keys(card.scores).length, 6);
+    const pack = card.packId ?? 'donald';
+    const round = deal(full, 'first', () => 0, [pack, pack], { [pack]: full.cards.filter(c => (c.packId ?? 'donald') === pack && c.id !== id).map(c => c.id) });
+    assert.equal(round.cards[0].id, id);
+    assert.equal(view(round).cards[0].context, card.context);
+    // Ensure the public hidden-front projection preserves editorially approved context.
+    assert.equal(hiddenFront(card).context, card.context);
+    assert(!('scores' in hiddenFront(card)));
+  }
 });

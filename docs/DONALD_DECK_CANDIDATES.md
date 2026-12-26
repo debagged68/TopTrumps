@@ -1,6 +1,6 @@
 # The Donald Deck — Six-Category Candidate Cards
 
-Version 0.31 · 2 November 2026 · Editorial working draft, not publication-ready.
+Version 0.32 · 26 December 2026 · Editorial working draft, not publication-ready.
 
 ## Current category decision
 
@@ -85,6 +85,8 @@ See the [score balance review](SCORE_BALANCE.md) for the current distributions, 
 | Donald #51 | 96 | 10 | 15 | 5 | 5 | 34 |
 | Donald #52 | 35 | 5 | 10 | 5 | 97 | 18 |
 | Donald #53 | 68 | 5 | 88 | 5 | 9 | 31 |
+| Donald #54 | 97 | 5 | 21 | 12 | 8 | 26 |
+| Donald #55 | 95 | 60 | 8 | 5 | 5 | 30 |
 
 ## Card fronts and reveal notes
 
@@ -1375,6 +1377,52 @@ As of September 2026, Forbes estimated Trump's net worth at **US$7 billion**, ap
 - **Card context:** Trump was joking about press coverage at Davos. The transcript records laughter.
 - **Source links:** [GovInfo — official transcript of the Davos reception](https://www.govinfo.gov/content/pkg/DCPD-202600049/html/DCPD-202600049.htm).
 - **Verification / wording notes:** The quote preserves both sentences and leaves the transcript’s stage direction out of the quotation.
+- **Release status:** Playable.
+
+### Donald #54
+
+**Draft front text:**
+
+> Nobody appreciates how great a president I am.
+
+**Hidden scores:** Pride 97 · Greed 5 · Lust 21 · Envy 12 · Wrath 8 · Stupidity 26
+
+**Reveal overlaps:**
+
+- Pride: explicitly presents himself as a great president who deserves recognition.
+- Lust: weak overlap from the emphasis on holding the presidency.
+- Stupidity: weak overlap from the sweeping claim that nobody appreciates him; the deliberately comic delivery tempers the score.
+
+**Source and context record:**
+
+- **Date / original setting:** Campaign rally for Kansas Republican candidates in Park City, Kansas, 19 October 2026.
+- **Card context:** At a Kansas rally, Trump joked about feeling unappreciated in the Oval Office, then remembered he was President.
+- **Source links:** [GovInfo — official rally transcript](https://www.govinfo.gov/content/pkg/DCPD-202600729/html/DCPD-202600729.htm).
+- **Evidence type:** Official transcript.
+- **Verification / wording notes:** Verbatim excerpt from a humorous routine. Trump went on to acknowledge that being President suggested people did appreciate him.
+- **Release status:** Playable.
+
+### Donald #55
+
+**Draft front text:**
+
+> I think I know more about deductions than any human being on Earth.
+
+**Hidden scores:** Pride 95 · Greed 60 · Lust 8 · Envy 5 · Wrath 5 · Stupidity 30
+
+**Reveal overlaps:**
+
+- Pride: claims knowledge of tax deductions greater than anyone else's.
+- Greed: tax deductions are about retaining money, but the wider remarks proposed extending a deduction to middle-income borrowers.
+- Stupidity: weak overlap from the unsupported superlative.
+
+**Source and context record:**
+
+- **Date / original setting:** Alina Habba swearing-in ceremony and exchange with reporters, Oval Office, 28 March 2025.
+- **Card context:** While proposing a tax break on loans for US-made cars, Trump joked about his own expertise in tax deductions.
+- **Source links:** [GovInfo — official ceremony and reporter exchange transcript](https://www.govinfo.gov/content/pkg/DCPD-202500414/html/DCPD-202500414.htm).
+- **Evidence type:** Official transcript.
+- **Verification / wording notes:** Verbatim excerpt, preserving “I think”; the transcript records laughter.
 - **Release status:** Playable.
 
 ## Spread assessment and next editorial pass

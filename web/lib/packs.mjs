@@ -8,7 +8,7 @@ export const PACKS = [
     name: "The Donald Deck",
     short: "Donald",
     blurb: "An all-round favourite demonstrating strength of character across all the sins.",
-    cards: 52,
+    cards: 54,
     owned: true,
     available: true,
   },
@@ -18,7 +18,7 @@ export const PACKS = [
     name: "The Westminster Pack",
     short: "Westminster",
     blurb: "When you need to win on Greed, Pride or Wrath.",
-    cards: 23,
+    cards: 25,
     owned: true,
     available: true,
   },
@@ -38,7 +38,7 @@ export const PACKS = [
     name: "The Washington Roast",
     short: "The Washington Roast",
     blurb: "Presidential punchlines and political gaffes from across the Atlantic.",
-    cards: 27,
+    cards: 28,
     owned: true,
     available: true,
   },
@@ -61,7 +61,7 @@ export function hasDealerAdvantage(card, legacyRules = false) {
 const presidentialQuoteIds = new Set([
   "donald-36", "donald-38", "donald-39", "donald-40", "donald-41", "donald-42",
   "donald-43", "donald-44", "donald-45", "donald-46", "donald-47", "donald-48",
-  "donald-49", "donald-50", "donald-51", "donald-52", "donald-53",
+  "donald-49", "donald-50", "donald-51", "donald-52", "donald-53", "donald-54", "donald-55",
 ]);
 export const PRESIDENT_PORTRAIT = "/portraits/president-donald-megaphone.webp";
 

@@ -3,7 +3,7 @@
   "deck": {
     "slug": "westminster",
     "name": "The Westminster Pack",
-    "document_version": "0.9"
+    "document_version": "0.10"
   },
   "publication_status": "draft",
   "cards": [
@@ -576,6 +576,56 @@
         "Envy": 5,
         "Wrath": 71,
         "Stupidity": 13
+      }
+    },
+    {
+      "id": "westminster-24",
+      "n": 24,
+      "label": "Westminster #24",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "The man that went to Eton: educated beyond his intelligence.",
+      "speaker": "Dennis Skinner",
+      "setting": "Prime Minister’s Questions, House of Commons, 1 July 2015",
+      "description": "During PMQs, Skinner took aim at Eton-educated PM David Cameron over support for British miners.",
+      "contextOnFront": true,
+      "sources": [
+        {
+          "url": "https://hansard.parliament.uk/Commons/2015-07-01/debates/15070135000027/link"
+        }
+      ],
+      "scores": {
+        "Pride": 36,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 91,
+        "Stupidity": 22
+      }
+    },
+    {
+      "id": "westminster-25",
+      "n": 25,
+      "label": "Westminster #25",
+      "packId": "westminster",
+      "status": "candidate",
+      "front": "The Chancellor is not so much the wilting lettuce as a complete liability.",
+      "speaker": "Sir Mel Stride",
+      "setting": "House of Commons debate on the conduct of the Chancellor, 10 December 2025",
+      "description": "Attacking Chancellor Rachel Reeves over her Budget, Stride riffed on the lettuce that famously outlasted Liz Truss.",
+      "contextOnFront": true,
+      "sources": [
+        {
+          "url": "https://hansard.parliament.uk/Commons/2025-12-10/debates/1F90E25A-F8EB-4880-B90A-BAD291669202/details"
+        }
+      ],
+      "scores": {
+        "Pride": 29,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 82,
+        "Stupidity": 15
       }
     }
   ]

@@ -3,7 +3,7 @@
   "deck": {
     "slug": "washington-roast",
     "name": "The Washington Roast",
-    "document_version": "1.1",
+    "document_version": "1.2",
     "art": "/packs/washington-roast.webp"
   },
   "publication_status": "published",
@@ -718,6 +718,34 @@
         "Envy": 8,
         "Wrath": 24,
         "Stupidity": 59
+      }
+    },
+    {
+      "id": "washington-roast-28",
+      "n": 28,
+      "label": "Washington Roast #28",
+      "packId": "washington-roast",
+      "status": "candidate",
+      "front": "I know the human being and fish can coexist peacefully.",
+      "speaker": "George W. Bush",
+      "setting": "Campaign remarks in Saginaw, Michigan, 29 September 2000",
+      "description": "Defending power-generating dams despite risks to fish, presidential candidate Bush offered this reassurance. He later joked about his gaffe.",
+      "contextOnFront": true,
+      "sources": [
+        {
+          "url": "https://georgewbush-whitehouse.archives.gov/news/releases/2001/03/20010330-1.html"
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/CRECB-2000-pt17/html/CRECB-2000-pt17-Pg24284-5.htm"
+        }
+      ],
+      "scores": {
+        "Pride": 19,
+        "Greed": 5,
+        "Lust": 5,
+        "Envy": 5,
+        "Wrath": 5,
+        "Stupidity": 88
       }
     }
   ]
