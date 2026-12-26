@@ -62,7 +62,7 @@ export default async function WatchPage(props: Props) {
         <h2 id="share-video">Share this video</h2>
         <CopyVideoActions url={assets.url} post={video.post} file={assets.file} filename={`${video.slug}.mp4`} />
       </section>
-      <section aria-labelledby="quotes-in-video" className={styles.section}>
+      {(video.quotes.length > 0 || video.photoCredit) && <section aria-labelledby="quotes-in-video" className={styles.section}>
         <h2 id="quotes-in-video">Quotes in the video</h2>
         {video.quotes.map(quote => (
           <section key={quote.subject} className={styles.quote}>
@@ -73,7 +73,7 @@ export default async function WatchPage(props: Props) {
           </section>
         ))}
         {video.photoCredit && <p>Photo credit <a href={video.photoCredit.url}>{video.photoCredit.name}</a>.</p>}
-      </section>
+      </section>}
     </article>
   );
 }
