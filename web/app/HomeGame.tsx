@@ -197,11 +197,11 @@ export default function HomeGame({
           </section>
           <Link href={`/play/${featured.slug}`} className="donald-home-feature">
             <img src={featured.cover} alt="" width={88} height={88} />
-            <span><small>This week’s mini game</small><strong>{featured.title}</strong><span>Who said it? Play free</span></span>
+            <span><strong>Play this week’s mini-game</strong><small>{featured.title}</small></span>
             <ArrowRight size={19} aria-hidden="true" />
           </Link>
           <button type="button" className="secondary donald-home-sin" id="home-sin-heading" onClick={() => setHomePanel("sin")}>
-            Send a Sin
+            Send your very own Sin <ArrowRight size={21} aria-hidden="true" />
           </button>
           {homePanel === "play" && (
             <ReadingDialog key="home-play" title="Play Trump That Quote" onClose={() => setHomePanel(null)}>
@@ -217,7 +217,7 @@ export default function HomeGame({
               <nav className="home-dialog-options" aria-label="Site navigation">
                 <button type="button" className="secondary" disabled={busy || !ready} onClick={() => setHomePanel("play")}>Play Trump That Quote</button>
                 <Link href="/play">Mini Games</Link>
-                <button type="button" className="secondary" onClick={() => setHomePanel("sin")}>Send a Sin</button>
+                <button type="button" className="secondary" onClick={() => setHomePanel("sin")}>Send your very own Sin</button>
                 {challenges && <Link href="/challenges">My Challenges</Link>}
                 <Link href="/packs#person-access">Meet the Team</Link>
                 <Link href="/videos">Videos</Link>
@@ -228,7 +228,7 @@ export default function HomeGame({
             </ReadingDialog>
           )}
           {homePanel === "sin" && (
-            <ReadingDialog key="home-sin" title="Send a Sin" onClose={() => setHomePanel(null)}>
+            <ReadingDialog key="home-sin" title="Send your very own Sin" onClose={() => setHomePanel(null)}>
               <p className="home-sin-title">Choose your reaction</p>
               <ul className="home-sin-reactions">
                 {HOME_SINS.map((name) => (

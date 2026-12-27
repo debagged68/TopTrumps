@@ -1880,17 +1880,28 @@
 .donald-home-portrait { width: 100%; height: auto; display: block; border: 1px solid #9c7d43; border-radius: 13px; }
 .donald-home-hero h1 { font: 700 clamp(32px, 8.3vw, 46px)/1.05 Georgia, serif; color: #fff8e9; text-wrap: balance; margin: 13px 0 7px; }
 .donald-home-hero p { font-size: clamp(13px, 3.6vw, 16px); line-height: 1.4; color: var(--muted); margin: 0 0 15px; }
-.donald-home-play { width: 100%; min-height: 55px; font-size: 18px; }
-.donald-home-feature { display: flex; width: 100%; align-items: center; gap: 12px; padding: 9px; border: 1px solid #627a83; background: #112d39; border-radius: 10px; text-decoration: none; }
-.donald-home-feature:hover { background: #173e4d; border-color: var(--gold); }
-.donald-home-feature > img { width: 78px; height: 78px; border-radius: 7px; object-fit: cover; flex-shrink: 0; }
-.donald-home-feature > span { flex: 1; min-width: 0; display: grid; gap: 5px; }
-.donald-home-feature small { color: var(--gold); font-size: 11px; }
-.donald-home-feature strong { font-size: clamp(16px, 4.5vw, 20px); line-height: 1.15; }
-.donald-home-feature > span > span { font-size: 13px; color: var(--muted); }
-.donald-home-feature > svg { flex-shrink: 0; color: var(--gold); }
-.new-home .donald-home-sin { width: 100%; min-height: 46px; background: transparent; }
-.new-home .donald-home-sin:hover { background: #17323e; }
+.donald-home-play,
+.donald-home-feature,
+.new-home .donald-home-sin {
+  width: 100%;
+  min-height: 58px;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  font: 700 clamp(17px, 4.7vw, 20px)/1.2 Arial, sans-serif;
+  color: #14242c;
+}
+.donald-home-play { background: var(--gold); }
+.donald-home-feature,
+.new-home .donald-home-sin { background: #f8e8c5; }
+.donald-home-play:hover,
+.donald-home-feature:hover,
+.new-home .donald-home-sin:hover { background: #ffe1a6; border-color: #ffe1a6; }
+.donald-home-feature { display: flex; align-items: center; gap: 10px; padding: 8px 12px; text-decoration: none; }
+.donald-home-feature > img { width: 56px; height: 56px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+.donald-home-feature > span { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.donald-home-feature strong { font-size: inherit; line-height: 1.2; }
+.donald-home-feature small { color: #394e57; font-size: 14px; font-weight: 600; }
+.donald-home-feature > svg, .donald-home-play > svg, .donald-home-sin > svg { flex-shrink: 0; }
 .home-dialog-options { display: grid; gap: 9px; }
 .home-dialog-options > a, .home-dialog-options > button { margin: 0; min-height: 45px; width: 100%; border-radius: 8px; text-align: left; justify-content: space-between; }
 .home-dialog-options > a:not(.button-link) { display: flex; align-items: center; padding: 12px 16px; font-size: 16px; font-weight: 600; text-decoration: none; background: #17323e; border: 1px solid #9db1ba; }
