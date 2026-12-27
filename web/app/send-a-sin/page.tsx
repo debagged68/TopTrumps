@@ -11,7 +11,7 @@ export default async function Page({ searchParams }: {
 }) {
   const { sin } = await searchParams;
   const selectedSin = SIN_NAMES.find((name) => name.toLowerCase() === sin);
-  if (!selectedSin) redirect("/#home-sin-heading");
+  if (!selectedSin) redirect("/?home=1#home-sin-heading");
 
   return (
     <main className="challenge-page">

@@ -1,6 +1,6 @@
 # Mini games and recurring marketing campaigns
 
-The home page has a single Mini Games entry at /play. Each theme has its own public, free-to-play route at /play/<slug>. The site features one theme per week (Monday UTC); all launched themes remain available. This is a site rotation, not automatic social-media posting.
+The home page links directly to the featured mini game; the menu links to the full Mini Games hub at /play. Each theme has its own public, free-to-play route at /play/<slug>. The site features one theme per week (Monday UTC); all launched themes remain available. This is a site rotation, not automatic social-media posting.
 
 ## Add a new theme
 
@@ -14,7 +14,7 @@ The home page has a single Mini Games entry at /play. Each theme has its own pub
 
 | Theme | Sample hook | Instagram campaign URL |
 | --- | --- | --- |
-| Rate the Vegetable! | Real politicians. Real quotes. Real vegetables. Can you match them? | https://trumpthatquote.com/play/vegetable?utm_source=instagram&utm_medium=social&utm_campaign=vegetable |
+| Vegetable or Politician? | Real politicians. Real quotes. Real vegetables. Can you match them? | https://trumpthatquote.com/play/vegetable?utm_source=instagram&utm_medium=social&utm_campaign=vegetable |
 | Animal Instincts | Politics is a zoo. Who said it? | https://trumpthatquote.com/play/animal-instincts?utm_source=instagram&utm_medium=social&utm_campaign=animal-instincts |
 | Political Genius | They said it. Really. Can you identify all five? | https://trumpthatquote.com/play/political-genius?utm_source=instagram&utm_medium=social&utm_campaign=political-genius |
 | The Ego Has Landed | Confidence levels: unprecedented. Who said it? | https://trumpthatquote.com/play/ego?utm_source=instagram&utm_medium=social&utm_campaign=ego |

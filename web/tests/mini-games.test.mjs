@@ -41,6 +41,7 @@ test('rounds shuffle question and answer order without duplicates', () => {
 });
 test('the weekly feature rotates, deep links preserve the campaign', () => {
   assert.equal(featuredGame(new Date('2026-12-26T12:00:00Z')).slug, 'vegetable');
+  assert.equal(featuredGame(new Date('2026-12-26T12:00:00Z')).title, 'Vegetable or Politician?');
   assert.equal(featuredGame(new Date('2026-12-28T00:00:00Z')).slug, 'animal-instincts');
   assert.equal(featuredGame(new Date('2027-01-18T00:00:00Z')).slug, 'vegetable');
   assert.equal(campaignPath('vegetable','instagram'), '/play/vegetable?utm_source=instagram&utm_medium=social&utm_campaign=vegetable');

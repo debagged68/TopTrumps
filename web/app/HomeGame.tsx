@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { attributionHeaders } from "../lib/browser-attribution";
 import { trackFunnel } from "../lib/funnel-events";
-import { ArrowRight, Crown, RotateCcw, X } from "lucide-react";
+import { ArrowRight, Crown, Menu, RotateCcw, X } from "lucide-react";
 import { emptyTally, parseTally, recordResult } from "../lib/tally.mjs";
 import { donaldSinPortrait } from "../lib/donald-sin-portrait";
 import CardKey from "./components/CardKey";
@@ -20,9 +20,11 @@ const TALLY_KEY = "toptrumps-tally-v1";
 export default function HomeGame({
   challenges = false,
   showHome = false,
+  featured,
 }: {
   challenges?: boolean;
   showHome?: boolean;
+  featured: { slug: string; title: string; cover: string };
 }) {
   const [game, setGame] = useState<any>(null),
     [ready, setReady] = useState(false),
@@ -36,6 +38,7 @@ export default function HomeGame({
     [picked, setPicked] = useState(""),
     [help, setHelp] = useState(false);
   const [celebration, setCelebration] = useState<"win" | "loss" | "draw" | null>(null);
+  const [homePanel, setHomePanel] = useState<"menu" | "play" | "sin" | null>(null);
   const pending = useRef(false);
   const parkedRound = useRef<string | null>(null);
   useEffect(() => {
@@ -48,6 +51,7 @@ export default function HomeGame({
           return;
         }
         setGame(d);
+        if (d) setHomePanel(null);
         setSelected(d?.cards?.[0] ?? null);
         if (d?.committed && !d.done) await act({ action: "reveal" });
       })
@@ -79,12 +83,14 @@ export default function HomeGame({
       );
   }, [game?.done, game?.roundId]);
   function choosePacks() {
+    setHomePanel(null);
     trackFunnel("computerSelected");
     setError("");
     setPacks([]);
     setChoosingPacks(true);
   }
   function chooseRival() {
+    setHomePanel(null);
     trackFunnel("rivalSelected");
     setError("");
     setUpgrade(false);
@@ -166,7 +172,11 @@ export default function HomeGame({
           <span>TrumpThatQuote.com</span>
         </a>
         <div className="header-actions">
-          <AccountMenu showPlayerStats={!game} />
+          {game ? <AccountMenu /> : (
+            <button type="button" className="home-menu-toggle secondary" onClick={() => setHomePanel("menu")} aria-label="Open menu" aria-haspopup="dialog">
+              <Menu size={25} aria-hidden="true" />
+            </button>
+          )}
           {game && (
             <button type="button" className="help-button" onClick={() => setHelp(true)} aria-label="How to play the game">
               ?
@@ -177,61 +187,61 @@ export default function HomeGame({
       {game && !choosingResponse && <CardKey />}
       {!game ? (
         <>
-          <div className="home-intro">
-            <h1 className="sr-only">Trump That Quote, the Donald Trump quote card game</h1>
-            <p>Draw 2 cards. Commit your worst sin to win.</p>
-          </div>
-          <div className="opponent-options" aria-label="Choose opponent">
-            <button type="button" disabled={busy || !ready} onClick={choosePacks}>
-              Challenge The Donald
+          <section className="donald-home-hero" aria-labelledby="donald-home-heading">
+            <img className="donald-home-portrait" src="/portraits/donald-trump.webp" width={560} height={460} alt="The Donald, wearing his golden crown" fetchPriority="high" />
+            <h1 id="donald-home-heading">Can you Trump the Trump?</h1>
+            <p>Real quotes. Real rivals. Outrageous battles.</p>
+            <button type="button" className="donald-home-play" disabled={busy || !ready} onClick={() => setHomePanel("play")}>
+              Play Trump That Quote <ArrowRight size={21} aria-hidden="true" />
             </button>
-            {challenges && (
-              <button type="button" className="secondary" disabled={busy || !ready} onClick={chooseRival}>
-                Pick Your Rival
-              </button>
-            )}
-            {challenges && (
-              <Link className="button-link secondary" href="/challenges/new">
-                Challenge a friend
-              </Link>
-            )}
-          </div>
-          <Link href="/play" className="mini-game-entry">
-            <span>Mini Games</span><small>Who said it? Play free</small>
-            <ArrowRight size={16} aria-hidden="true" />
+          </section>
+          <Link href={`/play/${featured.slug}`} className="donald-home-feature">
+            <img src={featured.cover} alt="" width={88} height={88} />
+            <span><small>This week’s mini game</small><strong>{featured.title}</strong><span>Who said it? Play free</span></span>
+            <ArrowRight size={19} aria-hidden="true" />
           </Link>
-          <section aria-labelledby="home-sin-heading">
-            <h2 className="home-sin-heading" id="home-sin-heading">Or Send a Sin</h2>
-            <p className="home-sin-title">
-              Send a Oooh! Ewww! Aargh! Loser! Salty! or Doh!
-            </p>
-            <ul className="home-sin-reactions">
-              {HOME_SINS.map((name) => (
-                <li key={name}>
-                  <Link href={`/send-a-sin?sin=${name.toLowerCase()}`}>
-                    <img src={donaldSinPortrait(name === "Greed" ? "Losers" : name)} alt="" width={512} height={512} />
-                    <span className="home-sin-button-label">{sinLabel(name)} <ArrowRight size={14} aria-hidden="true" /></span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="home-deal home-account-links">
-            {challenges && (
-              <Link className="text-link" href="/challenges">
-                My challenges
-              </Link>
-            )}
-            <button type="button" className="help-button" onClick={() => setHelp(true)}>
-              How to play
-            </button>
-            <Link className="text-link" href="/videos">Videos</Link>
-          </section>
-          <section className="home-sponsor" aria-label="Sponsoring">
-            <p className="home-sponsor-label">Sponsoring</p>
-            <CharityLink />
-          </section>
+          <button type="button" className="secondary donald-home-sin" id="home-sin-heading" onClick={() => setHomePanel("sin")}>
+            Send a Sin
+          </button>
+          {homePanel === "play" && (
+            <ReadingDialog key="home-play" title="Play Trump That Quote" onClose={() => setHomePanel(null)}>
+              <div className="home-dialog-options">
+                <button type="button" disabled={busy || !ready} onClick={choosePacks}>Challenge The Donald <ArrowRight size={18} /></button>
+                {challenges && <button type="button" className="secondary" disabled={busy || !ready} onClick={chooseRival}>Pick Your Rival <ArrowRight size={18} /></button>}
+                {challenges && <Link className="button-link secondary" href="/challenges/new">Challenge a Friend <ArrowRight size={18} /></Link>}
+              </div>
+            </ReadingDialog>
+          )}
+          {homePanel === "menu" && (
+            <ReadingDialog key="home-menu" title="Menu" onClose={() => setHomePanel(null)}>
+              <nav className="home-dialog-options" aria-label="Site navigation">
+                <button type="button" className="secondary" disabled={busy || !ready} onClick={() => setHomePanel("play")}>Play Trump That Quote</button>
+                <Link href="/play">Mini Games</Link>
+                <button type="button" className="secondary" onClick={() => setHomePanel("sin")}>Send a Sin</button>
+                {challenges && <Link href="/challenges">My Challenges</Link>}
+                <Link href="/packs#person-access">Meet the Team</Link>
+                <Link href="/videos">Videos</Link>
+                <button type="button" className="secondary" onClick={() => { setHomePanel(null); setHelp(true); }}>How to Play</button>
+                <AccountMenu showPlayerStats />
+              </nav>
+              <section className="home-menu-sponsor" aria-label="Sponsoring"><p className="home-sponsor-label">Sponsoring</p><CharityLink /></section>
+            </ReadingDialog>
+          )}
+          {homePanel === "sin" && (
+            <ReadingDialog key="home-sin" title="Send a Sin" onClose={() => setHomePanel(null)}>
+              <p className="home-sin-title">Choose your reaction</p>
+              <ul className="home-sin-reactions">
+                {HOME_SINS.map((name) => (
+                  <li key={name}>
+                    <Link href={`/send-a-sin?sin=${name.toLowerCase()}`}>
+                      <img src={donaldSinPortrait(name === "Greed" ? "Losers" : name)} alt="" width={512} height={512} />
+                      <span className="home-sin-button-label">{sinLabel(name)} <ArrowRight size={14} aria-hidden="true" /></span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </ReadingDialog>
+          )}
         </>
       ) : (
         <>

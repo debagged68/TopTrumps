@@ -114,7 +114,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
     <section className="challenge-panel send-sin-panel">
       <div className="send-sin-heading">
         <h1>Send a Sin</h1>
-        <Link className="button-link secondary send-sin-exit" href="/#home-sin-heading">
+        <Link className="button-link secondary send-sin-exit" href="/?home=1#home-sin-heading">
           <X size={17} aria-hidden="true" />Exit
         </Link>
       </div>
