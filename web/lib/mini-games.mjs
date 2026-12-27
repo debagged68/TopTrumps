@@ -3,6 +3,7 @@ import { cardArtwork, speakerName, PACKS } from './packs.mjs';
 
 export const miniGames = catalogue.games;
 export const photoCredits = catalogue.photos;
+export const miniQuizPath = '/miniquiz';
 export const plannedGames = [{ slug: 'under-the-influence', title: 'Under the Influence', description: 'Inebriates, drinking references and political punchlines. More reliably sourced cards are needed before launch.' }];
 export const gamePath = slug => '/play/' + slug;
 export function campaignPath(slug, source = 'whatsapp') {
@@ -38,6 +39,9 @@ export function buildQuiz(game, cards) {
     const pack = PACKS.find(p => id.startsWith(p.id + '-'));
     const photoKey = game.photos[id];
     const photo = photoKey ? photoCredits[photoKey] : null;
+    if (!photo?.src || !photo.label || !photo.credit) throw new Error('Missing question image: ' + id);
+    if (photo.kind !== 'illustration' && (!photo.source || !photo.license || !photo.licenseUrl))
+      throw new Error('Missing photo credits: ' + id);
     const context = id === 'donald-25'
       ? 'A 2012 social media post. This was a personal remark, not evidence about weight or the effects of Diet Coke.'
       : card.context || (id.startsWith('donald-') ? card.setting : card.description) || card.setting;
@@ -45,7 +49,7 @@ export function buildQuiz(game, cards) {
     const note = id === 'westminster-19' ? 'The 2004 interview attribution is supported by later reporting; the original interview has not been independently verified.'
       : id === 'donald-25' ? 'The wording and date are reproduced in secondary reporting; the original post has not been independently archived here.'
       : id === 'washington-roast-28' ? 'Bush later recalled the remark himself; the contemporary Congressional Record also reproduces it.' : null;
-    return { id, answer, photo: photo ?? null, quote: card.front, context: context || '', setting: card.setting || '',
+    return { id, answer, photo, quote: card.front, context: context || '', setting: card.setting || '',
       source: id === 'washington-roast-28' ? card.sources?.[1]?.url || source : source, note, label: card.label, pack: pack?.name || '',
       portrait: cardArtwork(id, card.speaker).src };
   });

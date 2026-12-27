@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { miniGames, buildQuiz, newRound, scoreAnswers, featuredGame, campaignPath, photoCredits } from '../lib/mini-games.mjs';
+import { readFileSync, existsSync } from 'node:fs';
+import { miniGames, buildQuiz, newRound, scoreAnswers, featuredGame, campaignPath, photoCredits, miniQuizPath } from '../lib/mini-games.mjs';
 
 const cards = ['donald','westminster','washington-roast','unreality-tv'].flatMap(pack => JSON.parse(readFileSync(new URL('../../content/server/' + pack + '.json', import.meta.url),'utf8')).cards);
 test('every available theme has five distinct eligible sourced questions and exactly six unique contenders', () => {
@@ -13,8 +13,11 @@ test('every available theme has five distinct eligible sourced questions and exa
     for (const q of quiz.questions) {
       assert.ok(q.quote && q.answer && q.context && q.source.startsWith('https://'));
       assert.ok(quiz.contenders.some(c => c.name === q.answer));
+      assert.ok(q.photo?.label && q.photo?.src && q.photo?.credit, q.id + ' requires an image');
+      assert.ok(existsSync(new URL('../public' + q.photo.src, import.meta.url)), q.photo.src + ' must exist');
     }
     assert.equal(game.verdicts.length, 6);
+    assert.ok(existsSync(new URL('../public' + game.cover, import.meta.url)), game.cover + ' must exist');
   }
 });
 test('vegetable campaign contains all five teaser foods and six original contenders', () => {
@@ -23,7 +26,8 @@ test('vegetable campaign contains all five teaser foods and six original contend
   assert.equal(quiz.contenders.length, 6);
   assert.deepEqual(new Set(quiz.questions.map(q=>q.photo.label)), new Set(['Lettuce','Sausages','Green olives','Diet Coke','Fish']));
   for (const p of Object.values(photoCredits)) {
-    assert.ok(p.license && p.licenseUrl && p.credit && p.source);
+    assert.ok(p.credit);
+    if (p.kind !== "illustration") assert.ok(p.license && p.licenseUrl && p.source);
   }
   assert.ok(quiz.questions.find(q=>q.id==='westminster-19').note);
 });
@@ -44,10 +48,17 @@ test('the weekly feature rotates, deep links preserve the campaign', () => {
   assert.equal(featuredGame(new Date('2026-12-26T12:00:00Z')).title, 'Vegetable or Politician?');
   assert.equal(featuredGame(new Date('2026-12-28T00:00:00Z')).slug, 'animal-instincts');
   assert.equal(featuredGame(new Date('2027-01-18T00:00:00Z')).slug, 'vegetable');
+  assert.equal(miniQuizPath, '/miniquiz');
   assert.equal(campaignPath('vegetable','instagram'), '/play/vegetable?utm_source=instagram&utm_medium=social&utm_campaign=vegetable');
 });
 test('held and uncertain-speaker cards cannot silently become scored questions', () => {
   const game = miniGames[0];
   assert.throws(() => buildQuiz(game, cards.map(c=>c.id===game.questions[0]?{...c,status:'hold'}:c)), /not eligible/);
   assert.throws(() => buildQuiz(game, cards.map(c=>c.id===game.questions[0]?{...c,speaker:'Attributed to Sir Mel Stride'}:c)), /not eligible/);
+});
+
+test('new questions must have valid image mappings and credits', () => {
+  const game = miniGames[1];
+  assert.throws(() => buildQuiz({...game, photos: {}}, cards), /Missing question image/);
+  assert.throws(() => buildQuiz({...game, photos: {...game.photos, [game.questions[0]]: 'missing'}}, cards), /Missing question image/);
 });

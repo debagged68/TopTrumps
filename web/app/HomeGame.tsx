@@ -216,7 +216,7 @@ export default function HomeGame({
             <ReadingDialog key="home-menu" title="Menu" onClose={() => setHomePanel(null)}>
               <nav className="home-dialog-options" aria-label="Site navigation">
                 <button type="button" className="secondary" disabled={busy || !ready} onClick={() => setHomePanel("play")}>Play Trump That Quote</button>
-                <Link href="/play">Mini Games</Link>
+                <Link href="/miniquiz">Mini Games</Link>
                 <button type="button" className="secondary" onClick={() => setHomePanel("sin")}>Send your very own Sin</button>
                 {challenges && <Link href="/challenges">My Challenges</Link>}
                 <Link href="/packs#person-access">Meet the Team</Link>

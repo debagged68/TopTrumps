@@ -1,14 +1,14 @@
 'use client';
 import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { campaignPath, newRound, scoreAnswers } from '../../../lib/mini-games.mjs';
+import { campaignPath, miniQuizPath, newRound, scoreAnswers } from '../../../lib/mini-games.mjs';
 import { trackFunnel } from '../../../lib/funnel-events';
 import { SITE_URL } from '../../../lib/site';
 import styles from '../mini-games.module.css';
 
-type Photo = { label: string; src: string; credit: string; source: string; license: string; licenseUrl: string };
+type Photo = { label: string; src: string; credit: string } & ({ kind: "illustration" } | { kind?: undefined; source: string; license: string; licenseUrl: string });
 type Contender = { name: string; portrait: string };
-type Question = { id: string; answer: string; quote: string; photo: Photo | null; context: string; setting: string; source: string; note: string | null; label: string; pack: string; portrait: string };
+type Question = { id: string; answer: string; quote: string; photo: Photo; context: string; setting: string; source: string; note: string | null; label: string; pack: string; portrait: string };
 type RoundItem = { question: Question; contenders: Contender[] };
 type Answer = { question: Question; choice: string; correct: boolean };
 export type QuizData = { game: { slug: string; title: string; tagline: string; description: string; cover: string; verdicts: string[] }; questions: Question[]; contenders: Contender[] };
@@ -71,7 +71,7 @@ export default function Quiz({ quiz }: { quiz: QuizData }) {
     <h1>{game.title}</h1><p className={styles.tagline}>{game.tagline}</p><p>{game.description}</p>
     <p className={styles.rules}>Five questions. Six possible contenders. One point per correct answer. Free to play.</p>
     <button className={styles.primary} onClick={start}>Play now</button>
-    <Link className={styles.secondary} href="/play">Choose another mini game</Link>
+    <Link className={styles.secondary} href={miniQuizPath}>Choose another mini game</Link>
   </section>;
 
   if (complete) return <section className={styles.results}>
@@ -84,7 +84,7 @@ export default function Quiz({ quiz }: { quiz: QuizData }) {
     <p role="status" className={styles.status}>{message}</p>
     {message && <a href={shareUrl} className={styles.source}>Challenge link</a>}
     <div className={styles.mainCTA}><h2>Think that’s outrageous?</h2><p>You've barely scratched the surface.</p><Link href="/?home=1" onClick={() => trackFunnel('miniGameMainClicks', game.slug)} className={styles.primary}>Play Trump That Quote</Link></div>
-    <div className={styles.resultActions}><button onClick={start} className={styles.secondary}>Play again</button><Link href="/play" className={styles.secondary}>More mini games</Link></div>
+    <div className={styles.resultActions}><button onClick={start} className={styles.secondary}>Play again</button><Link href={miniQuizPath} className={styles.secondary}>More mini games</Link></div>
   </section>;
 
   const { question, contenders } = current;
@@ -92,8 +92,8 @@ export default function Quiz({ quiz }: { quiz: QuizData }) {
     <div className={styles.quizTop}><h1>{game.title}</h1><span>Score {score}/{total}</span></div>
     <div className={styles.progressRow}><span>Question {index + 1} of {total}</span><progress aria-label="Quiz progress" max={total} value={index + (answer ? 1 : 0)}/></div>
     <h2 className={styles.questionTitle} tabIndex={-1} ref={titleRef}>Who said it?</h2>
-    <div className={question.photo ? styles.photoQuestion : styles.textQuestion}>
-      {question.photo && <figure className={styles.food}><img alt={question.photo.label} src={question.photo.src}/><figcaption>{question.photo.label}</figcaption></figure>}
+    <div className={styles.photoQuestion}>
+      <figure className={styles.food}><img alt={question.photo.label} src={question.photo.src}/><figcaption>{question.photo.label}</figcaption></figure>
       <blockquote>“{question.quote}”</blockquote>
     </div>
     {!answer && <p className={styles.prompt}>Choose your contender</p>}
@@ -117,6 +117,6 @@ export default function Quiz({ quiz }: { quiz: QuizData }) {
       {question.note && <p className={styles.setting}>{question.note}</p>}
       <button className={styles.primary} onClick={next}>{index + 1 === total ? 'See my score' : 'Next question'}</button>
     </div>}
-    {question.photo && <p className={styles.credits}>Photo: <a href={question.photo.source} target="_blank" rel="noreferrer">{question.photo.credit}</a> · <a href={question.photo.licenseUrl} target="_blank" rel="noreferrer">{question.photo.license}</a></p>}
+    <p className={styles.credits}>{question.photo.kind === "illustration" ? question.photo.credit : <>Photo: <a href={question.photo.source} target="_blank" rel="noreferrer">{question.photo.credit}</a> · <a href={question.photo.licenseUrl} target="_blank" rel="noreferrer">{question.photo.license}</a></>}</p>
   </section>;
 }

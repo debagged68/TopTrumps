@@ -42,7 +42,7 @@
       "title": "Animal Instincts",
       "tagline": "Politics is a zoo.",
       "description": "From dead sheep to chlorinated chickens, can you identify the people behind these animal references?",
-      "cover": "/portraits/denis-healey.webp",
+      "cover": "/mini-games/animals-cover.webp",
       "questions": [
         "westminster-01",
         "westminster-13",
@@ -59,7 +59,11 @@
         "Donald Trump"
       ],
       "photos": {
-        "washington-roast-28": "fish"
+        "washington-roast-28": "fish-peace",
+        "westminster-01": "dead-sheep",
+        "westminster-13": "pigs-bladder",
+        "westminster-18": "chlorinated-chicken",
+        "unreality-tv-36": "field-of-ponies"
       },
       "verdicts": [
         "Clueless Lemming",
@@ -75,7 +79,7 @@
       "title": "Political Genius",
       "tagline": "They said it. Really.",
       "description": "Match five remarkable displays of political wisdom, wit and verbal acrobatics to their speakers.",
-      "cover": "/portraits/donald-trump.webp",
+      "cover": "/mini-games/genius-cover.webp",
       "questions": [
         "westminster-24",
         "washington-roast-02",
@@ -91,7 +95,13 @@
         "George W. Bush",
         "Boris Johnson"
       ],
-      "photos": {},
+      "photos": {
+        "westminster-24": "overeducated",
+        "washington-roast-02": "unplugged-brain",
+        "washington-roast-22": "geography-genius",
+        "donald-36": "drone-expert",
+        "washington-roast-04": "foolish-brothers"
+      },
       "verdicts": [
         "Totally Baffled",
         "Backbencher",
@@ -106,7 +116,7 @@
       "title": "The Ego Has Landed",
       "tagline": "Confidence levels: unprecedented.",
       "description": "Who said these glorious boasts, cutting comebacks and displays of self-belief?",
-      "cover": "/portraits/stuart-baggs.webp",
+      "cover": "/mini-games/ego-cover.webp",
       "questions": [
         "donald-51",
         "washington-roast-23",
@@ -122,7 +132,13 @@
         "Ramona Singer",
         "Hillary Clinton"
       ],
-      "photos": {},
+      "photos": {
+        "donald-51": "grass-genius",
+        "washington-roast-23": "haves-and-have-mores",
+        "washington-roast-19": "crowned-gavel",
+        "unreality-tv-09": "the-brand",
+        "unreality-tv-21": "acquired-taste"
+      },
       "verdicts": [
         "Humbled",
         "Low Profile",
@@ -173,6 +189,96 @@
       "license": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source": "https://commons.wikimedia.org/wiki/File:Fish_with_lemon.jpg"
+    },
+    "dead-sheep": {
+      "label": "A sheep playing dead",
+      "src": "/mini-games/dead-sheep.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "pigs-bladder": {
+      "label": "A pig-shaped balloon on a stick",
+      "src": "/mini-games/pigs-bladder.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "chlorinated-chicken": {
+      "label": "The chlorinated chicken",
+      "src": "/mini-games/chlorinated-chicken.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "fish-peace": {
+      "label": "A handshake with a fish",
+      "src": "/mini-games/fish-peace.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "field-of-ponies": {
+      "label": "A whole field of trick ponies",
+      "src": "/mini-games/field-of-ponies.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "overeducated": {
+      "label": "Books piled above a tiny light bulb",
+      "src": "/mini-games/overeducated.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "unplugged-brain": {
+      "label": "An unplugged brain at Congress",
+      "src": "/mini-games/unplugged-brain.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "geography-genius": {
+      "label": "A globe and geography puzzle",
+      "src": "/mini-games/geography-genius.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "drone-expert": {
+      "label": "Professor Drone and his class",
+      "src": "/mini-games/drone-expert.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "foolish-brothers": {
+      "label": "Three schoolbags and a dunce cap",
+      "src": "/mini-games/foolish-brothers.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "grass-genius": {
+      "label": "The world’s grass expert",
+      "src": "/mini-games/grass-genius.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "haves-and-have-mores": {
+      "label": "The haves and the have-mores",
+      "src": "/mini-games/haves-and-have-mores.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "crowned-gavel": {
+      "label": "A crowned judge’s gavel",
+      "src": "/mini-games/crowned-gavel.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "the-brand": {
+      "label": "A personal-brand trophy",
+      "src": "/mini-games/the-brand.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
+    },
+    "acquired-taste": {
+      "label": "A very sophisticated sour lemon",
+      "src": "/mini-games/acquired-taste.webp",
+      "kind": "illustration",
+      "credit": "AI-generated satirical illustration for TrumpThatQuote.com"
     }
   }
 }

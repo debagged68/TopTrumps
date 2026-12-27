@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import dataset from '../../../data/game.json';
-import { buildQuiz, gamePath, miniGames } from '../../../lib/mini-games.mjs';
+import { buildQuiz, gamePath, miniGames, miniQuizPath } from '../../../lib/mini-games.mjs';
 import Quiz, { type QuizData } from './Quiz';
 import MiniGameHeader from '../MiniGameHeader';
 import styles from '../mini-games.module.css';
@@ -21,5 +21,5 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Page(props: Props) {
   const game = await getGame(props);
   const quiz = buildQuiz(game, dataset.cards) as QuizData;
-  return <main className={styles.shell}><MiniGameHeader back="/play"/><Quiz quiz={quiz}/></main>;
+  return <main className={styles.shell}><MiniGameHeader back={miniQuizPath}/><Quiz quiz={quiz}/></main>;
 }

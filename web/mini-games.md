@@ -1,12 +1,12 @@
 # Mini games and recurring marketing campaigns
 
-The home page links directly to the featured mini game; the menu links to the full Mini Games hub at /play. Each theme has its own public, free-to-play route at /play/<slug>. The site features one theme per week (Monday UTC); all launched themes remain available. This is a site rotation, not automatic social-media posting.
+The home page links directly to the featured mini game; the menu links to the full Mini Games hub at /miniquiz (legacy /play remains available). Each theme has its own public, free-to-play route at /play/<slug>. The site features one theme per week (Monday UTC); all launched themes remain available. This is a site rotation, not automatic social-media posting.
 
 ## Add a new theme
 
-1. In lib/mini-games.json add a game with a URL-safe slug, title, tagline, description, cover, at least five unique canonical card IDs, at least six unique contenders including every answer (six are shown per question), optional card-ID to photo-key mapping, and six score verdicts (0 to 5).
+1. In lib/mini-games.json add a game with a URL-safe slug, title, tagline, description, cover, at least five unique canonical card IDs, at least six unique contenders including every answer (six are shown per question), a required card-ID to photo-key mapping, and six score verdicts (0 to 5).
 2. Reuse the portraits mapped in lib/speaker-portraits.json. Add original character art via the existing artwork pipeline if a speaker does not already have art. Use eligible sourced cards; do not add unattributed or held quotes as scored questions.
-3. Put real licensed photos in public/mini-games/ and add a photo record with source, credit, license and license URL. JPEG thumbnails from Wikimedia Commons are used for the launch campaign; no creative changes made.
+3. Put a picture for every question in public/mini-games/. For licensed photos, include source, credit, license and license URL. For original generated visual jokes, use kind: "illustration" and an honest credit. Keep pictures free of speaker-identifying portraits or names. All question images are validated before a quiz can be built.
 4. Run npm test and npm run build. The tests verify question IDs, eligibility, sources, contenders, score verdicts and rotation. New themes automatically appear in the hub and sitemap and participate in the weekly rotation.
 5. Update campaign copy and append the stable tracking link to social posts: https://trumpthatquote.com/play/<slug>?utm_source=instagram&utm_medium=social&utm_campaign=<slug> (use tiktok, facebook or whatsapp as appropriate). Post the teaser without answers; invite players to share their score. The video's public watch page links directly to its mini game.
 
