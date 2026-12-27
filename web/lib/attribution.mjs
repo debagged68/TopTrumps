@@ -1,7 +1,7 @@
 export const sources = {
   direct: 'Direct / unknown', x: 'X', facebook: 'Facebook', google: 'Google',
   bing: 'Bing', chatgpt: 'ChatGPT', youtube: 'YouTube', instagram: 'Instagram',
-  whatsapp: 'WhatsApp', reddit: 'Reddit', other: 'Other referral',
+  whatsapp: 'WhatsApp', tiktok: 'TikTok', reddit: 'Reddit', other: 'Other referral',
 };
 
 const aliases = new Map([
@@ -31,7 +31,7 @@ export function referralSource(referrer) {
     ['x.com', 'x'], ['twitter.com', 'x'], ['facebook.com', 'facebook'],
     ['bing.com', 'bing'], ['chatgpt.com', 'chatgpt'], ['youtube.com', 'youtube'],
     ['youtu.be', 'youtube'], ['instagram.com', 'instagram'], ['whatsapp.com', 'whatsapp'],
-    ['wa.me', 'whatsapp'], ['reddit.com', 'reddit'],
+    ['wa.me', 'whatsapp'], ['tiktok.com', 'tiktok'], ['reddit.com', 'reddit'],
   ]) {
     if (host === domain || host.endsWith('.' + domain)) return source;
   }

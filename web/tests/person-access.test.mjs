@@ -97,7 +97,7 @@ test('webhook grants access and records a purchase once per Stripe session', asy
   assert(await w.store.get(key.entitlement('g1', 'person')));
   assert.equal((await playerStats(w.store)).purchases, 1);
   assert.deepEqual(await attributionStats(w.store), [
-    { source: 'facebook', campaign: 'wind-turbine', type: 'signed-in', siteOpens: 0, players: 0, purchases: 1 },
+    { source: 'facebook', campaign: 'wind-turbine', type: 'signed-in', siteOpens: 0, players: 0, purchases: 1, miniGameStarts: 0, miniGameCompletions: 0, miniGameShares: 0, miniGameMainClicks: 0 },
   ]);
 });
 

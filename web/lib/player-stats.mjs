@@ -74,6 +74,10 @@ export async function attributionStats(store) {
         siteOpens: item.siteOpens ?? 0,
         players: item.players ?? 0,
         purchases: item.purchases ?? 0,
+        miniGameStarts: item.miniGameStarts ?? 0,
+        miniGameCompletions: item.miniGameCompletions ?? 0,
+        miniGameShares: item.miniGameShares ?? 0,
+        miniGameMainClicks: item.miniGameMainClicks ?? 0,
       });
     }
     if (batch.length < 100) return rows;
@@ -99,5 +103,9 @@ export async function playerStats(store) {
     checkoutButtonClicks: record?.checkoutButtonClicks ?? 0,
     checkoutsStarted: record?.checkoutsStarted ?? 0,
     purchases: record?.purchases ?? 0,
+    miniGameStarts: record?.miniGameStarts ?? 0,
+    miniGameCompletions: record?.miniGameCompletions ?? 0,
+    miniGameShares: record?.miniGameShares ?? 0,
+    miniGameMainClicks: record?.miniGameMainClicks ?? 0,
   };
 }

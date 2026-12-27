@@ -21,6 +21,7 @@ export type SiteVideo = {
   duration: number;
   width: number;
   height: number;
+  playPath?: string;
   photoCredit?: { name: string; url: string };
   post: string;
   quotes: VideoQuote[];
@@ -32,13 +33,14 @@ export const videos: SiteVideo[] = [
     title: 'Rate the Vegetable!',
     description: 'Real politicians. Real quotes. Real vegetables. Watch the Trump That Quote food-themed teaser and try to match five outrageous quotes to six political contenders. No answers revealed.',
     summary: 'Five food quotes, six contenders',
-    tagline: 'Think you know who said it? Discover more outrageous quotes in Trump That Quote. The food-matching challenge is a preview of a proposed game mode.',
+    tagline: 'Think you know who said it? Play the free food-matching challenge and discover more outrageous quotes.',
+    playPath: '/play/vegetable?utm_source=other&utm_medium=video&utm_campaign=vegetable',
     previewAlt: 'Rate the Vegetable! Lettuce, sausages, olive, Diet Coke and fish',
     published: '2026-12-26',
     duration: 35.2,
     width: 1080,
     height: 1920,
-    post: 'Real politicians. Real quotes. Real vegetables. Rate the Vegetable! Match the vegetable to the politician, or the politician to the vegetable. What’s the difference? Discover more outrageous quotes at TrumpThatQuote.com.',
+    post: 'Real politicians. Real quotes. Real vegetables. Rate the Vegetable! Match the vegetable to the politician, or the politician to the vegetable. What’s the difference? Discover more outrageous quotes at TrumpThatQuote.com/play/vegetable.',
     quotes: [],
   },
   {

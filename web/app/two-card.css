@@ -1864,3 +1864,8 @@
 .coffee-price-detail { font-size: 13px; margin: 4px 0 7px; color: #e1e9ec; font-weight: 600; }
 .coffee-purchase-action .coffee-cta { margin-top: 0; }
 @media(max-width:480px){.coffee-offer > p{font-size:14px;line-height:1.35;margin:6px 0 9px}.coffee-cast-card img{aspect-ratio:1/1.12}.coffee-cast-card span{min-height:29px;padding:5px 2px}.coffee-cast{margin:9px auto}.coffee-purchase-action{padding-top:10px}.coffee-cta{min-height:50px;font-size:17px}.coffee-benefits{margin-top:14px}}
+
+/* One compact entry for every current and future mini game. */
+.new-home .opponent-options{margin-bottom:8px}
+.mini-game-entry{display:flex;align-items:center;justify-content:center;gap:10px;max-width:460px;width:100%;margin:0 auto 14px;padding:10px 11px;min-height:44px;border:1px solid #bba366;border-radius:8px;color:#f0cc83;background:#132e3a;text-decoration:none;font-size:16px;font-weight:700}.mini-game-entry small{color:#e1e9ec;font-weight:400;font-size:13px}.mini-game-entry svg{flex-shrink:0}.mini-game-entry:hover{background:#254754}
+@media(max-width:380px){.mini-game-entry{gap:7px}.mini-game-entry small{font-size:12px}}

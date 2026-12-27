@@ -1,0 +1,178 @@
+{
+  "games": [
+    {
+      "slug": "vegetable",
+      "title": "Rate the Vegetable!",
+      "tagline": "Real politicians. Real quotes. Real vegetables.",
+      "description": "Match the vegetable (or fish, or drink) to the politician. Or the politician to the vegetable. What’s the difference?",
+      "cover": "/mini-games/lettuce.jpg",
+      "questions": [
+        "westminster-25",
+        "westminster-17",
+        "westminster-19",
+        "donald-25",
+        "washington-roast-28"
+      ],
+      "contenders": [
+        "Donald Trump",
+        "Keir Starmer",
+        "George W. Bush",
+        "Sir Mel Stride",
+        "Boris Johnson",
+        "Dennis Skinner"
+      ],
+      "photos": {
+        "westminster-25": "lettuce",
+        "westminster-17": "sausages",
+        "westminster-19": "olives",
+        "donald-25": "diet-coke",
+        "washington-roast-28": "fish"
+      },
+      "verdicts": [
+        "Absolute Turnip",
+        "Clueless Cabbage",
+        "Average Spud",
+        "Smart Cookie",
+        "Top Banana",
+        "The Supreme Bean"
+      ]
+    },
+    {
+      "slug": "animal-instincts",
+      "title": "Animal Instincts",
+      "tagline": "Politics is a zoo.",
+      "description": "From dead sheep to chlorinated chickens, can you identify the people behind these animal references?",
+      "cover": "/portraits/denis-healey.webp",
+      "questions": [
+        "westminster-01",
+        "westminster-13",
+        "westminster-18",
+        "washington-roast-28",
+        "unreality-tv-36"
+      ],
+      "contenders": [
+        "Denis Healey",
+        "Tony Banks",
+        "Boris Johnson",
+        "George W. Bush",
+        "Stuart Baggs",
+        "Donald Trump"
+      ],
+      "photos": {
+        "washington-roast-28": "fish"
+      },
+      "verdicts": [
+        "Clueless Lemming",
+        "Lost Lamb",
+        "Average Ant",
+        "Clever Fox",
+        "Wise Owl",
+        "King of the Jungle"
+      ]
+    },
+    {
+      "slug": "political-genius",
+      "title": "Political Genius",
+      "tagline": "They said it. Really.",
+      "description": "Match five remarkable displays of political wisdom, wit and verbal acrobatics to their speakers.",
+      "cover": "/portraits/donald-trump.webp",
+      "questions": [
+        "westminster-24",
+        "washington-roast-02",
+        "washington-roast-22",
+        "donald-36",
+        "washington-roast-04"
+      ],
+      "contenders": [
+        "Dennis Skinner",
+        "John Kennedy",
+        "Ronald Reagan",
+        "Donald Trump",
+        "George W. Bush",
+        "Boris Johnson"
+      ],
+      "photos": {},
+      "verdicts": [
+        "Totally Baffled",
+        "Backbencher",
+        "Question Time",
+        "Sharp Operator",
+        "Political Pundit",
+        "Political Genius"
+      ]
+    },
+    {
+      "slug": "ego",
+      "title": "The Ego Has Landed",
+      "tagline": "Confidence levels: unprecedented.",
+      "description": "Who said these glorious boasts, cutting comebacks and displays of self-belief?",
+      "cover": "/portraits/stuart-baggs.webp",
+      "questions": [
+        "donald-51",
+        "washington-roast-23",
+        "washington-roast-19",
+        "unreality-tv-09",
+        "unreality-tv-21"
+      ],
+      "contenders": [
+        "Donald Trump",
+        "George W. Bush",
+        "Richard Nixon",
+        "Stuart Baggs",
+        "Ramona Singer",
+        "Hillary Clinton"
+      ],
+      "photos": {},
+      "verdicts": [
+        "Humbled",
+        "Low Profile",
+        "Minor Celebrity",
+        "Big Personality",
+        "Very Important Person",
+        "Supreme Ego"
+      ]
+    }
+  ],
+  "photos": {
+    "lettuce": {
+      "label": "Lettuce",
+      "src": "/mini-games/lettuce.jpg",
+      "credit": "Scott Bauer / USDA-ARS",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Lettuce_iceberg_variety_from_Salinas_valley_California.jpeg"
+    },
+    "sausages": {
+      "label": "Sausages",
+      "src": "/mini-games/sausages.jpg",
+      "credit": "Renee Comet / National Cancer Institute",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Sausage.jpg"
+    },
+    "olives": {
+      "label": "Green olives",
+      "src": "/mini-games/olives.jpg",
+      "credit": "Daderot",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Green_olives_(pitted)_-_Massachusetts.jpg"
+    },
+    "diet-coke": {
+      "label": "Diet Coke",
+      "src": "/mini-games/diet-coke.jpg",
+      "credit": "Joe Anderson",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Diet_Coke_Can.jpg"
+    },
+    "fish": {
+      "label": "Fish",
+      "src": "/mini-games/fish.jpg",
+      "credit": "Pxhere",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Fish_with_lemon.jpg"
+    }
+  }
+}

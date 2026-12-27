@@ -57,7 +57,7 @@ export default async function WatchPage(props: Props) {
         <a href={assets.file}>Download the video</a>
       </video>
       <p>{video.tagline}</p>
-      <Link href="/" className="button-link">Play Trump That Quote</Link>
+      <Link href={video.playPath || "/?home=1"} className="button-link">{video.playPath ? "Play the free mini game" : "Play Trump That Quote"}</Link>
       <section aria-labelledby="share-video" className={styles.section}>
         <h2 id="share-video">Share this video</h2>
         <CopyVideoActions url={assets.url} post={video.post} file={assets.file} filename={`${video.slug}.mp4`} />

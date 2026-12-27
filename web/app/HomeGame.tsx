@@ -196,6 +196,10 @@ export default function HomeGame({
               </Link>
             )}
           </div>
+          <Link href="/play" className="mini-game-entry">
+            <span>Mini Games</span><small>Who said it? Play free</small>
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
           <section aria-labelledby="home-sin-heading">
             <h2 className="home-sin-heading" id="home-sin-heading">Or Send a Sin</h2>
             <p className="home-sin-title">

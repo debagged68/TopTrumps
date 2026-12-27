@@ -5,16 +5,20 @@ import { sources } from '../../lib/attribution.mjs';
 import type { attributionStats } from '../../lib/player-stats.mjs';
 
 type Row = Awaited<ReturnType<typeof attributionStats>>[number];
-type Counts = Pick<Row, 'siteOpens' | 'players' | 'purchases'>;
+type Counts = Pick<Row, 'siteOpens' | 'players' | 'purchases' | 'miniGameStarts' | 'miniGameCompletions' | 'miniGameShares' | 'miniGameMainClicks'>;
 
 function group(rows: Row[], labelFor: (row: Row) => string) {
   const totals = new Map<string, Counts>();
   for (const row of rows) {
     const label = labelFor(row);
-    const count = totals.get(label) ?? { siteOpens: 0, players: 0, purchases: 0 };
+    const count = totals.get(label) ?? { siteOpens: 0, players: 0, purchases: 0, miniGameStarts: 0, miniGameCompletions: 0, miniGameShares: 0, miniGameMainClicks: 0 };
     count.siteOpens += row.siteOpens;
     count.players += row.players;
     count.purchases += row.purchases;
+    count.miniGameStarts += row.miniGameStarts;
+    count.miniGameCompletions += row.miniGameCompletions;
+    count.miniGameShares += row.miniGameShares;
+    count.miniGameMainClicks += row.miniGameMainClicks;
     totals.set(label, count);
   }
   return [...totals].sort((a, b) => b[1].siteOpens - a[1].siteOpens || a[0].localeCompare(b[0]));
@@ -26,7 +30,7 @@ function BreakdownTable({ title, rows }: { title: string; rows: [string, Counts]
       <h3>{title}</h3>
       <div style={{ overflowX: 'auto' }}>
         <table className="stats-breakdown">
-          <thead><tr><th scope="col">{title}</th><th scope="col">Opens</th><th scope="col">Players</th><th scope="col">Purchases</th></tr></thead>
+          <thead><tr><th scope="col">{title}</th><th scope="col">Opens</th><th scope="col">Players</th><th scope="col">Purchases</th><th scope="col">Quiz starts</th><th scope="col">Quiz finishes</th><th scope="col">Share actions</th><th scope="col">Main-game clicks</th></tr></thead>
           <tbody>
             {rows.map(([label, count]) => (
               <tr key={label}>
@@ -34,6 +38,10 @@ function BreakdownTable({ title, rows }: { title: string; rows: [string, Counts]
                 <td>{count.siteOpens.toLocaleString('en-GB')}</td>
                 <td>{count.players.toLocaleString('en-GB')}</td>
                 <td>{count.purchases.toLocaleString('en-GB')}</td>
+                <td>{count.miniGameStarts.toLocaleString('en-GB')}</td>
+                <td>{count.miniGameCompletions.toLocaleString('en-GB')}</td>
+                <td>{count.miniGameShares.toLocaleString('en-GB')}</td>
+                <td>{count.miniGameMainClicks.toLocaleString('en-GB')}</td>
               </tr>
             ))}
           </tbody>

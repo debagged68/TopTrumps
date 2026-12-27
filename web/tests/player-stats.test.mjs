@@ -60,7 +60,7 @@ test('source breakdown counts opens and first tracked plays separately from hist
   await recordPlayers(store, ['guest:existing'], facebook);
   assert.equal((await playerStats(store)).players, 1);
   assert.deepEqual(await attributionStats(store), [
-    { source: 'x', campaign: 'wind-turbine', type: 'signed-in', siteOpens: 1, players: 1, purchases: 0 },
+    { source: 'x', campaign: 'wind-turbine', type: 'signed-in', siteOpens: 1, players: 1, purchases: 0, miniGameStarts: 0, miniGameCompletions: 0, miniGameShares: 0, miniGameMainClicks: 0 },
   ]);
 });
 
@@ -93,4 +93,17 @@ test('the coffee funnel measures offer visibility, purchase intent and payment a
   assert.equal(result.checkoutButtonClicks, 1);
   assert.equal(result.checkoutsStarted, 0);
   assert.equal(result.purchases, 0);
+});
+
+test('mini game actions do not inflate main-game player counts', async () => {
+  const store = memoryStore();
+  const attribution = playerAttribution({source:'instagram', campaign:'vegetable'}, null);
+  for (const event of ['miniGameStarts','miniGameCompletions','miniGameShares','miniGameMainClicks']) await recordFunnelStep(store, event, attribution);
+  const totals = await playerStats(store);
+  assert.equal(totals.players, 0);
+  assert.equal(totals.miniGameCompletions, 1);
+  const [row] = await attributionStats(store);
+  assert.equal(row.campaign, 'vegetable');
+  assert.equal(row.miniGameStarts, 1);
+  assert.equal(row.miniGameMainClicks, 1);
 });

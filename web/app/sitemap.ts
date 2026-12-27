@@ -3,11 +3,15 @@ import { featuredQuotes, quoteArchivePath, quotePath } from '../lib/donald-quote
 import { SITE_URL } from '../lib/site';
 import { videoAssets, videos } from '../lib/videos';
 
+import { miniGames, gamePath } from '../lib/mini-games.mjs';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL + '/' },
     { url: SITE_URL + '/packs' },
     { url: SITE_URL + '/videos' },
+    { url: SITE_URL + '/play' },
+    ...miniGames.map(game => ({ url: SITE_URL + gamePath(game.slug) })),
     { url: SITE_URL + quoteArchivePath },
     ...featuredQuotes.map(({ slug }) => ({ url: SITE_URL + quotePath(slug) })),
     ...videos.map(video => {

@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { trackFunnel } from '../../lib/funnel-events';
 
-const entryPaths = /^\/(?:$|(?:packs|quotes|videos|send-a-sin|c|challenge|challenges)(?:\/|$))/;
+const entryPaths = /^\/(?:$|(?:packs|quotes|videos|play|send-a-sin|c|challenge|challenges)(?:\/|$))/;
 
 export default function FunnelTracker() {
   const path = usePathname();
