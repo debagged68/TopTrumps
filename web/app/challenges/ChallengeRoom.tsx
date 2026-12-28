@@ -16,6 +16,7 @@ import CardHand from "../components/CardHand";
 import RoundHand from "../components/RoundHand";
 import PackPicker from "../components/PackPicker";
 import AccountMenu from "../components/AccountMenu";
+import FeedbackLink from "../components/FeedbackLink";
 import CardKey from "../components/CardKey";
 import RoundResult from "../components/RoundResult";
 import RoundCelebration from "../components/RoundCelebration";
@@ -413,8 +414,9 @@ export function Header() {
         <span>TrumpThatQuote.com</span>
       </a>
       <nav className="header-links">
-        <Link className="header-link" href="/challenges">
-          My challenges
+        <FeedbackLink />
+        <Link className="header-link challenge-nav-link" href="/challenges" aria-label="My challenges">
+          <span className="challenge-nav-full">My challenges</span><span className="challenge-nav-short">Challenges</span>
         </Link>
         <AccountMenu />
       </nav>

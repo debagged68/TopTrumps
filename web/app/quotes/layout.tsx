@@ -1,3 +1,4 @@
+import FeedbackLink from "../components/FeedbackLink";
 import Link from 'next/link';
 import { Crown } from 'lucide-react';
 import { SITE_NAME } from '../../lib/site';
@@ -11,7 +12,7 @@ export default function QuotesLayout({ children }: { children: React.ReactNode }
         <nav aria-label="Main navigation">
           <Link href="/">Play</Link>
           <Link href="/videos">Videos</Link>
-          <Link href="/quotes">Quotes</Link>
+          <Link href="/quotes">Quotes</Link><FeedbackLink />
         </nav>
       </header>
       {children}

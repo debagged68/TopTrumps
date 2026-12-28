@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL + '/' },
     { url: SITE_URL + '/packs' },
     { url: SITE_URL + '/videos' },
+    { url: SITE_URL + '/feedback' },
     { url: SITE_URL + miniQuizPath },
     ...miniGames.map(game => ({ url: SITE_URL + gamePath(game.slug) })),
     { url: SITE_URL + quoteArchivePath },

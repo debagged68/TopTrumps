@@ -17,6 +17,7 @@ function Form() {
   const back = useSearchParams().get("back");
   const [name, setName] = useState("");
   const [friendName, setFriendName] = useState("");
+  const [selectingCards, setSelectingCards] = useState(false);
   const [packs, setPacks] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -56,11 +57,12 @@ function Form() {
   }
 
   return (
-    <main className="challenge-page">
+    <main className="challenge-page new-challenge-page">
       <Header />
-      <form className="challenge-panel" onSubmit={(event) => event.preventDefault()}>
+      <form className="challenge-panel" onSubmit={(event) => { event.preventDefault(); if (!locked && name.trim()) { setSelectingCards(true); window.scrollTo(0, 0); } }}>
         <p className="eyebrow">CHALLENGE A FRIEND</p>
-        <h1>{back ? "Challenge back" : "Send a card"}</h1>
+        <h1>{selectingCards ? "Choose your cards" : back ? "Challenge back" : "Send a card"}</h1>
+        {!selectingCards && <>
         <p>
           Choose your packs and draw two cards. Play one card and a hidden sin.
           Your friend sees the quote and responds whenever they like.
@@ -94,12 +96,17 @@ function Form() {
           A private label for My challenges. You choose the recipient when
           sharing.
         </small>
+        {!locked && <button type="submit" className="challenge-next-step" disabled={access.loading || !name.trim()}>Choose my cards</button>}
+        </>}
         {error && !locked && (
           <p role="alert" className="form-error">
             {error}
           </p>
         )}
-        <PackPicker value={packs} onChange={setPacks} onDeal={start} disabled={busy || access.loading || locked || !name.trim()} />
+        {selectingCards && (locked ? <FriendUpgrade /> : <>
+          <button type="button" className="text-control" disabled={busy} onClick={() => { setSelectingCards(false); setPacks([]); }}>Edit names</button>
+          <PackPicker value={packs} onChange={setPacks} onDeal={start} disabled={busy || access.loading || !name.trim()} />
+        </>)}
         {busy && <p role="status">Dealing…</p>}
       </form>
     </main>

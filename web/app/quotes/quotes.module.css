@@ -70,3 +70,12 @@
 .scores div { background: #102935; border-radius: 8px; padding: 9px; }
 .scores dt { font-size: 0.9rem; }
 .scores dd { margin: 2px 0 0; font-weight: 700; }
+
+@media(max-width:600px){
+  .page{width:calc(100% - 20px);padding-top:4px}
+  .header{height:auto;min-height:48px;margin-bottom:10px}
+  .page h1{font-size:26px;overflow-wrap:anywhere}
+  .card,.featuredQuote{padding:11px;min-width:0}
+  .card blockquote,.featuredQuote{font-size:1rem}
+  .sources{overflow-wrap:anywhere}
+}

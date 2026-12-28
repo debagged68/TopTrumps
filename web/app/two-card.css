@@ -1910,3 +1910,129 @@
 .home-menu-sponsor .person-charity { margin: 8px auto 0; max-width: 260px; }
 .home-dialog-options > .button-link.secondary { background: #17323e; color: #fff8e9; border-color: #9db1ba; }
 .home-dialog-options > .button-link.secondary:hover { background: #244858; }
+
+/* Mobile-first: reserve room for the actions, not just the artwork. svh uses
+   the smaller viewport with browser chrome expanded; no fixed footer overlap. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .new-home { gap: 8px; padding-inline: max(10px, env(safe-area-inset-left)); padding-bottom: max(10px, env(safe-area-inset-bottom)); min-height: 100svh; }
+  .new-home > header { height: 50px; }
+  .new-home .donald-home-portrait { max-height: clamp(104px, calc(100svh - 355px), 355px); object-fit: cover; object-position: center 36%; }
+  .donald-home-hero h1 { font-size: clamp(25px, 7.5vw, 34px); margin: 8px 0 4px; }
+  .donald-home-hero p { font-size: 13px; line-height: 1.3; margin: 0 0 9px; }
+  .donald-home-play, .donald-home-feature, .new-home .donald-home-sin { min-height: 49px; font-size: clamp(16px, 4.5vw, 19px); padding-block: 9px; }
+  .donald-home-feature { gap: 8px; padding: 6px 9px; }
+  .donald-home-feature > img { width: 48px; height: 48px; }
+  .donald-home-feature small { font-size: 12px; line-height: 1.2; }
+  .donald-home-feature > span { gap: 3px; }
+  .reading-dialog { max-height: 92svh; }
+  .reading-content { padding: 15px; }
+  .reading-content h2 { font-size: 24px; margin: 7px 0 12px; }
+  .reading-content > p { font-size: 14px; margin: 6px 0 10px; }
+  .home-dialog-options { gap: 6px; }
+  .home-dialog-options > a, .home-dialog-options > button { min-height: 44px; padding-block: 8px; }
+  .home-menu-sponsor { margin-top: 12px; }
+  .pack-grid { gap: 7px; }
+  .pack-grid .pack-tile { padding: 5px; gap: 4px; }
+  .deck-tile .pack-cover { max-height: clamp(68px, 17svh, 130px); }
+  .pack-heading h2 { font-size: 21px; margin: 6px 0 4px; }
+  .pack-heading p { margin: 4px 0; }
+  .picker-tabs { margin-bottom: 7px; }
+  .picker-tabs button { min-height: 44px; }
+  .game-screen.response-game { height: 100svh; min-height: 0; }
+  .response-game .turn-banner { padding: 3px 2px; gap: 3px; }
+  .response-game .turn-banner h1 { font-size: clamp(18px, 5.6vw, 25px); }
+  .response-game .turn-banner > span { font-size: 12px; }
+  .response-game .response-hand { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .response-game .response-tabs { flex-shrink: 0; margin-bottom: 5px; }
+  .response-game .response-card { flex: 1; min-height: 0; height: auto; }
+  .response-game .response-card .quote-bubble { max-height: 58svh; }
+  .response-game .response-card .quote { max-height: min(100%, 44svh); overflow-y: auto; }
+  .response-game .response-flip-hint { margin: 4px 0; font-size: 12px; flex-shrink: 0; }
+  .response-game .primary-actions { width: 100%; flex-shrink: 0; padding-block: 3px; }
+  .game-screen.two-card-game:not(.response-game):not(.round-result-mode) > .primary-actions { position: sticky; bottom: 0; z-index: 4; background: #091b23; padding-bottom: max(7px, env(safe-area-inset-bottom)); }
+  /* Complete scores/quotes remain available; only the result content scrolls. */
+  .game-screen.round-result-mode { height: 100svh; min-height: 0; }
+  .round-result-mode .round-result { overflow-y: auto; overscroll-behavior-y: contain; flex: 1; gap: 6px; }
+  .round-result-mode .round-result > * { flex-shrink: 0; }
+  .round-result-mode .result-quotes { flex: 0 0 auto; }
+  .round-result-mode .result-winning-gif img { max-height: 88px; }
+  .round-result-mode .result-verdict h1 { font-size: 32px; letter-spacing: 3px; }
+  .round-result-mode .result-sin { font-size: 20px; }
+  .round-result-mode .primary-actions { flex-shrink: 0; padding-block: 4px; }
+  .round-result-mode .result-quote blockquote { font-size: 15px; line-height: 1.25; }
+  .round-result-mode .result-card-scores { gap: 3px 5px; margin-block: 0 5px; }
+  .round-result-mode .result-card-scores > div { padding: 3px 4px; }
+  .challenge-page { gap: 6px; padding-inline: 10px; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .challenge-page > header { height: 48px; }
+  .challenge-panel { padding: 13px; margin: 5px auto; }
+  .challenge-panel h1 { font-size: 24px; margin-block: 3px 8px; }
+  .challenge-panel label { margin: 10px 0 5px; }
+  .challenge-panel input { min-height: 44px; font-size: 16px; }
+  .challenge-panel p { line-height: 1.35; }
+  .new-challenge-page .challenge-panel > p { margin: 5px 0 8px; }
+  .new-challenge-page .challenge-panel .muted { font-size: 12px; line-height: 1.25; }
+  .new-challenge-page .pack-picker { margin-top: 8px; }
+  .send-sin-page .send-sin-panel { padding: 10px; }
+  .send-sin-heading { margin-bottom: 7px; }
+  .send-sin-panel .send-sin-card-preview { width: min(100%, clamp(170px, calc((100svh - 260px) * .8), 340px)); margin: 8px auto; }
+  .send-sin-card-preview .quote textarea { resize: none; font-size: 16px; }
+  .send-sin-card-preview .send-sin-card-header { height: auto; min-height: 42px; }
+  .send-sin-card-preview .send-sin-card-header strong { font-size: 22px; }
+  .send-sin-card-preview .send-sin-card-header a { font-size: 12px; }
+  .send-sin-unlock { margin: 4px 0; }
+  .send-sin-panel form > button[type="submit"] { width: 100%; min-height: 44px; margin: 4px 0 0; padding: 9px; }
+  .send-sin-result { margin-top: 8px; }
+  .send-sin-result > img { max-height: max(140px, calc(100svh - 250px)); width: auto; margin-inline: auto; object-fit: contain; }
+  .send-sin-actions { gap: 6px; margin-top: 8px; }
+  .send-sin-actions > * { flex: 1 1 auto; min-height: 44px; padding: 8px; font-size: 14px; }
+}
+.send-sin-panel form > .send-sin-character-choice { width: 100%; margin: 0; padding: 5px 9px; min-height: 48px; justify-content: flex-start; font-size: 14px; text-align: left; gap: 9px; }
+.send-sin-character-choice img { width: 42px; height: 42px; object-fit: cover; border-radius: 5px; }
+.send-sin-character-choice small { display: block; font-size: 12px; font-weight: 400; margin-top: 3px; }
+
+/* A single labelled, 44px pair of feedback icons, shared across all player headers. */
+.feedback-link { display: inline-flex; justify-content: center; align-items: center; gap: 4px; min-width: 48px; min-height: 44px; padding: 5px; color: var(--gold); border-radius: 7px; text-decoration: none; flex-shrink: 0; }
+.feedback-link:hover { background: #17323e; }
+.challenge-nav-short { display: none; }
+.feedback-page { max-width: 560px; }
+.feedback-content { display: flex; flex-direction: column; gap: 5px; }
+.feedback-portrait { display: block; width: 100%; height: clamp(110px, 26svh, 210px); object-fit: cover; object-position: center 38%; border: 1px solid #a4874b; border-radius: 12px; }
+.feedback-content h1 { font: 700 clamp(24px, 6vw, 33px)/1.1 Georgia, serif; margin: 5px 0 2px; color: var(--gold); text-wrap: balance; text-align: center; }
+.feedback-content > p { font-size: 14px; line-height: 1.3; text-align: center; margin: 1px 0 7px; }
+.feedback-form { display: grid; gap: 5px; }
+.feedback-form label { font-size: 13px; font-weight: 700; margin-top: 4px; }
+.feedback-form select,.feedback-form textarea,.feedback-form input { width: 100%; min-width: 0; border: 1px solid #b0c0c7; border-radius: 8px; padding: 9px; font: 16px Arial,sans-serif; min-height: 44px; background: #fff5df; color: #14242c; }
+.feedback-form textarea { min-height: 80px; resize: vertical; }
+.feedback-privacy { font-size: 11px; color: var(--muted); line-height: 1.3; margin: 3px 0; }
+.feedback-form button { min-height: 46px; }
+.feedback-success { text-align: center; }
+.feedback-success .secondary { display: flex; margin: 8px auto; }
+.feedback-inbox article { margin: 12px 0; padding: 12px; border: 1px solid #597782; border-radius: 8px; overflow-wrap: anywhere; }
+.feedback-inbox article p { white-space: pre-wrap; }
+@media(max-width:600px) {
+  .new-home .brand { font-size: clamp(14px,4.2vw,18px); letter-spacing: .15px; gap: 4px; }
+  .new-home .brand svg,.game-screen .brand svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .new-home > header { gap: 3px; }
+  .new-home .header-actions,.game-screen .header-actions { gap: 1px; }
+  .feedback-link { min-width: 44px; gap: 3px; padding-inline: 3px; }
+  .feedback-link svg { width: 16px; }
+  .game-screen > header { gap: 3px; }
+  .game-screen .brand { font-size: clamp(12px,3.7vw,16px); letter-spacing: 0; gap: 3px; }
+  .game-screen .account-link { font-size: 12px; }
+  .game-screen .account-logout span { display: none; }
+  .friend-header { gap: 3px; }
+  .friend-header .brand { font-size: clamp(11px,3.6vw,15px); letter-spacing: 0; gap: 3px; }
+  .friend-header .brand svg { width: 17px; height: 17px; min-width: 17px; }
+  .friend-header .header-links, .challenge-page .friend-header .header-links { gap: 3px; }
+  .friend-header .header-link { font-size: 11px; padding-inline: 2px; }
+  .challenge-nav-short { display: inline; }
+  .challenge-nav-full { display: none; }
+  .feedback-portrait { height: clamp(94px,calc(100svh - 440px),180px); }
+  .feedback-content > p { font-size: 13px; margin-bottom: 3px; }
+  .feedback-form textarea { height: 82px; }
+  .feedback-form label { margin-top: 1px; }
+}
+.challenge-next-step { width: 100%; }
+@media(max-width:600px) and (orientation:portrait){
+  .feedback-content:has(#feedback-source) .feedback-portrait { height: clamp(80px,calc(100svh - 490px),140px); }
+}

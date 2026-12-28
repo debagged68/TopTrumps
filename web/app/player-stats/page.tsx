@@ -26,6 +26,7 @@ export default async function PlayerStats() {
     <main className="challenge-page">
       <section className="challenge-panel">
         <h1>Player Stats</h1>
+        <Link className="button-link" href="/player-stats/feedback">Quotes &amp; feedback inbox</Link>
         {stats.status === 'rejected' ? (
           <p role="status">Player stats are temporarily unavailable.</p>
         ) : (

@@ -14,6 +14,7 @@ import CardHand, { ReadingDialog } from "./components/CardHand";
 import RoundHand from "./components/RoundHand";
 import PackPicker, { RivalPicker } from "./components/PackPicker";
 import AccountMenu from "./components/AccountMenu";
+import FeedbackLink from "./components/FeedbackLink";
 import CharityLink from "./components/CharityLink";
 const HOME_SINS = ["Pride", "Lust", "Wrath", "Greed", "Envy", "Stupidity"];
 const TALLY_KEY = "toptrumps-tally-v1";
@@ -172,6 +173,7 @@ export default function HomeGame({
           <span>TrumpThatQuote.com</span>
         </a>
         <div className="header-actions">
+          <FeedbackLink />
           {game ? <AccountMenu /> : (
             <button type="button" className="home-menu-toggle secondary" onClick={() => setHomePanel("menu")} aria-label="Open menu" aria-haspopup="dialog">
               <Menu size={25} aria-hidden="true" />
@@ -221,6 +223,7 @@ export default function HomeGame({
                 {challenges && <Link href="/challenges">My Challenges</Link>}
                 <Link href="/packs#person-access">Meet the Team</Link>
                 <Link href="/videos">Videos</Link>
+                <Link href="/feedback">Share your quotes and feedback</Link>
                 <button type="button" className="secondary" onClick={() => { setHomePanel(null); setHelp(true); }}>How to Play</button>
                 <AccountMenu showPlayerStats />
               </nav>

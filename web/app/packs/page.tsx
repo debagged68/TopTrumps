@@ -1,3 +1,4 @@
+import FeedbackLink from "../components/FeedbackLink";
 import Link from "next/link";
 import { ArrowRight, Crown } from "lucide-react";
 import { PACKS } from "../../lib/packs";
@@ -20,9 +21,7 @@ export default function Page() {
             <span>TrumpThatQuote.com</span>
           </a>
         </div>
-        <Link className="header-link" href="/">
-          Home
-        </Link>
+        <div className="header-actions"><Link className="header-link" href="/?home=1">Home</Link><FeedbackLink /></div>
       </header>
       <PersonAccess />
       <section className="challenge-panel">

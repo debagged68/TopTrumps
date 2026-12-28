@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Crown, Lock, X } from "lucide-react";
 import { toCanvas } from "html-to-image";
 import PlayingCard from "../components/PlayingCard";
+import { ReadingDialog } from "../components/CardHand";
 import { sinLabel, sinTitle } from "../components/SinBadge";
 import team from "../../data/team.json";
 import { PRESIDENT_PORTRAIT } from "../../lib/packs.mjs";
@@ -28,6 +29,7 @@ const PEOPLE = [DONALD, PRESIDENT, LOSERS, ...DONALD_SINS, ...team
   .sort((a, b) => b.quoteCount - a.quoteCount || a.name.localeCompare(b.name))];
 
 export default function SendASin({ initialSin }: { initialSin: string }) {
+  const [choosingCharacter, setChoosingCharacter] = useState(false);
   const [selected, setPerson] = useState<Character | null>(null);
   const access = usePersonAccess();
   const hasPersonAccess = access.person;
@@ -60,7 +62,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
       const cardBounds = cardFace.getBoundingClientRect();
       const portraitBounds = portrait.getBoundingClientRect();
       const cardImage = await toCanvas(cardFace, {
-        pixelRatio: 2,
+        pixelRatio: Math.max(2, 800 / cardFace.offsetWidth),
         skipFonts: true,
         filter: (node) => node !== portrait,
         width: cardFace.offsetWidth,
@@ -118,7 +120,9 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
           <X size={17} aria-hidden="true" />Exit
         </Link>
       </div>
-      <form onSubmit={generate}>
+      {!result && <form onSubmit={generate}>
+        <button type="button" className="secondary send-sin-character-choice" disabled={busy} onClick={() => setChoosingCharacter(true)}><img src={person.portrait} alt="" /><span>{person.name}<small>Choose a character</small></span></button>
+        {choosingCharacter && <ReadingDialog title="Choose a character" onClose={() => setChoosingCharacter(false)}>
         <fieldset className="send-sin-people" disabled={busy}>
           <legend>Choose a character</legend>
           <div className="send-sin-people-grid">
@@ -127,7 +131,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
               return (
                 <button type="button" key={choice.name} className="send-sin-person"
                   disabled={locked} aria-label={locked ? `${choice.name}, locked` : choice.name}
-                  aria-pressed={person?.name === choice.name} onClick={() => { setPerson(choice); setResult(null); setFeedback(""); }}>
+                  aria-pressed={person?.name === choice.name} onClick={() => { setPerson(choice); setResult(null); setFeedback(""); setChoosingCharacter(false); }}>
                   <img src={choice.portrait} alt="" loading="lazy" />
                   <span>{choice.name}</span>
                   {locked && <Lock size={15} aria-hidden="true" />}
@@ -136,6 +140,7 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
             })}
           </div>
         </fieldset>
+        </ReadingDialog>}
         {!access.loading && !hasPersonAccess && access.payments && <Link className="send-sin-unlock" href="/packs#person-access">Unlock every character · £3.50</Link>}
         <div className="send-sin-card-preview">
           <div className="hand-page response-card" ref={preview}>
@@ -166,13 +171,14 @@ export default function SendASin({ initialSin }: { initialSin: string }) {
         <button disabled={busy || access.loading || !message.trim()} type="submit">
           {busy ? "Creating GIF…" : "Create GIF"}
         </button>
-      </form>
+      </form>}
       {result && (
         <div className="send-sin-result">
           <img src={result.url} alt={result.description} />
           <div className="send-sin-actions">
             <button type="button" onClick={copyImage}>Copy image</button>
             <a className="button-link" href={result.url} download="TrumpThatQuote-Send-a-Sin.gif">Download GIF</a>
+            <button type="button" className="secondary" onClick={() => { setResult(null); setFeedback(""); }}>Edit message</button>
           </div>
           {!hasPersonAccess && !access.loading && access.payments && <div className="coffee-result-prompt"><p>Love your card? Personalise it with any celebrity.</p><Link className="coffee-result-link" href="/packs#person-access">☕ Unlock every character · £3.50</Link></div>}
         </div>

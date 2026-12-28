@@ -41,18 +41,19 @@ export default function Quiz({ quiz }: { quiz: QuizData }) {
     if (!current || answerLock.current || answer || complete) return;
     answerLock.current = true;
     setAnswers(previous => [...previous, { question: current.question, choice, correct: choice === current.question.answer }]);
-    requestAnimationFrame(() => feedback.current?.focus({ preventScroll: false }));
+    requestAnimationFrame(() => { window.scrollTo(0, 0); feedback.current?.focus({ preventScroll: true }); });
   }
   function next() {
     if (!answer || phaseLock.current) return;
     phaseLock.current = true;
     if (index + 1 === total) {
       setComplete(true);
+      window.scrollTo(0, 0);
       trackFunnel('miniGameCompletions', game.slug);
     } else {
       setIndex(index + 1);
       answerLock.current = false;
-      requestAnimationFrame(() => { phaseLock.current = false; titleRef.current?.focus(); });
+      requestAnimationFrame(() => { phaseLock.current = false; window.scrollTo(0, 0); titleRef.current?.focus({ preventScroll: true }); });
     }
   }
   async function copyScore() {
@@ -91,31 +92,30 @@ export default function Quiz({ quiz }: { quiz: QuizData }) {
   return <section className={styles.quiz}>
     <div className={styles.quizTop}><h1>{game.title}</h1><span>Score {score}/{total}</span></div>
     <div className={styles.progressRow}><span>Question {index + 1} of {total}</span><progress aria-label="Quiz progress" max={total} value={index + (answer ? 1 : 0)}/></div>
+    {!answer && <>
     <h2 className={styles.questionTitle} tabIndex={-1} ref={titleRef}>Who said it?</h2>
     <div className={styles.photoQuestion}>
       <figure className={styles.food}><img alt={question.photo.label} src={question.photo.src}/><figcaption>{question.photo.label}</figcaption></figure>
-      <blockquote>“{question.quote}”</blockquote>
+      <blockquote tabIndex={0}>“{question.quote}”</blockquote>
     </div>
-    {!answer && <p className={styles.prompt}>Choose your contender</p>}
+    <p className={styles.prompt}>Choose your contender</p>
     <div className={styles.contenders} aria-label="Possible answers">
-      {contenders.map(person => {
-        const isCorrect = !!answer && person.name === question.answer;
-        const isWrong = !!answer && person.name === answer.choice && !answer.correct;
-        return <button type="button" key={person.name} className={styles.contender + (isCorrect ? ' ' + styles.correct : isWrong ? ' ' + styles.wrong : '')} disabled={!!answer} onClick={() => choose(person.name)} aria-label={person.name + (isCorrect ? ', correct answer' : isWrong ? ', incorrect answer' : '')}>
-          <img src={person.portrait} alt="" /><span>{person.name}</span>{isCorrect && <b aria-hidden="true">✓</b>}{isWrong && <b aria-hidden="true">×</b>}
-        </button>;
-      })}
+      {contenders.map(person => <button type="button" key={person.name} className={styles.contender} onClick={() => choose(person.name)} aria-label={person.name}>
+          <img src={person.portrait} alt="" /><span>{person.name}</span>
+        </button>)}
     </div>
+    </>}
     {answer && <div className={styles.reveal} ref={feedback} tabIndex={-1} aria-live="polite">
       <h2 className={answer.correct ? styles.rightText : styles.wrongText}>{answer.correct ? 'Correct!' : 'Not quite!'} {question.answer} said it.</h2>
       <article className={styles.quoteCard}>
         <img src={question.portrait} alt={'Caricature of ' + question.answer} />
         <div><small>{question.pack} · {question.label}</small><h3>{question.answer}</h3><blockquote>“{question.quote}”</blockquote></div>
       </article>
+      {!answer.correct && <p className={styles.setting}>You chose {answer.choice}.</p>}
       <p>{question.context}</p><p className={styles.setting}>{question.setting}</p>
       <a className={styles.source} href={question.source} target="_blank" rel="noreferrer">Read the quote source</a>
       {question.note && <p className={styles.setting}>{question.note}</p>}
-      <button className={styles.primary} onClick={next}>{index + 1 === total ? 'See my score' : 'Next question'}</button>
+      <div className={styles.nextAction}><button className={styles.primary} onClick={next}>{index + 1 === total ? 'See my score' : 'Next question'}</button></div>
     </div>}
     <p className={styles.credits}>{question.photo.kind === "illustration" ? question.photo.credit : <>Photo: <a href={question.photo.source} target="_blank" rel="noreferrer">{question.photo.credit}</a> · <a href={question.photo.licenseUrl} target="_blank" rel="noreferrer">{question.photo.license}</a></>}</p>
   </section>;

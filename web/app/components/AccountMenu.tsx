@@ -22,7 +22,7 @@ export default function AccountMenu({ showPlayerStats = false }: { showPlayerSta
   }
   return (
     <>
-      {showPlayerStats && owner && <Link className="header-link account-link" href="/player-stats">Player Stats</Link>}
+      {showPlayerStats && owner && <><Link className="header-link account-link" href="/player-stats">Player Stats</Link><Link className="header-link account-link" href="/player-stats/feedback">Feedback inbox</Link></>}
       <button type="button" className="account-logout" onClick={logOut} disabled={busy} aria-label={`Log out ${username}`}>
         <LogOut size={15} /><span>{busy ? 'Logging out…' : 'Log out'}</span>
       </button>

@@ -63,3 +63,19 @@
 .quote { margin: 16px 0; padding: 14px 16px; background: #102935; border-radius: 10px; }
 .quote h3, .quote p { margin: 0; }
 .quote blockquote { margin: 9px 0; font-family: Georgia, serif; font-size: 1.14rem; }
+
+@media(max-width:600px){
+  .page{width:calc(100% - 20px);padding-top:4px}
+  .header{height:auto;min-height:48px;margin-bottom:10px;gap:6px}
+  .header nav{gap:8px;white-space:normal;flex-wrap:wrap}
+  .page h1{font-size:26px;margin:8px 0}
+  .page p{line-height:1.35}
+  .library{gap:7px;margin:10px 0;grid-template-columns:1fr}
+  .tile{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center}
+  .tile img{height:100%;min-height:72px;object-fit:cover}
+  .tile div{padding:8px}
+  .tile h2{font-size:18px}
+  .tile p{font-size:13px}
+  .player{width:auto;max-width:100%;max-height:calc(100svh - 190px);margin-inline:auto}
+  .section{margin-top:16px}
+}

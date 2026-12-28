@@ -39,9 +39,10 @@ export function ReadingDialog({
     >
       <div className="reading-content">
         <button
+          type="button"
           className="secondary dialog-close"
           onClick={onClose}
-          aria-label="Close enlarged view"
+          aria-label="Close dialog"
         >
           <X />
         </button>
