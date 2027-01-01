@@ -3,8 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { attributionHeaders } from "../lib/browser-attribution";
 import { trackFunnel } from "../lib/funnel-events";
-import { ArrowRight, Crown, Menu, RotateCcw, X } from "lucide-react";
+import { ArrowRight, Crown, Gamepad2, Menu, RotateCcw, Send, X } from "lucide-react";
 import { emptyTally, parseTally, recordResult } from "../lib/tally.mjs";
+import { PACKS, chooseQuickDealPacks } from "../lib/packs";
 import { donaldSinPortrait } from "../lib/donald-sin-portrait";
 import CardKey from "./components/CardKey";
 import { sinLabel } from "./components/SinBadge";
@@ -22,10 +23,12 @@ export default function HomeGame({
   challenges = false,
   showHome = false,
   featured,
+  initialPacks,
 }: {
   challenges?: boolean;
   showHome?: boolean;
   featured: { slug: string; title: string; cover: string };
+  initialPacks: string[];
 }) {
   const [game, setGame] = useState<any>(null),
     [ready, setReady] = useState(false),
@@ -40,6 +43,7 @@ export default function HomeGame({
     [help, setHelp] = useState(false);
   const [celebration, setCelebration] = useState<"win" | "loss" | "draw" | null>(null);
   const [homePanel, setHomePanel] = useState<"menu" | "play" | "sin" | null>(null);
+  const [homePacks, setHomePacks] = useState(initialPacks);
   const pending = useRef(false);
   const parkedRound = useRef<string | null>(null);
   useEffect(() => {
@@ -83,6 +87,15 @@ export default function HomeGame({
             : "loss",
       );
   }, [game?.done, game?.roundId]);
+  function playNow(replay = false) {
+    if (pending.current || !ready) return;
+    setHomePanel(null);
+    trackFunnel("computerSelected");
+    // Only consume cards from the saved shuffled decks after the player presses Play.
+    // The face-down covers on the homepage represent these same two deck slots.
+    const choices = replay ? chooseQuickDealPacks() : homePacks;
+    void act({ action: "deal", mode: "donald", packs: choices });
+  }
   function choosePacks() {
     setHomePanel(null);
     trackFunnel("computerSelected");
@@ -124,6 +137,7 @@ export default function HomeGame({
         throw Error(d.error);
       }
       setGame(d);
+      if (input.action === "cancel") setHomePacks(chooseQuickDealPacks());
       setSelected(d?.cards?.[0] ?? null);
       setPicked("");
       if (input.action === "deal") {
@@ -192,23 +206,32 @@ export default function HomeGame({
           <section className="donald-home-hero" aria-labelledby="donald-home-heading">
             <img className="donald-home-portrait" src="/portraits/donald-trump.webp" width={560} height={460} alt="The Donald, wearing his golden crown" fetchPriority="high" />
             <h1 id="donald-home-heading">Can you Trump the Trump?</h1>
-            <p>Real quotes. Real rivals. Outrageous battles.</p>
-            <button type="button" className="donald-home-play" disabled={busy || !ready} onClick={() => setHomePanel("play")}>
-              Play Trump That Quote <ArrowRight size={21} aria-hidden="true" />
+            <p>Real politicians. Real quotes.</p>
+            <div className="donald-home-deal" aria-label="Your two face-down cards">
+              {homePacks.map((id, index) => {
+                const pack = PACKS.find((p) => p.id === id)!;
+                return <div key={index} className="home-deck-back">
+                  <img src={pack.art} alt={`Face-down card from ${pack.name}`} width={768} height={1152} />
+                </div>;
+              })}
+            </div>
+            <p className="home-deal-prompt">Two cards ready to reveal.</p>
+            <button type="button" className="donald-home-play" disabled={busy || !ready} onClick={() => playNow()}>
+              {busy ? "Dealing…" : "Play Now — Free"} <ArrowRight size={21} aria-hidden="true" />
             </button>
           </section>
-          <Link href={`/play/${featured.slug}`} className="donald-home-feature">
-            <img src={featured.cover} alt="" width={88} height={88} />
-            <span><strong>Play this week’s mini-game</strong><small>{featured.title}</small></span>
-            <ArrowRight size={19} aria-hidden="true" />
-          </Link>
-          <button type="button" className="secondary donald-home-sin" id="home-sin-heading" onClick={() => setHomePanel("sin")}>
-            Send your very own Sin <ArrowRight size={21} aria-hidden="true" />
-          </button>
+          <div className="home-quick-options">
+            <Link href={`/play/${featured.slug}`} className="home-quick-link" aria-label={`Play this week’s mini-game: ${featured.title}`}>
+              <Gamepad2 size={22} aria-hidden="true" /> <span>Weekly mini-game</span> <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <button type="button" className="home-quick-link" id="home-sin-heading" onClick={() => setHomePanel("sin")}>
+              <Send size={20} aria-hidden="true" /> <span>Send your very own Sin</span> <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </div>
           {homePanel === "play" && (
-            <ReadingDialog key="home-play" title="Play Trump That Quote" onClose={() => setHomePanel(null)}>
+            <ReadingDialog key="home-play" title="Choose how to play" onClose={() => setHomePanel(null)}>
               <div className="home-dialog-options">
-                <button type="button" disabled={busy || !ready} onClick={choosePacks}>Challenge The Donald <ArrowRight size={18} /></button>
+                <button type="button" disabled={busy || !ready} onClick={choosePacks}>Choose your own decks <ArrowRight size={18} /></button>
                 {challenges && <button type="button" className="secondary" disabled={busy || !ready} onClick={chooseRival}>Pick Your Rival <ArrowRight size={18} /></button>}
                 {challenges && <Link className="button-link secondary" href="/challenges/new">Challenge a Friend <ArrowRight size={18} /></Link>}
               </div>
@@ -217,7 +240,7 @@ export default function HomeGame({
           {homePanel === "menu" && (
             <ReadingDialog key="home-menu" title="Menu" onClose={() => setHomePanel(null)}>
               <nav className="home-dialog-options" aria-label="Site navigation">
-                <button type="button" className="secondary" disabled={busy || !ready} onClick={() => setHomePanel("play")}>Play Trump That Quote</button>
+                <button type="button" className="secondary" disabled={busy || !ready} onClick={() => setHomePanel("play")}>More ways to play</button>
                 <Link href="/miniquiz">Mini Games</Link>
                 <button type="button" className="secondary" onClick={() => setHomePanel("sin")}>Send your very own Sin</button>
                 {challenges && <Link href="/challenges">My Challenges</Link>}
@@ -253,7 +276,7 @@ export default function HomeGame({
               {game.mode === "first" ? (
                 <strong>Choose a card and a sin</strong>
               ) : (
-                <h1>Will your card Trump this Sin?</h1>
+                <h1>Choose your card to beat {opponentName}</h1>
               )}
               {game.mode !== "first" && <span>{opponentName}’s chosen sin decides the winner.</span>}
             </div>
@@ -274,6 +297,7 @@ export default function HomeGame({
               categories={game.categories}
               opponent={{ card: game.opponentFront, name: opponentName, owner: "computer" }}
               mode="respond"
+              startOnPlayer={!game.rival}
               busy={busy}
               onPlay={(card) => act({ action: "play", card: card.id, showResult: true })}
             >
@@ -296,7 +320,7 @@ export default function HomeGame({
           )}
           {!choosingResponse && <div className="bottom-actions primary-actions">
             {game.done ? (
-              <button onClick={game.rival ? chooseRival : choosePacks} disabled={busy}>
+              <button onClick={game.rival ? chooseRival : () => playNow(true)} disabled={busy}>
                 <RotateCcw size={18} />
                 Play again
               </button>
@@ -321,6 +345,7 @@ export default function HomeGame({
                 <ArrowRight size={18} />
               </button>
             )}
+            {game.done && challenges && <Link className="button-link secondary replay-friend" href="/challenges/new">Challenge a Friend</Link>}
             {cancelButton}
           </div>}
         </>
@@ -362,8 +387,7 @@ export default function HomeGame({
       {help && (
         <ReadingDialog title="How to play" onClose={() => setHelp(false)}>
           <p>
-            Choose two pack slots. Each gives you a random card; the same pack
-            can fill both slots.
+            Press Play Now to receive two random cards. To choose your own decks, use More ways to play in the menu.
           </p>
           <p>
             Use the tabs to switch cards. Tap a card to flip it and see its six sins.

@@ -13,4 +13,4 @@ export type Pack = {
   available: boolean;
 };
 
-export { PACKS, cardArtwork, hasDealerAdvantage, DEALER_ADVANTAGE } from './packs.mjs';
+export { PACKS, chooseQuickDealPacks, cardArtwork, hasDealerAdvantage, DEALER_ADVANTAGE } from './packs.mjs';

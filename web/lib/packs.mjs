@@ -44,6 +44,16 @@ export const PACKS = [
   },
 ];
 
+// Select two distinct available, owned decks for the one-tap Donald game.
+// The selected deck IDs are passed unchanged to the existing server-side deal.
+export function chooseQuickDealPacks(random = Math.random) {
+  const available = PACKS.filter((pack) => pack.available && pack.owned && pack.cards > 0);
+  if (available.length < 2) throw new Error("Two free decks are required for a quick deal.");
+  const first = available[Math.floor(random() * available.length)];
+  const remaining = available.filter((pack) => pack.id !== first.id);
+  return [first.id, remaining[Math.floor(random() * remaining.length)].id];
+}
+
 export function speakerName(speaker) {
   return speaker?.replace(/^Attributed to /i, "").trim();
 }

@@ -10,12 +10,13 @@ type Props = {
   opponent?: { card: CardData; name: string; owner: "friend" | "computer" };
   mode: "respond" | "deal" | "reveal";
   busy: boolean;
+  startOnPlayer?: boolean;
   onPlay: (card: CardData, sin: string) => void;
   children?: ReactNode;
 };
 
-export default function RoundHand({ cards, categories, opponent, mode, busy, onPlay, children }: Props) {
-  const [tab, setTab] = useState(0);
+export default function RoundHand({ cards, categories, opponent, mode, busy, startOnPlayer = false, onPlay, children }: Props) {
+  const [tab, setTab] = useState(startOnPlayer && opponent && cards.length ? 1 : 0);
   const [flipped, setFlipped] = useState(false);
   const [sin, setSin] = useState("");
   const options = [
