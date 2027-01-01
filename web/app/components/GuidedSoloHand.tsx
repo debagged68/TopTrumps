@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Eye, RotateCcw, Search } from "lucide-react";
 import { cardArtwork, PACKS } from "../../lib/packs";
 import type { CardData } from "./PlayingCard";
@@ -53,21 +53,46 @@ const DONALD_DECK_ART = PACKS.find(pack => pack.id === "donald")!.art;
 function DonaldDeal({ card, categories, drawing, onRevealed, onEnlarge }: {
   card: CardData; categories: string[]; drawing: boolean; onRevealed: () => void; onEnlarge: () => void;
 }) {
+  const frame = useRef<HTMLDivElement>(null);
+  const preview = useRef<HTMLElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useLayoutEffect(() => {
+    const container = frame.current;
+    const article = preview.current;
+    if (!container || !article) return;
+    const fit = () => {
+      // Measure the unscaled height so the complete card always fits the
+      // space left above the reveal button, even with long quotes.
+      if (container.clientHeight > 0 && article.offsetHeight > 0) {
+        setScale(Math.min(1, (container.clientHeight - 1) / article.offsetHeight));
+      }
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(container);
+    observer.observe(article);
+    return () => observer.disconnect();
+  }, [card.id]);
+
   return (
-    <>
       <div className={"donald-draw-scene" + (drawing ? " is-drawing" : "")}>
         <div className="donald-draw-deck">
           <div className="donald-draw-stack"><img src={DONALD_DECK_ART} alt="The Donald Deck" draggable={false} /></div>
           <div className="donald-draw-label">The Donald Deck</div>
+          <button type="button" className="donald-enlarge" onClick={onEnlarge} disabled={drawing} aria-label="Enlarge opponent card" title="Enlarge card"><Search size={21} aria-hidden="true" /> <span>Enlarge card</span></button>
         </div>
-        <article className="guided-card donald-dealt-card" data-card-owner="computer" aria-hidden={drawing} inert={drawing}>
-          <div className="donald-dealt-heading">
-            <div><span>Your opponent</span><strong>The Donald</strong></div>
-            <button type="button" className="donald-enlarge" onClick={onEnlarge} aria-label="Enlarge opponent card" title="Enlarge card"><Search size={21} aria-hidden="true" /></button>
-          </div>
-          <Portrait card={card} />
-          <Quote card={card} showSpeaker={false} />
-        </article>
+        <div className="donald-dealt-frame" ref={frame}>
+          <article ref={preview} className="guided-card donald-dealt-card" data-card-owner="computer" aria-hidden={drawing} inert={drawing} style={{transform: `scale(${scale})`}}>
+            <div className="donald-dealt-heading">
+              <div><span>Your opponent</span><strong>The Donald</strong></div>
+            </div>
+            <Portrait card={card} />
+            <Quote card={card} showSpeaker={false} />
+            <h2>Hidden sin scores</h2>
+            <ScoreList card={card} categories={categories} hidden />
+          </article>
+        </div>
         {drawing && <div className="donald-draw-card" aria-hidden="true" onAnimationEnd={event => {
           if (event.target === event.currentTarget && event.animationName === "donald-card-draw") onRevealed();
         }}>
@@ -79,12 +104,6 @@ function DonaldDeal({ card, categories, drawing, onRevealed, onEnlarge }: {
           </div>
         </div>}
       </div>
-      <section className={"guided-card donald-dealt-scores" + (drawing ? " is-drawing" : "")} data-card-owner="computer" aria-hidden={drawing}>
-        <h2>Hidden sin scores</h2>
-        <ScoreList card={card} categories={categories} hidden />
-        <p className="guided-hidden-note">Scores and the chosen sin are revealed after you play.</p>
-      </section>
-    </>
   );
 }
 
@@ -127,7 +146,7 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
   }
 
   return (
-    <section className="guided-hand" aria-label="Cards in play">
+    <section className={"guided-hand" + (isDonald && stage !== "player" ? " donald-deal-hand" : "")} aria-label="Cards in play">
       {stage !== "player" ? (
         <>
           <div className="guided-heading">
@@ -146,12 +165,12 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
             <ScoreList card={opponent.card} categories={categories} hidden />
             <p className="guided-hidden-note">Scores and the chosen sin are revealed after you play.</p>
           </article>}
-          {stage !== "dealing" && <div className="bottom-actions primary-actions guided-actions">
-            <button type="button" onClick={() => nextStage("player")} disabled={busy}>
+          <div className="bottom-actions primary-actions guided-actions">
+            <button type="button" onClick={() => nextStage("player")} disabled={busy || stage === "dealing"}>
               Reveal my two cards <ArrowRight size={18} aria-hidden="true" />
             </button>
             {children}
-          </div>}
+          </div>
         </>
       ) : (
         <>

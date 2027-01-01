@@ -2207,14 +2207,14 @@
 .donald-draw-cover img { display: block; width: 100%; height: 100%; border-radius: 9px; object-fit: cover; }
 .donald-draw-label { text-align: center; color: var(--gold); font-weight: 700; font-size: 13px; margin-top: 18px; }
 .donald-dealt-card { min-width: 0; display: flex; flex-direction: column; gap: 9px; padding: 10px; }
-.donald-draw-scene.is-drawing .donald-dealt-card, .donald-dealt-scores.is-drawing { visibility: hidden; }
+.donald-draw-scene.is-drawing .donald-dealt-card { visibility: hidden; }
 .donald-dealt-heading { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 13px; font-weight: 700; }
 .donald-dealt-heading strong { font: 700 clamp(17px,4.7vw,23px)/1.1 Georgia,serif; display: block; margin-top: 3px; overflow-wrap: anywhere; }
 .donald-enlarge { min-width: 44px; width: 44px; height: 44px; min-height: 44px; padding: 8px; flex: 0 0 44px; background: #f8fbff; border: 1px solid var(--owner-line); color: var(--ink); }
 .donald-enlarge:hover { background: white; }
 .donald-dealt-card > .guided-portrait { height: clamp(130px, 37vw, 220px); aspect-ratio: auto; object-fit: cover; }
 .donald-dealt-card .guided-quote p { font-size: clamp(16px, 4.2vw, 20px); }
-.donald-dealt-scores h2 { font: 700 15px/1.2 Arial,sans-serif; margin: 0 0 7px; }
+.donald-dealt-card h2 { font: 700 13px/1.2 Arial,sans-serif; margin: 0; }
 .donald-draw-card {
   position: absolute;
   top: 8px;
@@ -2266,3 +2266,40 @@
 .donald-full-card .guided-quote p { font: 700 clamp(19px, 5vw, 24px)/1.4 Georgia,serif; margin: 0 0 8px; }
 .donald-full-card h3 { font: 700 17px/1.2 Arial,sans-serif; margin: 0; }
 .donald-full-card > button { width: 100%; }
+
+/* Only the opponent's dealing screen is viewport-fitted. Player quotes retain
+   their full-size unconstrained layout. The action row never scrolls away. */
+.game-screen.guided-game:has(> .donald-deal-hand) {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+.donald-deal-hand { flex: 1 1 auto; min-height: 0; gap: 7px; }
+.donald-deal-hand .guided-heading { flex: 0 0 auto; padding: 2px 0; }
+.donald-deal-hand .guided-heading p { font-size: 13px; line-height: 1.3; margin-top: 4px; }
+.donald-deal-hand .donald-draw-scene { flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0,1fr); align-items: stretch; }
+.donald-deal-hand .guided-actions { flex: 0 0 auto; margin-top: auto; min-height: 48px; padding-bottom: 0; }
+.donald-dealt-frame { min-width: 0; min-height: 0; overflow: hidden; }
+.donald-dealt-card { width: 100%; height: auto; transform-origin: top center; gap: 5px; padding: 8px; }
+.donald-dealt-heading { text-align: center; justify-content: center; font-size: 11px; }
+.donald-dealt-heading strong { font-size: clamp(16px,4vw,22px); margin-top: 2px; }
+.donald-dealt-card > .guided-portrait { height: clamp(88px, 22svh, 170px); }
+.donald-dealt-card .guided-quote p { font: 700 clamp(12px,3.25vw,16px)/1.25 Georgia,serif; margin: 0 0 3px; }
+.donald-dealt-card .guided-quote cite, .donald-dealt-card .guided-quote-context { font-size: 11px; line-height: 1.25; margin-top: 3px; }
+.donald-dealt-card .guided-scores { gap: 3px; }
+.donald-dealt-card .guided-scores > div { font-size: 11px; padding: 3px 4px; gap: 2px; line-height: 1.2; }
+.donald-draw-deck { display: flex; flex-direction: column; align-items: center; min-height: 0; }
+.donald-draw-stack { flex: 0 1 auto; min-height: 0; max-height: calc(100% - 88px); }
+.donald-draw-stack img { object-fit: contain; }
+.donald-draw-label { flex: 0 0 auto; }
+.donald-enlarge { display: flex; width: auto; max-width: 100%; min-width: 44px; height: auto; min-height: 44px; flex: 0 0 auto; gap: 4px; padding: 6px; margin-top: 8px; color: #fff5df; background: #17323e; border: 1px solid #9db1ba; font-size: 12px; }
+.donald-enlarge:hover { background: #244858; }
+.donald-enlarge svg { flex-shrink: 0; }
+@media (max-width: 355px) {
+  .donald-draw-scene { --draw-gap: 8px; }
+  .donald-enlarge { flex-direction: column; gap: 2px; }
+  .donald-dealt-card { padding: 6px; }
+  .donald-dealt-card .guided-scores > div { padding-inline: 3px; }
+}
