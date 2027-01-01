@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, Eye, RotateCcw, Search } from "lucide-react";
 import { cardArtwork, PACKS } from "../../lib/packs";
 import type { CardData } from "./PlayingCard";
@@ -107,13 +107,135 @@ function DonaldDeal({ card, categories, drawing, onRevealed, onEnlarge }: {
   );
 }
 
-type Stage = "dealing" | "opponent" | "player";
+const PLAYABLE_PACKS = PACKS.filter(pack => pack.available && pack.owned);
+function sourcePack(card: CardData) {
+  return PLAYABLE_PACKS.find(pack => card.packId === pack.id || card.id.startsWith(pack.id + "-"));
+}
+
+type DrawGeometry = { left: number; top: number; width: number; height: number; dx: number; dy: number; scale: number };
+
+function PlayerDealAnimation({ cards, onFinished }: { cards: CardData[]; onFinished: () => void }) {
+  const scene = useRef<HTMLDivElement>(null);
+  const packNodes = useRef<Record<string, HTMLDivElement | null>>({});
+  const slotNodes = useRef<(HTMLDivElement | null)[]>([]);
+  const [geometry, setGeometry] = useState<(DrawGeometry | null)[]>([]);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const root = scene.current?.getBoundingClientRect();
+      if (!root) return;
+      setGeometry(cards.map((card, index) => {
+        const pack = sourcePack(card);
+        const source = pack && packNodes.current[pack.id]?.getBoundingClientRect();
+        const target = slotNodes.current[index]?.getBoundingClientRect();
+        if (!source || !target || !source.width) return null;
+        return {
+          left: source.left - root.left, top: source.top - root.top,
+          width: source.width, height: source.height,
+          dx: target.left + target.width / 2 - source.left - source.width / 2,
+          dy: target.top + target.height / 2 - source.top - source.height / 2,
+          scale: target.width / source.width,
+        };
+      }));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [cards]);
+
+  return (
+    <div className="player-deal-scene" ref={scene}>
+      <div className="player-deal-packs" aria-label="All available decks">
+        {PLAYABLE_PACKS.map(pack => {
+          const selected = cards.some(card => sourcePack(card)?.id === pack.id);
+          return <div key={pack.id} className={"player-deal-pack" + (selected ? " is-source" : "")}>
+            <div className="player-deal-cover" ref={node => { packNodes.current[pack.id] = node; }}><img src={pack.art} alt="" /></div>
+            <span>{pack.short}</span>
+          </div>;
+        })}
+      </div>
+      <div className="player-deal-slots" aria-label="Your two dealt cards">
+        {cards.map((card, index) => <div className="player-deal-slot" key={card.id}>
+          <div className="player-deal-destination" ref={node => { slotNodes.current[index] = node; }}><span>?</span></div>
+          <strong>Card {index + 1}</strong>
+          <small>{sourcePack(card)?.name || "Your deck"}</small>
+        </div>)}
+      </div>
+      {cards.map((card, index) => {
+        const pack = sourcePack(card);
+        const draw = geometry[index];
+        if (!pack || !draw) return null;
+        return <div key={card.id} className="player-deal-flying" aria-hidden="true"
+          style={{left: draw.left, top: draw.top, width: draw.width, height: draw.height,
+            "--fly-x": `${draw.dx}px`, "--fly-y": `${draw.dy}px`, "--fly-scale": draw.scale,
+            animationDelay: `${index * 0.8}s`, zIndex: 2 + index} as CSSProperties}
+          onAnimationEnd={event => {
+            if (index === cards.length - 1 && event.target === event.currentTarget && event.animationName === "player-card-fly") onFinished();
+          }}>
+          <div className="player-deal-flying-face player-deal-flying-cover"><img src={pack.art} alt="" /></div>
+          <div className="player-deal-flying-face player-deal-flying-reveal" data-card-owner="you">
+            <span>Your card {index + 1}</span><Portrait card={card} /><strong>{card.speaker || "Donald Trump"}</strong>
+          </div>
+        </div>;
+      })}
+    </div>
+  );
+}
+
+function FittedPlayerCard({ card, index, categories, showScores, busy, onPlay, onEnlarge }: {
+  card: CardData; index: number; categories: string[]; showScores: boolean; busy: boolean; onPlay: () => void; onEnlarge: () => void;
+}) {
+  const frame = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const container = frame.current, inner = content.current;
+    if (!container || !inner) return;
+    const fit = () => {
+      if (container.clientHeight > 1 && inner.offsetHeight > 0) {
+        setScale(Math.min(1, (container.clientHeight - 1) / inner.offsetHeight));
+      }
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(container); observer.observe(inner);
+    return () => observer.disconnect();
+  }, [card.id]);
+  return (
+    <article className="guided-player" data-card-owner="you" aria-label={`Your card ${index + 1}`}>
+      <div className="guided-flip-shell guided-player-frame" ref={frame}>
+        <div className="guided-player-fit" ref={content} style={{transform: `scale(${scale})`}}>
+          <div className={"guided-flip-inner" + (showScores ? " is-flipped" : "")}>
+            <div className="guided-card guided-face guided-front" aria-hidden={showScores} inert={showScores}>
+              <PlayerCardLabel card={card} index={index} />
+              <Portrait card={card} />
+              <Quote card={card} showSpeaker={false} />
+            </div>
+            <div className="guided-card guided-face guided-back" aria-hidden={!showScores} inert={!showScores}>
+              <PlayerCardLabel card={card} index={index} />
+              <h2>Sin scores</h2>
+              <ScoreList card={card} categories={categories} />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="guided-player-actions">
+        <button type="button" className="guided-play-card" disabled={busy} onClick={onPlay}>{busy ? "Playing…" : `Play card ${index + 1}`}</button>
+        <button type="button" className="guided-player-enlarge secondary" disabled={busy} onClick={onEnlarge} aria-label={`Enlarge card ${index + 1}`} title="Enlarge card"><Search size={20} aria-hidden="true" /></button>
+      </div>
+    </article>
+  );
+}
+
+type Stage = "dealing" | "opponent" | "player-dealing" | "player";
 
 export default function GuidedSoloHand({ opponent, cards, categories, busy, animateDeal = false, onPlay, children }: Props) {
   const isDonald = opponent.name === "The Donald";
   const [stage, setStage] = useState<Stage>(animateDeal && isDonald ? "dealing" : "opponent");
   const [showScores, setShowScores] = useState(false);
   const [opponentEnlarged, setOpponentEnlarged] = useState(false);
+  const [playerDealt, setPlayerDealt] = useState(false);
+  const [enlargedPlayer, setEnlargedPlayer] = useState<number | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const changed = useRef(false);
 
@@ -140,14 +262,38 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
     return () => window.clearTimeout(fallback);
   }, [stage]);
 
-  function nextStage(value: "opponent" | "player") {
+  useEffect(() => {
+    if (stage !== "player-dealing") return;
+    const finish = () => {
+      changed.current = true;
+      setPlayerDealt(true);
+      setStage(current => current === "player-dealing" ? "player" : current);
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish(); return;
+    }
+    const fallback = window.setTimeout(finish, 3700);
+    return () => window.clearTimeout(fallback);
+  }, [stage]);
+
+  function nextStage(value: "opponent" | "player-dealing" | "player") {
     changed.current = true;
     setStage(value);
   }
 
+  function revealPlayerCards() {
+    nextStage(playerDealt ? "player" : "player-dealing");
+  }
+
+  function finishPlayerDeal() {
+    setPlayerDealt(true);
+    nextStage("player");
+  }
+
+  const playerStage = stage === "player" || stage === "player-dealing";
   return (
-    <section className={"guided-hand" + (isDonald && stage !== "player" ? " donald-deal-hand" : "")} aria-label="Cards in play">
-      {stage !== "player" ? (
+    <section className={"guided-hand" + (playerStage ? " fitted-player-hand" : isDonald ? " donald-deal-hand" : "")} aria-label="Cards in play">
+      {!playerStage ? (
         <>
           <div className="guided-heading">
             <h1 ref={heading} tabIndex={-1}>{stage === "dealing" ? "The Donald draws his card" : `Can you beat ${opponent.name}?`}</h1>
@@ -166,18 +312,20 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
             <p className="guided-hidden-note">Scores and the chosen sin are revealed after you play.</p>
           </article>}
           <div className="bottom-actions primary-actions guided-actions">
-            <button type="button" onClick={() => nextStage("player")} disabled={busy || stage === "dealing"}>
+            <button type="button" onClick={revealPlayerCards} disabled={busy || stage === "dealing"}>
               Reveal my two cards <ArrowRight size={18} aria-hidden="true" />
             </button>
             {children}
           </div>
         </>
+      ) : stage === "player-dealing" ? (
+        <>
+          <div className="guided-heading"><h1 ref={heading} tabIndex={-1}>Dealing your two cards</h1></div>
+          <PlayerDealAnimation cards={cards} onFinished={finishPlayerDeal} />
+        </>
       ) : (
         <>
-          <div className="guided-heading">
-            <h1 ref={heading} tabIndex={-1}>Which is the more sinful quote?</h1>
-            <p>Choose one of your cards to beat {opponent.name}.</p>
-          </div>
+          <div className="guided-heading"><h1 ref={heading} tabIndex={-1}>Which is the more sinful?</h1></div>
           <div className="guided-tools">
             <button type="button" className="secondary guided-review" onClick={() => nextStage("opponent")} disabled={busy}>
               <ArrowLeft size={16} aria-hidden="true" /> Review opponent
@@ -187,34 +335,22 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
               {showScores ? <RotateCcw size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
               {showScores ? "Show quote" : "Show sin scores"}
             </button>
+            {children}
           </div>
           <div className="guided-player-grid" id="guided-player-cards">
-            {cards.map((card, index) => (
-              <article key={card.id} className="guided-player" data-card-owner="you" aria-label={`Your card ${index + 1}`}>
-                <div className="guided-flip-shell">
-                  <div className={"guided-flip-inner" + (showScores ? " is-flipped" : "")}>
-                    <div className="guided-card guided-face guided-front" aria-hidden={showScores} inert={showScores}>
-                      <PlayerCardLabel card={card} index={index} />
-                      <Portrait card={card} />
-                      <Quote card={card} showSpeaker={false} />
-                    </div>
-                    <div className="guided-card guided-face guided-back" aria-hidden={!showScores} inert={!showScores}>
-                      <PlayerCardLabel card={card} index={index} />
-                      <h2>Sin scores</h2>
-                      <ScoreList card={card} categories={categories} />
-                    </div>
-                  </div>
-                </div>
-                <button type="button" className="guided-play-card" disabled={busy} onClick={() => onPlay(card)}>
-                  {busy ? "Playing…" : `Play card ${index + 1}`}
-                </button>
-              </article>
-            ))}
+            {cards.map((card, index) => <FittedPlayerCard key={card.id} card={card} index={index}
+              categories={categories} showScores={showScores} busy={busy} onPlay={() => onPlay(card)} onEnlarge={() => setEnlargedPlayer(index)} />)}
           </div>
-          <p className="guided-result-note">The higher score on the secret sin wins.</p>
-          <div className="bottom-actions primary-actions guided-exit">{children}</div>
         </>
       )}
+      {enlargedPlayer !== null && cards[enlargedPlayer] && <ReadingDialog title={cards[enlargedPlayer].speaker || "Donald Trump"} owner="you" onClose={() => setEnlargedPlayer(null)}>
+        <div className="donald-full-card player-full-card">
+          <Portrait card={cards[enlargedPlayer]} />
+          <Quote card={cards[enlargedPlayer]} showSpeaker={false} />
+          <h3>Sin scores</h3><ScoreList card={cards[enlargedPlayer]} categories={categories} />
+          <button type="button" disabled={busy} onClick={() => { const card = cards[enlargedPlayer]; setEnlargedPlayer(null); onPlay(card); }}>Play card {enlargedPlayer + 1} <ArrowRight size={18} aria-hidden="true" /></button>
+        </div>
+      </ReadingDialog>}
       {opponentEnlarged && <ReadingDialog title="The Donald — your opponent" owner="computer" onClose={() => setOpponentEnlarged(false)}>
         <div className="donald-full-card">
           <Portrait card={opponent.card} />
@@ -222,7 +358,7 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
           <h3>Hidden sin scores</h3>
           <ScoreList card={opponent.card} categories={categories} hidden />
           <p className="guided-hidden-note">Scores and the chosen sin are revealed after you play.</p>
-          <button type="button" disabled={busy} onClick={() => { setOpponentEnlarged(false); nextStage("player"); }}>Reveal my two cards <ArrowRight size={18} aria-hidden="true" /></button>
+          <button type="button" disabled={busy} onClick={() => { setOpponentEnlarged(false); revealPlayerCards(); }}>Reveal my two cards <ArrowRight size={18} aria-hidden="true" /></button>
         </div>
       </ReadingDialog>}
     </section>

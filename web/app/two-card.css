@@ -2303,3 +2303,60 @@
   .donald-dealt-card { padding: 6px; }
   .donald-dealt-card .guided-scores > div { padding-inline: 3px; }
 }
+
+/* Both player cards and their controls share one viewport, on phones too. */
+.game-screen.guided-game:has(> .fitted-player-hand) {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+.fitted-player-hand { flex: 1 1 auto; min-height: 0; gap: 7px; }
+.fitted-player-hand .guided-heading { flex: 0 0 auto; padding: 2px 0; }
+.fitted-player-hand .guided-heading h1 { font-size: clamp(18px,5.4vw,30px); white-space: nowrap; }
+.fitted-player-hand .guided-tools { flex: 0 0 auto; }
+.fitted-player-hand .guided-tools > .compact-cancel { min-width: 44px; max-width: 44px; flex: 0 0 44px; min-height: 44px; padding: 6px; }
+.fitted-player-hand .guided-player-grid { flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0,1fr); }
+.fitted-player-hand .guided-player { min-height: 0; }
+.fitted-player-hand .guided-player-frame { flex: 1 1 0; min-height: 0; overflow: hidden; display: block; }
+.guided-player-fit { width: 100%; transform-origin: top center; transform-style: preserve-3d; perspective: 1100px; }
+.guided-player-actions { display: flex; gap: 4px; align-items: stretch; flex: 0 0 auto; }
+.guided-player-actions .guided-play-card { flex: 1; min-width: 0; margin: 0; font-size: clamp(13px,3.7vw,16px); }
+.guided-player-actions .guided-player-enlarge { flex: 0 0 44px; min-width: 44px; min-height: 46px; padding: 5px; }
+.player-full-card > .guided-portrait { background: #f5e0af; }
+
+/* Four actual pack covers, then the two real selected cards travel to their
+   numbered slots. The measured start and finish positions adapt to the screen. */
+.player-deal-scene { flex: 1 1 0; min-height: 0; position: relative; display: flex; flex-direction: column; justify-content: space-evenly; gap: 20px; perspective: 1100px; }
+.player-deal-packs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; align-items: start; }
+.player-deal-pack, .player-deal-slot { display: flex; flex-direction: column; align-items: center; min-width: 0; gap: 6px; text-align: center; }
+.player-deal-cover { width: min(100%, clamp(40px, 11.3svh, 85px)); height: auto; aspect-ratio: 2/3; position: relative; border: 1px solid #78929e; border-radius: 6px; background: #112d39; box-shadow: -2px 3px #112d39, -3px 4px #78929e, -5px 6px #112d39, -6px 7px #78929e; }
+.player-deal-cover img, .player-deal-flying-cover img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; display: block; }
+.player-deal-pack.is-source .player-deal-cover { border: 2px solid var(--gold); box-shadow: -2px 3px #112d39, -3px 4px #c8a45f, -5px 6px #112d39, -6px 7px #c8a45f; }
+.player-deal-pack span { font-size: clamp(10px,2.9vw,13px); line-height: 1.2; font-weight: 700; overflow-wrap: anywhere; margin-top: 4px; }
+.player-deal-pack.is-source span { color: var(--gold); }
+.player-deal-slots { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.player-deal-destination { height: clamp(92px, 25svh, 180px); aspect-ratio: 2/3; border: 2px dashed #9b8153; border-radius: 9px; display: grid; place-items: center; color: var(--gold); font: 700 33px Georgia,serif; background: #112d39; }
+.player-deal-slot strong { font-size: 16px; }
+.player-deal-slot small { color: var(--muted); font-size: 12px; line-height: 1.2; }
+.player-deal-flying { position: absolute; transform-style: preserve-3d; pointer-events: none; animation: player-card-fly 2.5s cubic-bezier(.28,.04,.3,1) both; }
+.player-deal-flying-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 2px solid var(--gold); border-radius: 6px; box-shadow: 0 6px 14px #0008; }
+.player-deal-flying-reveal { transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 3px; padding: 4px; color: var(--ink); background: var(--owner-paper); border-color: var(--owner-line); text-align: center; overflow: hidden; }
+.player-deal-flying-reveal span { font-size: 8px; font-weight: 700; line-height: 1.15; }
+.player-deal-flying-reveal strong { font: 700 10px/1.1 Georgia,serif; overflow-wrap: anywhere; }
+.player-deal-flying-reveal .guided-portrait { flex: 1; min-height: 0; aspect-ratio: auto; object-fit: cover; border-radius: 4px; }
+@keyframes player-card-fly {
+  0%, 15% { transform: translate3d(0,0,0) rotateY(0deg); }
+  30% { transform: translate3d(calc(var(--fly-x) * .2),-12px,0) rotateY(0deg) rotateZ(-6deg); }
+  62% { transform: translate3d(var(--fly-x),var(--fly-y),0) scale(var(--fly-scale)) rotateY(0deg); }
+  88%,100% { transform: translate3d(var(--fly-x),var(--fly-y),0) scale(var(--fly-scale)) rotateY(180deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-deal-flying { animation: none; }
+}
+@media (max-height: 460px) {
+  .player-deal-scene { gap: 6px; }
+  .player-deal-cover { width: min(100%, clamp(30px,8.7svh,53px)); height: auto; }
+  .player-deal-destination { height: clamp(68px,20svh,115px); }
+}
