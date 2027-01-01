@@ -2153,18 +2153,31 @@
 .guided-tools > button { flex: 1; min-width: 0; padding: 7px 5px; min-height: 44px; font-size: 13px; gap: 5px; }
 .guided-tools svg { flex-shrink: 0; }
 .guided-player-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; align-items: stretch; }
-.guided-player { display: flex; flex-direction: column; gap: 8px; padding: 9px; }
+.guided-player { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.guided-flip-shell { flex: 1; min-width: 0; display: grid; perspective: 1100px; }
+.guided-flip-inner { display: grid; min-width: 0; transform-style: preserve-3d; transition: transform 540ms cubic-bezier(.35,.05,.25,1); }
+.guided-flip-inner.is-flipped { transform: rotateY(180deg); }
+.guided-face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 8px; padding: 9px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.guided-front { transform: rotateY(0deg); }
+.guided-back { transform: rotateY(180deg); }
+.guided-back h2 { font: 700 clamp(17px, 4.5vw, 23px)/1.15 Georgia, serif; margin: 3px 0 0; text-align: center; }
+.guided-score-speaker { color: #394b58; font-size: 12px; font-weight: 600; text-align: center; margin: 0 0 4px; overflow-wrap: anywhere; }
+.guided-back .guided-scores { flex: 1; align-content: start; gap: 6px; }
+.guided-back .guided-scores > div { min-height: 32px; }
+@media (prefers-reduced-motion: reduce) {
+  .guided-flip-inner { transition: none; }
+}
 .guided-player .guided-card-label { padding: 0; }
 .guided-player .guided-portrait { height: clamp(90px, 28vw, 155px); aspect-ratio: auto; }
 .guided-player .guided-quote { flex: 1; }
 .guided-player .guided-quote p { font-size: clamp(14px, 3.8vw, 19px); }
 .guided-player .guided-scores > div { font-size: 13px; padding: 4px 5px; }
-.guided-play-card { margin-top: auto; min-height: 46px; width: 100%; padding: 7px 4px; background: #142e3a; color: #fff5df; border-color: #142e3a; font-size: 16px; }
-.guided-play-card:hover { background: #284c5c; }
+.guided-play-card { margin-top: auto; min-height: 46px; width: 100%; padding: 7px 4px; background: var(--gold); color: var(--ink); border-color: var(--gold); font-size: 16px; }
+.guided-play-card:hover { background: #ffe1a6; }
 .guided-result-note { text-align: center; font-size: 13px; color: var(--muted); margin: 0; }
 .guided-exit { min-height: 44px; padding: 0; justify-content: flex-end; }
 @media (max-width: 360px) {
-  .guided-player { padding: 7px; }
+  .guided-face { padding: 7px; }
   .guided-tools > button { font-size: 12px; }
   .guided-player .guided-quote p { font-size: 14px; }
   .guided-player .guided-scores > div { font-size: 12px; padding-inline: 4px; }

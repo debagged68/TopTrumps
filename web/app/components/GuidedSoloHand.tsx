@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, RotateCcw } from "lucide-react";
 import { cardArtwork } from "../../lib/packs";
 import type { CardData } from "./PlayingCard";
 
@@ -94,19 +94,30 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, onPl
             <button type="button" className="secondary guided-review" onClick={() => nextStage("opponent")} disabled={busy}>
               <ArrowLeft size={16} aria-hidden="true" /> Review opponent
             </button>
-            <button type="button" className="secondary guided-score-toggle" aria-expanded={showScores}
+            <button type="button" className="secondary guided-score-toggle" aria-controls="guided-player-cards"
               onClick={() => setShowScores(value => !value)} disabled={busy}>
-              {showScores ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
-              {showScores ? "Hide sin scores" : "Show sin scores"}
+              {showScores ? <RotateCcw size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
+              {showScores ? "Show quote" : "Show sin scores"}
             </button>
           </div>
-          <div className="guided-player-grid">
+          <div className="guided-player-grid" id="guided-player-cards">
             {cards.map((card, index) => (
-              <article key={card.id} className="guided-card guided-player" data-card-owner="you">
-                <div className="guided-card-label">Your card {index + 1}</div>
-                <Portrait card={card} />
-                <Quote card={card} />
-                {showScores && <ScoreList card={card} categories={categories} />}
+              <article key={card.id} className="guided-player" data-card-owner="you" aria-label={`Your card ${index + 1}`}>
+                <div className="guided-flip-shell">
+                  <div className={"guided-flip-inner" + (showScores ? " is-flipped" : "")}>
+                    <div className="guided-card guided-face guided-front" aria-hidden={showScores} inert={showScores}>
+                      <div className="guided-card-label">Your card {index + 1}</div>
+                      <Portrait card={card} />
+                      <Quote card={card} />
+                    </div>
+                    <div className="guided-card guided-face guided-back" aria-hidden={!showScores} inert={!showScores}>
+                      <div className="guided-card-label">Your card {index + 1}</div>
+                      <h2>Sin scores</h2>
+                      <p className="guided-score-speaker">{card.speaker || "Donald Trump"}</p>
+                      <ScoreList card={card} categories={categories} />
+                    </div>
+                  </div>
+                </div>
                 <button type="button" className="guided-play-card" disabled={busy} onClick={() => onPlay(card)}>
                   {busy ? "Playing…" : `Play card ${index + 1}`}
                 </button>
