@@ -44,6 +44,7 @@ export default function HomeGame({
   const [celebration, setCelebration] = useState<"win" | "loss" | "draw" | null>(null);
   const [homePanel, setHomePanel] = useState<"menu" | "play" | "sin" | null>(null);
   const [homePacks, setHomePacks] = useState(initialPacks);
+  const [animateDonaldDeal, setAnimateDonaldDeal] = useState(false);
   const pending = useRef(false);
   const parkedRound = useRef<string | null>(null);
   useEffect(() => {
@@ -136,6 +137,7 @@ export default function HomeGame({
         setUpgrade(d.code === "free_used");
         throw Error(d.error);
       }
+      if (input.action === "deal") setAnimateDonaldDeal(Boolean(d?.opponentFront && !d.rival));
       setGame(d);
       if (input.action === "cancel") setHomePacks(chooseQuickDealPacks());
       setSelected(d?.cards?.[0] ?? null);
@@ -299,6 +301,7 @@ export default function HomeGame({
               cards={game.cards}
               categories={game.categories}
               opponent={{ card: game.opponentFront, name: opponentName }}
+              animateDeal={animateDonaldDeal}
               busy={busy}
               onPlay={(card) => act({ action: "play", card: card.id, showResult: true })}
             >

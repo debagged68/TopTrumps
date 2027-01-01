@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Eye, RotateCcw } from "lucide-react";
-import { cardArtwork } from "../../lib/packs";
+import { cardArtwork, PACKS } from "../../lib/packs";
 import type { CardData } from "./PlayingCard";
 
 type Props = {
@@ -10,6 +10,7 @@ type Props = {
   cards: CardData[];
   categories: string[];
   busy: boolean;
+  animateDeal?: boolean;
   onPlay: (card: CardData) => void;
   children?: ReactNode;
 };
@@ -46,8 +47,32 @@ function Portrait({ card }: { card: CardData }) {
   return <img className="guided-portrait" src={art.src} alt={art.alt} draggable={false} />;
 }
 
-export default function GuidedSoloHand({ opponent, cards, categories, busy, onPlay, children }: Props) {
-  const [stage, setStage] = useState<"opponent" | "player">("opponent");
+const DONALD_DECK_ART = PACKS.find(pack => pack.id === "donald")!.art;
+
+function DonaldDeal({ card, onRevealed }: { card: CardData; onRevealed: () => void }) {
+  return (
+    <div className="donald-draw-scene" aria-hidden="true">
+      <div className="donald-draw-stack"><img src={DONALD_DECK_ART} alt="" draggable={false} /></div>
+      <div className="donald-draw-card" onAnimationEnd={event => {
+        if (event.target === event.currentTarget && event.animationName === "donald-card-draw") onRevealed();
+      }}>
+        <div className="donald-draw-face donald-draw-cover"><img src={DONALD_DECK_ART} alt="" draggable={false} /></div>
+        <div className="donald-draw-face donald-draw-revealed" data-card-owner="computer">
+          <span>Your opponent</span>
+          <Portrait card={card} />
+          <strong>The Donald</strong>
+        </div>
+      </div>
+      <div className="donald-draw-label">The Donald Deck</div>
+    </div>
+  );
+}
+
+type Stage = "dealing" | "opponent" | "player";
+
+export default function GuidedSoloHand({ opponent, cards, categories, busy, animateDeal = false, onPlay, children }: Props) {
+  const isDonald = opponent.name === "The Donald";
+  const [stage, setStage] = useState<Stage>(animateDeal && isDonald ? "dealing" : "opponent");
   const [showScores, setShowScores] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const changed = useRef(false);
@@ -58,6 +83,23 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, onPl
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [stage]);
 
+  useEffect(() => {
+    if (stage !== "dealing") return;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    // Animation end normally reveals the card. The timeout also covers a
+    // background tab or browsers which suppress animation events.
+    const finish = () => {
+      changed.current = true;
+      setStage(current => current === "dealing" ? "opponent" : current);
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+      return;
+    }
+    const fallback = window.setTimeout(finish, 1900);
+    return () => window.clearTimeout(fallback);
+  }, [stage]);
+
   function nextStage(value: "opponent" | "player") {
     changed.current = true;
     setStage(value);
@@ -65,11 +107,19 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, onPl
 
   return (
     <section className="guided-hand" aria-label="Cards in play">
-      {stage === "opponent" ? (
+      {stage === "dealing" ? (
+        <>
+          <div className="guided-heading">
+            <h1 ref={heading} tabIndex={-1}>The Donald draws his card</h1>
+            <p role="status">He takes one card from his own deck. This is the card you have to beat.</p>
+          </div>
+          <DonaldDeal card={opponent.card} onRevealed={() => nextStage("opponent")} />
+        </>
+      ) : stage === "opponent" ? (
         <>
           <div className="guided-heading">
             <h1 ref={heading} tabIndex={-1}>Can you beat {opponent.name}?</h1>
-            <p>Read your opponent’s quote. One secret sin decides the winner.</p>
+            <p>{isDonald ? "The Donald drew this card from his own deck. Beat it on his secret sin." : "Read your opponent’s quote. One secret sin decides the winner."}</p>
           </div>
           <article className="guided-card guided-opponent" data-card-owner="computer">
             <div className="guided-card-label">Your opponent · {opponent.name}</div>

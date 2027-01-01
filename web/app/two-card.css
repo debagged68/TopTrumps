@@ -2181,3 +2181,69 @@
   .guided-tools > button { font-size: 12px; }
   .guided-player .guided-scores > div { font-size: 12px; padding-inline: 4px; }
 }
+
+/* Draw the actual opponent card from the Donald deck, then turn it face up. */
+.donald-draw-scene {
+  width: min(100%, 390px);
+  aspect-ratio: 1.38;
+  margin: 12px auto 0;
+  position: relative;
+  perspective: 950px;
+}
+.donald-draw-stack,
+.donald-draw-card {
+  position: absolute;
+  top: 4%;
+  left: 8%;
+  width: 38%;
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+}
+.donald-draw-stack {
+  border: 1px solid var(--gold);
+  background: #112d39;
+  box-shadow: -3px 4px 0 #112d39, -4px 5px 0 #c8a45f, -6px 8px 0 #112d39, -7px 9px 0 #c8a45f, -9px 12px 0 #112d39, -10px 13px 0 #c8a45f, 0 14px 22px #0007;
+}
+.donald-draw-stack img,
+.donald-draw-cover img { display: block; width: 100%; height: 100%; border-radius: 9px; object-fit: cover; }
+.donald-draw-card {
+  z-index: 2;
+  transform-style: preserve-3d;
+  animation: donald-card-draw 1.65s cubic-bezier(.3,.03,.25,1) both;
+}
+.donald-draw-face {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 8px 18px #0008;
+}
+.donald-draw-revealed {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  gap: 6px;
+  color: var(--ink);
+  background: var(--owner-paper);
+  border-color: var(--owner-line);
+  text-align: center;
+}
+.donald-draw-revealed > span { font-size: clamp(12px, 3.5vw, 14px); font-weight: 700; }
+.donald-draw-revealed > strong { font: 700 clamp(15px, 4.7vw, 21px)/1.1 Georgia, serif; }
+.donald-draw-revealed > .guided-portrait { min-height: 0; flex: 1; aspect-ratio: auto; object-fit: cover; }
+.donald-draw-label { position: absolute; top: 88%; left: 0; width: 54%; text-align: center; color: var(--gold); font-weight: 700; font-size: 13px; }
+@keyframes donald-card-draw {
+  0%, 12% { transform: translate3d(0,0,0) rotateY(0deg) rotateZ(0deg); }
+  34% { transform: translate3d(35%,-9%,0) rotateY(0deg) rotateZ(-6deg); }
+  55% { transform: translate3d(126%,0,0) rotateY(0deg) rotateZ(0deg); }
+  82%,100% { transform: translate3d(126%,0,0) rotateY(180deg) rotateZ(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .donald-draw-card { animation: none; transform: translateX(126%) rotateY(180deg); }
+}
