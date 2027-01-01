@@ -2182,34 +2182,48 @@
   .guided-player .guided-scores > div { font-size: 12px; padding-inline: 4px; }
 }
 
-/* Draw the actual opponent card from the Donald deck, then turn it face up. */
+/* The deck stays in view after the animated draw and the quote is readable on
+   the same page. The moving card is decorative; only the real card is actionable. */
 .donald-draw-scene {
-  width: min(100%, 390px);
-  aspect-ratio: 1.38;
-  margin: 12px auto 0;
+  --draw-gap: 12px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+  gap: var(--draw-gap);
+  align-items: start;
   position: relative;
   perspective: 950px;
 }
-.donald-draw-stack,
-.donald-draw-card {
-  position: absolute;
-  top: 4%;
-  left: 8%;
-  width: 38%;
+.donald-draw-deck { min-width: 0; padding: 8px 0 0 5px; }
+.donald-draw-stack {
+  width: 100%;
   aspect-ratio: 2 / 3;
   border-radius: 10px;
-}
-.donald-draw-stack {
   border: 1px solid var(--gold);
   background: #112d39;
   box-shadow: -3px 4px 0 #112d39, -4px 5px 0 #c8a45f, -6px 8px 0 #112d39, -7px 9px 0 #c8a45f, -9px 12px 0 #112d39, -10px 13px 0 #c8a45f, 0 14px 22px #0007;
 }
 .donald-draw-stack img,
 .donald-draw-cover img { display: block; width: 100%; height: 100%; border-radius: 9px; object-fit: cover; }
+.donald-draw-label { text-align: center; color: var(--gold); font-weight: 700; font-size: 13px; margin-top: 18px; }
+.donald-dealt-card { min-width: 0; display: flex; flex-direction: column; gap: 9px; padding: 10px; }
+.donald-draw-scene.is-drawing .donald-dealt-card, .donald-dealt-scores.is-drawing { visibility: hidden; }
+.donald-dealt-heading { display: flex; align-items: center; justify-content: space-between; gap: 5px; font-size: 13px; font-weight: 700; }
+.donald-dealt-heading strong { font: 700 clamp(17px,4.7vw,23px)/1.1 Georgia,serif; display: block; margin-top: 3px; overflow-wrap: anywhere; }
+.donald-enlarge { min-width: 44px; width: 44px; height: 44px; min-height: 44px; padding: 8px; flex: 0 0 44px; background: #f8fbff; border: 1px solid var(--owner-line); color: var(--ink); }
+.donald-enlarge:hover { background: white; }
+.donald-dealt-card > .guided-portrait { height: clamp(130px, 37vw, 220px); aspect-ratio: auto; object-fit: cover; }
+.donald-dealt-card .guided-quote p { font-size: clamp(16px, 4.2vw, 20px); }
+.donald-dealt-scores h2 { font: 700 15px/1.2 Arial,sans-serif; margin: 0 0 7px; }
 .donald-draw-card {
+  position: absolute;
+  top: 8px;
+  left: 5px;
+  width: calc(29% - 5px);
+  aspect-ratio: 2 / 3;
   z-index: 2;
   transform-style: preserve-3d;
-  animation: donald-card-draw 1.65s cubic-bezier(.3,.03,.25,1) both;
+  animation: donald-card-draw 2.8s cubic-bezier(.3,.03,.25,1) both;
 }
 .donald-draw-face {
   position: absolute;
@@ -2237,13 +2251,18 @@
 .donald-draw-revealed > span { font-size: clamp(12px, 3.5vw, 14px); font-weight: 700; }
 .donald-draw-revealed > strong { font: 700 clamp(15px, 4.7vw, 21px)/1.1 Georgia, serif; }
 .donald-draw-revealed > .guided-portrait { min-height: 0; flex: 1; aspect-ratio: auto; object-fit: cover; }
-.donald-draw-label { position: absolute; top: 88%; left: 0; width: 54%; text-align: center; color: var(--gold); font-weight: 700; font-size: 13px; }
 @keyframes donald-card-draw {
-  0%, 12% { transform: translate3d(0,0,0) rotateY(0deg) rotateZ(0deg); }
-  34% { transform: translate3d(35%,-9%,0) rotateY(0deg) rotateZ(-6deg); }
-  55% { transform: translate3d(126%,0,0) rotateY(0deg) rotateZ(0deg); }
-  82%,100% { transform: translate3d(126%,0,0) rotateY(180deg) rotateZ(0deg); }
+  0%, 15% { transform: translate3d(0,0,0) rotateY(0deg) rotateZ(0deg); }
+  38% { transform: translate3d(40%,-10%,0) rotateY(0deg) rotateZ(-7deg); }
+  59% { transform: translate3d(calc(172% + 6px),12%,0) rotateY(0deg) rotateZ(0deg) scale(1.16); }
+  83%,100% { transform: translate3d(calc(172% + 6px),12%,0) rotateY(180deg) rotateZ(0deg) scale(1.16); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .donald-draw-card { animation: none; transform: translateX(126%) rotateY(180deg); }
+  .donald-draw-card { animation: none; }
 }
+.donald-full-card { display: flex; flex-direction: column; gap: 12px; }
+.donald-full-card > .guided-portrait { height: clamp(200px, 35svh, 320px); aspect-ratio: auto; object-fit: contain; background: #c5dff3; }
+.donald-full-card .guided-quote { margin: 0; }
+.donald-full-card .guided-quote p { font: 700 clamp(19px, 5vw, 24px)/1.4 Georgia,serif; margin: 0 0 8px; }
+.donald-full-card h3 { font: 700 17px/1.2 Arial,sans-serif; margin: 0; }
+.donald-full-card > button { width: 100%; }

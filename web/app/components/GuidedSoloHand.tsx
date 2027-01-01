@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Eye, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, RotateCcw, Search } from "lucide-react";
 import { cardArtwork, PACKS } from "../../lib/packs";
 import type { CardData } from "./PlayingCard";
+import { ReadingDialog } from "./CardHand";
 
 type Props = {
   opponent: { card: CardData; name: string };
@@ -49,22 +50,41 @@ function Portrait({ card }: { card: CardData }) {
 
 const DONALD_DECK_ART = PACKS.find(pack => pack.id === "donald")!.art;
 
-function DonaldDeal({ card, onRevealed }: { card: CardData; onRevealed: () => void }) {
+function DonaldDeal({ card, categories, drawing, onRevealed, onEnlarge }: {
+  card: CardData; categories: string[]; drawing: boolean; onRevealed: () => void; onEnlarge: () => void;
+}) {
   return (
-    <div className="donald-draw-scene" aria-hidden="true">
-      <div className="donald-draw-stack"><img src={DONALD_DECK_ART} alt="" draggable={false} /></div>
-      <div className="donald-draw-card" onAnimationEnd={event => {
-        if (event.target === event.currentTarget && event.animationName === "donald-card-draw") onRevealed();
-      }}>
-        <div className="donald-draw-face donald-draw-cover"><img src={DONALD_DECK_ART} alt="" draggable={false} /></div>
-        <div className="donald-draw-face donald-draw-revealed" data-card-owner="computer">
-          <span>Your opponent</span>
-          <Portrait card={card} />
-          <strong>The Donald</strong>
+    <>
+      <div className={"donald-draw-scene" + (drawing ? " is-drawing" : "")}>
+        <div className="donald-draw-deck">
+          <div className="donald-draw-stack"><img src={DONALD_DECK_ART} alt="The Donald Deck" draggable={false} /></div>
+          <div className="donald-draw-label">The Donald Deck</div>
         </div>
+        <article className="guided-card donald-dealt-card" data-card-owner="computer" aria-hidden={drawing} inert={drawing}>
+          <div className="donald-dealt-heading">
+            <div><span>Your opponent</span><strong>The Donald</strong></div>
+            <button type="button" className="donald-enlarge" onClick={onEnlarge} aria-label="Enlarge opponent card" title="Enlarge card"><Search size={21} aria-hidden="true" /></button>
+          </div>
+          <Portrait card={card} />
+          <Quote card={card} showSpeaker={false} />
+        </article>
+        {drawing && <div className="donald-draw-card" aria-hidden="true" onAnimationEnd={event => {
+          if (event.target === event.currentTarget && event.animationName === "donald-card-draw") onRevealed();
+        }}>
+          <div className="donald-draw-face donald-draw-cover"><img src={DONALD_DECK_ART} alt="" draggable={false} /></div>
+          <div className="donald-draw-face donald-draw-revealed" data-card-owner="computer">
+            <span>Your opponent</span>
+            <Portrait card={card} />
+            <strong>The Donald</strong>
+          </div>
+        </div>}
       </div>
-      <div className="donald-draw-label">The Donald Deck</div>
-    </div>
+      <section className={"guided-card donald-dealt-scores" + (drawing ? " is-drawing" : "")} data-card-owner="computer" aria-hidden={drawing}>
+        <h2>Hidden sin scores</h2>
+        <ScoreList card={card} categories={categories} hidden />
+        <p className="guided-hidden-note">Scores and the chosen sin are revealed after you play.</p>
+      </section>
+    </>
   );
 }
 
@@ -74,6 +94,7 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
   const isDonald = opponent.name === "The Donald";
   const [stage, setStage] = useState<Stage>(animateDeal && isDonald ? "dealing" : "opponent");
   const [showScores, setShowScores] = useState(false);
+  const [opponentEnlarged, setOpponentEnlarged] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const changed = useRef(false);
 
@@ -96,7 +117,7 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
       finish();
       return;
     }
-    const fallback = window.setTimeout(finish, 1900);
+    const fallback = window.setTimeout(finish, 3200);
     return () => window.clearTimeout(fallback);
   }, [stage]);
 
@@ -107,20 +128,14 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
 
   return (
     <section className="guided-hand" aria-label="Cards in play">
-      {stage === "dealing" ? (
+      {stage !== "player" ? (
         <>
           <div className="guided-heading">
-            <h1 ref={heading} tabIndex={-1}>The Donald draws his card</h1>
-            <p role="status">He takes one card from his own deck. This is the card you have to beat.</p>
+            <h1 ref={heading} tabIndex={-1}>{stage === "dealing" ? "The Donald draws his card" : `Can you beat ${opponent.name}?`}</h1>
+            <p>{stage === "dealing" ? "He takes one card from his own deck. This is the card you have to beat." : isDonald ? "The Donald drew this card from his own deck. Beat it on his secret sin." : "Read your opponent’s quote. One secret sin decides the winner."}</p>
           </div>
-          <DonaldDeal card={opponent.card} onRevealed={() => nextStage("opponent")} />
-        </>
-      ) : stage === "opponent" ? (
-        <>
-          <div className="guided-heading">
-            <h1 ref={heading} tabIndex={-1}>Can you beat {opponent.name}?</h1>
-            <p>{isDonald ? "The Donald drew this card from his own deck. Beat it on his secret sin." : "Read your opponent’s quote. One secret sin decides the winner."}</p>
-          </div>
+          {isDonald ? <DonaldDeal card={opponent.card} categories={categories} drawing={stage === "dealing"}
+            onRevealed={() => nextStage("opponent")} onEnlarge={() => setOpponentEnlarged(true)} /> :
           <article className="guided-card guided-opponent" data-card-owner="computer">
             <div className="guided-card-label">Your opponent · {opponent.name}</div>
             <div className="guided-opponent-quote">
@@ -130,13 +145,13 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
             <h2>Hidden sin scores</h2>
             <ScoreList card={opponent.card} categories={categories} hidden />
             <p className="guided-hidden-note">Scores and the chosen sin are revealed after you play.</p>
-          </article>
-          <div className="bottom-actions primary-actions guided-actions">
+          </article>}
+          {stage !== "dealing" && <div className="bottom-actions primary-actions guided-actions">
             <button type="button" onClick={() => nextStage("player")} disabled={busy}>
               Reveal my two cards <ArrowRight size={18} aria-hidden="true" />
             </button>
             {children}
-          </div>
+          </div>}
         </>
       ) : (
         <>
@@ -181,6 +196,16 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
           <div className="bottom-actions primary-actions guided-exit">{children}</div>
         </>
       )}
+      {opponentEnlarged && <ReadingDialog title="The Donald — your opponent" owner="computer" onClose={() => setOpponentEnlarged(false)}>
+        <div className="donald-full-card">
+          <Portrait card={opponent.card} />
+          <Quote card={opponent.card} showSpeaker={false} />
+          <h3>Hidden sin scores</h3>
+          <ScoreList card={opponent.card} categories={categories} hidden />
+          <p className="guided-hidden-note">Scores and the chosen sin are revealed after you play.</p>
+          <button type="button" disabled={busy} onClick={() => { setOpponentEnlarged(false); nextStage("player"); }}>Reveal my two cards <ArrowRight size={18} aria-hidden="true" /></button>
+        </div>
+      </ReadingDialog>}
     </section>
   );
 }
