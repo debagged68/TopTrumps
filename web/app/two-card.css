@@ -2038,15 +2038,41 @@
 }
 
 
-/* One-tap home: two genuine deck covers, no selection controls, one main CTA. */
+/* One-tap home: two genuine deck covers, one primary CTA and optional deck selection. */
 .new-home .donald-home-hero { display: flex; flex-direction: column; align-items: center; }
 .new-home .donald-home-portrait { max-height: 270px; object-fit: cover; object-position: center 36%; }
 .new-home .donald-home-hero h1 { margin: 10px 0 5px; }
 .new-home .donald-home-hero > p { margin: 0 0 9px; }
 .donald-home-deal { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 2px 0 7px; }
-.home-deck-back { width: auto; height: 150px; aspect-ratio: 2 / 3; border: 2px solid var(--gold); border-radius: 9px; overflow: hidden; background: #112d39; box-shadow: 0 4px 12px #0006; }
+.home-deck-back { position: relative; width: auto; height: 150px; aspect-ratio: 2 / 3; border: 2px solid var(--gold); border-radius: 9px; overflow: hidden; background: #112d39; box-shadow: 0 4px 12px #0006; }
 .home-deck-back img { width: 100%; height: 100%; display: block; object-fit: contain; }
-.new-home .donald-home-hero .home-deal-prompt { color: #fff8e9; font-weight: 600; margin: 2px 0 9px; }
+/* Metallic, raised question mark; the original deck artwork remains visible. */
+.home-deck-question {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 12%;
+  pointer-events: none;
+  font: 900 clamp(40px, 9svh, 80px)/1 Georgia, serif;
+  color: #e9c477;
+  -webkit-text-stroke: 0.6px #765019;
+  text-shadow: 0 -1px 0 #fff4c8, 0 1px 0 #a67c36, 0 2px 0 #7e571d, 0 3px 0 #51360f, 0 5px 7px #000d, 0 0 12px #000c;
+}
+.new-home .home-choose-decks {
+  min-height: 44px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--gold);
+  font: 600 15px/1.2 Arial, sans-serif;
+  padding: 8px 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.new-home .home-choose-decks:hover { background: #17323e; color: #fff8e9; }
+.new-home .home-choose-decks:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.response-tabs .opponent-tab-label { display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.15; }
+.response-tabs .opponent-tab-label small { font-size: 11px; font-weight: 600; }
 .new-home .donald-home-play { min-height: 54px; font-size: clamp(18px, 5vw, 24px); }
 .home-quick-options { display: flex; flex-direction: column; gap: 5px; }
 .new-home .home-quick-link { display: flex; align-items: center; justify-content: flex-start; gap: 10px; min-height: 44px; width: 100%; margin: 0; padding: 8px 13px; color: #fff8e9; background: #112d39; border: 1px solid #45616e; border-radius: 8px; text-decoration: none; font: 600 16px/1.2 Arial, sans-serif; text-align: left; }
@@ -2089,7 +2115,6 @@
   .new-home .donald-home-hero > p { margin: 0; font-size: 13px; }
   .new-home .donald-home-deal { height: 100%; min-height: 0; gap: 11px; margin: 0; }
   .new-home .home-deck-back { height: 100%; max-height: 146px; min-height: 0; }
-  .new-home .donald-home-hero .home-deal-prompt { margin: 0; }
   .new-home .donald-home-play { min-height: 49px; padding-block: 9px; }
   .home-quick-options { flex: 0 0 auto; }
   .new-home .home-quick-link { min-height: 44px; font-size: 15px; padding: 7px 10px; }

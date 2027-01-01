@@ -50,7 +50,12 @@ export default function RoundHand({ cards, categories, opponent, mode, busy, sta
         {options.map(({ card, name, owner }, index) => (
           <button key={card.id + index} type="button" data-card-owner={owner}
             aria-pressed={tab === index} disabled={busy} onClick={() => showCard(index)}>
-            {name}
+            {owner === "computer" ? (
+              <span className="opponent-tab-label">
+                <span>{name}</span>
+                <small>Your opponent</small>
+              </span>
+            ) : name}
           </button>
         ))}
       </div>

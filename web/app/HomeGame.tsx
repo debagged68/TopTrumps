@@ -212,12 +212,15 @@ export default function HomeGame({
                 const pack = PACKS.find((p) => p.id === id)!;
                 return <div key={index} className="home-deck-back">
                   <img src={pack.art} alt={`Face-down card from ${pack.name}`} width={768} height={1152} />
+                  <span className="home-deck-question" aria-hidden="true">?</span>
                 </div>;
               })}
             </div>
-            <p className="home-deal-prompt">Two cards ready to reveal.</p>
             <button type="button" className="donald-home-play" disabled={busy || !ready} onClick={() => playNow()}>
               {busy ? "Dealing…" : "Play Now — Free"} <ArrowRight size={21} aria-hidden="true" />
+            </button>
+            <button type="button" className="home-choose-decks secondary" disabled={busy || !ready} onClick={choosePacks} aria-haspopup="dialog">
+              Choose your own decks
             </button>
           </section>
           <div className="home-quick-options">
@@ -387,7 +390,7 @@ export default function HomeGame({
       {help && (
         <ReadingDialog title="How to play" onClose={() => setHelp(false)}>
           <p>
-            Press Play Now to receive two random cards. To choose your own decks, use More ways to play in the menu.
+            Press Play Now to receive two random cards, or select Choose your own decks to pick where your cards come from.
           </p>
           <p>
             Use the tabs to switch cards. Tap a card to flip it and see its six sins.
