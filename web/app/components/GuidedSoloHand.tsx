@@ -321,22 +321,22 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
           </div>
         </>
       )}
-      {enlargedPlayer !== null && cards[enlargedPlayer] && <ReadingDialog title={cards[enlargedPlayer].speaker || "Donald Trump"} owner="you" onClose={() => setEnlargedPlayer(null)}>
+      {enlargedPlayer !== null && cards[enlargedPlayer] && <ReadingDialog title={cards[enlargedPlayer].speaker || "Donald Trump"} owner="you" onClose={() => setEnlargedPlayer(null)} fitCard
+        footer={<button type="button" disabled={busy} onClick={() => { const card = cards[enlargedPlayer]; setEnlargedPlayer(null); onPlay(card); }}>Play card {enlargedPlayer + 1} <ArrowRight size={18} aria-hidden="true" /></button>}>
         <div className="donald-full-card player-full-card">
           <Portrait card={cards[enlargedPlayer]} />
           <Quote card={cards[enlargedPlayer]} showSpeaker={false} />
           <h3>Sin scores</h3><ScoreList card={cards[enlargedPlayer]} categories={categories} />
-          <button type="button" disabled={busy} onClick={() => { const card = cards[enlargedPlayer]; setEnlargedPlayer(null); onPlay(card); }}>Play card {enlargedPlayer + 1} <ArrowRight size={18} aria-hidden="true" /></button>
         </div>
       </ReadingDialog>}
-      {opponentEnlarged && <ReadingDialog title={`${opponent.name} — your opponent`} owner="computer" onClose={() => setOpponentEnlarged(false)}>
+      {opponentEnlarged && <ReadingDialog title={`${opponent.name} — your opponent`} owner="computer" onClose={() => setOpponentEnlarged(false)} fitCard
+        footer={<button type="button" disabled={busy} onClick={() => { setOpponentEnlarged(false); revealPlayerCards(); }}>Reveal my two cards <ArrowRight size={18} aria-hidden="true" /></button>}>
         <div className="donald-full-card">
           <Portrait card={opponent.card} />
           <Quote card={opponent.card} showSpeaker={false} />
           <h3>Hidden sin scores</h3>
           <ScoreList card={opponent.card} categories={categories} hidden />
           <p className="guided-hidden-note">Scores and the chosen sin are revealed after you play.</p>
-          <button type="button" disabled={busy} onClick={() => { setOpponentEnlarged(false); revealPlayerCards(); }}>Reveal my two cards <ArrowRight size={18} aria-hidden="true" /></button>
         </div>
       </ReadingDialog>}
     </section>

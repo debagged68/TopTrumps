@@ -5,17 +5,22 @@ import PlayingCard, { CardData } from "./PlayingCard";
 import type { CardOwner } from "./CardKey";
 import { cardArtwork } from "../../lib/packs";
 import SinBadge from "./SinBadge";
+import FittedContents from "./FittedContents";
 
 export function ReadingDialog({
   title,
   onClose,
   children,
   owner,
+  fitCard = false,
+  footer,
 }: {
   title: string;
   owner?: CardOwner;
   onClose: () => void;
   children: React.ReactNode;
+  fitCard?: boolean;
+  footer?: React.ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -27,7 +32,7 @@ export function ReadingDialog({
     <dialog
       ref={dialog}
       data-card-owner={owner}
-      className="reading-dialog"
+      className={"reading-dialog" + (fitCard ? " fitted-reading-dialog" : "")}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -47,7 +52,8 @@ export function ReadingDialog({
           <X />
         </button>
         <h2>{title}</h2>
-        {children}
+        {fitCard ? <FittedContents className="fitted-reading-body">{children}</FittedContents> : children}
+        {footer && <div className="fitted-reading-footer">{footer}</div>}
       </div>
     </dialog>
   );
@@ -87,6 +93,7 @@ export function OpponentCard({
       {open && (
         <ReadingDialog
           owner={owner}
+          fitCard
           title={`${name}’s card`}
           onClose={() => setOpen(false)}
         >
@@ -340,6 +347,7 @@ export default function CardHand({
       </div>
       {enlarged !== null && cards[enlarged] && (
         <ReadingDialog
+          fitCard
           owner={owners?.[enlarged] ?? "you"}
           title={tags?.[enlarged] || `Card ${enlarged + 1}`}
           onClose={() => setEnlarged(null)}
