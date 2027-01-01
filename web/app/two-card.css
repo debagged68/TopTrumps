@@ -2119,3 +2119,53 @@
   .home-quick-options { flex: 0 0 auto; }
   .new-home .home-quick-link { min-height: 44px; font-size: 15px; padding: 7px 10px; }
 }
+
+/* Guided solo play: opponent first, then both player quotes side by side. */
+.game-screen.guided-game {
+  height: auto;
+  min-height: 100svh;
+  max-width: 700px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+.guided-hand { width: 100%; max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.guided-heading { text-align: center; padding: 4px 0; }
+.guided-heading h1 { margin: 0; font: 700 clamp(23px, 5.8vw, 34px)/1.1 Georgia, serif; color: #fff5df; text-wrap: balance; }
+.guided-heading p { color: var(--muted); margin: 6px 0 0; font-size: 14px; line-height: 1.35; }
+.guided-heading h1:focus { outline: none; }
+.guided-card { border: 2px solid var(--owner-line); border-radius: 12px; background: var(--owner-paper); color: var(--ink); padding: 12px; min-width: 0; }
+.guided-card-label { font: 700 13px/1.2 Arial, sans-serif; text-align: center; padding: 0 0 8px; }
+.guided-opponent-quote { display: grid; grid-template-columns: minmax(80px, 30%) minmax(0,1fr); gap: 12px; align-items: start; }
+.guided-portrait { display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; object-position: center 35%; border-radius: 8px; }
+.guided-quote { margin: 0; overflow-wrap: anywhere; }
+.guided-quote p { margin: 0 0 8px; font: 700 clamp(15px,3.6vw,19px)/1.35 Georgia, serif; }
+.guided-quote cite { display: block; font: 600 13px/1.2 Arial, sans-serif; color: #394b58; }
+.guided-quote-context { display: block; margin-top: 5px; font-size: 12px; line-height: 1.35; color: #394b58; }
+.guided-opponent h2 { margin: 12px 0 6px; font: 700 15px/1.2 Arial, sans-serif; }
+.guided-scores { display: grid; gap: 5px; margin: 0; }
+.guided-hidden-scores { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.guided-scores > div { display: flex; align-items: center; justify-content: space-between; gap: 3px; border: 1px solid var(--owner-line); border-radius: 5px; padding: 5px 7px; background: #ffffff80; min-width: 0; font-size: 14px; line-height: 1.25; }
+.guided-scores dt { min-width: 0; overflow-wrap: anywhere; }
+.guided-scores dd { margin: 0; font-weight: 800; flex-shrink: 0; }
+.guided-hidden-note { margin: 8px 0 0; color: #29475d; font-size: 12px; line-height: 1.3; }
+.guided-actions { padding-block: 0; min-height: 48px; }
+.guided-actions > button:not(.compact-cancel) { font-size: 17px; }
+.guided-tools { display: flex; justify-content: space-between; gap: 6px; }
+.guided-tools > button { flex: 1; min-width: 0; padding: 7px 5px; min-height: 44px; font-size: 13px; gap: 5px; }
+.guided-tools svg { flex-shrink: 0; }
+.guided-player-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; align-items: stretch; }
+.guided-player { display: flex; flex-direction: column; gap: 8px; padding: 9px; }
+.guided-player .guided-card-label { padding: 0; }
+.guided-player .guided-portrait { height: clamp(90px, 28vw, 155px); aspect-ratio: auto; }
+.guided-player .guided-quote { flex: 1; }
+.guided-player .guided-quote p { font-size: clamp(14px, 3.8vw, 19px); }
+.guided-player .guided-scores > div { font-size: 13px; padding: 4px 5px; }
+.guided-play-card { margin-top: auto; min-height: 46px; width: 100%; padding: 7px 4px; background: #142e3a; color: #fff5df; border-color: #142e3a; font-size: 16px; }
+.guided-play-card:hover { background: #284c5c; }
+.guided-result-note { text-align: center; font-size: 13px; color: var(--muted); margin: 0; }
+.guided-exit { min-height: 44px; padding: 0; justify-content: flex-end; }
+@media (max-width: 360px) {
+  .guided-player { padding: 7px; }
+  .guided-tools > button { font-size: 12px; }
+  .guided-player .guided-quote p { font-size: 14px; }
+  .guided-player .guided-scores > div { font-size: 12px; padding-inline: 4px; }
+}

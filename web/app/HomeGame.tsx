@@ -12,7 +12,7 @@ import { sinLabel } from "./components/SinBadge";
 import RoundResult from "./components/RoundResult";
 import RoundCelebration from "./components/RoundCelebration";
 import CardHand, { ReadingDialog } from "./components/CardHand";
-import RoundHand from "./components/RoundHand";
+import GuidedSoloHand from "./components/GuidedSoloHand";
 import PackPicker, { RivalPicker } from "./components/PackPicker";
 import AccountMenu from "./components/AccountMenu";
 import FeedbackLink from "./components/FeedbackLink";
@@ -177,7 +177,7 @@ export default function HomeGame({
     <main
       className={
         game
-          ? `game-screen two-card-game donald-game ${game.done ? "round-result-mode" : ""} ${choosingResponse ? "response-game" : ""}`
+          ? `game-screen two-card-game donald-game ${game.done ? "round-result-mode" : ""} ${choosingResponse ? "guided-game" : ""}`
           : "home-screen new-home"
       }
     >
@@ -274,7 +274,7 @@ export default function HomeGame({
         </>
       ) : (
         <>
-          {!game.done && !game.committed && (
+          {!game.done && !game.committed && !choosingResponse && (
             <div className="turn-banner">
               {game.mode === "first" ? (
                 <strong>Choose a card and a sin</strong>
@@ -294,18 +294,16 @@ export default function HomeGame({
               result={result!}
             />
           ) : choosingResponse ? (
-            <RoundHand
+            <GuidedSoloHand
               key={game.roundId}
               cards={game.cards}
               categories={game.categories}
-              opponent={{ card: game.opponentFront, name: opponentName, owner: "computer" }}
-              mode="respond"
-              startOnPlayer={!game.rival}
+              opponent={{ card: game.opponentFront, name: opponentName }}
               busy={busy}
               onPlay={(card) => act({ action: "play", card: card.id, showResult: true })}
             >
               {cancelButton}
-            </RoundHand>
+            </GuidedSoloHand>
           ) : !game.committed && (
             <CardHand
               key={game.roundId}
@@ -393,7 +391,7 @@ export default function HomeGame({
             Press Play Now to receive two random cards, or select Choose your own decks to pick where your cards come from.
           </p>
           <p>
-            Use the tabs to switch cards. Tap a card to flip it and see its six sins.
+            In a solo game, read your opponent’s quote first, then press Reveal my two cards. You can show both sets of sin scores before choosing which card to play. In friend games, use the card tabs to switch cards.
           </p>
           <p>
             The Donald plays one card and chooses a hidden sin. Read his quote
