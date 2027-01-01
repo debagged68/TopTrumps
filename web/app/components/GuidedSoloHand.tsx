@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Eye, RotateCcw, Maximize2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, RotateCcw } from "lucide-react";
 import { cardArtwork } from "../../lib/packs";
 import type { CardData } from "./PlayingCard";
-import { ReadingDialog } from "./CardHand";
 
 type Props = {
   opponent: { card: CardData; name: string };
@@ -28,13 +27,10 @@ function ScoreList({ card, categories, hidden = false }: { card: CardData; categ
   );
 }
 
-function Quote({ card, showSpeaker = true, compactPreview = false }: { card: CardData; showSpeaker?: boolean; compactPreview?: boolean }) {
-  const long = compactPreview && card.front.length > 115;
-  const excerpt = long ? card.front.slice(0, 115).replace(/\s+\S*$/, "").trim() : card.front;
+function Quote({ card, showSpeaker = true }: { card: CardData; showSpeaker?: boolean }) {
   return (
-    <blockquote className={"guided-quote" + (compactPreview ? " guided-compact-quote" : "")}>
-      <p className={long ? "guided-full-quote" : undefined}>“{card.front}”</p>
-      {long && <p className="guided-quote-preview">“{excerpt}…”</p>}
+    <blockquote className="guided-quote">
+      <p>“{card.front}”</p>
       {(showSpeaker || card.sourceUrl) && <cite>{showSpeaker && (card.speaker || "Donald Trump")}{card.sourceUrl && <>{showSpeaker && " · "}<a href={card.sourceUrl} target="_blank" rel="noreferrer">Source</a></>}</cite>}
       {card.context && <small className="guided-quote-context">{card.context}</small>}
     </blockquote>
@@ -53,7 +49,6 @@ function Portrait({ card }: { card: CardData }) {
 export default function GuidedSoloHand({ opponent, cards, categories, busy, onPlay, children }: Props) {
   const [stage, setStage] = useState<"opponent" | "player">("opponent");
   const [showScores, setShowScores] = useState(false);
-  const [readingCard, setReadingCard] = useState<CardData | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const changed = useRef(false);
 
@@ -117,8 +112,7 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, onPl
                     <div className="guided-card guided-face guided-front" aria-hidden={showScores} inert={showScores}>
                       <PlayerCardLabel card={card} index={index} />
                       <Portrait card={card} />
-                      <Quote card={card} showSpeaker={false} compactPreview />
-                      {(card.front.length > 115 || card.context) && <button type="button" className="guided-read-quote" onClick={() => setReadingCard(card)} disabled={busy}><Maximize2 size={15} aria-hidden="true" />{card.front.length > 115 ? "Read full quote" : "Read context"}</button>}
+                      <Quote card={card} showSpeaker={false} />
                     </div>
                     <div className="guided-card guided-face guided-back" aria-hidden={!showScores} inert={!showScores}>
                       <PlayerCardLabel card={card} index={index} />
@@ -137,9 +131,6 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, onPl
           <div className="bottom-actions primary-actions guided-exit">{children}</div>
         </>
       )}
-      {readingCard && <ReadingDialog title={readingCard.speaker || "Donald Trump"} owner="you" onClose={() => setReadingCard(null)}>
-        <div className="guided-quote-reader"><Quote card={readingCard} showSpeaker={false} /></div>
-      </ReadingDialog>}
     </section>
   );
 }
