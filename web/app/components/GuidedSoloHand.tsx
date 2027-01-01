@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
-import { ArrowLeft, ArrowRight, Eye, RotateCcw, Search } from "lucide-react";
+import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import { cardArtwork, PACKS } from "../../lib/packs";
 import type { CardData } from "./PlayingCard";
 import { ReadingDialog } from "./CardHand";
@@ -50,49 +50,52 @@ function Portrait({ card }: { card: CardData }) {
 
 const DONALD_DECK_ART = PACKS.find(pack => pack.id === "donald")!.art;
 
-function DonaldDeal({ card, categories, drawing, onRevealed, onEnlarge }: {
-  card: CardData; categories: string[]; drawing: boolean; onRevealed: () => void; onEnlarge: () => void;
-}) {
+function useCardFit(cardId: string) {
   const frame = useRef<HTMLDivElement>(null);
-  const preview = useRef<HTMLElement>(null);
+  const content = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
-
   useLayoutEffect(() => {
-    const container = frame.current;
-    const article = preview.current;
-    if (!container || !article) return;
+    const container = frame.current, inner = content.current;
+    if (!container || !inner) return;
     const fit = () => {
-      // Measure the unscaled height so the complete card always fits the
-      // space left above the reveal button, even with long quotes.
-      if (container.clientHeight > 0 && article.offsetHeight > 0) {
-        setScale(Math.min(1, (container.clientHeight - 1) / article.offsetHeight));
+      if (container.clientHeight > 1 && inner.offsetHeight > 0) {
+        const next = Math.min(1, (container.clientHeight - 1) / inner.offsetHeight);
+        setScale(next);
       }
     };
     fit();
     const observer = new ResizeObserver(fit);
     observer.observe(container);
-    observer.observe(article);
+    observer.observe(inner);
     return () => observer.disconnect();
-  }, [card.id]);
+  }, [cardId]);
+  return { frame, content, scale };
+}
+
+function DonaldDeal({ card, categories, drawing, onRevealed, onEnlarge }: {
+  card: CardData; categories: string[]; drawing: boolean; onRevealed: () => void; onEnlarge: () => void;
+}) {
+  const { frame, content, scale } = useCardFit(card.id);
+
 
   return (
       <div className={"donald-draw-scene" + (drawing ? " is-drawing" : "")}>
         <div className="donald-draw-deck">
           <div className="donald-draw-stack"><img src={DONALD_DECK_ART} alt="The Donald Deck" draggable={false} /></div>
           <div className="donald-draw-label">The Donald Deck</div>
-          <button type="button" className="donald-enlarge" onClick={onEnlarge} disabled={drawing} aria-label="Enlarge opponent card" title="Enlarge card"><Search size={21} aria-hidden="true" /> <span>Enlarge card</span></button>
         </div>
-        <div className="donald-dealt-frame" ref={frame}>
-          <article ref={preview} className="guided-card donald-dealt-card" data-card-owner="computer" aria-hidden={drawing} inert={drawing} style={{transform: `scale(${scale})`}}>
-            <div className="donald-dealt-heading">
-              <div><span>Your opponent</span><strong>The Donald</strong></div>
+        <article className="guided-card donald-dealt-card" data-card-owner="computer" aria-hidden={drawing} inert={drawing}>
+          <button type="button" className="card-magnifier" onClick={onEnlarge} disabled={drawing} aria-label="Enlarge opponent card" title="Enlarge card"><Search size={21} aria-hidden="true" /></button>
+          <div className="guided-card-label donald-dealt-heading"><span>Your opponent</span><strong>The Donald</strong></div>
+          <div className="guided-fit-frame" ref={frame}>
+            <div className="guided-fit-content" ref={content} style={{transform: `scale(${scale})`}}>
+              <Portrait card={card} />
+              <Quote card={card} showSpeaker={false} />
+              <h2>Hidden sin scores</h2>
+              <ScoreList card={card} categories={categories} hidden />
             </div>
-            <Portrait card={card} />
-            <Quote card={card} showSpeaker={false} />
-            <h2>Hidden sin scores</h2>
-            <ScoreList card={card} categories={categories} hidden />
-          </article>
-        </div>
+          </div>
+        </article>
         {drawing && <div className="donald-draw-card" aria-hidden="true" onAnimationEnd={event => {
           if (event.target === event.currentTarget && event.animationName === "donald-card-draw") onRevealed();
         }}>
@@ -168,7 +171,7 @@ function PlayerDealAnimation({ cards, onFinished }: { cards: CardData[]; onFinis
         return <div key={card.id} className="player-deal-flying" aria-hidden="true"
           style={{left: draw.left, top: draw.top, width: draw.width, height: draw.height,
             "--fly-x": `${draw.dx}px`, "--fly-y": `${draw.dy}px`, "--fly-scale": draw.scale,
-            animationDelay: `${index * 0.8}s`, zIndex: 2 + index} as CSSProperties}
+            animationDelay: `${index * 1.05}s`, zIndex: 2 + index} as CSSProperties}
           onAnimationEnd={event => {
             if (index === cards.length - 1 && event.target === event.currentTarget && event.animationName === "player-card-fly") onFinished();
           }}>
@@ -182,46 +185,26 @@ function PlayerDealAnimation({ cards, onFinished }: { cards: CardData[]; onFinis
   );
 }
 
-function FittedPlayerCard({ card, index, categories, showScores, busy, onPlay, onEnlarge }: {
-  card: CardData; index: number; categories: string[]; showScores: boolean; busy: boolean; onPlay: () => void; onEnlarge: () => void;
+function FittedPlayerCard({ card, index, categories, busy, onPlay, onEnlarge }: {
+  card: CardData; index: number; categories: string[]; busy: boolean; onPlay: () => void; onEnlarge: () => void;
 }) {
-  const frame = useRef<HTMLDivElement>(null);
-  const content = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
-  useLayoutEffect(() => {
-    const container = frame.current, inner = content.current;
-    if (!container || !inner) return;
-    const fit = () => {
-      if (container.clientHeight > 1 && inner.offsetHeight > 0) {
-        setScale(Math.min(1, (container.clientHeight - 1) / inner.offsetHeight));
-      }
-    };
-    fit();
-    const observer = new ResizeObserver(fit);
-    observer.observe(container); observer.observe(inner);
-    return () => observer.disconnect();
-  }, [card.id]);
+  const { frame, content, scale } = useCardFit(card.id);
   return (
     <article className="guided-player" data-card-owner="you" aria-label={`Your card ${index + 1}`}>
-      <div className="guided-flip-shell guided-player-frame" ref={frame}>
-        <div className="guided-player-fit" ref={content} style={{transform: `scale(${scale})`}}>
-          <div className={"guided-flip-inner" + (showScores ? " is-flipped" : "")}>
-            <div className="guided-card guided-face guided-front" aria-hidden={showScores} inert={showScores}>
-              <PlayerCardLabel card={card} index={index} />
-              <Portrait card={card} />
-              <Quote card={card} showSpeaker={false} />
-            </div>
-            <div className="guided-card guided-face guided-back" aria-hidden={!showScores} inert={!showScores}>
-              <PlayerCardLabel card={card} index={index} />
-              <h2>Sin scores</h2>
-              <ScoreList card={card} categories={categories} />
-            </div>
+      <div className="guided-card guided-player-frame">
+        <button type="button" className="card-magnifier" disabled={busy} onClick={onEnlarge} aria-label={`Enlarge card ${index + 1}`} title="Enlarge card"><Search size={20} aria-hidden="true" /></button>
+        <PlayerCardLabel card={card} index={index} />
+        <div className="guided-fit-frame" ref={frame}>
+          <div className="guided-fit-content" ref={content} style={{transform: `scale(${scale})`}}>
+            <Portrait card={card} />
+            <Quote card={card} showSpeaker={false} />
+            <h2>Sin scores</h2>
+            <ScoreList card={card} categories={categories} />
           </div>
         </div>
       </div>
       <div className="guided-player-actions">
         <button type="button" className="guided-play-card" disabled={busy} onClick={onPlay}>{busy ? "Playing…" : `Play card ${index + 1}`}</button>
-        <button type="button" className="guided-player-enlarge secondary" disabled={busy} onClick={onEnlarge} aria-label={`Enlarge card ${index + 1}`} title="Enlarge card"><Search size={20} aria-hidden="true" /></button>
       </div>
     </article>
   );
@@ -232,7 +215,6 @@ type Stage = "dealing" | "opponent" | "player-dealing" | "player";
 export default function GuidedSoloHand({ opponent, cards, categories, busy, animateDeal = false, onPlay, children }: Props) {
   const isDonald = opponent.name === "The Donald";
   const [stage, setStage] = useState<Stage>(animateDeal && isDonald ? "dealing" : "opponent");
-  const [showScores, setShowScores] = useState(false);
   const [opponentEnlarged, setOpponentEnlarged] = useState(false);
   const [playerDealt, setPlayerDealt] = useState(false);
   const [enlargedPlayer, setEnlargedPlayer] = useState<number | null>(null);
@@ -272,7 +254,7 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       finish(); return;
     }
-    const fallback = window.setTimeout(finish, 3700);
+    const fallback = window.setTimeout(finish, 4800);
     return () => window.clearTimeout(fallback);
   }, [stage]);
 
@@ -302,6 +284,7 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
           {isDonald ? <DonaldDeal card={opponent.card} categories={categories} drawing={stage === "dealing"}
             onRevealed={() => nextStage("opponent")} onEnlarge={() => setOpponentEnlarged(true)} /> :
           <article className="guided-card guided-opponent" data-card-owner="computer">
+            <button type="button" className="card-magnifier" onClick={() => setOpponentEnlarged(true)} aria-label="Enlarge opponent card" title="Enlarge card"><Search size={21} aria-hidden="true" /></button>
             <div className="guided-card-label">Your opponent · {opponent.name}</div>
             <div className="guided-opponent-quote">
               <Portrait card={opponent.card} />
@@ -330,16 +313,11 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
             <button type="button" className="secondary guided-review" onClick={() => nextStage("opponent")} disabled={busy}>
               <ArrowLeft size={16} aria-hidden="true" /> Review opponent
             </button>
-            <button type="button" className="secondary guided-score-toggle" aria-controls="guided-player-cards"
-              onClick={() => setShowScores(value => !value)} disabled={busy}>
-              {showScores ? <RotateCcw size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
-              {showScores ? "Show quote" : "Show sin scores"}
-            </button>
             {children}
           </div>
           <div className="guided-player-grid" id="guided-player-cards">
             {cards.map((card, index) => <FittedPlayerCard key={card.id} card={card} index={index}
-              categories={categories} showScores={showScores} busy={busy} onPlay={() => onPlay(card)} onEnlarge={() => setEnlargedPlayer(index)} />)}
+              categories={categories} busy={busy} onPlay={() => onPlay(card)} onEnlarge={() => setEnlargedPlayer(index)} />)}
           </div>
         </>
       )}
@@ -351,7 +329,7 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
           <button type="button" disabled={busy} onClick={() => { const card = cards[enlargedPlayer]; setEnlargedPlayer(null); onPlay(card); }}>Play card {enlargedPlayer + 1} <ArrowRight size={18} aria-hidden="true" /></button>
         </div>
       </ReadingDialog>}
-      {opponentEnlarged && <ReadingDialog title="The Donald — your opponent" owner="computer" onClose={() => setOpponentEnlarged(false)}>
+      {opponentEnlarged && <ReadingDialog title={`${opponent.name} — your opponent`} owner="computer" onClose={() => setOpponentEnlarged(false)}>
         <div className="donald-full-card">
           <Portrait card={opponent.card} />
           <Quote card={opponent.card} showSpeaker={false} />

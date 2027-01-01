@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import PlayingCard, { CardData } from "./PlayingCard";
 import type { CardOwner } from "./CardKey";
 import { cardArtwork } from "../../lib/packs";
@@ -134,7 +134,7 @@ export default function CardHand({
   const [flipped, setFlipped] = useState<Record<string, boolean>>(() =>
     result ? Object.fromEntries(cards.map((c) => [c.id, true])) : {},
   );
-  const [enlarged, setEnlarged] = useState(false);
+  const [enlarged, setEnlarged] = useState<number | null>(null);
   const [compare, setCompare] = useState(false);
   const current = cards[index] || cards[0];
   const ids = cards.map((c) => c.id).join(":");
@@ -205,14 +205,6 @@ export default function CardHand({
               Compare
             </button>
           )}
-          <button
-            className="text-control"
-            onClick={() => setEnlarged(true)}
-            aria-label="Enlarge card"
-          >
-            <Maximize2 size={16} />
-            Enlarge
-          </button>
         </div>
       </div>
       <div
@@ -261,6 +253,7 @@ export default function CardHand({
             inert={overlap && i !== index}
             aria-hidden={overlap && i !== index ? true : undefined}
           >
+            <button type="button" className="card-magnifier" onClick={() => { if (i !== index) select(i); setEnlarged(i); }} aria-label={`Enlarge card ${i + 1}`} title="Enlarge card"><Search size={20} aria-hidden="true" /></button>
             <PlayingCard
               card={card}
               owner={owners?.[i] ?? "you"}
@@ -345,27 +338,28 @@ export default function CardHand({
           <ChevronRight />
         </button>
       </div>
-      {enlarged && (
+      {enlarged !== null && cards[enlarged] && (
         <ReadingDialog
-          owner={owners?.[index] ?? "you"}
-          title={tags?.[index] || `Card ${index + 1}`}
-          onClose={() => setEnlarged(false)}
+          owner={owners?.[enlarged] ?? "you"}
+          title={tags?.[enlarged] || `Card ${enlarged + 1}`}
+          onClose={() => setEnlarged(null)}
         >
-          <img className="reading-portrait" src={cardArtwork(current.id, current.speaker).src} alt="" />
-          <blockquote>“{current.front}”</blockquote>
-          <p>{current.speaker || "Donald Trump"}</p>
-          {current.context && <p>{current.context}</p>}
-          {current.scores && (
+          <img className="reading-portrait" src={cardArtwork(cards[enlarged].id, cards[enlarged].speaker).src} alt="" />
+          <blockquote>“{cards[enlarged].front}”</blockquote>
+          <p>{cards[enlarged].speaker || "Donald Trump"}</p>
+          {cards[enlarged].context && <p>{cards[enlarged].context}</p>}
+          {cards[enlarged].scores && (
             <div className="reading-scores">
               {categories.map((sin) => (
                 <div key={sin}>
                   <SinBadge name={sin} />
-                  <strong>{current.scores![sin]}</strong>
+                  <strong>{cards[enlarged].scores![sin]}</strong>
                   {onPick && (
                     <button
                       onClick={() => {
+                        onActive?.(cards[enlarged]);
                         onPick(sin);
-                        setEnlarged(false);
+                        setEnlarged(null);
                       }}
                     >
                       Choose

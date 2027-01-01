@@ -2360,3 +2360,65 @@
   .player-deal-cover { width: min(100%, clamp(30px,8.7svh,53px)); height: auto; }
   .player-deal-destination { height: clamp(68px,20svh,115px); }
 }
+
+/* One complete card face, a fixed-size magnifier and fixed play controls. */
+.card-magnifier {
+  position: absolute;
+  z-index: 5;
+  top: 5px;
+  right: 5px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 1px solid var(--owner-line, #b5a16d);
+  border-radius: 8px;
+  background: #fffdf7;
+  color: #142832;
+  box-shadow: 0 1px 3px #0002;
+}
+.card-magnifier:hover { background: #fff; color: #142832; }
+.donald-dealt-card, .guided-player-frame, .guided-opponent { position: relative; }
+.donald-dealt-card { height: 100%; min-height: 0; overflow: hidden; }
+.donald-dealt-heading { display: block; flex: 0 0 auto; min-height: 40px; padding: 0 42px 0 0; text-align: left; }
+.donald-draw-stack { max-height: calc(100% - 30px); }
+.guided-opponent > .guided-card-label { min-height: 35px; padding-right: 40px; }
+.fitted-player-hand .guided-player-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px;
+  border-radius: 12px;
+}
+.guided-player-frame > .guided-card-label {
+  flex: 0 0 auto;
+  text-align: left;
+  padding: 0 40px 0 0;
+  min-height: 40px;
+  font-size: 11px;
+}
+.guided-player-frame .guided-card-speaker { font-size: clamp(13px,3.4vw,18px); margin-top: 2px; line-height: 1.12; }
+.guided-fit-frame { flex: 1 1 0; min-height: 0; min-width: 0; overflow: hidden; }
+.guided-fit-content { display: flex; flex-direction: column; width: 100%; gap: 5px; transform-origin: top center; }
+.guided-fit-content > * { flex: 0 0 auto; }
+.guided-fit-content h2 { font: 700 12px/1.2 Arial,sans-serif; margin: 0; }
+.guided-player .guided-fit-content > .guided-portrait { height: clamp(96px, 25svh, 175px); aspect-ratio: auto; object-fit: contain; background: #f5e0af; }
+.donald-dealt-card .guided-fit-content > .guided-portrait { height: clamp(88px,22svh,170px); aspect-ratio: auto; object-fit: contain; background: #c5dff3; }
+.guided-player .guided-fit-content .guided-quote { flex: 0 0 auto; }
+.guided-player .guided-fit-content .guided-quote p { font: 700 clamp(13px,3.4vw,17px)/1.27 Georgia,serif; margin: 0 0 3px; }
+.guided-player .guided-fit-content .guided-quote cite,
+.guided-player .guided-fit-content .guided-quote-context { font-size: 10px; line-height: 1.2; margin-top: 2px; }
+.guided-player .guided-fit-content .guided-scores { gap: 2px; }
+.guided-player .guided-fit-content .guided-scores > div { min-height: 0; font-size: 11px; line-height: 1.15; padding: 2px 4px; }
+.player-deal-flying { animation-duration: 3.25s; }
+@media (min-width: 620px) {
+  .guided-player .guided-fit-content .guided-scores { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-deal-flying { animation: none; }
+}
+.hand-page:has(> .card-magnifier) .card-top { padding-right: 42px; min-height: 42px; }
+.hand-page > .card-magnifier { z-index: 6; }
