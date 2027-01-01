@@ -220,7 +220,7 @@ export default function HomeGame({
               {busy ? "Dealing…" : "Play Now — Free"} <ArrowRight size={21} aria-hidden="true" />
             </button>
             <button type="button" className="home-choose-decks secondary" disabled={busy || !ready} onClick={choosePacks} aria-haspopup="dialog">
-              Choose your own decks
+              or choose your own decks
             </button>
           </section>
           <div className="home-quick-options">
