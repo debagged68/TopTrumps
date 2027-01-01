@@ -2054,14 +2054,43 @@
 .new-home .home-quick-link > svg { color: var(--gold); flex-shrink: 0; }
 .new-home .home-quick-link:hover { background: #244858; }
 .replay-friend { flex: 0 1 auto; font-size: 14px; }
-@media(max-width: 600px) and (orientation: portrait) {
-  .new-home { gap: 7px; }
-  .new-home .donald-home-portrait { max-height: clamp(90px, calc(100svh - 430px), 270px); }
-  .new-home .donald-home-hero h1 { margin: 7px 0 4px; }
-  .new-home .donald-home-hero > p { margin-bottom: 6px; }
-  .home-deck-back { height: clamp(82px, calc(100svh - 490px), 142px); }
-  .donald-home-deal { gap: 11px; margin: 1px 0 5px; }
-  .new-home .donald-home-hero .home-deal-prompt { margin: 1px 0 7px; }
-  .new-home .donald-home-play { min-height: 49px; }
+/* Budget the actual available screen height once, rather than sizing both
+   images independently against the viewport. Actions keep their touch targets;
+   the portrait and deck backs share the remaining space. On exceptionally
+   short screens allow normal scrolling instead of clipping any controls. */
+@media (max-width: 600px) and (orientation: portrait), (max-height: 780px) {
+  .new-home {
+    height: min(100svh, 780px);
+    min-height: 500px;
+    gap: 6px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .new-home > header { height: 50px; }
+  .new-home .donald-home-hero {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(90px, 1.6fr) auto auto minmax(80px, 1fr) auto auto;
+    justify-items: center;
+    align-items: center;
+    row-gap: 4px;
+  }
+  .new-home .donald-home-portrait {
+    height: 100%;
+    max-height: 270px;
+    min-height: 0;
+    width: 100%;
+  }
+  .new-home .donald-home-hero h1 {
+    font-size: clamp(24px, 7vw, 34px);
+    margin: 0;
+  }
+  .new-home .donald-home-hero > p { margin: 0; font-size: 13px; }
+  .new-home .donald-home-deal { height: 100%; min-height: 0; gap: 11px; margin: 0; }
+  .new-home .home-deck-back { height: 100%; max-height: 146px; min-height: 0; }
+  .new-home .donald-home-hero .home-deal-prompt { margin: 0; }
+  .new-home .donald-home-play { min-height: 49px; padding-block: 9px; }
+  .home-quick-options { flex: 0 0 auto; }
   .new-home .home-quick-link { min-height: 44px; font-size: 15px; padding: 7px 10px; }
 }
