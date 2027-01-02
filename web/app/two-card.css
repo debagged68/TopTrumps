@@ -2725,3 +2725,36 @@
   .new-home .home-mode-shortcut svg { width: 19px; height: 19px; }
   .new-home .home-mode-shortcut small { font-size: 11px; }
 }
+
+/* The payment page cast is a swipeable, deck-ordered carousel. Keep it compact
+   so the purchase action remains close to the top of the screen. */
+.coffee-cast-carousel { width: min(100%, 470px); margin: 13px auto 9px; }
+.coffee-cast-rail {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 16px) / 3);
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  border-radius: 9px;
+}
+.coffee-cast-rail::-webkit-scrollbar { display: none; }
+.coffee-cast-rail .coffee-cast-card { scroll-snap-align: start; display: flex; flex-direction: column; }
+.coffee-cast-rail .coffee-cast-card img { aspect-ratio: auto; height: clamp(90px,17svh,140px); object-fit: contain; background: #17323e; }
+.coffee-cast-caption { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 3px; padding: 6px 3px; min-height: 50px; }
+.coffee-cast-caption strong { font: 700 13px/1.15 Arial,sans-serif; color: #fff5df; overflow-wrap: normal; }
+.coffee-cast-caption small { font: 400 11px/1.2 Arial,sans-serif; color: var(--muted); }
+.coffee-cast-controls { display: flex; justify-content: center; gap: 7px; margin-top: 5px; }
+.coffee-cast-controls button { width: 44px; min-height: 36px; padding: 5px; border-radius: 7px; }
+@media (max-width: 480px) {
+  .coffee-cast-carousel { margin: 8px auto 6px; }
+  .coffee-cast-rail { grid-auto-columns: calc((100% - 7px) / 2); gap: 7px; }
+  .coffee-cast-rail .coffee-cast-card img { height: clamp(90px, 15svh, 125px); }
+  .coffee-cast-caption strong { font-size: 12px; }
+  .coffee-cast-caption small { font-size: 11px; }
+}

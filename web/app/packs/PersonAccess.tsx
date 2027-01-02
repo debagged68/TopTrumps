@@ -1,16 +1,13 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { Check, Coffee, Copy, KeyRound, Lock, LogOut, X } from 'lucide-react';
+import { Check, Coffee, Copy, KeyRound, LogOut, X } from 'lucide-react';
 import { api } from '../../lib/challenge-client';
 import { copyText } from '../../lib/share';
 import { buyPersonAccess, fetchAccess } from '../../lib/person-access';
 import { trackFunnel } from '../../lib/funnel-events';
 import CharityLink from '../components/CharityLink';
 import PaymentMethods from '../components/PaymentMethods';
-import team from '../../data/team.json';
-
-const featuredNames = ['Boris Johnson', 'Joey Essex', 'Ronald Reagan'];
-const featured = featuredNames.flatMap(name => team.filter(person => person.name === name && person.playableCount > 0));
+import PaymentCastCarousel from './PaymentCastCarousel';
 
 type State = { person: boolean; payments: boolean; username: string | null };
 
@@ -160,12 +157,7 @@ export default function PersonAccess() {
         {state?.person ? <p>Pick any character, personalise your Send a Sin cards and enjoy unlimited matchups and friend challenges.</p> : <>
           <h2>Buy me a coffee and unlock every character!</h2>
           <p>Choose your favourite celebrity instead of a random pack.</p>
-          <div className="coffee-cast" aria-label="Examples of characters you can unlock">
-            {featured.map(person => <div className="coffee-cast-card" key={person.name}>
-              <img src={person.portrait} alt={person.name + ' caricature'} loading="eager" />
-              <span>{person.name}</span><Lock size={16} aria-label="Locked" />
-            </div>)}
-          </div>
+          <PaymentCastCarousel />
           <div className="coffee-purchase-action">
             {eligible && !purchaseIntent ? <div ref={offer}><button className="buy-pack coffee-cta" type="button" onClick={startPurchase}><Coffee size={20} aria-hidden="true" /> Buy me a coffee — £3.50</button></div> : <p className="coffee-price">£3.50</p>}
             <p className="coffee-price-detail">One-off payment · No subscription</p>
