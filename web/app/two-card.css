@@ -2628,10 +2628,11 @@
 .fitted-deal-options > button { flex: 1; min-width: 0; min-height: 46px; font-size: clamp(13px, 3.8vw, 17px); padding: 7px 4px; }
 /* Use exactly the same stacked deck backs and pack captions as the deal
    animation, with full tile-sized touch targets and the existing selection. */
-.pack-picker .dealing-pack-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; margin-top: 10px; }
+.pack-picker .dealing-pack-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 12px; margin-top: 10px; }
 .dealing-pack-grid .pack-tile.deck-tile {
-  padding: 6px 3px 4px;
-  gap: 6px;
+  padding: 4px 1px 3px;
+  gap: 4px;
+  container-type: inline-size;
   border: 1px solid transparent;
   border-radius: 9px;
   background: transparent;
@@ -2641,7 +2642,30 @@
 }
 .dealing-pack-grid .deck-tile:hover,
 .dealing-pack-grid .deck-tile[aria-pressed="true"] { background: #17323e; border-color: #78929e; }
-.dealing-pack-grid .deck-tile .player-deal-cover { flex-shrink: 0; width: min(100%, clamp(40px,11.3svh,85px)); margin: 0; }
-.dealing-pack-grid .deck-tile .dealing-pack-name { color: #fff8e9; font-size: clamp(10px,2.9vw,13px); line-height: 1.15; margin: 4px 0 0; text-wrap: balance; }
+.dealing-pack-grid .deck-tile .player-deal-cover { flex-shrink: 0; width: min(100%, clamp(78px,17svh,150px)); margin: 0; }
+.dealing-pack-grid .deck-tile .dealing-pack-name { color: #fff8e9; font-size: min(16px,8.4cqi); line-height: 1.15; margin: 4px 0 0; white-space: nowrap; text-wrap: nowrap; max-width: 100%; overflow-wrap: normal; word-break: normal; }
 .dealing-pack-grid .deck-tile.is-source .dealing-pack-name { color: var(--gold); }
 .dealing-pack-grid .deck-tile .dealing-pack-status { display: flex; align-items: center; justify-content: center; min-height: 15px; font-size: 10px; color: var(--gold); margin: 0; gap: 2px; }
+
+/* The chooser needs more room than the animated deck row. Full deck names
+   remain on one line, sized by the actual width of their tile. */
+.reading-dialog:has(.dealing-pack-grid) { width: min(98vw, 680px); }
+.reading-dialog:has(.dealing-pack-grid) .reading-content { padding-inline: clamp(9px,2.5vw,18px); }
+.dealing-pack-grid .deck-tile .dealing-pack-count {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 4px 6px;
+  border: 1px solid #c8a45f;
+  border-radius: 6px;
+  color: #fff5df;
+  background: #112d39ef;
+  font: 700 clamp(11px,3vw,15px)/1.1 Arial,sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px #0007;
+}
+@container (width >= 580px) {
+  .pack-picker .dealing-pack-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+}

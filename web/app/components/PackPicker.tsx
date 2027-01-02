@@ -8,13 +8,12 @@ import { PACKS } from "../../lib/packs";
 import { personSlot } from "../../lib/people.mjs";
 import { usePersonAccess } from "../../lib/person-access";
 
-type Choice = { id: string; name: string; art: string; size: number; short?: string };
+type Choice = { id: string; name: string; art: string; size: number };
 type ChoiceGroup = { name?: string; choices: Choice[] };
 
 const PACK_CHOICES: Choice[] = PACKS.filter((pack) => pack.available && pack.owned).map((pack) => ({
   id: pack.id,
   name: pack.name,
-  short: pack.short,
   art: pack.art,
   size: pack.cards ?? 0,
 }));
@@ -141,7 +140,7 @@ export default function PackPicker({
                   key={choice.id}
                   type="button"
                   disabled={disabled || blocked}
-                  aria-label={`${choice.name}${count ? `, chosen ${count === 2 ? "twice" : "once"}` : ""}`}
+                  aria-label={`${choice.name}${tab === "packs" ? `, ${choice.size} cards` : ""}${count ? `, chosen ${count === 2 ? "twice" : "once"}` : ""}`}
                   aria-pressed={count > 0}
                   onClick={() => {
                     const next = [...value, choice.id];
@@ -150,8 +149,11 @@ export default function PackPicker({
                   }}
                 >
                   {tab === "packs" ? <>
-                    <span className="player-deal-cover"><img src={choice.art} alt="" loading="lazy" decoding="async" /></span>
-                    <span className="dealing-pack-name">{choice.short || choice.name}</span>
+                    <span className="player-deal-cover">
+                      <img src={choice.art} alt="" loading="lazy" decoding="async" />
+                      <span className="dealing-pack-count">{choice.size} cards</span>
+                    </span>
+                    <span className="dealing-pack-name">{choice.name}</span>
                     <span className="dealing-pack-status">{count > 0 && <><Check size={13} /> {count === 2 ? "Chosen twice" : "Chosen"}</>}</span>
                   </> : <>
                     <span className="pack-cover">
