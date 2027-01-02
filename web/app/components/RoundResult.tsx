@@ -9,7 +9,7 @@ import SinBadge, { SIN_IMAGES, sinLabel } from "./SinBadge";
 import type { CardOwner } from "./CardKey";
 import type { CardData } from "./PlayingCard";
 import { ReadingDialog } from "./CardHand";
-import FittedContents from "./FittedContents";
+import IllustratedCardBody from "./IllustratedCardBody";
 
 type Props = {
   yours: CardData;
@@ -46,8 +46,8 @@ function ResultCardContents({ entry, categories, result, full = false }: {
   const { card, name, rawScore, score } = entry;
   const art = cardArtwork(card.id, card.speaker);
   return <div className="result-complete-card">
-    <img className="result-card-portrait" src={art.src} alt={art.alt} />
-    <blockquote aria-label={`${name}: complete quote`}>“{card.front}”</blockquote>
+    {full && <img className="result-card-portrait illustrated-card-portrait" src={art.src} alt={art.alt} />}
+    <blockquote className="illustrated-speech-bubble" aria-label={`${name}: complete quote`}>“{card.front}”</blockquote>
     {full && card.context && <p className="result-card-context">{card.context}</p>}
     {full && card.sourceUrl && <a className="result-card-source" href={card.sourceUrl} target="_blank" rel="noreferrer">Quote source ↗</a>}
     <dl className="result-card-scores" aria-label={`${name} sin scores`}>
@@ -95,7 +95,7 @@ export default function RoundResult({ yours, theirs, opponent, opponentOwner, ca
             aria-label={`${entry.name}${entry.winner ? ", winning card" : ""}`}>
             <div className="result-card-person">{entry.card.speaker || "Donald Trump"}</div>
             <button type="button" className="card-magnifier" onClick={() => setEnlarged(entry)} aria-label={`Enlarge ${entry.name}`} title="Enlarge card"><Search size={20} aria-hidden="true" /></button>
-            <FittedContents><ResultCardContents entry={entry} categories={categories} result={result} /></FittedContents>
+            <IllustratedCardBody card={entry.card}><ResultCardContents entry={entry} categories={categories} result={result} /></IllustratedCardBody>
           </article>
         ))}
       </div>

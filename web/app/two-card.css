@@ -2758,3 +2758,83 @@
   .coffee-cast-caption strong { font-size: 12px; }
   .coffee-cast-caption small { font-size: 11px; }
 }
+
+/* Match the illustrated friend-game card: a full-width framed portrait and
+   cream comic speech bubble with its pointer facing the character. */
+.illustrated-card-body {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.illustrated-card-portrait {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--owner-paper) 72%, var(--owner-line));
+  object-fit: cover;
+  object-position: center 35%;
+}
+.illustrated-card-body > .illustrated-card-portrait {
+  flex: 0 0 44%;
+  height: 0;
+  min-height: 0;
+  max-height: clamp(95px, 32svh, 235px);
+  aspect-ratio: auto;
+}
+.illustrated-card-body > .illustrated-card-copy { flex: 1 1 0; min-height: 0; }
+.illustrated-speech-bubble {
+  position: relative;
+  min-width: 0;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fffdf6;
+  box-shadow: 2px 2px 0 var(--owner-line);
+  color: var(--ink);
+  padding: 6px 7px;
+  overflow-wrap: anywhere;
+}
+.illustrated-speech-bubble::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 22%;
+  width: 10px;
+  height: 10px;
+  background: #fffdf6;
+  border-top: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
+.guided-quote.illustrated-speech-bubble,
+.round-result-mode .result-quote blockquote.illustrated-speech-bubble,
+.fitted-reading-dialog .reading-content blockquote.illustrated-speech-bubble {
+  margin: 7px 2px 2px 0;
+  overflow: visible;
+}
+.guided-player .guided-fit-content .guided-quote.illustrated-speech-bubble { padding: 5px; }
+.illustrated-card-copy .guided-fit-content h2 { margin: 1px 0 0; }
+.donald-deal-hand .guided-opponent {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+.donald-deal-hand .guided-opponent > .guided-card-label { flex: 0 0 auto; }
+.guided-opponent .guided-fit-content .guided-quote p { font-size: clamp(14px,3.8vw,18px); margin: 0 0 4px; }
+.fitted-reading-dialog .donald-full-card > .guided-portrait.illustrated-card-portrait,
+.fitted-reading-dialog .result-card-portrait.illustrated-card-portrait {
+  height: clamp(120px,35svh,320px);
+  object-fit: contain;
+  border: 2px solid var(--ink);
+}
+.fitted-reading-dialog .illustrated-speech-bubble { padding: 8px 10px; }
+@media (max-height: 450px) and (orientation: landscape) {
+  .illustrated-card-body > .illustrated-card-portrait { flex-basis: 40%; max-height: 120px; }
+}
