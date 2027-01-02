@@ -2689,3 +2689,39 @@
 }
 .reading-content .home-sin-unlock:hover { background: #ffe1a6; color: #142832; }
 .home-sin-unlock svg { flex-shrink: 0; }
+
+/* Two secondary game modes sit below the single prominent Play Now button. */
+.new-home .home-mode-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 7px;
+  flex: 0 0 auto;
+  width: 100%;
+  margin: 2px 0;
+}
+.new-home .home-mode-shortcut {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  min-height: 76px;
+  gap: 4px;
+  padding: 7px 3px;
+  margin: 0;
+  border: 1px solid #78929e;
+  border-radius: 9px;
+  color: #fff8e9;
+  background: #112d39;
+  text-align: center;
+  text-decoration: none;
+}
+.new-home .home-mode-shortcut strong { font: 700 clamp(12px,3.6vw,17px)/1.12 Arial,sans-serif; white-space: nowrap; }
+.new-home .home-mode-shortcut small { color: var(--muted); font: 400 12px/1.15 Arial,sans-serif; white-space: nowrap; }
+.new-home .home-mode-shortcut svg { color: var(--gold); flex-shrink: 0; }
+.new-home .home-mode-shortcut:hover { border-color: var(--gold); background: #244858; color: #fff8e9; }
+@media (max-height: 650px) {
+  .new-home .home-mode-shortcut { min-height: 65px; padding-block: 5px; gap: 3px; }
+  .new-home .home-mode-shortcut svg { width: 19px; height: 19px; }
+  .new-home .home-mode-shortcut small { font-size: 11px; }
+}

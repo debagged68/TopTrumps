@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { attributionHeaders } from "../lib/browser-attribution";
 import { trackFunnel } from "../lib/funnel-events";
-import { ArrowRight, Coffee, Crown, Gamepad2, Menu, RotateCcw, Send, X } from "lucide-react";
+import { ArrowRight, Coffee, Crown, Gamepad2, Menu, RotateCcw, Send, Swords, Users, X } from "lucide-react";
 import { emptyTally, parseTally, recordResult } from "../lib/tally.mjs";
 import { chooseQuickDealPacks } from "../lib/packs";
 import { donaldSinPortrait } from "../lib/donald-sin-portrait";
@@ -219,6 +219,18 @@ export default function HomeGame({
               {busy ? "Dealing…" : "Play Now — Free"} <ArrowRight size={21} aria-hidden="true" />
             </button>
           </section>
+          {challenges && <div className="home-mode-shortcuts" aria-label="More game modes">
+            <button className="secondary home-mode-shortcut" type="button" disabled={busy || !ready} onClick={chooseRival}>
+              <Swords size={23} aria-hidden="true" />
+              <strong>Pick Your Rival</strong>
+              <small>First game free</small>
+            </button>
+            <Link className="button-link secondary home-mode-shortcut" href="/challenges/new">
+              <Users size={23} aria-hidden="true" />
+              <strong>Challenge a Friend</strong>
+              <small>First game free</small>
+            </Link>
+          </div>}
           <div className="home-quick-options">
             <Link href={`/play/${featured.slug}`} className="home-quick-link" aria-label={`Play this week’s mini-game: ${featured.title}`}>
               <Gamepad2 size={22} aria-hidden="true" /> <span>Weekly mini-game</span> <ArrowRight size={16} aria-hidden="true" />
