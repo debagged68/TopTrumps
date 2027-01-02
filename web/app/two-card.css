@@ -2426,7 +2426,7 @@
 /* Viewport-fitted card reading: no clipped quote, no scrollable score list.
    The dialog's heading, close button and optional play action are unscaled. */
 .fitted-contents-frame { flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden; }
-.fitted-contents-inner { width: 100%; display: flow-root; transform-origin: top center; }
+.fitted-contents-inner { width: 100%; display: flow-root; transform-origin: top left; }
 .reading-dialog.fitted-reading-dialog {
   width: min(96vw, 560px);
   height: calc(100vh - 12px);
@@ -2793,7 +2793,7 @@
   border: 2px solid var(--ink);
   border-radius: 12px;
   background: #fffdf6;
-  box-shadow: 2px 2px 0 var(--owner-line);
+  box-shadow: 0 2px 0 var(--owner-line);
   color: var(--ink);
   padding: 6px 7px;
   overflow-wrap: anywhere;
@@ -2813,7 +2813,8 @@
 .guided-quote.illustrated-speech-bubble,
 .round-result-mode .result-quote blockquote.illustrated-speech-bubble,
 .fitted-reading-dialog .reading-content blockquote.illustrated-speech-bubble {
-  margin: 7px 2px 2px 0;
+  margin: 7px 0 2px;
+  width: 100%;
   overflow: visible;
 }
 .guided-player .guided-fit-content .guided-quote.illustrated-speech-bubble { padding: 5px; }
@@ -2880,3 +2881,9 @@
     padding: 5px 24px 12px 8px;
   }
 }
+
+/* Align every full-width score list with its portrait and speech bubble. */
+.illustrated-card-copy .guided-scores,
+.illustrated-card-copy .result-card-scores,
+.fitted-reading-dialog .guided-scores,
+.fitted-reading-dialog .result-card-scores { width: 100%; min-width: 0; }
