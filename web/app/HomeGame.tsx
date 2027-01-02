@@ -3,10 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { attributionHeaders } from "../lib/browser-attribution";
 import { trackFunnel } from "../lib/funnel-events";
-import { ArrowRight, Crown, Gamepad2, Menu, RotateCcw, Send, X } from "lucide-react";
+import { ArrowRight, Coffee, Crown, Gamepad2, Menu, RotateCcw, Send, X } from "lucide-react";
 import { emptyTally, parseTally, recordResult } from "../lib/tally.mjs";
 import { chooseQuickDealPacks } from "../lib/packs";
 import { donaldSinPortrait } from "../lib/donald-sin-portrait";
+import { usePersonAccess } from "../lib/person-access";
 import CardKey from "./components/CardKey";
 import { sinLabel } from "./components/SinBadge";
 import RoundResult from "./components/RoundResult";
@@ -19,6 +20,14 @@ import FeedbackLink from "./components/FeedbackLink";
 import CharityLink from "./components/CharityLink";
 const HOME_SINS = ["Pride", "Lust", "Wrath", "Greed", "Envy", "Stupidity"];
 const TALLY_KEY = "toptrumps-tally-v1";
+// Only request purchase access when the reaction chooser is opened.
+function SendSinUnlock() {
+  const access = usePersonAccess();
+  if (access.loading || access.person || !access.payments) return null;
+  return <Link className="button-link home-sin-unlock" href="/packs#person-access">
+    <Coffee size={19} aria-hidden="true" /> Unlock every character · £3.50
+  </Link>;
+}
 export default function HomeGame({
   challenges = false,
   showHome = false,
@@ -245,6 +254,7 @@ export default function HomeGame({
           )}
           {homePanel === "sin" && (
             <ReadingDialog key="home-sin" title="Send your very own Sin" onClose={() => setHomePanel(null)}>
+              <SendSinUnlock />
               <p className="home-sin-title">Choose your reaction</p>
               <ul className="home-sin-reactions">
                 {HOME_SINS.map((name) => (

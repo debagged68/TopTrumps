@@ -2669,3 +2669,23 @@
 @container (width >= 580px) {
   .pack-picker .dealing-pack-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
 }
+
+/* The first Send a Sin chooser offers the unlock before any reaction is picked. */
+.reading-content .home-sin-unlock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 7px;
+  margin: 0 auto 10px;
+  font-size: clamp(13px,3.9vw,17px);
+  line-height: 1.2;
+  text-align: center;
+  background: var(--gold);
+  color: #142832;
+  border: 1px solid var(--gold);
+}
+.reading-content .home-sin-unlock:hover { background: #ffe1a6; color: #142832; }
+.home-sin-unlock svg { flex-shrink: 0; }
