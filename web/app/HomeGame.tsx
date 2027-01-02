@@ -212,7 +212,12 @@ export default function HomeGame({
       {!game ? (
         <>
           <section className="donald-home-hero" aria-labelledby="donald-home-heading">
-            <img className="donald-home-portrait" src="/portraits/donald-trump.webp" width={560} height={460} alt="The Donald, wearing his golden crown" fetchPriority="high" />
+            <div className="donald-home-deck-stack" role="img" aria-label="A stacked pack of Donald Deck playing cards">
+              <div className="donald-home-deck-fan" aria-hidden="true">
+                {Array.from({length: 4}, (_, index) => <img key={index} className="donald-home-deck-layer" src="/packs/donald.webp" width={768} height={1152} alt="" draggable={false} />)}
+                <img className="donald-home-deck" src="/packs/donald.webp" width={768} height={1152} alt="" fetchPriority="high" draggable={false} />
+              </div>
+            </div>
             <h1 id="donald-home-heading">Can you Trump the Trump?</h1>
             <p>Real politicians. Real quotes.</p>
             <button type="button" className="donald-home-play" disabled={busy || !ready} onClick={() => playNow()}>

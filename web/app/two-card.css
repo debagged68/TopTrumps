@@ -2838,3 +2838,45 @@
 @media (max-height: 450px) and (orientation: landscape) {
   .illustrated-card-body > .illustrated-card-portrait { flex-basis: 40%; max-height: 120px; }
 }
+
+/* A physical, layered pack of cards instead of a single flat cover.
+   Reserve room for the fanned corners and visible edge layers. */
+.new-home .donald-home-deck-stack {
+  position: relative;
+  width: min(100%, 248px);
+  height: 340px;
+  max-height: 340px;
+  padding: 9px 26px 18px 8px;
+  isolation: isolate;
+}
+.donald-home-deck-fan { position: relative; width: auto; height: 100%; max-width: 100%; aspect-ratio: 2 / 3; margin: auto; perspective: 800px; }
+.new-home .donald-home-deck,
+.new-home .donald-home-deck-layer {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 2px solid #e3c78b;
+  border-radius: 10px;
+  background: #112d39;
+  box-shadow: 0 2px 0 #b9a887, 0 4px 0 #132b37, 0 5px 0 #e4d5b8, 0 8px 12px #0005;
+  pointer-events: none;
+}
+.donald-home-deck-layer:nth-child(1) { transform: translate(16px,8px) rotate(8deg); }
+.donald-home-deck-layer:nth-child(2) { transform: translate(12px,6px) rotate(6deg); }
+.donald-home-deck-layer:nth-child(3) { transform: translate(8px,4px) rotate(4deg); }
+.donald-home-deck-layer:nth-child(4) { transform: translate(4px,2px) rotate(2deg); }
+.new-home .donald-home-deck { transform: rotate(-2deg); box-shadow: 0 6px 14px #0006; }
+@media (max-width: 600px) and (orientation: portrait), (max-height: 780px) {
+  .new-home .donald-home-deck-stack {
+    width: auto;
+    aspect-ratio: .75;
+    max-width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: clamp(100px,45svh,330px);
+    padding: 5px 24px 12px 8px;
+  }
+}
