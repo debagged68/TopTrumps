@@ -161,21 +161,25 @@ const COMPUTER_OUTCOME = {
   loss: "Computer wins",
   draw: "Draw",
 };
-export function deal(dataset, mode, random = randomInt, packs, drawnByPack = {}, rival) {
-  if (!["first", "second", "donald"].includes(mode))
-    throw new GameError("Choose who takes the deal.");
-  const nominated = validatePacks(packs, dataset);
-  // Draw uniformly from the unseen cards in each pack, equivalent to drawing
-  // from a shuffled pile. Round exclusions still apply when a cycle refills.
-  function select(pack, eligible) {
+// Both the opening draw and later hand use the same shuffled-pile history.
+function packSelector(drawnByPack, random) {
+  return (pack, eligible) => {
     const drawn = drawnByPack[pack] ?? [];
     const unseen = eligible.filter((card) => !drawn.includes(card.id));
     const pool = unseen.length ? unseen : eligible;
     const card = pool[random(pool.length)];
     drawnByPack[pack] = [...(unseen.length ? drawn : []), card.id];
     return card;
-  }
-  const cards = drawCards(dataset, nominated, [], select);
+  };
+}
+export function deal(dataset, mode, random = randomInt, packs, drawnByPack = {}, rival, deferHand = false) {
+  if (!["first", "second", "donald"].includes(mode))
+    throw new GameError("Choose who takes the deal.");
+  if (deferHand && (mode !== "donald" || rival))
+    throw new GameError("Only The Donald can draw first.");
+  const nominated = deferHand ? [] : validatePacks(packs, dataset);
+  const select = packSelector(drawnByPack, random);
+  const cards = deferHand ? [] : drawCards(dataset, nominated, [], select);
   const opponentPack = rival ?? (mode === "donald" ? "donald" : nominated[random(nominated.length)]);
   const [opponent] = drawCards(dataset, [opponentPack], cards.map((card) => card.id), select);
   const categories = dataset.categories.map((c) => c.name);
@@ -195,9 +199,17 @@ export function deal(dataset, mode, random = randomInt, packs, drawnByPack = {},
     cards,
     opponent,
     lockedCategory: ordered[0].category,
-    stage: "dealt",
+    stage: deferHand ? "choosing" : "dealt",
     result: null,
   };
+}
+// The opponent and their chosen sin are already pinned. Deal the player's
+// selected packs once, without consuming or replacing another opponent card.
+export function dealPlayerHand(round, dataset, packs, drawnByPack = {}, random = randomInt) {
+  if (round.stage !== "choosing") return round;
+  const nominated = validatePacks(packs, dataset);
+  const cards = drawCards(dataset, nominated, [round.opponent.id], packSelector(drawnByPack, random));
+  return { ...round, cards, stage: "dealt" };
 }
 export function scoreAgainstDealer(card, category, rulesVersion = RULES_VERSION) {
   const rawScore = card.scores[category];
@@ -206,6 +218,7 @@ export function scoreAgainstDealer(card, category, rulesVersion = RULES_VERSION)
 }
 
 export function commit(round, cardId, category) {
+  if (round.stage === "choosing") throw new GameError("Deal your two cards first.");
   if (round.stage !== "dealt") return round;
   const card = round.cards.find((c) => c.id === cardId);
   if (!card) throw new GameError("Choose your dealt card.");
@@ -228,7 +241,7 @@ export function commit(round, cardId, category) {
   };
 }
 export function reveal(round) {
-  if (round.stage === "dealt")
+  if (round.stage === "dealt" || round.stage === "choosing")
     throw new GameError("Play a card before turning the computer’s card.");
   return { ...round, stage: "revealed" };
 }
@@ -239,11 +252,12 @@ export function playerView(c) {
   };
 }
 export function view(round) {
-  const committed = round.stage !== "dealt";
+  const committed = round.stage === "committed" || round.stage === "revealed";
   const response = {
     roundId: round.roundId || null,
     ...(round.rivalGuestId ? { rival: true } : {}),
     mode: round.mode,
+    ...(round.stage === "choosing" ? { awaitingHand: true } : {}),
     cards: round.cards.map(playerView),
     categories: round.categories,
     committed,

@@ -2,18 +2,19 @@
 import { useState } from "react";
 import Link from "next/link";
 import PaymentMethods from "./PaymentMethods";
-import { Check, Lock, UserRound, Layers, Shuffle } from "lucide-react";
+import { Check, Lock, UserRound, Layers } from "lucide-react";
 import team from "../../data/team.json";
 import { PACKS } from "../../lib/packs";
 import { personSlot } from "../../lib/people.mjs";
 import { usePersonAccess } from "../../lib/person-access";
 
-type Choice = { id: string; name: string; art: string; size: number };
+type Choice = { id: string; name: string; art: string; size: number; short?: string };
 type ChoiceGroup = { name?: string; choices: Choice[] };
 
 const PACK_CHOICES: Choice[] = PACKS.filter((pack) => pack.available && pack.owned).map((pack) => ({
   id: pack.id,
   name: pack.name,
+  short: pack.short,
   art: pack.art,
   size: pack.cards ?? 0,
 }));
@@ -76,6 +77,7 @@ export default function PackPicker({
   onDeal,
   disabled = false,
   dealerAdvantage = false,
+  hideHeading = false,
 }: {
   value: string[];
   onChange: (packs: string[]) => void;
@@ -83,34 +85,22 @@ export default function PackPicker({
   disabled?: boolean;
   /** Show the dealer's 5-point advantage note on Donald Deck picks (solo play only). */
   dealerAdvantage?: boolean;
+  hideHeading?: boolean;
 }) {
   const access = usePersonAccess();
   const [tab, setTab] = useState<"packs" | "people">("packs");
   const groups = tab === "packs" ? PACK_GROUPS : PEOPLE_GROUPS;
   const showUpsell = tab === "people" && !access.person;
 
-  function dealForMe() {
-    const first = PACK_CHOICES[Math.floor(Math.random() * PACK_CHOICES.length)];
-    const otherPacks = PACK_CHOICES.filter(({ id }) => id !== first.id);
-    const second = otherPacks[Math.floor(Math.random() * otherPacks.length)];
-    onDeal([first.id, second.id]);
-  }
-
   return (
     <section className="pack-picker" aria-label="Choose two cards">
-      <div className="pack-heading">
-        <h2>Choose your cards</h2>
-        <p>Pick two · one card from each · {value.length} of 2 selected</p>
-      </div>
+      {!hideHeading && <div className="pack-heading"><h2>Choose</h2></div>}
       <div className="picker-tabs" role="group" aria-label="Choose how to deal">
         <button type="button" aria-pressed={tab === "packs"} className={tab === "packs" ? "on" : ""} onClick={() => setTab("packs")}>
-          <Layers size={16} />By pack
+          <Layers size={16} />By deck
         </button>
         <button type="button" aria-pressed={tab === "people"} className={tab === "people" ? "on" : ""} onClick={() => setTab("people")}>
           <UserRound size={16} />By person{!access.person && <Lock size={13} aria-label="Unlock every character to choose by person" />}
-        </button>
-        <button type="button" disabled={disabled || PACK_CHOICES.length < 2} onClick={dealForMe}>
-          <Shuffle size={16} aria-hidden="true" />Deal for me
         </button>
       </div>
       {showUpsell && (
@@ -138,7 +128,7 @@ export default function PackPicker({
       {groups.map(({ name, choices }) => (
         <div className={name ? "people-deck" : undefined} key={name ?? "packs"}>
           {name && <h3 className="pack-title">{name}</h3>}
-          <div className={"pack-grid" + (tab === "people" ? " people-grid" : "")}>
+          <div className={"pack-grid" + (tab === "people" ? " people-grid" : " dealing-pack-grid player-deal-packs")}>
             {choices.map((choice) => {
               const locked = showUpsell && !isFreeChoice(choice.id);
               const count = value.filter((id) => id === choice.id).length;
@@ -147,7 +137,7 @@ export default function PackPicker({
               const blocked = locked || full || (count > 0 && !canRepeat);
               return (
                 <button
-                  className={`pack-tile ${locked ? "locked" : "owned"}${tab === "packs" ? " deck-tile" : ""}`}
+                  className={`pack-tile ${locked ? "locked" : "owned"}${tab === "packs" ? " deck-tile player-deal-pack" + (count ? " is-source" : "") : ""}`}
                   key={choice.id}
                   type="button"
                   disabled={disabled || blocked}
@@ -159,14 +149,20 @@ export default function PackPicker({
                     else onChange(next);
                   }}
                 >
-                  <span className="pack-cover">
-                    <img src={choice.art} alt="" loading="lazy" decoding="async" />
-                    <span>{choice.name}</span>
-                    {locked && <Lock className="pack-lock" size={20} />}
-                  </span>
-                  <span className="pack-selection-status">
-                    {count ? <><Check size={14} /> {count === 2 ? "Chosen twice" : "Chosen"}</> : locked ? "Locked" : `${choice.size} ${choice.size === 1 ? "card" : "cards"}`}
-                  </span>
+                  {tab === "packs" ? <>
+                    <span className="player-deal-cover"><img src={choice.art} alt="" loading="lazy" decoding="async" /></span>
+                    <span className="dealing-pack-name">{choice.short || choice.name}</span>
+                    <span className="dealing-pack-status">{count > 0 && <><Check size={13} /> {count === 2 ? "Chosen twice" : "Chosen"}</>}</span>
+                  </> : <>
+                    <span className="pack-cover">
+                      <img src={choice.art} alt="" loading="lazy" decoding="async" />
+                      <span>{choice.name}</span>
+                      {locked && <Lock className="pack-lock" size={20} />}
+                    </span>
+                    <span className="pack-selection-status">
+                      {count ? <><Check size={14} /> {count === 2 ? "Chosen twice" : "Chosen"}</> : locked ? "Locked" : `${choice.size} ${choice.size === 1 ? "card" : "cards"}`}
+                    </span>
+                  </>}
                 </button>
               );
             })}

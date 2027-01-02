@@ -1,5 +1,6 @@
 import {
   deal,
+  dealPlayerHand,
   commit,
   reveal,
   view,
@@ -20,8 +21,9 @@ export async function transact(
 ) {
   if (!input || typeof input !== "object" || Array.isArray(input))
     throw new GameError("Invalid request.");
-  if (!["deal", "play", "reveal", "cancel"].includes(input.action))
+  if (!["start", "deal", "hand", "play", "reveal", "cancel"].includes(input.action))
     throw new GameError("Unknown game action.");
+  const newRound = input.action === "start" || input.action === "deal";
   for (let attempt = 0; attempt < 4; attempt++) {
     const current = await store.read(id);
     const active = hasActiveRound(current, now) ? current : null;
@@ -42,7 +44,7 @@ export async function transact(
         return null;
       continue;
     }
-    if (input.action !== "deal" && !active)
+    if (!newRound && !active)
       throw new GameError("This round has expired. Start a new deal.");
     const drawnByPack = { ...current?.drawnByPack };
     if (drawnByPack["donald-extended"]) {
@@ -50,20 +52,25 @@ export async function transact(
       delete drawnByPack["donald-extended"];
     }
     let round;
-    if (input.action === "deal") {
+    if (newRound) {
       if (active && active.round.stage !== "revealed" &&
         (!active.round.roundId || input.replaceRoundId !== active.round.roundId))
         return view(active.round);
       // Retries/double taps after replay return the already-created active round.
       round = deal(
         dataset,
-        input.mode,
+        input.action === "start" ? "donald" : input.mode,
         undefined,
         input.packs,
         drawnByPack,
         options.rival,
+        input.action === "start",
       );
       if (options.prepareRival) round.rivalGuestId = await options.prepareRival();
+    } else if (input.action === "hand") {
+      if (input.roundId !== active.round.roundId)
+        throw new GameError("This round has changed. Refresh and try again.", 409, "conflict");
+      round = dealPlayerHand(active.round, dataset, input.packs, drawnByPack);
     } else if (input.action === "play") {
       round = commit(active.round, input.card, input.category);
       if (active.round.stage === "dealt" && round !== active.round && active.round.rivalGuestId) {
@@ -81,10 +88,10 @@ export async function transact(
       version: (current?.version || 0) + 1,
       round,
       roundExpiresAt:
-        input.action === "deal"
+        newRound
           ? now + DAY
           : (active.roundExpiresAt ?? active.expiresAt),
-      expiresAt: input.action === "deal" ? now + DAY : active.expiresAt,
+      expiresAt: newRound ? now + DAY : active.expiresAt,
     };
     if (await store.compareAndSet(next, current?.version ?? null))
       return view(round);

@@ -12,6 +12,9 @@ type Props = {
   categories: string[];
   busy: boolean;
   animateDeal?: boolean;
+  awaitingHand?: boolean;
+  onDealForMe?: () => void;
+  onChooseOwn?: () => void;
   onPlay: (card: CardData) => void;
   children?: ReactNode;
 };
@@ -212,7 +215,7 @@ function FittedPlayerCard({ card, index, categories, busy, onPlay, onEnlarge }: 
 
 type Stage = "dealing" | "opponent" | "player-dealing" | "player";
 
-export default function GuidedSoloHand({ opponent, cards, categories, busy, animateDeal = false, onPlay, children }: Props) {
+export default function GuidedSoloHand({ opponent, cards, categories, busy, animateDeal = false, awaitingHand = false, onDealForMe, onChooseOwn, onPlay, children }: Props) {
   const isDonald = opponent.name === "The Donald";
   const [stage, setStage] = useState<Stage>(animateDeal && isDonald ? "dealing" : "opponent");
   const [opponentEnlarged, setOpponentEnlarged] = useState(false);
@@ -220,6 +223,7 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
   const [enlargedPlayer, setEnlargedPlayer] = useState<number | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const changed = useRef(false);
+  const wasAwaitingHand = useRef(awaitingHand);
 
   useEffect(() => {
     if (!changed.current) return;
@@ -258,12 +262,23 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
     return () => window.clearTimeout(fallback);
   }, [stage]);
 
+  // A successful automatic or chosen hand arrives from the same round.
+  // Resume a saved round without drawing or animating a new opponent.
+  useEffect(() => {
+    if (wasAwaitingHand.current && !awaitingHand && cards.length === 2) {
+      changed.current = true;
+      setStage("player-dealing");
+    }
+    wasAwaitingHand.current = awaitingHand;
+  }, [awaitingHand, cards.length]);
+
   function nextStage(value: "opponent" | "player-dealing" | "player") {
     changed.current = true;
     setStage(value);
   }
 
   function revealPlayerCards() {
+    if (awaitingHand) { onDealForMe?.(); return; }
     nextStage(playerDealt ? "player" : "player-dealing");
   }
 
@@ -294,10 +309,11 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
             <ScoreList card={opponent.card} categories={categories} hidden />
             <p className="guided-hidden-note">Scores and the chosen sin are revealed after you play.</p>
           </article>}
-          <div className="bottom-actions primary-actions guided-actions">
+          <div className="bottom-actions primary-actions guided-actions guided-deal-options">
             <button type="button" onClick={revealPlayerCards} disabled={busy || stage === "dealing"}>
-              Reveal my two cards <ArrowRight size={18} aria-hidden="true" />
+              {busy ? "Dealing…" : playerDealt ? "My cards" : "Deal for me"} <ArrowRight size={16} aria-hidden="true" />
             </button>
+            {awaitingHand && <button type="button" className="secondary" onClick={onChooseOwn} disabled={busy || stage === "dealing"}>Choose my own</button>}
             {children}
           </div>
         </>
@@ -330,7 +346,10 @@ export default function GuidedSoloHand({ opponent, cards, categories, busy, anim
         </div>
       </ReadingDialog>}
       {opponentEnlarged && <ReadingDialog title={`${opponent.name} — your opponent`} owner="computer" onClose={() => setOpponentEnlarged(false)} fitCard
-        footer={<button type="button" disabled={busy} onClick={() => { setOpponentEnlarged(false); revealPlayerCards(); }}>Reveal my two cards <ArrowRight size={18} aria-hidden="true" /></button>}>
+        footer={<div className="guided-deal-options fitted-deal-options">
+          <button type="button" disabled={busy} onClick={() => { setOpponentEnlarged(false); revealPlayerCards(); }}>{playerDealt ? "My cards" : "Deal for me"} <ArrowRight size={16} aria-hidden="true" /></button>
+          {awaitingHand && <button type="button" className="secondary" disabled={busy} onClick={() => { setOpponentEnlarged(false); onChooseOwn?.(); }}>Choose my own</button>}
+        </div>}>
         <div className="donald-full-card">
           <Portrait card={opponent.card} />
           <Quote card={opponent.card} showSpeaker={false} />

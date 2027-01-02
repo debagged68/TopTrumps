@@ -2604,3 +2604,44 @@
 .round-result-mode .fitted-reading-dialog .result-card-scores { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
 .round-result-mode .fitted-reading-dialog .result-card-scores > div { padding: 5px 6px; }
 .result-card-scores dt { min-width: 0; overflow-wrap: anywhere; }
+
+/* The home no longer reserves rows for decorative face-down cards or a
+   second deck-selection link. Deck selection happens after the Donald draw. */
+.new-home .donald-home-hero { justify-content: center; }
+.new-home .donald-home-portrait { max-height: 340px; }
+@media (max-width: 600px) and (orientation: portrait), (max-height: 780px) {
+  .new-home .donald-home-hero {
+    grid-template-rows: minmax(90px,1fr) auto auto auto;
+    row-gap: 8px;
+  }
+  .new-home .donald-home-portrait { max-height: clamp(145px,45svh,340px); object-fit: contain; }
+}
+.guided-actions.guided-deal-options { gap: 6px; }
+.guided-actions.guided-deal-options > button:not(.compact-cancel) {
+  font-size: clamp(12px,3.65vw,17px);
+  min-height: 48px;
+  padding: 6px 3px;
+  gap: 3px;
+}
+.guided-deal-options svg { flex-shrink: 0; }
+.fitted-deal-options { display: flex; gap: 6px; }
+.fitted-deal-options > button { flex: 1; min-width: 0; min-height: 46px; font-size: clamp(13px, 3.8vw, 17px); padding: 7px 4px; }
+/* Use exactly the same stacked deck backs and pack captions as the deal
+   animation, with full tile-sized touch targets and the existing selection. */
+.pack-picker .dealing-pack-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; margin-top: 10px; }
+.dealing-pack-grid .pack-tile.deck-tile {
+  padding: 6px 3px 4px;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  align-self: stretch;
+  justify-content: flex-start;
+  min-height: 44px;
+}
+.dealing-pack-grid .deck-tile:hover,
+.dealing-pack-grid .deck-tile[aria-pressed="true"] { background: #17323e; border-color: #78929e; }
+.dealing-pack-grid .deck-tile .player-deal-cover { flex-shrink: 0; width: min(100%, clamp(40px,11.3svh,85px)); margin: 0; }
+.dealing-pack-grid .deck-tile .dealing-pack-name { color: #fff8e9; font-size: clamp(10px,2.9vw,13px); line-height: 1.15; margin: 4px 0 0; text-wrap: balance; }
+.dealing-pack-grid .deck-tile.is-source .dealing-pack-name { color: var(--gold); }
+.dealing-pack-grid .deck-tile .dealing-pack-status { display: flex; align-items: center; justify-content: center; min-height: 15px; font-size: 10px; color: var(--gold); margin: 0; gap: 2px; }

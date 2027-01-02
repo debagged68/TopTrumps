@@ -5,7 +5,7 @@ import { attributionHeaders } from "../lib/browser-attribution";
 import { trackFunnel } from "../lib/funnel-events";
 import { ArrowRight, Crown, Gamepad2, Menu, RotateCcw, Send, X } from "lucide-react";
 import { emptyTally, parseTally, recordResult } from "../lib/tally.mjs";
-import { PACKS, chooseQuickDealPacks } from "../lib/packs";
+import { chooseQuickDealPacks } from "../lib/packs";
 import { donaldSinPortrait } from "../lib/donald-sin-portrait";
 import CardKey from "./components/CardKey";
 import { sinLabel } from "./components/SinBadge";
@@ -23,12 +23,10 @@ export default function HomeGame({
   challenges = false,
   showHome = false,
   featured,
-  initialPacks,
 }: {
   challenges?: boolean;
   showHome?: boolean;
   featured: { slug: string; title: string; cover: string };
-  initialPacks: string[];
 }) {
   const [game, setGame] = useState<any>(null),
     [ready, setReady] = useState(false),
@@ -43,7 +41,6 @@ export default function HomeGame({
     [help, setHelp] = useState(false);
   const [celebration, setCelebration] = useState<"win" | "loss" | "draw" | null>(null);
   const [homePanel, setHomePanel] = useState<"menu" | "play" | "sin" | null>(null);
-  const [homePacks, setHomePacks] = useState(initialPacks);
   const [animateDonaldDeal, setAnimateDonaldDeal] = useState(false);
   const pending = useRef(false);
   const parkedRound = useRef<string | null>(null);
@@ -88,18 +85,18 @@ export default function HomeGame({
             : "loss",
       );
   }, [game?.done, game?.roundId]);
-  function playNow(replay = false) {
+  function playNow() {
     if (pending.current || !ready) return;
     setHomePanel(null);
     trackFunnel("computerSelected");
-    // Only consume cards from the saved shuffled decks after the player presses Play.
-    // The face-down covers on the homepage represent these same two deck slots.
-    const choices = replay ? chooseQuickDealPacks() : homePacks;
-    void act({ action: "deal", mode: "donald", packs: choices });
+    void act({ action: "start" });
+  }
+  function dealPlayerCards(choices: string[]) {
+    if (!game?.awaitingHand) return;
+    void act({ action: "hand", roundId: game.roundId, packs: choices });
   }
   function choosePacks() {
     setHomePanel(null);
-    trackFunnel("computerSelected");
     setError("");
     setPacks([]);
     setChoosingPacks(true);
@@ -122,13 +119,14 @@ export default function HomeGame({
     if (pending.current) return;
     pending.current = true;
     setBusy(true);
+    const startingRound = input.action === "start" || input.action === "deal";
     setError("");
     setUpgrade(false);
     try {
       const r = await fetch("/api/game", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...attributionHeaders() },
-        body: JSON.stringify(input.action === "deal" && parkedRound.current
+        body: JSON.stringify(startingRound && parkedRound.current
           ? { ...input, replaceRoundId: parkedRound.current }
           : input),
       });
@@ -137,12 +135,11 @@ export default function HomeGame({
         setUpgrade(d.code === "free_used");
         throw Error(d.error);
       }
-      if (input.action === "deal") setAnimateDonaldDeal(Boolean(d?.opponentFront && !d.rival));
+      if (startingRound) setAnimateDonaldDeal(Boolean(d?.opponentFront && !d.rival));
       setGame(d);
-      if (input.action === "cancel") setHomePacks(chooseQuickDealPacks());
       setSelected(d?.cards?.[0] ?? null);
       setPicked("");
-      if (input.action === "deal") {
+      if (startingRound || input.action === "hand") {
         parkedRound.current = null;
         setChoosingPacks(false);
         setChoosingRival(false);
@@ -209,20 +206,8 @@ export default function HomeGame({
             <img className="donald-home-portrait" src="/portraits/donald-trump.webp" width={560} height={460} alt="The Donald, wearing his golden crown" fetchPriority="high" />
             <h1 id="donald-home-heading">Can you Trump the Trump?</h1>
             <p>Real politicians. Real quotes.</p>
-            <div className="donald-home-deal" aria-label="Your two face-down cards">
-              {homePacks.map((id, index) => {
-                const pack = PACKS.find((p) => p.id === id)!;
-                return <div key={index} className="home-deck-back">
-                  <img src={pack.art} alt={`Face-down card from ${pack.name}`} width={768} height={1152} />
-                  <span className="home-deck-question" aria-hidden="true">?</span>
-                </div>;
-              })}
-            </div>
             <button type="button" className="donald-home-play" disabled={busy || !ready} onClick={() => playNow()}>
               {busy ? "Dealing…" : "Play Now — Free"} <ArrowRight size={21} aria-hidden="true" />
-            </button>
-            <button type="button" className="home-choose-decks secondary" disabled={busy || !ready} onClick={choosePacks} aria-haspopup="dialog">
-              or choose your own decks
             </button>
           </section>
           <div className="home-quick-options">
@@ -236,7 +221,7 @@ export default function HomeGame({
           {homePanel === "play" && (
             <ReadingDialog key="home-play" title="Choose how to play" onClose={() => setHomePanel(null)}>
               <div className="home-dialog-options">
-                <button type="button" disabled={busy || !ready} onClick={choosePacks}>Choose your own decks <ArrowRight size={18} /></button>
+                <button type="button" disabled={busy || !ready} onClick={playNow}>Play Now — Free <ArrowRight size={18} /></button>
                 {challenges && <button type="button" className="secondary" disabled={busy || !ready} onClick={chooseRival}>Pick Your Rival <ArrowRight size={18} /></button>}
                 {challenges && <Link className="button-link secondary" href="/challenges/new">Challenge a Friend <ArrowRight size={18} /></Link>}
               </div>
@@ -303,6 +288,9 @@ export default function HomeGame({
               opponent={{ card: game.opponentFront, name: opponentName }}
               animateDeal={animateDonaldDeal}
               busy={busy}
+              awaitingHand={Boolean(game.awaitingHand)}
+              onDealForMe={() => dealPlayerCards(chooseQuickDealPacks())}
+              onChooseOwn={choosePacks}
               onPlay={(card) => act({ action: "play", card: card.id, showResult: true })}
             >
               {cancelButton}
@@ -324,7 +312,7 @@ export default function HomeGame({
           )}
           {!choosingResponse && <div className="bottom-actions primary-actions">
             {game.done ? (
-              <button onClick={game.rival ? chooseRival : () => playNow(true)} disabled={busy}>
+              <button onClick={game.rival ? chooseRival : () => playNow()} disabled={busy}>
                 <RotateCcw size={18} />
                 Play again
               </button>
@@ -363,14 +351,14 @@ export default function HomeGame({
       )}
       {choosingPacks && (
         <ReadingDialog
-          title="Can you beat the Donald?"
+          title="Choose"
           onClose={closePackPicker}
         >
-          <p>Pick two decks to draw one card from each. The Winner is the one with the most Sinful Quote.</p>
           <PackPicker
             value={packs}
             onChange={setPacks}
-            onDeal={(choices) => act({ action: "deal", mode: "donald", packs: choices })}
+            onDeal={dealPlayerCards}
+            hideHeading
             disabled={busy}
             dealerAdvantage
           />
@@ -391,10 +379,10 @@ export default function HomeGame({
       {help && (
         <ReadingDialog title="How to play" onClose={() => setHelp(false)}>
           <p>
-            Press Play Now to receive two random cards, or select Choose your own decks to pick where your cards come from.
+            Press Play Now to see The Donald’s card. Choose Deal for me for two random cards, or Choose my own to pick your decks or people.
           </p>
           <p>
-            In a solo game, read your opponent’s quote first, then press Reveal my two cards. You can show both sets of sin scores before choosing which card to play. In friend games, use the card tabs to switch cards.
+            In a solo game, read your opponent’s quote first, then deal your two cards. Both quotes and their sin scores are shown before you choose which card to play. In friend games, use the card tabs to switch cards.
           </p>
           <p>
             The Donald plays one card and chooses a hidden sin. Read his quote

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import HomeGame from './HomeGame';
-import { chooseQuickDealPacks } from '../lib/packs';
 import { featuredGame } from '../lib/mini-games.mjs';
 import { challengesEnabled } from '../lib/challenge-flag';
 
@@ -16,5 +15,5 @@ export const metadata: Metadata = {
 export default async function Page({ searchParams }: { searchParams: Promise<{ home?: string }> }) {
   const showHome = (await searchParams).home === "1";
   const { slug, title, cover } = featuredGame();
-  return <HomeGame challenges={challengesEnabled()} showHome={showHome} featured={{ slug, title, cover }} initialPacks={chooseQuickDealPacks()} />;
+  return <HomeGame challenges={challengesEnabled()} showHome={showHome} featured={{ slug, title, cover }} />;
 }

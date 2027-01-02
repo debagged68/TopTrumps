@@ -319,3 +319,49 @@ test('all five weekly quotes are playable with editorial context on both player 
     assert(!('scores' in hiddenFront(card)));
   }
 });
+
+test("Donald draws only his card before player chooses and the chosen hand preserves his card", async () => {
+  const game = JSON.parse(readFileSync(new URL("../data/game.json", import.meta.url)));
+  const store = memory(), id = "opponent-first", now = 1000;
+  const opened = await transact(store, game, id, { action: "start" }, now);
+  assert.equal(opened.awaitingHand, true);
+  assert.equal(opened.committed, false);
+  assert.deepEqual(opened.cards, []);
+  assert(opened.opponentFront.id.startsWith("donald-"));
+  assert(!("scores" in opened.opponentFront));
+  assert(!("lockedCategory" in opened));
+  assert.equal(Object.values((await store.read(id)).drawnByPack).flat().length, 1);
+  await assert.rejects(transact(store, game, id, { action: "play", card: opened.opponentFront.id }, now), GameError);
+  await assert.rejects(transact(store, game, id, { action: "reveal" }, now), GameError);
+  await assert.rejects(transact(store, game, id, { action: "hand", roundId: "another", packs: ["donald", "westminster"] }, now), GameError);
+  const before = await store.read(id);
+  const choice = { action: "hand", roundId: opened.roundId, packs: ["donald", "westminster"] };
+  const hand = await transact(store, game, id, choice, now + 5);
+  assert.equal(hand.roundId, opened.roundId);
+  assert.deepEqual(hand.opponentFront, opened.opponentFront);
+  assert(!hand.awaitingHand);
+  assert.deepEqual(hand.cards.map(c => game.cards.find(x => x.id === c.id).packId ?? "donald"), choice.packs);
+  assert.equal(new Set([hand.opponentFront.id, ...hand.cards.map(c => c.id)]).size, 3);
+  const after = await store.read(id);
+  assert.equal(after.round.lockedCategory, before.round.lockedCategory);
+  assert.equal(after.roundExpiresAt, before.roundExpiresAt);
+  assert.equal(Object.values(after.drawnByPack).flat().length, 3);
+  assert.deepEqual(await transact(store, game, id, { ...choice, packs: ["unreality-tv","washington-roast"] }, now + 6), hand);
+  const played = await transact(store, game, id, { action: "play", card: hand.cards[0].id }, now + 7);
+  assert(played.done);
+  assert.equal(played.opponent.id, opened.opponentFront.id);
+  assert.equal(played.result.category, before.round.lockedCategory);
+});
+
+test("concurrent choices for the same Donald round draw just one hand, including a person choice", async () => {
+  const game = JSON.parse(readFileSync(new URL("../data/game.json", import.meta.url)));
+  const store = memory(), id = "single-hand", now = 1000;
+  const opens = await Promise.all([transact(store, game, id, { action: "start" }, now), transact(store, game, id, { action: "start" }, now)]);
+  assert.deepEqual(opens[0], opens[1]);
+  const { personSlot } = await import("../lib/people.mjs");
+  const choice = { action: "hand", roundId: opens[0].roundId, packs: [personSlot("Boris Johnson"),"donald"] };
+  const hands = await Promise.all([transact(store, game, id, choice, now), transact(store, game, id, choice, now)]);
+  assert.deepEqual(hands[0], hands[1]);
+  assert.equal(hands[0].cards[0].speaker, "Boris Johnson");
+  assert.equal(Object.values((await store.read(id)).drawnByPack).flat().length, 3);
+});
